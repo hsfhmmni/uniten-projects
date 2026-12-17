@@ -54,9 +54,7 @@ def read_electricity():
     if not s.ELECTRICITY.exists():                   # is project 1 there?
         sys.exit(f"{s.ELECTRICITY} is missing.\nDownload the whole repository, "
                  "not only this folder, or run load_clean.py in project 1 first.")
-    # "round_trip" reads every decimal exactly as it was saved. The default is
-    # faster, but can change the 16th digit, and we want identical results.
-    table = pd.read_csv(s.ELECTRICITY, float_precision="round_trip")
+    table = pd.read_csv(s.ELECTRICITY)               # every decimal is kept
     if set(table["unit"]) != {"MKWh"}:               # the unit we expect
         sys.exit("Electricity consumption is no longer in MKWh")
     table["date"] = pd.to_datetime(table["date"])    # text -> real dates

@@ -245,6 +245,7 @@ Changes made on 17 December 2026, after the dashboard was first finished:
 
 - **Added** the section on sources that disagree, DATA_CARD.md, this file, EXPLAINED.md, file fingerprints,
   the tests in `tests/test_data.py` and the monthly refresh.
+- **References:** 10 and 20 gained page numbers, and 21 is new.
 - **Moved** the long detail from the README to this file.
 - **Project 2 now reads this project's electricity file.** It used to keep its own identical copy.
 - **Not changed:** the charts, the five findings, the clean data from the first version, and the rules for

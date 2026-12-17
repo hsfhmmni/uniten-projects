@@ -26,8 +26,7 @@ PAIRS = {"total": "local", "commercial": "local_commercial",
 
 def test_same_numbers():
     """Every monthly value must be exactly the same in both projects."""
-    ours = pd.read_csv(s.CLEAN / "monthly.csv", index_col="date",
-                       parse_dates=True, float_precision="round_trip")
+    ours = pd.read_csv(s.CLEAN / "monthly.csv", index_col="date", parse_dates=True)
     theirs = read_electricity().pivot(index="date", columns="category", values="value")
     assert list(ours.index) == list(theirs.index), "the months are different"
     for mine, name in PAIRS.items():            # one column at a time

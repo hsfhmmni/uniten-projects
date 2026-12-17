@@ -10,8 +10,6 @@ on:
   schedule:
     - cron: "0 2 15 * *"          # 02:00 UTC (10:00 in Malaysia), day 15
   workflow_dispatch:              # adds a button to run it by hand
-  push:                           # TEMPORARY: only to test this branch
-    branches: [data-foundation]
 
 permissions:
   contents: write                 # allowed to save the new files
@@ -37,17 +35,6 @@ jobs:
 
       - name: Install the same library versions as on our computer
         run: python -m pip install -r requirements.txt
-
-      - name: TEMPORARY practice, pretend our copy is one month behind
-        run: |
-          python -c "
-          import sys; sys.path.insert(0,'src')
-          import pandas as pd, load_clean as lc
-          n='electricity_consumption'; p=lc.RAW/(n+'.parquet'); d=pd.read_parquet(p)
-          t=pd.to_datetime(d['date']); d[t<t.max()].to_parquet(p); lc.record_download(n)"
-          python src/refresh.py
-          git status --short ..
-          git diff --stat
 
       - name: Download, check and rebuild
         run: python src/refresh.py
