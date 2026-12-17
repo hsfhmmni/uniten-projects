@@ -1,5 +1,8 @@
 """
-load_clean.py  -  STEP 1: read the DOSM files, check them, line them up by month.
+load_clean.py  -  STEP 1: read the data, check it, line it up by month.
+
+Electricity consumption comes from project 1's cleaned file. The economic
+files are in this project's own data/raw folder.
 
 Run from the 02-electricity-forecast folder with:   python src/load_clean.py
 
@@ -46,6 +49,20 @@ def read(name):
     return table
 
 
+def read_electricity():
+    """Read electricity consumption from project 1: one row per month + category."""
+    if not s.ELECTRICITY.exists():                   # is project 1 there?
+        sys.exit(f"{s.ELECTRICITY} is missing.\nDownload the whole repository, "
+                 "not only this folder, or run load_clean.py in project 1 first.")
+    # "round_trip" reads every decimal exactly as it was saved. The default is
+    # faster, but can change the 16th digit, and we want identical results.
+    table = pd.read_csv(s.ELECTRICITY, float_precision="round_trip")
+    if set(table["unit"]) != {"MKWh"}:               # the unit we expect
+        sys.exit("Electricity consumption is no longer in MKWh")
+    table["date"] = pd.to_datetime(table["date"])    # text -> real dates
+    return table
+
+
 def one_series(table, column):
     """Return one column as a series labelled by month."""
     series = table.set_index("date")[column]         # dates become row labels
@@ -55,10 +72,10 @@ def one_series(table, column):
 
 
 def build_monthly():
-    """Read all five files and put them side by side, one row per month."""
-    electricity = read("electricity_consumption")    # one row per month+sector
+    """Read every file and put them side by side, one row per month."""
+    electricity = read_electricity()                 # from project 1
     # Turn the sector names into columns, so each month is a single row.
-    wide = electricity.pivot(index="date", columns="sector", values="consumption")
+    wide = electricity.pivot(index="date", columns="category", values="value")
 
     ipi = read("ipi_1d")                             # IPI by section
     # "abs" = the index itself, not its growth. "C" = manufacturing.

@@ -1,0 +1,8 @@
+file,rows,first,last,missing,units,source_file_ends
+electricity_consumption.csv,504,2018-01,2024-12,0,MKWh,2026-06
+electricity_supply.csv,504,2018-01,2024-12,0,MKWh,2026-06
+energy_consumption_sector.csv,56,2018,2024,0,ktoe,2024
+energy_consumption_commodity.csv,91,2018,2024,0,ktoe,2024
+st_regional.csv,63,2018,2024,0,% and MW,
+st_annual_report_margins.csv,13,2018,2024,0,%,
+source_disagreements.csv,10,2022,2024,0,% and MW,

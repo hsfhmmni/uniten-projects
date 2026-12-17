@@ -1,0 +1,5 @@
+measure,period,unit,before,after
+Private generation,month,MKWh,189.8,519.9
+Private generation,year,MKWh,2258.9,6155.4
+"Losses, share of supply",month,%,10.4,8.9
+"Losses, share of supply",year,%,11.2,7.6

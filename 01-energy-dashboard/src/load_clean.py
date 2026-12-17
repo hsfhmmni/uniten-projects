@@ -1,5 +1,5 @@
 """
-load_clean.py  -  STEP 1 of 2: read the raw files, check them, save tidy CSVs.
+load_clean.py  -  STEP 1 of 4: read the raw files, check them, save tidy CSVs.
 
 Run from the 01-energy-dashboard folder with:   python src/load_clean.py
 
@@ -12,9 +12,13 @@ Words used in this file
   ktoe    = kilotonnes of oil equivalent (one unit for comparing all fuels)
   MW      = megawatts (power at one moment, not energy over time)
   "Long format" = one row per measurement, instead of one column per sector.
+  SHA-256 = Secure Hash Algorithm, 256-bit: a fingerprint of a file. If even
+            one character changes, the fingerprint changes.
 """
 
 # ---------------------------------------------------------------- 1. IMPORTS
+import datetime                    # gives today's date
+import hashlib                     # makes the file fingerprints
 import math                                    # checks that a number is a normal, finite number
 import sys                         # lets us stop the program with a message
 import urllib.request              # built-in tool for downloading files
@@ -26,6 +30,8 @@ import pandas as pd                # the main library for working with tables
 ROOT = Path(__file__).resolve().parent.parent  # the 01-energy-dashboard folder
 RAW = ROOT / "data" / "raw"                    # original files, never edited
 CLEAN = ROOT / "data" / "clean"                # where tidy files are saved
+TABLES = ROOT / "output" / "tables"            # tables of results and checks
+DOWNLOADS = RAW / "downloads.csv"              # when each DOSM file was fetched
 FIRST_YEAR, LAST_YEAR = 2018, 2024             # the years we keep
 
 BASE_URL = "https://storage.data.gov.my/energy/"  # where DOSM stores files
@@ -82,15 +88,43 @@ def get_raw_file(name):
         with urllib.request.urlopen(url, timeout=60) as response:
             content = response.read()          # read the whole file first
         path.write_bytes(content)              # then save it in one go
+        record_download(name)                  # note the date and fingerprint
     except OSError as error:                   # no internet, site down, etc.
         sys.exit(f"Could not download it ({error}).\n"
                  f"Open {url} in a browser and save the file as {path}")
     return path                                # hand back the location of the saved file
 
 
+def fingerprint(path):
+    """Return the SHA-256 fingerprint of a file."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def record_download(name):
+    """Write today's date and the new fingerprint into downloads.csv."""
+    table = pd.read_csv(DOWNLOADS)
+    row = table["file"] == f"{name}.parquet"       # the line for this file
+    table.loc[row, "downloaded"] = datetime.date.today().isoformat()
+    table.loc[row, "sha256"] = fingerprint(RAW / f"{name}.parquet")
+    table.to_csv(DOWNLOADS, index=False, lineterminator="\n")
+
+
+def check_fingerprint(name):
+    """Stop if a raw file is not exactly the one that was downloaded."""
+    table = pd.read_csv(DOWNLOADS).set_index("file")
+    if fingerprint(RAW / f"{name}.parquet") != table.loc[f"{name}.parquet", "sha256"]:
+        raise ValueError(f"{name}.parquet was changed after it was downloaded")
+
+
+# The last month in each raw file, before we cut it down to 2018-2024.
+SOURCE_ENDS = {}
+
+
 def clean_dosm(name, info):
     """Turn one DOSM file into long format: time, category, value, unit."""
-    df = pd.read_parquet(get_raw_file(name))   # df = "data frame" (a table)
+    path = get_raw_file(name)                  # download it if missing
+    check_fingerprint(name)                    # make sure nobody edited it
+    df = pd.read_parquet(path)                 # df = "data frame" (a table)
 
     # A "set" is a group of unique items; sets are easy to compare.
     # Stop early if DOSM has renamed a column, instead of guessing.
@@ -110,6 +144,7 @@ def clean_dosm(name, info):
     # isna() finds blanks; any() asks "is there at least one?"
     if df["date"].isna().any():
         raise ValueError(f"{name}: missing date")  # stop with an error
+    SOURCE_ENDS[name] = df["date"].max()      # remember where the file ends
     # True for each row whose year is from 2018 to 2024, otherwise False.
     in_range = df["date"].dt.year.between(FIRST_YEAR, LAST_YEAR)
     df = df[in_range]                          # keep 2018-2024 only
@@ -353,6 +388,50 @@ def clean_report_margins():
     return tidy
 
 
+def clean_disagreements(regional):
+    """Read and check the hand-typed list of places where sources disagree."""
+    path = RAW / "source_disagreements.csv"
+    table = pd.read_csv(path)
+    if table.isna().any().any():                   # every cell must be filled
+        raise ValueError(f"{path.name}: a cell is blank")
+    validate_numbers(table, path.name)
+    if not set(table["used"]) <= {"yes", "no"}:
+        raise ValueError(f"{path.name}: the used column must be yes or no")
+    # The value we say we use must be the value the dashboard really uses.
+    real = regional.set_index(["region", "year", "category"])["value"]
+    for _, row in table[table["used"] == "yes"].iterrows():
+        if row["value"] != real.loc[(row["region"], row["year"], row["measure"])]:
+            raise ValueError(f"{path.name}: {row['source']} is marked as used, but "
+                             "st_regional.csv has a different value")
+    # Each topic needs a value we use and a value we do not.
+    for topic, rows in table.groupby("topic"):
+        if set(rows["used"]) != {"yes", "no"}:
+            raise ValueError(f"{path.name}: {topic} does not compare two values")
+    return table
+
+
+def save_data_check(frames):
+    """Save one line per clean file: size, range, missing values, extremes."""
+    rows = []
+    for name, frame in frames.items():
+        time = "date" if "date" in frame else "year"      # monthly or annual
+        first, last = frame[time].min(), frame[time].max()
+        if time == "date":
+            first, last = f"{first:%Y-%m}", f"{last:%Y-%m}"
+        source_end = SOURCE_ENDS.get(name)                # DOSM files only
+        style = "%Y-%m" if time == "date" else "%Y"       # month or year
+        rows.append({
+            "file": f"{name}.csv", "rows": len(frame),
+            "first": first, "last": last,
+            "missing": int(frame["value"].isna().sum()),
+            "units": " and ".join(sorted(frame["unit"].unique())),
+            "source_file_ends": "" if source_end is None else source_end.strftime(style),
+        })
+    TABLES.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(TABLES / "data_check.csv", index=False,
+                              lineterminator="\n")
+
+
 # ----------------------------------------------------------- 4. MAIN PROGRAM
 def main():
     """Run every step in order. Files are saved only if all checks pass."""
@@ -375,9 +454,11 @@ def main():
     frames["st_regional"] = clean_regional()
     frames["st_annual_report_margins"] = clean_report_margins()
     check_regions(frames["st_regional"], frames["st_annual_report_margins"])
+    frames["source_disagreements"] = clean_disagreements(frames["st_regional"])
     # Everything passed, so save each table as a CSV without row numbers.
     for name, frame in frames.items():
         frame.to_csv(CLEAN / f"{name}.csv", index=False)
+    save_data_check(frames)                    # the summary table
     print(f"\nSaved tidy files in {CLEAN}")
 
 

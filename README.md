@@ -10,19 +10,31 @@ By Hasif Hammani Mohd Alizam
 
 They open in your browser, on a phone or a computer. Nothing to download.
 
-A set of data projects. These are student projects, not official UNITEN publications.
+## One framework, two case studies
 
-| # | Project | Status |
-|---|---|---|
-| 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | Finished |
-| 2 | [Can machine learning forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Finished |
-| 3 | [Can machine learning predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Finished |
+**The question:** does machine learning (ML) really beat simple methods, once the test is fair?
+ML programs learn patterns from past examples. Simple methods are ones anyone could do by hand.
 
-## 1. Malaysia's electricity, 2018-2024
+| # | Part | Role | Short answer |
+|---|---|---|---|
+| 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | The data foundation | Official sources disagree in places, so every figure is checked and traced |
+| 2 | [Can ML forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Case study 1 | Not meaningfully |
+| 3 | [Can ML predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Case study 2 | No |
+
+**What both case studies share:** simple methods to beat, training only on the past, a test that catches
+any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
+whether the economic data really helps.
+
+**Still being built:** scoring the methods on several criteria together, not only accuracy. Until then, each
+case study has its own rule for winning.
+
+These are student projects, not official UNITEN publications.
+
+## 1. The data foundation: Malaysia's electricity, 2018-2024
 
 An interactive dashboard of Malaysia's electricity demand, supply and regional
-capacity. It has 11 charts, five findings and 20 references, and it works
-without internet.
+capacity. It has 11 charts, five findings and 21 references, and it works
+without internet. Project 2 reads its electricity data from here.
 
 [![Top of the dashboard, showing the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
@@ -30,11 +42,12 @@ without internet.
 [dashboard.html](01-energy-dashboard/output/dashboard.html), press the download
 button (Download raw file), then double-click the file.
 
-**To see how it was made:** read the
-[project README](01-energy-dashboard/README.md), which covers the data sources,
-the checks, the limitations and how to run the code.
+Read the [short version](01-energy-dashboard/README.md), the
+[data card](01-energy-dashboard/DATA_CARD.md) with every source, licence and known problem, the
+[step-by-step explanation for beginners](01-energy-dashboard/EXPLAINED.md), or
+[every detail](01-energy-dashboard/DETAILS.md).
 
-## 2. Can machine learning forecast Malaysia's electricity use?
+## 2. Case study 1: can machine learning forecast Malaysia's electricity use?
 
 Three machine learning models against simple methods, tested on 2022, 2023 and
 2024, with five economic indicators from the Department of Statistics Malaysia.
@@ -51,7 +64,7 @@ random numbers did.
 Read the [results and limitations](02-electricity-forecast/README.md), or the
 [step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md).
 
-## 3. Can machine learning predict the ringgit?
+## 3. Case study 2: can machine learning predict the ringgit?
 
 Three machine learning models against four simple methods. Each one answers the
 same question for every trading day from 2019 to 2024: will one US dollar cost

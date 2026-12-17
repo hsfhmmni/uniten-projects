@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent  # the 02-electricity-forecast fol
 
 STEPS = [
     "src/load_clean.py",           # step 1: read and check the data
+    "tests/test_shared_data.py",   # check the electricity data matches project 1
     "tests/test_leakage.py",       # steps 2-3: check that nothing sees the future
     "src/walk_forward.py",         # step 4: train and test every method
     "src/explain.py",              # step 5: SHAP explanations

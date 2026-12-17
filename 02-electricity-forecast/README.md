@@ -190,7 +190,8 @@ python src/run_all.py
 ```
 
 The first installs the libraries. The second runs everything and takes roughly
-10 minutes. The data files are included, so no download is needed. The seeds are
+10 minutes. The data files are included, so no download is needed, but keep the whole
+repository together, because the electricity data is in project 1's folder. The seeds are
 fixed: running it again on the same computer gave identical results. Another
 computer may differ in the last decimals.
 
@@ -200,6 +201,7 @@ computer may differ in the last decimals.
 | 1 | `src/load_clean.py` | Reads, checks and lines up the data by month |
 | 2 | `src/features.py` | Builds the inputs (lags and calendar months) |
 | 3 | `src/models.py` | Baselines, feature selection and ML models |
+| - | `tests/test_shared_data.py` | Checks that the electricity data is the same as project 1's |
 | - | `tests/test_leakage.py` | Checks that no forecast sees the future |
 | 4 | `src/walk_forward.py` | Trains and tests every method |
 | 5 | `src/explain.py` | Calculates SHAP |
@@ -214,22 +216,27 @@ forecast).
 
 ## Data
 
-All files come from DOSM (Department of Statistics Malaysia), downloaded on 17
-December 2026 under the
-[CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/). Each dataset ID
-and link was read from its catalogue page.
+All data comes from DOSM (Department of Statistics Malaysia) under the
+[CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/).
+
+**Electricity consumption**, the three targets in MKWh, is read from
+[project 1's cleaned file](../01-energy-dashboard/data/clean/electricity_consumption.csv), so both
+projects use one copy. Its source, checks and known problems are in project 1's
+[data card](../01-energy-dashboard/DATA_CARD.md).
+
+**The economic indicators** are in this folder. They were downloaded on 17 December 2026, and each
+dataset ID and link was read from its catalogue page.
 
 | File in `data/raw` | Dataset ID and page | Used for |
 |---|---|---|
-| `electricity_consumption.parquet` | [electricity_consumption](https://open.dosm.gov.my/data-catalogue/electricity_consumption) | The three targets, in MKWh |
 | `ipi_1d.parquet` | [ipi_1d](https://open.dosm.gov.my/data-catalogue/ipi_1d) | IPI (Industrial Production Index), manufacturing |
 | `cpi_2d.parquet` | [cpi_headline](https://open.dosm.gov.my/data-catalogue/cpi_headline) | CPI, overall |
 | `trade_headline.parquet` | [trade_headline](https://open.dosm.gov.my/data-catalogue/trade_headline) | Exports and imports, in ringgit |
 | `lfs_month.parquet` | [lfs_month](https://open.dosm.gov.my/data-catalogue/lfs_month) | Unemployment rate |
 
 **Check result:** January 2018 to December 2024, 84 months, no missing values in
-any series. To download fresh copies, delete the files in `data/raw` and run
-again. Newer files may contain revised numbers, so results can change.
+any series. To download fresh copies of the indicators, delete the files in `data/raw`
+and run again. Newer files may contain revised numbers, so results can change.
 
 Choices made:
 

@@ -1,8 +1,8 @@
 """
-build_dashboard.py  -  STEP 2 of 2: turn the tidy CSVs into one HTML page.
+build_dashboard.py  -  STEP 3 of 4: turn the tidy CSVs into one HTML page.
 
 Run from the 01-energy-dashboard folder with:   python src/build_dashboard.py
-(Run load_clean.py first.)
+(Run load_clean.py and disagreements.py first.)
 
 Words used in this file
   HTML   = HyperText Markup Language (the content of a web page)
@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent      # 01-energy-dashboard folder
 CLEAN = ROOT / "data" / "clean"                    # input: tidy CSVs
 OUTPUT = ROOT / "output" / "dashboard.html"        # output: the page
 FONTS = ROOT / "assets" / "fonts"                  # the two font files
+TABLES = ROOT / "output" / "tables"                # tables from steps 1 and 2
 FIRST, LAST = 2018, 2024                           # first and last year
 YEARS = list(range(FIRST, LAST + 1))               # [2018, ..., 2024]
 MONTHS = list(calendar.month_abbr)[1:]             # ["Jan", ..., "Dec"]
@@ -126,7 +127,7 @@ REFERENCES = {
         "https://www.st.gov.my/sites/default/files/2026-02/National_Energy_Balance_2021.pdf"),
     "neb2022": ("Suruhanjaya Tenaga (Energy Commission)",
         "National Energy Balance 2022",
-        "Table 17, PDF page 57; non-energy use definition, PDF page 85",
+        "Table 17, PDF page 57; written text, PDF page 11; non-energy use definition, PDF page 85",
         "https://www.st.gov.my/sites/default/files/2026-02/National_Energy_Balance_2022.pdf"),
     "dash2023": ("Suruhanjaya Tenaga (Energy Commission)",
         "MyEnergyStats Energy Dashboard, figures for 2023",
@@ -166,8 +167,12 @@ REFERENCES = {
         "https://www.st.gov.my/sites/default/files/2026-02/LaporanTahunan2023_0.pdf"),
     "ar2024": ("Suruhanjaya Tenaga (Energy Commission)",
         "Annual Report 2024",
-        "PDF page 27",
+        "PDF pages 14 and 27",
         "https://www.st.gov.my/sites/default/files/2026-09/Annual-Report-2024.pdf"),
+    "database": ("Suruhanjaya Tenaga (Energy Commission)",
+        "MyEnergyStats, Database tab",
+        "choose Electricity, Maximum Demand, Utility; still showed 24,873 MW on 17 December 2026",
+        "https://myenergystats.st.gov.my/dashboard"),
 }
 ACCESSED = "16 December 2026"                      # the day they were checked
 NEB = [f"neb{y}" for y in range(2018, 2023)]       # five yearly reports
@@ -758,6 +763,132 @@ def region_panel():
     return f"<div class='grid'>{''.join(parts)}</div>"
 
 
+def compare_table(headings, rows):
+    """A small table that compares sources. Cells may contain citations."""
+    head = "".join(f"<th>{h}</th>" for h in headings)
+    body = "".join("<tr><th>" + row[0] + "</th>"
+                   + "".join(f"<td>{cell}</td>" for cell in row[1:]) + "</tr>"
+                   for row in rows)
+    return (f"<table class='compare'><thead><tr>{head}</tr></thead>"
+            f"<tbody>{body}</tbody></table>")
+
+
+def disagreement(title, what, table, used, why):
+    """One card: what disagrees, the values, which one we use, and why."""
+    return f"""
+    <section class="card">
+      <h3>{title}</h3>
+      <p class="note">{what}</p>
+      {table}
+      <p class="note"><strong>Used on this page:</strong> {used}</p>
+      <p class="note"><strong>Why:</strong> {why}</p>
+    </section>"""
+
+
+def disagreements_panel():
+    """The four places where the official sources do not agree."""
+    def read(name):                                # a table from step 2
+        path = TABLES / f"{name}.csv"
+        if not path.exists():
+            sys.exit(f"{path} is missing. Run: python src/disagreements.py")
+        return pd.read_csv(path)
+
+    def small(text):                               # small print under a value
+        return f"<small>{text}</small>"
+
+    # 1. Sabah's reserve margin, one row for each year.
+    sabah = read("sabah_margins")
+    rows = []
+    for _, row in sabah.iterrows():
+        year = int(row["year"])
+        # Up to 2022 the figure is from a report, then from the dashboard.
+        main_source = f"neb{year}" if year <= 2022 else f"dash{year}"
+        if pd.isna(row["annual_report_pct"]):      # no figure was published
+            report, gap_text = "not found", "-"
+        else:
+            report = (f"{row['annual_report_pct']:g}%"
+                      + small(row["annual_report_location"] + cite(f"ar{year}")))
+            gap_text = f"{row['gap_points']:.1f}"
+        rows.append([str(year), report,
+                     f"{row['main_pct']:g}%" + small(row["main_location"] + cite(main_source)),
+                     gap_text])
+    widest = sabah.loc[sabah["gap_points"].idxmax()]      # the biggest gap
+    first = disagreement(
+        "Sabah's reserve margin",
+        "Two series from the same Commission. They differ most in "
+        f"{int(widest['year'])}: {widest['annual_report_pct']:g}% in the Annual Report "
+        f"against {widest['main_pct']:g}% on the dashboard.",
+        compare_table(["Year", "Annual Reports", "Energy Balance, then dashboard",
+                       "Gap (points)"], rows),
+        "the Energy Balance and dashboard series, in the main reserve margin chart. "
+        "The Annual Reports have their own chart beside it.",
+        "it covers all three regions in every year, so regions can be compared. The "
+        "Annual Reports leave out Sarawak, and no 2024 figure was found for Sabah. "
+        "For Sabah, the Annual Reports count only dependable capacity, what the power "
+        "stations can be relied on to deliver, which is one reason they are lower.")
+
+    # 2. The 2022 report's written text against its own table.
+    neb = read("neb2022_margins").set_index("region")
+    second = disagreement(
+        "The 2022 Energy Balance contradicts itself",
+        "The report gives two different reserve margins for Sabah and Sarawak.",
+        compare_table(
+            ["Region", "Text, page 11", "Table 17, page 57", "Formula check"],
+            [[region, f"{v['text_pct']:g}%", f"{v['table_pct']:g}%", f"{v['formula_pct']:g}%"]
+             for region, v in neb.iterrows()]),
+        "the table." + cite("neb2022") + " Page numbers are PDF pages.",
+        "it agrees with itself. Using the capacity and peak demand printed in the same "
+        "table, the formula gives the table's margins and not the ones in the text.")
+
+    # 3. The 2024 peak in four places.
+    peak = read("peak_2024")
+    odd = peak[peak["used"] == "no"].iloc[0]       # the one we do not use
+    good = peak[peak["used"] == "yes"].iloc[0]     # the first one we do use
+    third = disagreement(
+        "Peninsular Malaysia's 2024 peak demand",
+        "Three official places give one number. The Commission's own database "
+        "gives another.",
+        compare_table(["Source", "Peak (MW)"],
+                      [[html.escape(v["source"]) + small(v["location"] + cite(v["reference"])),
+                        f"{v['value']:,.0f}"] for _, v in peak.iterrows()]),
+        f"{good['value']:,.0f} MW.",
+        "three sources agree on it. The other number would mean growth of "
+        f"{odd['growth_since_2023_pct']:.0f}% in one year, against "
+        f"{good['growth_since_2023_pct']:.1f}%. It may be a typing error, but "
+        "that has not been confirmed.")
+
+    # 4. The sudden change at the start of 2023.
+    jump = read("january_2023")
+    labels = {"month": "December 2022 to January 2023", "year": "full year, 2022 to 2023"}
+    fourth = disagreement(
+        "A sudden change in January 2023",
+        "Here one source changes suddenly, instead of two sources disagreeing. "
+        "Private generation more than doubled in a month, and recorded losses "
+        "stepped down at about the same time.",
+        compare_table(
+            ["Measure", "Before", "After"],
+            [[v["measure"] + small(labels[v["period"]]),
+              *[f"{x:.1f}%" if v["unit"] == "%" else f"{x:,.0f} MKWh"
+                for x in (v["before"], v["after"])]] for _, v in jump.iterrows()]),
+        "both periods exactly as published, with nothing adjusted.",
+        "DOSM's dataset pages do not explain the change," + cite("use", "supply")
+        + " so a real change cannot be told apart from a new way of recording. Any "
+        "correction would be an invented number. These are online datasets, so there "
+        "are no page numbers.")
+    return first + second + third + fourth
+
+
+def source_months():
+    """When the monthly DOSM file ends, and the year its last months fall in."""
+    table = pd.read_csv(TABLES / "data_check.csv").set_index("file")
+    end = pd.Timestamp(table.loc["electricity_consumption.csv", "source_file_ends"])
+    start = end - pd.DateOffset(months=5)          # the latest six months
+    years = str(end.year) if start.year == end.year else f"{start.year} and {end.year}"
+    return f"{end:%B %Y}", years
+
+
+SOURCE_END, PROVISIONAL_YEARS = source_months()    # "June 2026" and "2026"
+
 HEADLINES = "".join(                               # the three big numbers
     f"<div class='stat'><p>{label}</p><strong>{value}</strong>"
     f"<span>{detail}</span></div>"
@@ -937,6 +1068,17 @@ tbody th { text-align: left; white-space: nowrap; }
 tbody th, thead th:first-child { position: sticky; left: 0;
                                  background: var(--card); }
 thead th:first-child { z-index: 1; background: var(--page); }
+/* Tables that compare sources: text on the left, small print under values */
+.compare { margin: 12px 0; font-size: .9375rem; overflow-wrap: normal; }
+.compare th, .compare td { position: static; vertical-align: top; padding: 8px 10px; }
+.compare th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.compare td:last-child, .compare th:last-child { padding-right: 0; }
+.compare thead th { background: none; }
+.compare small { display: block; font-size: .8125rem; font-weight: 400;
+                 color: var(--muted); }
+@media (max-width: 480px) {                /* phones: narrower gaps */
+  .compare th, .compare td { padding: 8px 5px; }
+}
 /* Findings: big numbers on the left, answers on the right */
 .findings { list-style: none; margin: 0; padding: 0; counter-reset: item; }
 .findings li { counter-increment: item; display: grid; gap: 4px 24px;
@@ -1027,6 +1169,7 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
   .stat strong { font-size: 1.5rem; }
   .filters, .jump, .skip, .controls, .region-filter, .reader,
   .page > .uses:first-child, details:not([open]) { display: none; }
+  .answers + .answers { break-before: page; }   /* sources start on page two */
   .findings { display: block; }
   .findings li, .card, .refs li, .limits li { break-inside: avoid; }
   .scroll { max-height: none; overflow: visible; }
@@ -1048,12 +1191,13 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
   <p>Demand, supply and regional capacity in one place. MKWh means millions
   of kilowatt-hours, the same size as a gigawatt-hour (GWh).</p>
   <p>2018-2024 covers seven full years shared by the national and regional
-  datasets. The monthly electricity files extend to June 2026, but the annual
+  datasets. The monthly electricity files extend to @@SOURCE_END@@, but the annual
   energy and regional comparisons in this study end in 2024.</p>
   <div class="stats">@@HEADLINES@@</div>
   <!-- Links that jump to each part of this long page -->
   <nav class="jump" aria-label="Sections">
     <a href="#findings">Findings</a>
+    <a href="#sources">Source disagreements</a>
     <a href="#charts">National charts</a>
     <a href="#regional">Regional charts</a>
     <a href="#limitations">Limitations</a>
@@ -1066,6 +1210,11 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
 <section class="answers">
   <h2 id="findings">Findings</h2>
   <ol class="findings">@@FINDINGS@@</ol>
+</section>
+<section class="answers">
+  <h2 id="sources">Where the official sources disagree</h2>
+  <p class="uses">Four places where the published figures do not match, what this page uses, and why.</p>
+  <div class="grid">@@DISAGREEMENTS@@</div>
 </section>
 <nav class="filters" aria-label="Filters">
   <form id="filters">
@@ -1099,7 +1248,7 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
         step down at about the same time, so read growth across 2023 with
         care.@@CITE_BOTH@@</li>
     <li>DOSM marks its latest six months as provisional. In the file used here
-        those are in 2026, so they are outside this page, but any year can
+        those are in @@PROVISIONAL_YEARS@@, so they are outside this page, but any year can
         still be revised.@@CITE_BOTH@@</li>
     <li>Annual energy data comes from a different series (the National Energy
         Balance), so its electricity figures do not match the monthly
@@ -1618,6 +1767,9 @@ replacements = {                                   # placeholder -> content
     "@@CARDS@@": CARDS,
     "@@REGION_PANEL@@": region_panel(),
     "@@FINDINGS@@": FINDINGS_HTML,
+    "@@DISAGREEMENTS@@": disagreements_panel(),
+    "@@SOURCE_END@@": SOURCE_END,
+    "@@PROVISIONAL_YEARS@@": PROVISIONAL_YEARS,
     "@@REFERENCES@@": REFERENCES_HTML,
     "@@ACCESSED@@": ACCESSED,
     # These swap the citation markers typed in the limitations list.
