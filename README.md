@@ -19,10 +19,12 @@ without internet.
 
 ![Top of the dashboard, showing the headline numbers](01-energy-dashboard/assets/preview.png)
 
-**To open it:** go to
+**[Open the live dashboard](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)**
+(works on phones and computers)
+
+**To use it without internet:** go to
 [dashboard.html](01-energy-dashboard/output/dashboard.html), press the download
-button (Download raw file), then double-click the file. GitHub shows the code
-and not the page, so it needs to be downloaded first.
+button (Download raw file), then double-click the file.
 
 **To see how it was made:** read the
 [project README](01-energy-dashboard/README.md), which covers the data sources,
