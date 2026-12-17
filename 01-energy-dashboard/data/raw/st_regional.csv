@@ -1,0 +1,22 @@
+region,year,peak_demand_mw,installed_capacity_mw,reserve_margin_pct
+Peninsular Malaysia,2018,18338,24227,32.1
+Peninsular Malaysia,2019,18566,25675,38.3
+Peninsular Malaysia,2020,18808,25058,33.2
+Peninsular Malaysia,2021,18585,26491,42.5
+Peninsular Malaysia,2022,19183,27588,43.8
+Peninsular Malaysia,2023,19716,25859,31
+Peninsular Malaysia,2024,20066,25952,29
+Sabah,2018,955,1277,33.7
+Sabah,2019,1001,1235,23.4
+Sabah,2020,987,1351,36.9
+Sabah,2021,1003,1314,31.0
+Sabah,2022,1029,1298,26.1
+Sabah,2023,1090.73,1431.749,31
+Sabah,2024,1165.89,1478.736,27
+Sarawak,2018,3504,4427,26.3
+Sarawak,2019,3777,5109,35.3
+Sarawak,2020,3664,5111,39.5
+Sarawak,2021,4107,5439,32.4
+Sarawak,2022,4398,5505,25.2
+Sarawak,2023,4567,5745,26
+Sarawak,2024,4575,5745,26

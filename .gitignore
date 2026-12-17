@@ -1,0 +1,12 @@
+# Things that should never be uploaded
+.claude/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# System clutter
+.DS_Store
+Thumbs.db
+desktop.ini

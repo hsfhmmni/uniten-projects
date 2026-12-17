@@ -1,0 +1,64 @@
+region,year,category,value,unit
+Peninsular Malaysia,2018,installed_capacity_mw,24227.0,MW
+Peninsular Malaysia,2018,peak_demand_mw,18338.0,MW
+Peninsular Malaysia,2018,reserve_margin_pct,32.1,%
+Peninsular Malaysia,2019,installed_capacity_mw,25675.0,MW
+Peninsular Malaysia,2019,peak_demand_mw,18566.0,MW
+Peninsular Malaysia,2019,reserve_margin_pct,38.3,%
+Peninsular Malaysia,2020,installed_capacity_mw,25058.0,MW
+Peninsular Malaysia,2020,peak_demand_mw,18808.0,MW
+Peninsular Malaysia,2020,reserve_margin_pct,33.2,%
+Peninsular Malaysia,2021,installed_capacity_mw,26491.0,MW
+Peninsular Malaysia,2021,peak_demand_mw,18585.0,MW
+Peninsular Malaysia,2021,reserve_margin_pct,42.5,%
+Peninsular Malaysia,2022,installed_capacity_mw,27588.0,MW
+Peninsular Malaysia,2022,peak_demand_mw,19183.0,MW
+Peninsular Malaysia,2022,reserve_margin_pct,43.8,%
+Peninsular Malaysia,2023,installed_capacity_mw,25859.0,MW
+Peninsular Malaysia,2023,peak_demand_mw,19716.0,MW
+Peninsular Malaysia,2023,reserve_margin_pct,31.0,%
+Peninsular Malaysia,2024,installed_capacity_mw,25952.0,MW
+Peninsular Malaysia,2024,peak_demand_mw,20066.0,MW
+Peninsular Malaysia,2024,reserve_margin_pct,29.0,%
+Sabah,2018,installed_capacity_mw,1277.0,MW
+Sabah,2018,peak_demand_mw,955.0,MW
+Sabah,2018,reserve_margin_pct,33.7,%
+Sabah,2019,installed_capacity_mw,1235.0,MW
+Sabah,2019,peak_demand_mw,1001.0,MW
+Sabah,2019,reserve_margin_pct,23.4,%
+Sabah,2020,installed_capacity_mw,1351.0,MW
+Sabah,2020,peak_demand_mw,987.0,MW
+Sabah,2020,reserve_margin_pct,36.9,%
+Sabah,2021,installed_capacity_mw,1314.0,MW
+Sabah,2021,peak_demand_mw,1003.0,MW
+Sabah,2021,reserve_margin_pct,31.0,%
+Sabah,2022,installed_capacity_mw,1298.0,MW
+Sabah,2022,peak_demand_mw,1029.0,MW
+Sabah,2022,reserve_margin_pct,26.1,%
+Sabah,2023,installed_capacity_mw,1431.749,MW
+Sabah,2023,peak_demand_mw,1090.73,MW
+Sabah,2023,reserve_margin_pct,31.0,%
+Sabah,2024,installed_capacity_mw,1478.736,MW
+Sabah,2024,peak_demand_mw,1165.89,MW
+Sabah,2024,reserve_margin_pct,27.0,%
+Sarawak,2018,installed_capacity_mw,4427.0,MW
+Sarawak,2018,peak_demand_mw,3504.0,MW
+Sarawak,2018,reserve_margin_pct,26.3,%
+Sarawak,2019,installed_capacity_mw,5109.0,MW
+Sarawak,2019,peak_demand_mw,3777.0,MW
+Sarawak,2019,reserve_margin_pct,35.3,%
+Sarawak,2020,installed_capacity_mw,5111.0,MW
+Sarawak,2020,peak_demand_mw,3664.0,MW
+Sarawak,2020,reserve_margin_pct,39.5,%
+Sarawak,2021,installed_capacity_mw,5439.0,MW
+Sarawak,2021,peak_demand_mw,4107.0,MW
+Sarawak,2021,reserve_margin_pct,32.4,%
+Sarawak,2022,installed_capacity_mw,5505.0,MW
+Sarawak,2022,peak_demand_mw,4398.0,MW
+Sarawak,2022,reserve_margin_pct,25.2,%
+Sarawak,2023,installed_capacity_mw,5745.0,MW
+Sarawak,2023,peak_demand_mw,4567.0,MW
+Sarawak,2023,reserve_margin_pct,26.0,%
+Sarawak,2024,installed_capacity_mw,5745.0,MW
+Sarawak,2024,peak_demand_mw,4575.0,MW
+Sarawak,2024,reserve_margin_pct,26.0,%

@@ -1,0 +1,8 @@
+# Store text files the same way on every computer
+* text=auto
+*.parquet binary
+*.woff2 binary
+*.png binary
+
+# The finished page is generated, so leave it out of language statistics
+01-energy-dashboard/output/*.html linguist-generated
