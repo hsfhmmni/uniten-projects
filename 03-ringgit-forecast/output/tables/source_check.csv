@@ -1,0 +1,5 @@
+item,count
+reference rates checked against the traded range,2030
+reference rates with no traded range,53
+trading days without a 1-week rate,299
+trading days without a 1-month rate,977

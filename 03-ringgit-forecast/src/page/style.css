@@ -42,6 +42,7 @@ header { background: var(--card); padding: 56px var(--side) 40px; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.02em;
      margin: 0 0 16px; max-width: 20ch; }
 header > p { max-width: 62ch; margin: 0; font-size: 1.125rem; color: var(--muted); }
+header > .small { margin-top: 8px; font-size: .9375rem; }
 header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px;
          margin-top: 48px; }

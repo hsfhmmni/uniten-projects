@@ -1,20 +1,19 @@
 # Can machine learning predict the ringgit?
 
-**No. No machine learning model beat the simple rules at predicting whether the US dollar would cost more ringgit 5 trading days later.**
+**No. No machine learning model beat the best simple rule at predicting whether the US dollar would cost more ringgit 5 trading days later.**
 
 By Hasif Hammani Mohd Alizam
 
 **[Open the live page](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)** on a phone or a computer,
 or download [forecast.html](output/forecast.html), which works without internet.
 
-Machine learning (ML) means programs that learn patterns from past examples. This project
-gives them market data from Bank Negara Malaysia (BNM), the central bank, and tests them on
-every year from 2019 to 2024.
+Machine learning (ML) programs learn patterns from past examples. Here they get market data
+from Bank Negara Malaysia (BNM), the central bank, and are tested on 2019 to 2024.
 
 ## The answer
 
-1. **ML did not win.** The best model, Random Forest, scored 51.4%. A coin flip scores 50%.
-   The simple rule "the last 5-day direction continues" (momentum) scored 53.1%, and even
+1. **ML did not win.** The best model, Random Forest, scored 51.4%, where a coin flip scores
+   50%. The simple rule "the last 5-day direction continues" (momentum) scored 53.1%, and even
    that could be luck.
 2. **No BNM indicator carried a signal we can trust.** Random numbers did as well as the real
    indicators in 15 to 87 of 100 tries, depending on the model.
@@ -42,8 +41,7 @@ ML models are in italics. The others are simple methods.
 
 ## How it was tested
 
-- The past always predicts the future. Each year is predicted using earlier years only, with a
-  5-day gap in between.
+- Each year is predicted from earlier years only, with a 5-day gap in between.
 - The rule for "beats" was fixed first: better than the best simple method in at least 5 of 6
   years, with a 95% range for the gain above zero. **No model passed.**
 - A test replaces all later data with nonsense and checks that earlier predictions do not move.
@@ -56,19 +54,17 @@ ML models are in italics. The others are simple methods.
 
 ## How to run it
 
-With Python from python.org, open a terminal in this folder and run:
+With Python from python.org, run these in this folder (about 20 minutes on a 16-core computer):
 
 ```
 python -m pip install -r requirements.txt
 python src/run_all.py
 ```
 
-It takes about 20 minutes on a 16-core computer. The data is included.
-
 ## Data
 
-Source: Bank Negara Malaysia, downloaded on 17 December 2026. Data and information are subject
-to [Terms of Use for BNM Datasets](https://data.bnm.gov.my/terms-of-use). Every address is in
+Source: Bank Negara Malaysia, downloaded on 17 December 2026 and included here. Data and
+information are subject to [Terms of Use for BNM Datasets](https://data.bnm.gov.my/terms-of-use). Every address is in
 [sources.csv](data/raw/sources.csv).
 
 **Read more:** [EXPLAINED.md](EXPLAINED.md) walks through every step for beginners.

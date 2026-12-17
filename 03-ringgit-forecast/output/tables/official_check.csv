@@ -1,0 +1,11 @@
+series,days_compared,only_in_api,only_in_official_file,days_different,largest_difference,different_days
+usd,2085,0,0,0,0.0,
+overnight,3081,0,0,0,0.0,
+islamic,3225,0,0,0,0.0,
+turnover,2447,0,0,1,0.00361,2016-11-23
+swaps,2445,0,0,0,0.0,
+gold,2436,0,0,0,0.0,
+volume,3081,0,0,0,0.0,
+opr,60,0,0,0,0.0,
+traded_high,2391,0,0,0,0.0,
+traded_low,2391,0,0,0,0.0,

@@ -18,9 +18,11 @@
 <header>
   <h1>Can machine learning predict the ringgit?</h1>
   <p class="byline">By Hasif Hammani Mohd Alizam</p>
-  <p>No, not with this data. Three machine learning (ML) models tried to predict whether one US
-  dollar (USD) would cost more ringgit (MYR) five trading days later. None beat the best simple
-  rule from 2019 to 2024.</p>
+  <p>No, not with this data. Three machine learning (ML) models used market data from Bank Negara
+  Malaysia (BNM), the central bank, to predict whether one US dollar (USD) would cost more ringgit
+  (MYR) five trading days later. None beat the best simple rule from 2019 to 2024.</p>
+  <p class="small">Scores are balanced accuracy: the average of the share of up days and the share of
+  other days answered correctly. A coin flip scores 50%.</p>
   <div class="stats">@@HEADLINES@@</div>
   <nav class="jump" aria-label="Sections">
     <a href="#findings">Findings</a>
@@ -60,7 +62,7 @@
     <div class="notes">
       <p>The vertical axis starts at 40%, not at zero. A useful model would stay above the dashed
       line in every year.</p>
-      <p class="small">Source: this project's calculations from Bank Negara Malaysia (BNM) data
+      <p class="small">Source: this project's calculations from BNM data
       <a href="#ref-1">[1]</a> to <a href="#ref-6">[6]</a>. Balanced accuracy is the average of two
       shares: the up days answered correctly, and the other days answered correctly.</p>
     </div>
@@ -100,6 +102,8 @@
     </div>
     <details><summary>View the numbers</summary>@@PLACEBO_TABLE@@</details>
     <h3 class="second">Each indicator on its own</h3>
+    <p>The interbank rate is what banks charge each other overnight. FX means foreign exchange. The
+    Overnight Policy Rate (OPR) is the interest rate that BNM sets.</p>
     <p>Each one was added alone to the past moves of the rate. To pass, it had to raise the score in at
     least 5 of 6 years and beat at least 95 of its 100 random versions. <strong>@@PASSES@@</strong></p>
     @@INDICATOR_SUMMARY@@
@@ -153,8 +157,7 @@
     <li><strong>A five-day gap.</strong> The answer for each day looks five trading days ahead. So the
       last five days before each test year were left out of the learning.</li>
     <li><strong>The inputs.</strong> Past moves of the rate, interbank interest rates (what banks charge
-      each other), foreign exchange (FX) turnover, swap volumes, gold prices, decisions on the Overnight
-      Policy Rate (OPR, set by BNM), and the day of the week. A two-stage selection kept 6 of the 20.</li>
+      each other), FX turnover, swap volumes, gold prices, OPR decisions and the day of the week. A two-stage selection kept 6 of the 20.</li>
     <li><strong>The simple methods.</strong> Random guess flips a coin. Most common class always gives the
       answer seen most often before. Momentum says the last five-day direction continues. Mean
       reversion says the opposite.</li>

@@ -108,7 +108,7 @@ def headlines(scores):
     """The three big numbers at the top of the page."""
     beaten = int(scores.loc[MODELS, "meaningfully_beats"].astype(bool).sum())
     items = [("Best ML model: balanced accuracy", f"{scores.loc[BEST, 'balanced_accuracy']:.1f}%",
-              f"{BEST}. A coin flip scores 50%"),
+              f"{BEST}, the best of three models"),
              ("Best simple rule: balanced accuracy", f"{scores.loc[RULE, 'balanced_accuracy']:.1f}%",
               "momentum: the last five-day direction continues"),
              ("Models that clearly beat the simple rule", f"{beaten} of {len(MODELS)}",
@@ -138,7 +138,7 @@ def findings(scores, versus, verdicts, stability, checks, calls):
     flat = sum(abs(passed.iloc[0][f"score_{y}"] - 50) < 0.05 for y in YEARS)
 
     items = [
-        ("Did ML beat the simple rules?",
+        ("Did ML beat the best simple rule?",
          f"No. The best model, {BEST}, averaged {best['balanced_accuracy']:.1f}%. Momentum, "
          f"which needs no learning at all, averaged {rule['balanced_accuracy']:.1f}%. The other two "
          "models scored below 50%."),
@@ -151,8 +151,9 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          f"well as the real indicators for {BEST}, {as_good['Logistic Regression']:.0f} for "
          f"Logistic Regression and {as_good['AdaBoost']:.0f} for AdaBoost."),
         ("Did any single indicator pass?",
-         f"One of {len(verdicts)} tests: the Islamic interbank rate with AdaBoost. But that model "
-         f"scored exactly 50% in {flat} of 6 years, no better than a coin flip. About "
+         f"One of {len(verdicts)} tests: the Islamic interbank rate (what banks charge "
+         "each other overnight in the Islamic market) with AdaBoost. But that model scored "
+         f"exactly 50% in {flat} of 6 years, no better than a coin flip. About "
          f"{checks['lucky_passes_expected']:.1f} passes would be expected from luck alone."),
         ("Was it stable over time?",
          f"No. {BEST} scored {by_year[top_year]:.1f}% in {top_year} and {by_year[low_year]:.1f}% in "

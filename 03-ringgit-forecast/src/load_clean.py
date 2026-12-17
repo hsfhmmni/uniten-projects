@@ -7,6 +7,7 @@ Run from the 03-ringgit-forecast folder with:   python src/load_clean.py
 It makes   data/clean/daily.csv             one row per trading day
            output/tables/data_check.csv     missing days and filled values
            output/tables/class_balance.csv  how often the rate rose, by year
+           output/tables/source_check.csv   other counts quoted in DETAILS.md
 
 A "trading day" is a day on which BNM published a reference rate, apart from
 the two days in settings.py that cannot be right.
@@ -50,7 +51,8 @@ def load_series():
 
 
 def trading_days(rate):
-    """Return the days of the study, after checking every reference rate."""
+    """Check every reference rate. Return the days of the study, and how many
+    of their rates could be compared with that day's traded range."""
     rate = rate.loc[s.FIRST_DAY:s.LAST_DAY]
     for day in s.EXCLUDED_DAYS:                      # the two known bad days
         if pd.Timestamp(day) not in rate.index:      # has BNM corrected it?
@@ -71,9 +73,17 @@ def trading_days(rate):
     closed = rate.index.to_series().diff().dt.days.max()  # longest break
     if closed > s.LONGEST_CLOSURE:                   # longer than any holiday?
         sys.exit(f"A gap of {closed} days in the reference rate")
-    print(f"{traded['highest_rate'].notna().sum()} of {len(rate)} reference rates were "
-          "checked against the day's traded range")
-    return rate.index
+    return rate.index, int(traded["highest_rate"].notna().sum())
+
+
+def count_sources(days, checked):
+    """Count a few facts about the raw files that the write-up mentions."""
+    rates = read("interbank_rates").reindex(days)    # the interbank rates
+    return pd.DataFrame([
+        {"item": "reference rates checked against the traded range", "count": checked},
+        {"item": "reference rates with no traded range", "count": len(days) - checked},
+        {"item": "trading days without a 1-week rate", "count": rates["1_week"].isna().sum()},
+        {"item": "trading days without a 1-month rate", "count": rates["1_month"].isna().sum()}])
 
 
 def line_up(series, days):
@@ -125,7 +135,8 @@ def main():
     for folder in (s.CLEAN, s.TABLES, s.CHARTS):     # make the output folders
         folder.mkdir(parents=True, exist_ok=True)
     series = load_series()                           # read
-    days = trading_days(series["usd"])               # check the reference rate
+    days, checked = trading_days(series["usd"])      # check the reference rate
+    count_sources(days, checked).to_csv(s.TABLES / "source_check.csv", index=False)
     columns, report = {}, {}                         # collect the results
     for name, values in series.items():              # line up the others
         columns[name], report[name] = line_up(values, days)

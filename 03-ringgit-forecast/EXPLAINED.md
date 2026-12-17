@@ -82,15 +82,19 @@ A **feature** is one piece of information given to the model. Each day has 20:
 answers first. The reference rate comes out at 15:30, but most other series come out later. So
 every other series waits one extra trading day: on Wednesday, we only use Tuesday's turnover.
 
-`tests/test_leakage.py` checks this in five ways:
+`tests/test_leakage.py` checks this in six ways:
 
 | Test | What it proves |
 |---|---|
+| `test_waiting_times` | Only the reference rate is ever used on the same day |
 | `test_lags` | Every feature, recalculated by counting days back, gives the same number |
 | `test_features` | Replacing the future with nonsense changes no earlier feature |
 | `test_gap` | No training answer depends on the test year |
 | `test_alarm_works` | A leak added on purpose (tomorrow's rate) is caught |
 | `test_whole_pipeline` | Replacing the future with nonsense changes no earlier prediction |
+
+The test cannot know when BNM really published each number in the past. If a figure came out two
+days late, the test would still pass. This is listed as a limitation.
 
 ## Step 4: The simple methods (baselines)
 
@@ -184,6 +188,10 @@ a model can rely on something and still be wrong.
 **Is "no" a failed project?**
 No. The question was tested fairly, and the answer is no. Reporting only models that seem to work
 would be misleading.
+
+**Did Random Forest not beat some of the simple rules?**
+On average, yes: its 51.4% is above a random guess, the most common class and mean reversion. But
+those gains could be luck, and it lost to momentum. The rule, fixed in advance, was to beat the best one.
 
 **Random Forest scored 61.5% in 2020. Is that not good?**
 One good year out of six is not enough. The same model scored 44.5% in 2022. Nobody could have known

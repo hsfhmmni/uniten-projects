@@ -31,7 +31,8 @@ exchange. ML is machine learning.
 **The rule, fixed before any result.** A model must have higher balanced accuracy than the best
 baseline in at least 5 of 6 years, and the 95% block-bootstrap range for the gain must stay
 above zero. "Best baseline" means the simple method with the highest six-year average, which
-was momentum. No model passed.
+was momentum. No model passed. Random Forest did score above the other three simple methods, but
+none of those gains passed the rule either.
 
 ### Every score in every year
 
@@ -103,10 +104,10 @@ reasons below are **possible explanations, not proven causes**.
 
 | Year | What happened | Possible explanation |
 |---|---|---|
+| 2019 | AdaBoost had its worst year | The shortest training period: 587 days |
 | 2020 | Logistic Regression almost never answered "up". Random Forest had its best year | BNM cut the OPR four times. The models had hardly seen such low rates. One good year for one model can also be luck |
 | 2021 | Random Forest and Logistic Regression almost never answered "up", but the rate rose on 54.1% of days | The overnight rate stayed between 1.71% and 1.76%, far below most of the training years |
 | 2022 | Random Forest had its worst year, and so did momentum | BNM linked the strong dollar to aggressive interest rate policy in the US [8]. US rates are not among the inputs |
-| 2019 | AdaBoost had its worst year | The shortest training period: 587 days |
 
 ## 3. The BNM indicators
 
@@ -155,11 +156,11 @@ fake versions could do as well.
 | Policy rate (OPR) decisions | AdaBoost | -8.2 | -5.8 | +4.6 | -0.9 | +1.0 | +2.0 | -1.2 | 48.6 | 67 | No |
 
 **One test of 18 passed:** the Islamic interbank rate with AdaBoost. We do not treat it as a real
-signal, for three reasons. The model scored exactly 50.0% in four of the six years, because it
-gave one answer almost every day. Part of the "gain" is only that the starting model fell below
-50% in some years. And fakes
-pass the same rule 3.1% of the time, so about 0.6 lucky passes are expected in 18
-tests.
+signal, for three reasons:
+
+- It scored exactly 50.0% in four of the six years, because it gave the same answer every day.
+- Part of the "gain" is only that the starting model fell below 50% in some years.
+- Fakes pass the same rule 3.1% of the time, so about 0.6 lucky passes are expected in 18 tests.
 
 ### Features that survived selection
 
@@ -282,10 +283,35 @@ date is listed in [data_check.csv](output/tables/data_check.csv).
 
 **How the addresses were checked.** BNM's API (Application Programming Interface) documentation
 site, apikijangportal.bnm.gov.my, returned error 520 on 17 December 2026, so its pages could not
-be read. Instead, the API answers were compared with the official files on data.bnm.gov.my. The
-reference rate, both overnight rates, swaps, gold and the OPR were identical on every day. FX
-turnover differed on one day, 23 November 2016, by less than USD 0.004 billion. Interbank volumes
-and the traded range were not compared.
+be read. Instead, `tests/compare_official.py` compares the API answers with the official files on
+data.bnm.gov.my, for 2015 to 2024:
+
+| Series | Days compared | Days different | Largest difference |
+|---|---|---|---|
+| USD/MYR reference rate | 2,085 | 0 | 0 |
+| Interbank rate | 3,081 | 0 | 0 |
+| Islamic interbank rate | 3,225 | 0 | 0 |
+| FX turnover (USD billion) | 2,447 | 1 | 0.00361 |
+| Swap volume | 2,445 | 0 | 0 |
+| Kijang Emas | 2,436 | 0 | 0 |
+| Interbank volume | 3,081 | 0 | 0 |
+| OPR decisions | 60 | 0 | 0 |
+| Traded range, highest | 2,391 | 0 | 0 |
+| Traded range, lowest | 2,391 | 0 | 0 |
+
+Both places have exactly the same days for every series. The one different day is 23 November
+2016, which is too small a difference to matter.
+
+**Days used for learning and testing**
+
+| Test year | Training days | From | To | Test days |
+|---|---|---|---|---|
+| 2019 | 587 | 2016-07-21 | 2018-12-21 | 244 |
+| 2020 | 831 | 2016-07-21 | 2019-12-23 | 248 |
+| 2021 | 1,079 | 2016-07-21 | 2020-12-23 | 246 |
+| 2022 | 1,325 | 2016-07-21 | 2021-12-24 | 243 |
+| 2023 | 1,568 | 2016-07-21 | 2022-12-22 | 244 |
+| 2024 | 1,812 | 2016-07-21 | 2023-12-21 | 241 |
 
 ## 6. Decisions and changes
 
@@ -296,19 +322,29 @@ and the traded range were not compared.
    20-day history is used up, the first usable day is 21 July 2016.
 2. **Two days left out.** 2 February 2024: the published rate, 4.4607, is outside BNM's own
    traded range that day, 4.7155 to 4.7320. 15 October 2017: a Sunday. No value was replaced. All
-   the other rates that could be checked (2,030 of 2,083) are inside their traded range.
+   the other rates that could be checked (2,030 of 2,083) are inside their traded range
+   ([source_check.csv](output/tables/source_check.csv)).
 3. **Extra lag.** Every series except the reference rate waits one more trading day.
-4. **Overnight rates only.** Longer interbank rates have many blank days: on the trading days
-   first loaded, the 1-week rate was missing on 299 and the 1-month rate on 977.
+4. **Overnight rates only.** Longer interbank rates have many blank days: of the 2,083 trading
+   days, the 1-week rate is missing on 299 and the 1-month rate on 977.
 5. **Interbank volumes** were saved and checked, but the planned list of features does not use them.
 
 **Made after seeing the first results**
 
 1. Two checks were added, saved in [later_checks.csv](output/tables/later_checks.csv): whether
    momentum beats 50%, and how many indicator tests pass by luck.
-2. The table of how often each method answered "up" was added, to explain the breakdowns.
+2. Two tables were added to explain the results: how often each method answered "up", and how
+   many days each model learned from.
+3. **Predictions are saved with 6 decimals instead of 4.** A score of 0.50003 used to be rounded
+   to 0.5000, which changed the answer from "up" to "not up". Four balanced accuracy scores moved:
+   Logistic Regression in 2023 (+0.29 points) and on average (+0.05), and Random Forest in 2024
+   (+0.08) and on average (+0.01). Their F1, AUC and ranges moved slightly too. No conclusion changed.
+4. **A later check of the whole project** (17 December 2026) added the comparison with BNM's official
+   files and a test of the waiting times, and corrected some wording. It did not change any
+   result.
 
-The models, features, settings and the rule did not change after the first results.
+The models, features, settings and the rule did not change after the first results. This cannot
+be proved from the repository, because the rules and the results were first uploaded together.
 
 **Is momentum real?** Its gain over 50% is +3.1 points, with a 95% range from -1.3 to
 +6.3. The range includes zero, so it could be luck.
@@ -327,16 +363,18 @@ The models, features, settings and the rule did not change after the first resul
 6. **Today's figures.** Data may have been corrected since it was first published.
 7. **A suspicious value was kept.** FX turnover on 20 July 2023 is USD 57.7 billion, about three
    times normal. It is unusual but not impossible, so it was not removed.
-8. **53 reference rates could not be checked** against a traded range, because BNM has none for those days.
-9. **Direction only.** A tiny rise and a big rise count the same. Trading costs are ignored.
+8. **The waiting times rest on December 2026.** BNM's pages show when data is published now, not
+   when it was published in 2016 to 2024.
+9. **53 reference rates could not be checked** against a traded range, because BNM has none for those days.
+10. **Direction only.** A tiny rise and a big rise count the same. Trading costs are ignored.
    This is not financial advice.
-10. **Settings were not tuned.** Others might do better, but tuning on little data is risky.
-11. **Many comparisons.** With 18 indicator tests, some can pass by luck.
-12. **Best was judged afterwards.** The best baseline and best model were picked on the test
+11. **Settings were not tuned.** Others might do better, but tuning on little data is risky.
+12. **Many comparisons.** With 18 indicator tests, some can pass by luck.
+13. **Best was judged afterwards.** The best baseline and best model were picked on the test
     years, so both scores are slightly flattering.
-13. **The fakes are simple.** They copy the size of the real movements, but not every pattern in
+14. **The fakes are simple.** They copy the size of the real movements, but not every pattern in
     them, such as busy weeks.
-14. **SHAP shares credit between similar inputs.** The conventional and Islamic rates move almost
+15. **SHAP shares credit between similar inputs.** The conventional and Islamic rates move almost
     together, so their separate shares should not be over-read.
 
 ## 8. Files
@@ -349,6 +387,7 @@ The models, features, settings and the rule did not change after the first resul
 | 3 | `src/features.py` | Builds the features, the target and the gap |
 | 4 | `src/models.py` | Baselines, feature selection and ML models |
 | - | `tests/test_leakage.py` | Checks that no prediction sees the future |
+| - | `tests/compare_official.py` | Compares our raw files with BNM's official ones (needs internet) |
 | 5 | `src/walk_forward.py` | Trains and tests every method, real and fake |
 | 6 | `src/explain.py` | Calculates SHAP |
 | 7 | `src/report.py` | Makes the tables and charts |

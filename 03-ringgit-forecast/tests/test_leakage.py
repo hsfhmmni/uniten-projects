@@ -39,6 +39,19 @@ def poison(daily, day):
     return spoiled
 
 
+def test_waiting_times(daily):
+    """Only the reference rate may be used on the same day.
+
+    The other tests trust the waiting times in settings.py. This one makes sure
+    that nobody sets one of them to zero by mistake.
+    """
+    assert s.LAGS["usd"] == 0                        # out at 15:30, the same day
+    for name, lag in s.LAGS.items():
+        assert name == "usd" or lag >= 1, f"{name} must wait at least one day"
+    # Every column must have a waiting time, or be one that is never a feature.
+    assert set(daily.columns) - set(s.LAGS) == {"volume", "opr_decision"}
+
+
 def test_lags(daily):
     """Recalculate every feature by hand, by counting rows back from each day."""
     X = make_features(daily, s.FAMILIES)
@@ -160,7 +173,7 @@ def test_whole_pipeline(daily):
 
 if __name__ == "__main__":     # true only when this file is run directly
     data = load_daily()                              # the tidy table
-    for test in (test_lags, test_features, test_gap, test_alarm_works,
-                 test_whole_pipeline):
+    for test in (test_waiting_times, test_lags, test_features, test_gap,
+                 test_alarm_works, test_whole_pipeline):
         test(data)                                   # stops with an error if it fails
         print(f"passed: {test.__name__}", flush=True)

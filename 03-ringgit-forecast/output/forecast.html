@@ -53,6 +53,7 @@ header { background: var(--card); padding: 56px var(--side) 40px; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.02em;
      margin: 0 0 16px; max-width: 20ch; }
 header > p { max-width: 62ch; margin: 0; font-size: 1.125rem; color: var(--muted); }
+header > .small { margin-top: 8px; font-size: .9375rem; }
 header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px;
          margin-top: 48px; }
@@ -3826,10 +3827,12 @@ return Plotly;
 <header>
   <h1>Can machine learning predict the ringgit?</h1>
   <p class="byline">By Hasif Hammani Mohd Alizam</p>
-  <p>No, not with this data. Three machine learning (ML) models tried to predict whether one US
-  dollar (USD) would cost more ringgit (MYR) five trading days later. None beat the best simple
-  rule from 2019 to 2024.</p>
-  <div class="stats"><div class='stat'><p>Best ML model: balanced accuracy</p><strong>51.4%</strong><span>Random Forest. A coin flip scores 50%</span></div><div class='stat'><p>Best simple rule: balanced accuracy</p><strong>53.1%</strong><span>momentum: the last five-day direction continues</span></div><div class='stat'><p>Models that clearly beat the simple rule</p><strong>0 of 3</strong><span>by a test fixed before any result was seen</span></div></div>
+  <p>No, not with this data. Three machine learning (ML) models used market data from Bank Negara
+  Malaysia (BNM), the central bank, to predict whether one US dollar (USD) would cost more ringgit
+  (MYR) five trading days later. None beat the best simple rule from 2019 to 2024.</p>
+  <p class="small">Scores are balanced accuracy: the average of the share of up days and the share of
+  other days answered correctly. A coin flip scores 50%.</p>
+  <div class="stats"><div class='stat'><p>Best ML model: balanced accuracy</p><strong>51.4%</strong><span>Random Forest, the best of three models</span></div><div class='stat'><p>Best simple rule: balanced accuracy</p><strong>53.1%</strong><span>momentum: the last five-day direction continues</span></div><div class='stat'><p>Models that clearly beat the simple rule</p><strong>0 of 3</strong><span>by a test fixed before any result was seen</span></div></div>
   <nav class="jump" aria-label="Sections">
     <a href="#findings">Findings</a>
     <a href="#charts">Charts</a>
@@ -3843,7 +3846,7 @@ return Plotly;
 <main id="main">
 <section class="answers">
   <h2 id="findings">Findings</h2>
-  <ol class="findings"><li><h3>Did ML beat the simple rules?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests: the Islamic interbank rate with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason: interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
+  <ol class="findings"><li><h3>Did ML beat the best simple rule?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests: the Islamic interbank rate (what banks charge each other overnight in the Islamic market) with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason: interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
 </section>
 <div class="page">
   <h2 id="charts">Charts</h2>
@@ -3868,7 +3871,7 @@ return Plotly;
     <div class="notes">
       <p>The vertical axis starts at 40%, not at zero. A useful model would stay above the dashed
       line in every year.</p>
-      <p class="small">Source: this project's calculations from Bank Negara Malaysia (BNM) data
+      <p class="small">Source: this project's calculations from BNM data
       <a href="#ref-1">[1]</a> to <a href="#ref-6">[6]</a>. Balanced accuracy is the average of two
       shares: the up days answered correctly, and the other days answered correctly.</p>
     </div>
@@ -3908,6 +3911,8 @@ return Plotly;
     </div>
     <details><summary>View the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Model</th><th scope="col">No indicators</th><th scope="col">Real indicators</th><th scope="col">Random numbers (middle result)</th><th scope="col">Random sets that did as well</th></tr></thead><tbody><tr><th scope="row">Logistic Regression</th><td>50.4%</td><td>49.1%</td><td>50.5%</td><td>76 of 100</td></tr><tr><th scope="row">Random Forest</th><td>48.6%</td><td>51.4%</td><td>49.4%</td><td>15 of 100</td></tr><tr><th scope="row">AdaBoost</th><td>49.8%</td><td>47.3%</td><td>49.4%</td><td>87 of 100</td></tr></tbody></table></div></details>
     <h3 class="second">Each indicator on its own</h3>
+    <p>The interbank rate is what banks charge each other overnight. FX means foreign exchange. The
+    Overnight Policy Rate (OPR) is the interest rate that BNM sets.</p>
     <p>Each one was added alone to the past moves of the rate. To pass, it had to raise the score in at
     least 5 of 6 years and beat at least 95 of its 100 random versions. <strong>1 of 18 tests passed, and about 0.6 would be expected to pass by luck.</strong></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Indicator</th><th scope="col">Tests</th><th scope="col">Raised the score in 5 or 6 years</th><th scope="col">Also beat 95 of 100 random versions</th></tr></thead><tbody><tr><th scope="row">Interbank rate</th><td>3</td><td>2</td><td>0</td></tr><tr><th scope="row">Islamic interbank rate</th><td>3</td><td>2</td><td>1</td></tr><tr><th scope="row">FX turnover</th><td>3</td><td>1</td><td>0</td></tr><tr><th scope="row">Swap volume</th><td>3</td><td>0</td><td>0</td></tr><tr><th scope="row">Gold price (Kijang Emas)</th><td>3</td><td>0</td><td>0</td></tr><tr><th scope="row">Policy rate (OPR) decisions</th><td>3</td><td>0</td><td>0</td></tr></tbody></table></div>
@@ -3961,8 +3966,7 @@ return Plotly;
     <li><strong>A five-day gap.</strong> The answer for each day looks five trading days ahead. So the
       last five days before each test year were left out of the learning.</li>
     <li><strong>The inputs.</strong> Past moves of the rate, interbank interest rates (what banks charge
-      each other), foreign exchange (FX) turnover, swap volumes, gold prices, decisions on the Overnight
-      Policy Rate (OPR, set by BNM), and the day of the week. A two-stage selection kept 6 of the 20.</li>
+      each other), FX turnover, swap volumes, gold prices, OPR decisions and the day of the week. A two-stage selection kept 6 of the 20.</li>
     <li><strong>The simple methods.</strong> Random guess flips a coin. Most common class always gives the
       answer seen most often before. Momentum says the last five-day direction continues. Mean
       reversion says the opposite.</li>

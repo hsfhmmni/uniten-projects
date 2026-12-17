@@ -3,6 +3,8 @@
 *.parquet binary
 *.woff2 binary
 *.png binary
+# BNM's raw answers must stay exactly as they were sent
+*.jsonl -text
 
 # The finished page is generated, so leave it out of language statistics
 01-energy-dashboard/output/*.html linguist-generated

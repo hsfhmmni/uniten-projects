@@ -14,6 +14,7 @@ It makes, in output/tables:
     shap_shares.csv         how much each family of inputs mattered, in %
     shap_stability.csv      do the top features stay the same?
     up_calls.csv            how often each method answered "up"
+    split_sizes.csv         how many days each model learned from and was tested on
     later_checks.csv        two checks added after the first results
 and three charts in output/charts.
 
@@ -38,7 +39,7 @@ import pandas as pd                 # the main library for working with tables
 from sklearn.metrics import f1_score, roc_auc_score   # two standard scores
 
 import settings as s                # our own choices, from settings.py
-from features import family_of
+from features import family_of, load_daily, make_features, make_target, split
 from models import BASELINES, MODELS
 from walk_forward import balanced_accuracy
 
@@ -305,6 +306,19 @@ def make_up_calls(table):
     return (100 * calls).unstack("year").loc[METHODS].reset_index()
 
 
+def make_split_sizes():
+    """Count the training and test days of every test year."""
+    daily = load_daily()
+    X, y = make_features(daily, s.FAMILIES), make_target(daily)
+    rows = []                                                  # collects results
+    for year in s.TEST_YEARS:
+        X_train, _, X_test, _ = split(X, y, year)
+        rows.append({"test_year": year, "training_days": len(X_train),
+                     "first_training_day": X_train.index[0].date(),
+                     "last_training_day": X_train.index[-1].date(), "test_days": len(X_test)})
+    return pd.DataFrame(rows)
+
+
 # ----------------------------------------------------------------- 5. CHARTS
 # Each chart has one message, written in its title.
 def tidy(axis, title):
@@ -426,6 +440,7 @@ def main():
 
     checks = make_later_checks(table, per_year, verdicts)
     checks.round(5).to_csv(s.TABLES / "later_checks.csv", index=False)
+    make_split_sizes().to_csv(s.TABLES / "split_sizes.csv", index=False)
     make_up_calls(table).round(1).to_csv(s.TABLES / "up_calls.csv", index=False)
 
     # The "best" ML model has the highest average balanced accuracy.
