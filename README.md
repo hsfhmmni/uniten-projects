@@ -8,8 +8,7 @@ By Hasif Hammani Mohd Alizam
 
 They open in your browser, on a phone or a computer. Nothing to download.
 
-A set of data projects prepared for Universiti Tenaga Nasional (UNITEN). These
-are student projects, not official UNITEN publications.
+A set of data projects. These are student projects, not official UNITEN publications.
 
 | # | Project | Status |
 |---|---|---|
