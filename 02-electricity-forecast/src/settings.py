@@ -30,14 +30,17 @@ CLEAN = ROOT / "data" / "clean"                # tidy files made by the code
 TABLES = ROOT / "output" / "tables"            # result tables
 CHARTS = ROOT / "output" / "charts"            # result pictures
 
+# Electricity consumption comes from project 1, which downloads, checks and
+# documents it. There is only one copy, so the projects can never disagree.
+ELECTRICITY = (ROOT.parent / "01-energy-dashboard" / "data" / "clean"
+               / "electricity_consumption.csv")
+
 # ------------------------------------------------------------------- 2. DATA
 FIRST_YEAR, LAST_YEAR = 2018, 2024             # the years we keep
 
-# File name -> download link. Each link was copied from the dataset's own page
+# The economic files. File name -> download link. Each link was copied from the dataset's own page
 # at https://open.dosm.gov.my/data-catalogue/<dataset id>
 LINKS = {
-    # dataset id: electricity_consumption
-    "electricity_consumption": "https://storage.data.gov.my/energy/electricity_consumption.parquet",
     # dataset id: ipi_1d  (the IPI split into mining, manufacturing, electricity)
     "ipi_1d": "https://storage.dosm.gov.my/ipi/ipi_1d.parquet",
     # dataset id: cpi_headline  (the file itself is called cpi_2d)

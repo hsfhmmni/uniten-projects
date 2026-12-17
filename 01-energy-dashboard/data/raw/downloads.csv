@@ -1,0 +1,5 @@
+file,page,link,downloaded,sha256,licence
+electricity_consumption.parquet,https://open.dosm.gov.my/data-catalogue/electricity_consumption,https://storage.data.gov.my/energy/electricity_consumption.parquet,2026-12-16,911a8b623253bc71d6d8ab1fe6d39b1d0f9f74a6301936a1635ea7f226339fa9,CC BY 4.0
+electricity_supply.parquet,https://open.dosm.gov.my/data-catalogue/electricity_supply,https://storage.data.gov.my/energy/electricity_supply.parquet,2026-12-16,acf7db60d243b122e2c1aab3016644c66080c36da10b4e1b5b63d8c297abc4b9,CC BY 4.0
+energy_consumption_sector.parquet,https://open.dosm.gov.my/data-catalogue/energy_consumption_sector,https://storage.data.gov.my/energy/energy_consumption_sector.parquet,2026-12-16,a27fd7c2e7d46f20209e02f9e756c875cbd0292d4b1232781b02ee8920364ad4,CC BY 4.0
+energy_consumption_commodity.parquet,https://open.dosm.gov.my/data-catalogue/energy_consumption_commodity,https://storage.data.gov.my/energy/energy_consumption_commodity.parquet,2026-12-16,72fe38b4e388c1387c823f63ece8c80ceebf4f5374232ba7ad8691e0e28fa2a9,CC BY 4.0

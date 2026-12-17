@@ -1,0 +1,11 @@
+topic,region,year,measure,unit,value,source,location,reference,used
+neb2022,Peninsular Malaysia,2022,reserve_margin_pct,%,43.8,National Energy Balance 2022: written text,PDF page 11,neb2022,no
+neb2022,Sabah,2022,reserve_margin_pct,%,29.8,National Energy Balance 2022: written text,PDF page 11,neb2022,no
+neb2022,Sarawak,2022,reserve_margin_pct,%,29.3,National Energy Balance 2022: written text,PDF page 11,neb2022,no
+neb2022,Peninsular Malaysia,2022,reserve_margin_pct,%,43.8,National Energy Balance 2022: Table 17,PDF page 57,neb2022,yes
+neb2022,Sabah,2022,reserve_margin_pct,%,26.1,National Energy Balance 2022: Table 17,PDF page 57,neb2022,yes
+neb2022,Sarawak,2022,reserve_margin_pct,%,25.2,National Energy Balance 2022: Table 17,PDF page 57,neb2022,yes
+peak2024,Peninsular Malaysia,2024,peak_demand_mw,MW,20066,Tenaga Nasional Berhad (TNB) results briefing,PDF pages 6 and 28,tnb,yes
+peak2024,Peninsular Malaysia,2024,peak_demand_mw,MW,20066,Energy Commission Annual Report 2024,PDF pages 14 and 27,ar2024,yes
+peak2024,Peninsular Malaysia,2024,peak_demand_mw,MW,20066,Energy Commission dashboard: archived copy,web page,dash2024,yes
+peak2024,Peninsular Malaysia,2024,peak_demand_mw,MW,24873,Energy Commission website: Database tab,web page,database,no

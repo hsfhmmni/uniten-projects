@@ -16,7 +16,9 @@ economy helps.
 **File:** `src/load_clean.py`
 
 Five files from DOSM (Department of Statistics Malaysia) are put into one table:
-one row per month, one column per series. The code stops with an error if a value is
+one row per month, one column per series. The electricity file comes from
+[project 1](../01-energy-dashboard/README.md), which checks and documents it, so there is
+only one copy. The four economic files are in this project. The code stops with an error if a value is
 missing, if a month appears twice, or if the two sectors do not add up to the total.
 Nothing was missing, so nothing had to be filled in.
 

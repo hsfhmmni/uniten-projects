@@ -59,7 +59,7 @@ author. They are not expert opinions.
 ## How to run it
 
 With Python from python.org, run these in this folder (about 20 minutes on a 16-core computer). Keep
-the whole repository together, because some tools are in the `framework` folder:
+the whole repository together, because it uses the `framework` folder and project 1's data:
 
 ```
 python -m pip install -r requirements.txt
@@ -68,8 +68,9 @@ python src/run_all.py
 
 ## Data
 
-Department of Statistics Malaysia (DOSM), and Open-Meteo's copy of the ERA5 weather record. Every file,
-link and licence is in [sources.csv](data/raw/sources.csv).
+Department of Statistics Malaysia (DOSM), and Open-Meteo's copy of the ERA5 weather record. The electricity
+figures are read from [project 1](../01-energy-dashboard/DATA_CARD.md). Every other file, link and licence is in
+[sources.csv](data/raw/sources.csv).
 
 **Read more:** [EXPLAINED.md](EXPLAINED.md) walks through every step for beginners.
 [DETAILS.md](DETAILS.md) has every table, decision, limitation and reference.

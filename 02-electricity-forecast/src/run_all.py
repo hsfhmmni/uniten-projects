@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent  # the 02-electricity-forecast fol
 
 STEPS = [
     "src/load_clean.py",           # step 1: read and check the data
+    "tests/test_shared_data.py",   # check the electricity data matches project 1
     "src/drivers.py",              # step 2: temperature, working days, Ramadan
     "../framework/tests/test_fuzzy_ranking.py",   # check the shared ranking tool
     "../framework/tests/test_significance.py",    # check the shared luck test
