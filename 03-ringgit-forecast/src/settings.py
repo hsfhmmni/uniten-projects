@@ -168,3 +168,97 @@ PLACEBO_LIMIT = 5                  # in %
 # Two designs. The second one shows what the models can do without BNM's
 # market indicators, so that we can see whether the indicators add anything.
 VARIANTS = {"main": list(FAMILIES), "price_only": ["usd", "weekday"]}
+
+# ---------------------------------------- 9. FUZZY MULTI-CRITERIA RANKING
+# Fixed on 17 December 2026 and committed BEFORE any ranking of this project was
+# calculated. Any later change must be listed in DETAILS.md.
+#
+# Not fully blind: these rules were written after this project's accuracy and
+# stability results were known. No ranking score had been calculated.
+#
+# The method, the bands, the weights and the rule for ties are the same as in
+# project 2. The method is 2TLFFDOSM (2-Tuple Linguistic Fermatean Fuzzy
+# Decision by Opinion Score Method), explained in framework/fuzzy_ranking.py.
+OPINION_LABEL = "Rule-based opinions defined by the author"   # never "expert"
+
+# The five opinions, from best to worst, with two grades out of 6: good and bad.
+TOP_GRADE = 6
+OPINIONS = [
+    ("Negligible deviation", 5, 1),
+    ("Minimal difference", 4, 2),
+    ("Moderate discrepancy", 3, 3),
+    ("Substantial variation", 2, 4),
+    ("Considerable shift", 1, 5),
+]
+# "Widening bands": the largest distance for the first four opinions. Anything
+# further is a "Considerable shift". A value on a limit gets the better opinion.
+BAND_LIMITS = [0.05, 0.10, 0.20, 0.40]         # 5%, 10%, 20% and 40%
+BAND_SCALES = {"main": 1.0, "half_as_wide": 0.5, "twice_as_wide": 2.0}
+
+# What a coin flip scores, in %. Two uses: accuracy is measured as the edge over
+# it, and both stability criteria are divided by it, so that every method is
+# divided by the same number.
+CHANCE = 50
+
+# How the distance from the ideal is measured for each criterion:
+#   below_highest   (highest - value) / highest   the ideal is the highest value.
+#                   If no method is above 0, all get "Considerable shift".
+#   share_of_chance value / CHANCE                the ideal is 0
+#   below_ceiling   (ceiling - value) / ceiling   the ideal is a known maximum
+# "Highest" is taken among the methods in the same table.
+CRITERIA = {
+    # Edge over chance = balanced accuracy - 50, averaged over the test years. A
+    # method at or below chance is 100% or more away from the best one. This
+    # differs from project 2: for an up-or-not-up question, the meaningful zero
+    # point is a coin flip, not zero error.
+    "edge_over_chance": {"distance": "below_highest"},
+    # Standard deviation of balanced accuracy across the five seeds.
+    "seed_stability": {"distance": "share_of_chance"},
+    # Balanced accuracy in the best test year minus the worst test year.
+    "year_stability": {"distance": "share_of_chance"},
+    # How many of the top 3 SHAP features two test years share, on average.
+    "explanation_stability": {"distance": "below_ceiling", "ceiling": 3},
+    # RemOve And Retrain (ROAR) style test: the fall in balanced accuracy after
+    # removing the top 1, 2 and 3 SHAP features, minus the fall after removing
+    # random ones, averaged over the three.
+    "top_feature_usefulness": {"distance": "below_highest"},
+}
+
+# Two methods know nothing about the market, so they are shown as reference lines
+# and not ranked. "Most common class" always scores exactly 50%, which would earn
+# it perfect marks for stability without any skill.
+NOT_RANKED = ["Random guess", "Most common class"]
+# A method whose average is CHANCE or less gets this flag. Its score is unchanged.
+NO_SKILL_FLAG = "no skill shown"
+
+# Two tables: every ranked method on three criteria, and the machine learning
+# models on all five. The simple methods have no SHAP values.
+RANKING_TABLES = {
+    "all_methods": ["edge_over_chance", "seed_stability", "year_stability"],
+    "ml_models": list(CRITERIA),
+}
+# Weights in the same order as the criteria. "equal" is the main setting.
+RANKING_WEIGHTS = {
+    "all_methods": {
+        "equal": [1 / 3, 1 / 3, 1 / 3],
+        "accuracy_heavy": [0.50, 0.25, 0.25],
+        "stability_heavy": [0.40, 0.30, 0.30],     # 60% on the two stabilities
+    },
+    "ml_models": {
+        "equal": [0.20, 0.20, 0.20, 0.20, 0.20],
+        "accuracy_heavy": [0.50, 0.125, 0.125, 0.125, 0.125],
+        "stability_heavy": [0.40 / 3, 0.30, 0.30, 0.40 / 3, 0.40 / 3],
+    },
+}
+DOUBLE_ONE_CRITERION = True        # also give each criterion double weight in turn
+
+# The design that is ranked, and the one used as a robustness check.
+RANKING_DESIGN = "main"
+RANKING_CHECK_DESIGN = "price_only"            # without BNM's market indicators
+
+# The removal test: take away the top 1, 2 and 3 of the 6 features. "Random" means
+# every possible choice of the same number, so no luck is involved. The top
+# features count as useful only if removing them hurts more than random removal
+# for all three counts, and in at least 4 of the 6 test years.
+REMOVE_TOP = [1, 2, 3]
+USEFUL_YEARS = 4
