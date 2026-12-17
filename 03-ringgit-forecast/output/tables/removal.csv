@@ -1,0 +1,4 @@
+model,harm_top,harm_random,usefulness,choices_as_harmful_pct,years_top_hurts_more,top_features_useful
+Logistic Regression,-0.82555,-0.47047,-0.35509,61.57407,2,False
+Random Forest,0.99163,1.39481,-0.40317,59.03704,3,False
+AdaBoost,-4.28129,-2.04793,-2.23336,76.12963,2,False

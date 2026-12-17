@@ -175,9 +175,9 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .stats { margin-top: 16px; grid-template-columns: repeat(3, 1fr); }
   .stat strong { font-size: 1.5rem; }
   .findings { display: block; }
-  .findings li { padding: 8px 0; }
-  .findings h3 { font-size: 15px; }
-  .findings p { font-size: 12.5px; }
+  .findings li { padding: 5px 0; }
+  .findings h3 { font-size: 13.5px; }
+  .findings p { font-size: 11.5px; line-height: 1.35; }
   .card { padding: 12px 16px; margin-bottom: 12px; }
   .findings li, .card, .limits li, .refs li, .method li { break-inside: avoid; }
   .scroll { max-height: none; overflow: visible; }

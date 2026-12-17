@@ -12,7 +12,8 @@ minus, is its importance.
 
 SHAP explains what the MODEL did. It does not prove what moves the ringgit.
 
-It makes   output/tables/shap_importance.csv
+It makes   output/tables/shap_importance.csv              the main design
+           output/tables/shap_importance_price_only.csv   without BNM's indicators
 """
 
 import numpy as np                 # fast maths on lists of numbers
@@ -27,10 +28,15 @@ from models import MODELS, train, up_score
 BACKGROUND = 100                   # training days SHAP uses as "normal" days
 
 
-def explain_one(X, y, year, seed, name, chosen):
-    """SHAP importance of the 6 chosen features for one trained model."""
+def explain_one(X, y, year, seed, name, chosen, made):
+    """SHAP importance of the 6 chosen features for one trained model.
+
+    made: the scores saved in step 5, to check that this is the same model.
+    """
     # Train the same model as in step 5 (same data, same seed).
     model, X_train, X_test = train(X, y, year, name, seed, chosen)
+    assert np.allclose(up_score(model, X_test), made.loc[X_test.index], atol=1e-5), \
+        "not the same model"
 
     def predict(table):
         """Give SHAP's plain number grid its column names back."""
@@ -53,18 +59,27 @@ def explain_one(X, y, year, seed, name, chosen):
 
 
 def main():
-    """Explain every model of the main design, for every year and seed."""
+    """Explain every model of both designs, for every year and seed."""
     daily = load_daily()                               # the tidy table
-    X, y = make_features(daily, s.VARIANTS["main"]), make_target(daily)
-    kept = pd.read_csv(s.TABLES / "selected_features.csv")   # from step 5
-    kept = kept[(kept["variant"] == "main") & kept["survived"]]
-    jobs = []                                          # the list of work to do
-    for (year, seed), rows in kept.groupby(["test_year", "seed"]):
-        for name in MODELS:
-            jobs.append(delayed(explain_one)(X, y, year, seed, name, rows["feature"].tolist()))
-    results = Parallel(n_jobs=-1)(jobs)                # do them all
-    pd.concat(results).to_csv(s.TABLES / "shap_importance.csv", index=False, float_format="%.5f")
-    print(f"Explained {len(results)} trained models")
+    y = make_target(daily)                             # the answers
+    everything = pd.read_csv(s.TABLES / "selected_features.csv")   # from step 5
+    saved = pd.read_csv(s.TABLES / "predictions.csv", parse_dates=["date"])
+    for design in (s.RANKING_DESIGN, s.RANKING_CHECK_DESIGN):   # main, then the check
+        X = make_features(daily, s.VARIANTS[design])
+        kept = everything[(everything["variant"] == design) & everything["survived"]]
+        # The saved scores, to check that we explain exactly the same models.
+        made = saved[saved["variant"] == design].set_index(["method", "seed", "date"])["score"]
+        made = made.sort_index()
+        jobs = []                                      # the list of work to do
+        for (year, seed), rows in kept.groupby(["test_year", "seed"]):
+            for name in MODELS:
+                jobs.append(delayed(explain_one)(X, y, year, seed, name,
+                                                 rows["feature"].tolist(),
+                                                 made.loc[(name, seed)]))
+        results = Parallel(n_jobs=-1)(jobs)            # do them all
+        pd.concat(results).to_csv(s.TABLES / f"shap_importance{s.ending(design)}.csv",
+                                  index=False, float_format="%.5f")
+        print(f"{design}: explained {len(results)} trained models")
 
 
 if __name__ == "__main__":     # true only when this file is run directly

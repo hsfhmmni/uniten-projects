@@ -1,0 +1,541 @@
+table,target,bands,weights,method,good,bad,score,rank
+all_methods,total,main,equal,Seasonal naive,3.83372,2.71442,1.16827,2
+all_methods,total,main,equal,Trend + month,3.83372,2.71442,1.16827,2
+all_methods,total,main,equal,Naive + latest growth,4.5809,1.5874,1.42652,1
+all_methods,total,main,equal,Linear Regression,2.15742,4.21716,0.69927,6
+all_methods,total,main,equal,Random Forest,3.79311,2.92402,1.13692,4
+all_methods,total,main,equal,AdaBoost,2.90315,3.68403,0.8818,5
+all_methods,total,main,accuracy_heavy,Seasonal naive,3.5307,3.16228,1.05736,2
+all_methods,total,main,accuracy_heavy,Trend + month,3.5307,3.16228,1.05736,2
+all_methods,total,main,accuracy_heavy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,total,main,accuracy_heavy,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,total,main,accuracy_heavy,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,total,main,accuracy_heavy,AdaBoost,2.66151,3.97635,0.79621,5
+all_methods,total,main,stability_heavy,Seasonal naive,3.72105,2.8854,1.12731,2
+all_methods,total,main,stability_heavy,Trend + month,3.72105,2.8854,1.12731,2
+all_methods,total,main,stability_heavy,Naive + latest growth,4.63208,1.51572,1.444,1
+all_methods,total,main,stability_heavy,Linear Regression,2.09194,4.28959,0.67696,6
+all_methods,total,main,stability_heavy,Random Forest,3.68111,3.08517,1.09498,4
+all_methods,total,main,stability_heavy,AdaBoost,2.81227,3.79829,0.84928,5
+all_methods,total,main,double_accuracy,Seasonal naive,3.5307,3.16228,1.05736,2
+all_methods,total,main,double_accuracy,Trend + month,3.5307,3.16228,1.05736,2
+all_methods,total,main,double_accuracy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,total,main,double_accuracy,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,total,main,double_accuracy,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,total,main,double_accuracy,AdaBoost,2.66151,3.97635,0.79621,5
+all_methods,total,main,double_seed_stability,Seasonal naive,4.25943,2.11474,1.31398,2
+all_methods,total,main,double_seed_stability,Trend + month,4.25943,2.11474,1.31398,2
+all_methods,total,main,double_seed_stability,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,total,main,double_seed_stability,Linear Regression,2.43394,3.87298,0.7978,6
+all_methods,total,main,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,4
+all_methods,total,main,double_seed_stability,AdaBoost,3.27803,3.16228,1.01667,5
+all_methods,total,main,double_year_stability,Seasonal naive,3.5682,2.9907,1.08649,2
+all_methods,total,main,double_year_stability,Trend + month,3.5682,2.9907,1.08649,2
+all_methods,total,main,double_year_stability,Naive + latest growth,4.28033,2.0,1.32602,1
+all_methods,total,main,double_year_stability,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,total,main,double_year_stability,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,total,main,double_year_stability,AdaBoost,2.66151,3.97635,0.79621,5
+all_methods,total,half_as_wide,equal,Seasonal naive,3.79311,2.92402,1.13692,2
+all_methods,total,half_as_wide,equal,Trend + month,3.79311,2.92402,1.13692,2
+all_methods,total,half_as_wide,equal,Naive + latest growth,4.55968,1.70998,1.41573,1
+all_methods,total,half_as_wide,equal,Linear Regression,1.49764,4.64159,0.55259,6
+all_methods,total,half_as_wide,equal,Random Forest,3.79311,2.92402,1.13692,2
+all_methods,total,half_as_wide,equal,AdaBoost,2.15742,4.21716,0.69927,5
+all_methods,total,half_as_wide,accuracy_heavy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,accuracy_heavy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,accuracy_heavy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,total,half_as_wide,accuracy_heavy,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,total,half_as_wide,accuracy_heavy,Random Forest,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,accuracy_heavy,AdaBoost,1.98467,4.40056,0.64167,5
+all_methods,total,half_as_wide,stability_heavy,Seasonal naive,3.68111,3.08517,1.09498,2
+all_methods,total,half_as_wide,stability_heavy,Trend + month,3.68111,3.08517,1.09498,2
+all_methods,total,half_as_wide,stability_heavy,Naive + latest growth,4.61393,1.62066,1.43503,1
+all_methods,total,half_as_wide,stability_heavy,Linear Regression,1.46191,4.67624,0.54105,6
+all_methods,total,half_as_wide,stability_heavy,Random Forest,3.68111,3.08517,1.09498,2
+all_methods,total,half_as_wide,stability_heavy,AdaBoost,2.09194,4.28959,0.67696,5
+all_methods,total,half_as_wide,double_accuracy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_accuracy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_accuracy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,total,half_as_wide,double_accuracy,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,total,half_as_wide,double_accuracy,Random Forest,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_accuracy,AdaBoost,1.98467,4.40056,0.64167,5
+all_methods,total,half_as_wide,double_seed_stability,Seasonal naive,4.23815,2.23607,1.30067,2
+all_methods,total,half_as_wide,double_seed_stability,Trend + month,4.23815,2.23607,1.30067,2
+all_methods,total,half_as_wide,double_seed_stability,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,total,half_as_wide,double_seed_stability,Linear Regression,1.6545,4.47214,0.60688,6
+all_methods,total,half_as_wide,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,2
+all_methods,total,half_as_wide,double_seed_stability,AdaBoost,2.43394,3.87298,0.7978,5
+all_methods,total,half_as_wide,double_year_stability,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_year_stability,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_year_stability,Naive + latest growth,4.23815,2.23607,1.30067,1
+all_methods,total,half_as_wide,double_year_stability,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,total,half_as_wide,double_year_stability,Random Forest,3.49206,3.3437,1.02408,2
+all_methods,total,half_as_wide,double_year_stability,AdaBoost,1.98467,4.40056,0.64167,5
+all_methods,total,twice_as_wide,equal,Seasonal naive,3.94429,2.46621,1.21464,2
+all_methods,total,twice_as_wide,equal,Trend + month,3.94429,2.46621,1.21464,2
+all_methods,total,twice_as_wide,equal,Naive + latest growth,4.63997,1.44225,1.44859,1
+all_methods,total,twice_as_wide,equal,Linear Regression,2.90315,3.68403,0.8818,6
+all_methods,total,twice_as_wide,equal,Random Forest,3.83372,2.71442,1.16827,4
+all_methods,total,twice_as_wide,equal,AdaBoost,3.79311,2.92402,1.13692,5
+all_methods,total,twice_as_wide,accuracy_heavy,Seasonal naive,3.63633,2.94283,1.10462,2
+all_methods,total,twice_as_wide,accuracy_heavy,Trend + month,3.63633,2.94283,1.10462,2
+all_methods,total,twice_as_wide,accuracy_heavy,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,total,twice_as_wide,accuracy_heavy,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,total,twice_as_wide,accuracy_heavy,Random Forest,3.5307,3.16228,1.05736,4
+all_methods,total,twice_as_wide,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,total,twice_as_wide,stability_heavy,Seasonal naive,3.83,2.64682,1.17425,2
+all_methods,total,twice_as_wide,stability_heavy,Trend + month,3.83,2.64682,1.17425,2
+all_methods,total,twice_as_wide,stability_heavy,Naive + latest growth,4.68284,1.39039,1.46297,1
+all_methods,total,twice_as_wide,stability_heavy,Linear Regression,2.81227,3.79829,0.84928,6
+all_methods,total,twice_as_wide,stability_heavy,Random Forest,3.72105,2.8854,1.12731,4
+all_methods,total,twice_as_wide,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,5
+all_methods,total,twice_as_wide,double_accuracy,Seasonal naive,3.63633,2.94283,1.10462,2
+all_methods,total,twice_as_wide,double_accuracy,Trend + month,3.63633,2.94283,1.10462,2
+all_methods,total,twice_as_wide,double_accuracy,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,total,twice_as_wide,double_accuracy,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,total,twice_as_wide,double_accuracy,Random Forest,3.5307,3.16228,1.05736,4
+all_methods,total,twice_as_wide,double_accuracy,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,total,twice_as_wide,double_seed_stability,Seasonal naive,4.31891,1.96799,1.33768,2
+all_methods,total,twice_as_wide,double_seed_stability,Trend + month,4.31891,1.96799,1.33768,2
+all_methods,total,twice_as_wide,double_seed_stability,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,total,twice_as_wide,double_seed_stability,Linear Regression,3.27803,3.16228,1.01667,6
+all_methods,total,twice_as_wide,double_seed_stability,Random Forest,4.25943,2.11474,1.31398,4
+all_methods,total,twice_as_wide,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,5
+all_methods,total,twice_as_wide,double_year_stability,Seasonal naive,3.76589,2.59002,1.16682,2
+all_methods,total,twice_as_wide,double_year_stability,Trend + month,3.76589,2.59002,1.16682,2
+all_methods,total,twice_as_wide,double_year_stability,Naive + latest growth,4.39433,1.73205,1.36879,1
+all_methods,total,twice_as_wide,double_year_stability,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,total,twice_as_wide,double_year_stability,Random Forest,3.5682,2.9907,1.08649,4
+all_methods,total,twice_as_wide,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,commercial,main,equal,Seasonal naive,3.83372,2.71442,1.16827,2
+all_methods,commercial,main,equal,Trend + month,3.79311,2.92402,1.13692,3
+all_methods,commercial,main,equal,Naive + latest growth,4.55968,1.70998,1.41573,1
+all_methods,commercial,main,equal,Linear Regression,2.15742,4.21716,0.69927,6
+all_methods,commercial,main,equal,Random Forest,3.79311,2.92402,1.13692,3
+all_methods,commercial,main,equal,AdaBoost,3.79311,2.92402,1.13692,3
+all_methods,commercial,main,accuracy_heavy,Seasonal naive,3.5307,3.16228,1.05736,2
+all_methods,commercial,main,accuracy_heavy,Trend + month,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,accuracy_heavy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,main,accuracy_heavy,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,commercial,main,accuracy_heavy,Random Forest,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,stability_heavy,Seasonal naive,3.72105,2.8854,1.12731,2
+all_methods,commercial,main,stability_heavy,Trend + month,3.68111,3.08517,1.09498,3
+all_methods,commercial,main,stability_heavy,Naive + latest growth,4.61393,1.62066,1.43503,1
+all_methods,commercial,main,stability_heavy,Linear Regression,2.09194,4.28959,0.67696,6
+all_methods,commercial,main,stability_heavy,Random Forest,3.68111,3.08517,1.09498,3
+all_methods,commercial,main,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,3
+all_methods,commercial,main,double_accuracy,Seasonal naive,3.5307,3.16228,1.05736,2
+all_methods,commercial,main,double_accuracy,Trend + month,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,double_accuracy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,main,double_accuracy,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,commercial,main,double_accuracy,Random Forest,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,double_accuracy,AdaBoost,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,double_seed_stability,Seasonal naive,4.25943,2.11474,1.31398,2
+all_methods,commercial,main,double_seed_stability,Trend + month,4.23815,2.23607,1.30067,3
+all_methods,commercial,main,double_seed_stability,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,main,double_seed_stability,Linear Regression,2.43394,3.87298,0.7978,6
+all_methods,commercial,main,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,3
+all_methods,commercial,main,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,3
+all_methods,commercial,main,double_year_stability,Seasonal naive,3.5682,2.9907,1.08649,2
+all_methods,commercial,main,double_year_stability,Trend + month,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,double_year_stability,Naive + latest growth,4.23815,2.23607,1.30067,1
+all_methods,commercial,main,double_year_stability,Linear Regression,1.98467,4.40056,0.64167,6
+all_methods,commercial,main,double_year_stability,Random Forest,3.49206,3.3437,1.02408,3
+all_methods,commercial,main,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,3
+all_methods,commercial,half_as_wide,equal,Seasonal naive,3.79311,2.92402,1.13692,2
+all_methods,commercial,half_as_wide,equal,Trend + month,3.79311,2.92402,1.13692,2
+all_methods,commercial,half_as_wide,equal,Naive + latest growth,4.55968,1.70998,1.41573,1
+all_methods,commercial,half_as_wide,equal,Linear Regression,1.49764,4.64159,0.55259,6
+all_methods,commercial,half_as_wide,equal,Random Forest,2.90315,3.68403,0.8818,4
+all_methods,commercial,half_as_wide,equal,AdaBoost,2.90315,3.68403,0.8818,4
+all_methods,commercial,half_as_wide,accuracy_heavy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,accuracy_heavy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,accuracy_heavy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,half_as_wide,accuracy_heavy,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,commercial,half_as_wide,accuracy_heavy,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,commercial,half_as_wide,accuracy_heavy,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,commercial,half_as_wide,stability_heavy,Seasonal naive,3.68111,3.08517,1.09498,2
+all_methods,commercial,half_as_wide,stability_heavy,Trend + month,3.68111,3.08517,1.09498,2
+all_methods,commercial,half_as_wide,stability_heavy,Naive + latest growth,4.61393,1.62066,1.43503,1
+all_methods,commercial,half_as_wide,stability_heavy,Linear Regression,1.46191,4.67624,0.54105,6
+all_methods,commercial,half_as_wide,stability_heavy,Random Forest,2.81227,3.79829,0.84928,4
+all_methods,commercial,half_as_wide,stability_heavy,AdaBoost,2.81227,3.79829,0.84928,4
+all_methods,commercial,half_as_wide,double_accuracy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,double_accuracy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,double_accuracy,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,half_as_wide,double_accuracy,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,commercial,half_as_wide,double_accuracy,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,commercial,half_as_wide,double_accuracy,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,commercial,half_as_wide,double_seed_stability,Seasonal naive,4.23815,2.23607,1.30067,2
+all_methods,commercial,half_as_wide,double_seed_stability,Trend + month,4.23815,2.23607,1.30067,2
+all_methods,commercial,half_as_wide,double_seed_stability,Naive + latest growth,4.69026,1.49535,1.4622,1
+all_methods,commercial,half_as_wide,double_seed_stability,Linear Regression,1.6545,4.47214,0.60688,6
+all_methods,commercial,half_as_wide,double_seed_stability,Random Forest,3.27803,3.16228,1.01667,4
+all_methods,commercial,half_as_wide,double_seed_stability,AdaBoost,3.27803,3.16228,1.01667,4
+all_methods,commercial,half_as_wide,double_year_stability,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,double_year_stability,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,commercial,half_as_wide,double_year_stability,Naive + latest growth,4.23815,2.23607,1.30067,1
+all_methods,commercial,half_as_wide,double_year_stability,Linear Regression,1.40471,4.72871,0.52331,6
+all_methods,commercial,half_as_wide,double_year_stability,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,commercial,half_as_wide,double_year_stability,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,commercial,twice_as_wide,equal,Seasonal naive,3.94429,2.46621,1.21464,2
+all_methods,commercial,twice_as_wide,equal,Trend + month,3.83372,2.71442,1.16827,4
+all_methods,commercial,twice_as_wide,equal,Naive + latest growth,4.5809,1.5874,1.42652,1
+all_methods,commercial,twice_as_wide,equal,Linear Regression,2.90315,3.68403,0.8818,6
+all_methods,commercial,twice_as_wide,equal,Random Forest,3.87304,2.51984,1.1949,3
+all_methods,commercial,twice_as_wide,equal,AdaBoost,3.79311,2.92402,1.13692,5
+all_methods,commercial,twice_as_wide,accuracy_heavy,Seasonal naive,3.63633,2.94283,1.10462,3
+all_methods,commercial,twice_as_wide,accuracy_heavy,Trend + month,3.5307,3.16228,1.05736,4
+all_methods,commercial,twice_as_wide,accuracy_heavy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,commercial,twice_as_wide,accuracy_heavy,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,commercial,twice_as_wide,accuracy_heavy,Random Forest,3.60462,2.82843,1.11208,2
+all_methods,commercial,twice_as_wide,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,commercial,twice_as_wide,stability_heavy,Seasonal naive,3.83,2.64682,1.17425,2
+all_methods,commercial,twice_as_wide,stability_heavy,Trend + month,3.72105,2.8854,1.12731,4
+all_methods,commercial,twice_as_wide,stability_heavy,Naive + latest growth,4.63208,1.51572,1.444,1
+all_methods,commercial,twice_as_wide,stability_heavy,Linear Regression,2.81227,3.79829,0.84928,6
+all_methods,commercial,twice_as_wide,stability_heavy,Random Forest,3.77242,2.63902,1.16346,3
+all_methods,commercial,twice_as_wide,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,5
+all_methods,commercial,twice_as_wide,double_accuracy,Seasonal naive,3.63633,2.94283,1.10462,3
+all_methods,commercial,twice_as_wide,double_accuracy,Trend + month,3.5307,3.16228,1.05736,4
+all_methods,commercial,twice_as_wide,double_accuracy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,commercial,twice_as_wide,double_accuracy,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,commercial,twice_as_wide,double_accuracy,Random Forest,3.60462,2.82843,1.11208,2
+all_methods,commercial,twice_as_wide,double_accuracy,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,commercial,twice_as_wide,double_seed_stability,Seasonal naive,4.31891,1.96799,1.33768,2
+all_methods,commercial,twice_as_wide,double_seed_stability,Trend + month,4.25943,2.11474,1.31398,4
+all_methods,commercial,twice_as_wide,double_seed_stability,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,commercial,twice_as_wide,double_seed_stability,Linear Regression,3.27803,3.16228,1.01667,6
+all_methods,commercial,twice_as_wide,double_seed_stability,Random Forest,4.28033,2.0,1.32602,3
+all_methods,commercial,twice_as_wide,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,5
+all_methods,commercial,twice_as_wide,double_year_stability,Seasonal naive,3.76589,2.59002,1.16682,2
+all_methods,commercial,twice_as_wide,double_year_stability,Trend + month,3.5682,2.9907,1.08649,4
+all_methods,commercial,twice_as_wide,double_year_stability,Naive + latest growth,4.28033,2.0,1.32602,1
+all_methods,commercial,twice_as_wide,double_year_stability,Linear Regression,2.66151,3.97635,0.79621,6
+all_methods,commercial,twice_as_wide,double_year_stability,Random Forest,3.60462,2.82843,1.11208,3
+all_methods,commercial,twice_as_wide,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,5
+all_methods,domestic,main,equal,Seasonal naive,3.79311,2.92402,1.13692,4
+all_methods,domestic,main,equal,Trend + month,3.83372,2.71442,1.16827,3
+all_methods,domestic,main,equal,Naive + latest growth,4.63997,1.44225,1.44859,1
+all_methods,domestic,main,equal,Linear Regression,3.87304,2.51984,1.1949,2
+all_methods,domestic,main,equal,Random Forest,3.79311,2.92402,1.13692,4
+all_methods,domestic,main,equal,AdaBoost,3.79311,2.92402,1.13692,4
+all_methods,domestic,main,accuracy_heavy,Seasonal naive,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,accuracy_heavy,Trend + month,3.5682,2.9907,1.08649,3
+all_methods,domestic,main,accuracy_heavy,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,domestic,main,accuracy_heavy,Linear Regression,3.60462,2.82843,1.11208,2
+all_methods,domestic,main,accuracy_heavy,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,stability_heavy,Seasonal naive,3.68111,3.08517,1.09498,4
+all_methods,domestic,main,stability_heavy,Trend + month,3.73409,2.82173,1.13703,3
+all_methods,domestic,main,stability_heavy,Naive + latest growth,4.68284,1.39039,1.46297,1
+all_methods,domestic,main,stability_heavy,Linear Regression,3.77242,2.63902,1.16346,2
+all_methods,domestic,main,stability_heavy,Random Forest,3.68111,3.08517,1.09498,4
+all_methods,domestic,main,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,4
+all_methods,domestic,main,double_accuracy,Seasonal naive,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,double_accuracy,Trend + month,3.5682,2.9907,1.08649,3
+all_methods,domestic,main,double_accuracy,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,domestic,main,double_accuracy,Linear Regression,3.60462,2.82843,1.11208,2
+all_methods,domestic,main,double_accuracy,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,double_accuracy,AdaBoost,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,double_seed_stability,Seasonal naive,4.23815,2.23607,1.30067,4
+all_methods,domestic,main,double_seed_stability,Trend + month,4.25943,2.11474,1.31398,3
+all_methods,domestic,main,double_seed_stability,Naive + latest growth,4.74385,1.31607,1.48369,1
+all_methods,domestic,main,double_seed_stability,Linear Regression,4.28033,2.0,1.32602,2
+all_methods,domestic,main,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,4
+all_methods,domestic,main,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,4
+all_methods,domestic,main,double_year_stability,Seasonal naive,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,double_year_stability,Trend + month,3.5307,3.16228,1.05736,3
+all_methods,domestic,main,double_year_stability,Naive + latest growth,4.39433,1.73205,1.36879,1
+all_methods,domestic,main,double_year_stability,Linear Regression,3.60462,2.82843,1.11208,2
+all_methods,domestic,main,double_year_stability,Random Forest,3.49206,3.3437,1.02408,4
+all_methods,domestic,main,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,4
+all_methods,domestic,half_as_wide,equal,Seasonal naive,3.79311,2.92402,1.13692,2
+all_methods,domestic,half_as_wide,equal,Trend + month,3.79311,2.92402,1.13692,2
+all_methods,domestic,half_as_wide,equal,Naive + latest growth,4.5809,1.5874,1.42652,1
+all_methods,domestic,half_as_wide,equal,Linear Regression,2.90315,3.68403,0.8818,4
+all_methods,domestic,half_as_wide,equal,Random Forest,2.90315,3.68403,0.8818,4
+all_methods,domestic,half_as_wide,equal,AdaBoost,2.90315,3.68403,0.8818,4
+all_methods,domestic,half_as_wide,accuracy_heavy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,accuracy_heavy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,accuracy_heavy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,domestic,half_as_wide,accuracy_heavy,Linear Regression,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,accuracy_heavy,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,accuracy_heavy,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,stability_heavy,Seasonal naive,3.68111,3.08517,1.09498,2
+all_methods,domestic,half_as_wide,stability_heavy,Trend + month,3.68111,3.08517,1.09498,2
+all_methods,domestic,half_as_wide,stability_heavy,Naive + latest growth,4.63208,1.51572,1.444,1
+all_methods,domestic,half_as_wide,stability_heavy,Linear Regression,2.81227,3.79829,0.84928,4
+all_methods,domestic,half_as_wide,stability_heavy,Random Forest,2.81227,3.79829,0.84928,4
+all_methods,domestic,half_as_wide,stability_heavy,AdaBoost,2.81227,3.79829,0.84928,4
+all_methods,domestic,half_as_wide,double_accuracy,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,double_accuracy,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,double_accuracy,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,domestic,half_as_wide,double_accuracy,Linear Regression,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,double_accuracy,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,double_accuracy,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,double_seed_stability,Seasonal naive,4.23815,2.23607,1.30067,2
+all_methods,domestic,half_as_wide,double_seed_stability,Trend + month,4.23815,2.23607,1.30067,2
+all_methods,domestic,half_as_wide,double_seed_stability,Naive + latest growth,4.70431,1.41421,1.46889,1
+all_methods,domestic,half_as_wide,double_seed_stability,Linear Regression,3.27803,3.16228,1.01667,4
+all_methods,domestic,half_as_wide,double_seed_stability,Random Forest,3.27803,3.16228,1.01667,4
+all_methods,domestic,half_as_wide,double_seed_stability,AdaBoost,3.27803,3.16228,1.01667,4
+all_methods,domestic,half_as_wide,double_year_stability,Seasonal naive,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,double_year_stability,Trend + month,3.49206,3.3437,1.02408,2
+all_methods,domestic,half_as_wide,double_year_stability,Naive + latest growth,4.28033,2.0,1.32602,1
+all_methods,domestic,half_as_wide,double_year_stability,Linear Regression,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,double_year_stability,Random Forest,2.66151,3.97635,0.79621,4
+all_methods,domestic,half_as_wide,double_year_stability,AdaBoost,2.66151,3.97635,0.79621,4
+all_methods,domestic,twice_as_wide,equal,Seasonal naive,3.83372,2.71442,1.16827,5
+all_methods,domestic,twice_as_wide,equal,Trend + month,3.98031,2.28943,1.23639,3
+all_methods,domestic,twice_as_wide,equal,Naive + latest growth,4.76262,1.25992,1.49087,1
+all_methods,domestic,twice_as_wide,equal,Linear Regression,4.07897,2.08008,1.27253,2
+all_methods,domestic,twice_as_wide,equal,Random Forest,3.87304,2.51984,1.1949,4
+all_methods,domestic,twice_as_wide,equal,AdaBoost,3.79311,2.92402,1.13692,6
+all_methods,domestic,twice_as_wide,accuracy_heavy,Seasonal naive,3.5682,2.9907,1.08649,5
+all_methods,domestic,twice_as_wide,accuracy_heavy,Trend + month,3.79712,2.44949,1.18542,3
+all_methods,domestic,twice_as_wide,accuracy_heavy,Naive + latest growth,4.82812,1.18921,1.51327,1
+all_methods,domestic,twice_as_wide,accuracy_heavy,Linear Regression,3.88336,2.27951,1.21629,2
+all_methods,domestic,twice_as_wide,accuracy_heavy,Random Forest,3.60462,2.82843,1.11208,4
+all_methods,domestic,twice_as_wide,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,6
+all_methods,domestic,twice_as_wide,stability_heavy,Seasonal naive,3.73409,2.82173,1.13703,5
+all_methods,domestic,twice_as_wide,stability_heavy,Trend + month,3.91024,2.35216,1.21654,3
+all_methods,domestic,twice_as_wide,stability_heavy,Naive + latest growth,4.78938,1.23114,1.49997,1
+all_methods,domestic,twice_as_wide,stability_heavy,Linear Regression,4.00442,2.15767,1.25078,2
+all_methods,domestic,twice_as_wide,stability_heavy,Random Forest,3.77242,2.63902,1.16346,4
+all_methods,domestic,twice_as_wide,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,6
+all_methods,domestic,twice_as_wide,double_accuracy,Seasonal naive,3.5682,2.9907,1.08649,5
+all_methods,domestic,twice_as_wide,double_accuracy,Trend + month,3.79712,2.44949,1.18542,3
+all_methods,domestic,twice_as_wide,double_accuracy,Naive + latest growth,4.82812,1.18921,1.51327,1
+all_methods,domestic,twice_as_wide,double_accuracy,Linear Regression,3.88336,2.27951,1.21629,2
+all_methods,domestic,twice_as_wide,double_accuracy,Random Forest,3.60462,2.82843,1.11208,4
+all_methods,domestic,twice_as_wide,double_accuracy,AdaBoost,3.49206,3.3437,1.02408,6
+all_methods,domestic,twice_as_wide,double_seed_stability,Seasonal naive,4.25943,2.11474,1.31398,5
+all_methods,domestic,twice_as_wide,double_seed_stability,Trend + month,4.33876,1.86121,1.34828,3
+all_methods,domestic,twice_as_wide,double_seed_stability,Naive + latest growth,4.82812,1.18921,1.51327,1
+all_methods,domestic,twice_as_wide,double_seed_stability,Linear Regression,4.39433,1.73205,1.36879,2
+all_methods,domestic,twice_as_wide,double_seed_stability,Random Forest,4.28033,2.0,1.32602,4
+all_methods,domestic,twice_as_wide,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,6
+all_methods,domestic,twice_as_wide,double_year_stability,Seasonal naive,3.5307,3.16228,1.05736,5
+all_methods,domestic,twice_as_wide,double_year_stability,Trend + month,3.70452,2.63215,1.15094,3
+all_methods,domestic,twice_as_wide,double_year_stability,Naive + latest growth,4.61655,1.41421,1.44242,1
+all_methods,domestic,twice_as_wide,double_year_stability,Linear Regression,3.88336,2.27951,1.21629,2
+all_methods,domestic,twice_as_wide,double_year_stability,Random Forest,3.60462,2.82843,1.11208,4
+all_methods,domestic,twice_as_wide,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,6
+ml_models,total,main,equal,Linear Regression,2.36041,3.89806,0.78667,2
+ml_models,total,main,equal,Random Forest,3.99095,2.62653,1.2104,1
+ml_models,total,main,equal,AdaBoost,2.55754,3.98107,0.78534,3
+ml_models,total,main,accuracy_heavy,Linear Regression,2.64285,3.53346,0.88122,2
+ml_models,total,main,accuracy_heavy,Random Forest,4.48767,1.82858,1.39011,1
+ml_models,total,main,accuracy_heavy,AdaBoost,2.38106,3.98816,0.76882,3
+ml_models,total,main,stability_heavy,Linear Regression,2.38547,3.88968,0.79039,3
+ml_models,total,main,stability_heavy,Random Forest,4.07912,2.48933,1.24281,1
+ml_models,total,main,stability_heavy,AdaBoost,2.84778,3.68695,0.87489,2
+ml_models,total,main,double_accuracy,Linear Regression,2.4948,3.73159,0.83133,2
+ml_models,total,main,double_accuracy,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,total,main,double_accuracy,AdaBoost,2.48254,3.98422,0.77803,3
+ml_models,total,main,double_seed_stability,Linear Regression,2.4948,3.73159,0.83133,3
+ml_models,total,main,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,total,main,double_seed_stability,AdaBoost,2.94424,3.54954,0.91112,2
+ml_models,total,main,double_year_stability,Linear Regression,2.23569,4.06321,0.74117,2
+ml_models,total,main,double_year_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,main,double_year_stability,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,total,main,double_explanation_stability,Linear Regression,2.30844,3.91487,0.77917,2
+ml_models,total,main,double_explanation_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,main,double_explanation_stability,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,total,main,double_top_feature_usefulness,Linear Regression,2.23569,4.06321,0.74117,2
+ml_models,total,main,double_top_feature_usefulness,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,main,double_top_feature_usefulness,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,total,half_as_wide,equal,Linear Regression,1.56429,4.57305,0.57497,3
+ml_models,total,half_as_wide,equal,Random Forest,3.99095,2.62653,1.2104,1
+ml_models,total,half_as_wide,equal,AdaBoost,1.86352,4.5144,0.60402,2
+ml_models,total,half_as_wide,accuracy_heavy,Linear Regression,1.75464,4.34912,0.64416,2
+ml_models,total,half_as_wide,accuracy_heavy,Random Forest,4.48767,1.82858,1.39011,1
+ml_models,total,half_as_wide,accuracy_heavy,AdaBoost,1.64312,4.69071,0.54272,3
+ml_models,total,half_as_wide,stability_heavy,Linear Regression,1.59553,4.53916,0.58582,3
+ml_models,total,half_as_wide,stability_heavy,Random Forest,4.07912,2.48933,1.24281,1
+ml_models,total,half_as_wide,stability_heavy,AdaBoost,2.09194,4.28959,0.67696,2
+ml_models,total,half_as_wide,double_accuracy,Linear Regression,1.6545,4.47214,0.60688,2
+ml_models,total,half_as_wide,double_accuracy,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,total,half_as_wide,double_accuracy,AdaBoost,1.77256,4.59193,0.57752,3
+ml_models,total,half_as_wide,double_seed_stability,Linear Regression,1.6545,4.47214,0.60688,3
+ml_models,total,half_as_wide,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,total,half_as_wide,double_seed_stability,AdaBoost,2.15742,4.21716,0.69927,2
+ml_models,total,half_as_wide,double_year_stability,Linear Regression,1.49764,4.64159,0.55259,3
+ml_models,total,half_as_wide,double_year_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,half_as_wide,double_year_stability,AdaBoost,1.77256,4.59193,0.57752,2
+ml_models,total,half_as_wide,double_explanation_stability,Linear Regression,1.49764,4.64159,0.55259,3
+ml_models,total,half_as_wide,double_explanation_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,half_as_wide,double_explanation_stability,AdaBoost,1.77256,4.59193,0.57752,2
+ml_models,total,half_as_wide,double_top_feature_usefulness,Linear Regression,1.49764,4.64159,0.55259,3
+ml_models,total,half_as_wide,double_top_feature_usefulness,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,total,half_as_wide,double_top_feature_usefulness,AdaBoost,1.77256,4.59193,0.57752,2
+ml_models,total,twice_as_wide,equal,Linear Regression,3.22712,3.12913,1.01375,3
+ml_models,total,twice_as_wide,equal,Random Forest,4.03248,2.40225,1.23939,1
+ml_models,total,twice_as_wide,equal,AdaBoost,3.44085,3.12913,1.04675,2
+ml_models,total,twice_as_wide,accuracy_heavy,Linear Regression,3.57417,2.64561,1.12566,2
+ml_models,total,twice_as_wide,accuracy_heavy,Random Forest,4.50474,1.72936,1.39927,1
+ml_models,total,twice_as_wide,accuracy_heavy,AdaBoost,3.29295,3.08007,1.03003,3
+ml_models,total,twice_as_wide,stability_heavy,Linear Regression,3.24432,3.14014,1.01475,3
+ml_models,total,twice_as_wide,stability_heavy,Random Forest,4.12095,2.2599,1.27056,1
+ml_models,total,twice_as_wide,stability_heavy,AdaBoost,3.76643,2.79755,1.146,2
+ml_models,total,twice_as_wide,double_accuracy,Linear Regression,3.39312,2.90419,1.06746,2
+ml_models,total,twice_as_wide,double_accuracy,Random Forest,4.26644,2.07578,1.31813,1
+ml_models,total,twice_as_wide,double_accuracy,AdaBoost,3.37722,3.10723,1.03944,3
+ml_models,total,twice_as_wide,double_seed_stability,Linear Regression,3.39312,2.90419,1.06746,3
+ml_models,total,twice_as_wide,double_seed_stability,Random Forest,4.26644,2.07578,1.31813,1
+ml_models,total,twice_as_wide,double_seed_stability,AdaBoost,3.89023,2.58734,1.19238,2
+ml_models,total,twice_as_wide,double_year_stability,Linear Regression,3.05595,3.38336,0.95282,3
+ml_models,total,twice_as_wide,double_year_stability,Random Forest,3.85353,2.61532,1.18211,1
+ml_models,total,twice_as_wide,double_year_stability,AdaBoost,3.26061,3.38336,0.98118,2
+ml_models,total,twice_as_wide,double_explanation_stability,Linear Regression,3.19201,3.10723,1.01168,2
+ml_models,total,twice_as_wide,double_explanation_stability,Random Forest,3.85353,2.61532,1.18211,1
+ml_models,total,twice_as_wide,double_explanation_stability,AdaBoost,3.2916,3.25984,1.00473,3
+ml_models,total,twice_as_wide,double_top_feature_usefulness,Linear Regression,3.05595,3.38336,0.95282,3
+ml_models,total,twice_as_wide,double_top_feature_usefulness,Random Forest,3.83372,2.71442,1.16827,1
+ml_models,total,twice_as_wide,double_top_feature_usefulness,AdaBoost,3.26061,3.38336,0.98118,2
+ml_models,commercial,main,equal,Linear Regression,1.86352,4.5144,0.60402,3
+ml_models,commercial,main,equal,Random Forest,3.99095,2.62653,1.2104,1
+ml_models,commercial,main,equal,AdaBoost,3.40775,3.27195,1.02104,2
+ml_models,commercial,main,accuracy_heavy,Linear Regression,1.64312,4.69071,0.54272,3
+ml_models,commercial,main,accuracy_heavy,Random Forest,4.48767,1.82858,1.39011,1
+ml_models,commercial,main,accuracy_heavy,AdaBoost,3.26981,3.16719,1.01476,2
+ml_models,commercial,main,stability_heavy,Linear Regression,2.09194,4.28959,0.67696,3
+ml_models,commercial,main,stability_heavy,Random Forest,4.07912,2.48933,1.24281,1
+ml_models,commercial,main,stability_heavy,AdaBoost,3.74946,2.88203,1.13321,2
+ml_models,commercial,main,double_accuracy,Linear Regression,1.77256,4.59193,0.57752,3
+ml_models,commercial,main,double_accuracy,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,commercial,main,double_accuracy,AdaBoost,3.34828,3.22497,1.0185,2
+ml_models,commercial,main,double_seed_stability,Linear Regression,2.15742,4.21716,0.69927,3
+ml_models,commercial,main,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,1
+ml_models,commercial,main,double_seed_stability,AdaBoost,3.87099,2.68538,1.17889,2
+ml_models,commercial,main,double_year_stability,Linear Regression,1.77256,4.59193,0.57752,3
+ml_models,commercial,main,double_year_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,commercial,main,double_year_stability,AdaBoost,3.22885,3.51156,0.95538,2
+ml_models,commercial,main,double_explanation_stability,Linear Regression,1.77256,4.59193,0.57752,3
+ml_models,commercial,main,double_explanation_stability,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,commercial,main,double_explanation_stability,AdaBoost,3.22885,3.51156,0.95538,2
+ml_models,commercial,main,double_top_feature_usefulness,Linear Regression,1.77256,4.59193,0.57752,3
+ml_models,commercial,main,double_top_feature_usefulness,Random Forest,3.79311,2.92402,1.13692,1
+ml_models,commercial,main,double_top_feature_usefulness,AdaBoost,3.22885,3.51156,0.95538,2
+ml_models,commercial,half_as_wide,equal,Linear Regression,1.34232,4.78176,0.50501,3
+ml_models,commercial,half_as_wide,equal,Random Forest,3.61128,3.01709,1.09089,1
+ml_models,commercial,half_as_wide,equal,AdaBoost,2.55754,3.98107,0.78534,2
+ml_models,commercial,half_as_wide,accuracy_heavy,Linear Regression,1.23589,4.86246,0.47649,3
+ml_models,commercial,half_as_wide,accuracy_heavy,Random Forest,4.34551,1.99408,1.34319,1
+ml_models,commercial,half_as_wide,accuracy_heavy,AdaBoost,2.38106,3.98816,0.76882,2
+ml_models,commercial,half_as_wide,stability_heavy,Linear Regression,1.46191,4.67624,0.54105,3
+ml_models,commercial,half_as_wide,stability_heavy,Random Forest,3.50958,3.06473,1.06686,1
+ml_models,commercial,half_as_wide,stability_heavy,AdaBoost,2.84778,3.68695,0.87489,2
+ml_models,commercial,half_as_wide,double_accuracy,Linear Regression,1.2972,4.81746,0.4925,3
+ml_models,commercial,half_as_wide,double_accuracy,Random Forest,3.99247,2.5099,1.22142,1
+ml_models,commercial,half_as_wide,double_accuracy,AdaBoost,2.48254,3.98422,0.77803,2
+ml_models,commercial,half_as_wide,double_seed_stability,Linear Regression,1.49764,4.64159,0.55259,3
+ml_models,commercial,half_as_wide,double_seed_stability,Random Forest,3.68498,2.81727,1.12814,1
+ml_models,commercial,half_as_wide,double_seed_stability,AdaBoost,2.94424,3.54954,0.91112,2
+ml_models,commercial,half_as_wide,double_year_stability,Linear Regression,1.2972,4.81746,0.4925,3
+ml_models,commercial,half_as_wide,double_year_stability,Random Forest,3.42463,3.2821,1.02226,1
+ml_models,commercial,half_as_wide,double_year_stability,AdaBoost,2.42098,4.13519,0.73833,2
+ml_models,commercial,half_as_wide,double_explanation_stability,Linear Regression,1.2972,4.81746,0.4925,3
+ml_models,commercial,half_as_wide,double_explanation_stability,Random Forest,3.42463,3.2821,1.02226,1
+ml_models,commercial,half_as_wide,double_explanation_stability,AdaBoost,2.42098,4.13519,0.73833,2
+ml_models,commercial,half_as_wide,double_top_feature_usefulness,Linear Regression,1.2972,4.81746,0.4925,3
+ml_models,commercial,half_as_wide,double_top_feature_usefulness,Random Forest,3.42463,3.2821,1.02226,1
+ml_models,commercial,half_as_wide,double_top_feature_usefulness,AdaBoost,2.42098,4.13519,0.73833,2
+ml_models,commercial,twice_as_wide,equal,Linear Regression,2.62286,3.80731,0.82803,3
+ml_models,commercial,twice_as_wide,equal,Random Forest,4.03248,2.40225,1.23939,1
+ml_models,commercial,twice_as_wide,equal,AdaBoost,3.63954,2.8854,1.11198,2
+ml_models,commercial,twice_as_wide,accuracy_heavy,Linear Regression,2.42924,3.87845,0.79627,3
+ml_models,commercial,twice_as_wide,accuracy_heavy,Random Forest,4.50474,1.72936,1.39927,1
+ml_models,commercial,twice_as_wide,accuracy_heavy,AdaBoost,3.7871,2.51487,1.17782,2
+ml_models,commercial,twice_as_wide,stability_heavy,Linear Regression,2.88228,3.57887,0.89864,3
+ml_models,commercial,twice_as_wide,stability_heavy,Random Forest,4.12095,2.2599,1.27056,1
+ml_models,commercial,twice_as_wide,stability_heavy,AdaBoost,3.87277,2.65032,1.18272,2
+ml_models,commercial,twice_as_wide,double_accuracy,Linear Regression,2.54088,3.83877,0.81405,3
+ml_models,commercial,twice_as_wide,double_accuracy,Random Forest,4.26644,2.07578,1.31813,1
+ml_models,commercial,twice_as_wide,double_accuracy,AdaBoost,3.70725,2.71442,1.14329,2
+ml_models,commercial,twice_as_wide,double_seed_stability,Linear Regression,2.98399,3.41995,0.93782,3
+ml_models,commercial,twice_as_wide,double_seed_stability,Random Forest,4.26644,2.07578,1.31813,1
+ml_models,commercial,twice_as_wide,double_seed_stability,AdaBoost,4.00992,2.41827,1.23303,2
+ml_models,commercial,twice_as_wide,double_year_stability,Linear Regression,2.48254,3.98422,0.77803,3
+ml_models,commercial,twice_as_wide,double_year_stability,Random Forest,3.85353,2.61532,1.18211,1
+ml_models,commercial,twice_as_wide,double_year_stability,AdaBoost,3.45191,3.16228,1.04402,2
+ml_models,commercial,twice_as_wide,double_explanation_stability,Linear Regression,2.54088,3.83877,0.81405,3
+ml_models,commercial,twice_as_wide,double_explanation_stability,Random Forest,3.85353,2.61532,1.18211,1
+ml_models,commercial,twice_as_wide,double_explanation_stability,AdaBoost,3.47862,3.04683,1.06393,2
+ml_models,commercial,twice_as_wide,double_top_feature_usefulness,Linear Regression,2.48254,3.98422,0.77803,3
+ml_models,commercial,twice_as_wide,double_top_feature_usefulness,Random Forest,3.83372,2.71442,1.16827,1
+ml_models,commercial,twice_as_wide,double_top_feature_usefulness,AdaBoost,3.45191,3.16228,1.04402,2
+ml_models,domestic,main,equal,Linear Regression,4.01189,2.51189,1.22557,2
+ml_models,domestic,main,equal,Random Forest,4.49654,1.71877,1.3974,1
+ml_models,domestic,main,equal,AdaBoost,3.40775,3.27195,1.02104,3
+ml_models,domestic,main,accuracy_heavy,Linear Regression,4.49624,1.77828,1.39478,1
+ml_models,domestic,main,accuracy_heavy,Random Forest,4.1208,2.11803,1.27997,2
+ml_models,domestic,main,accuracy_heavy,AdaBoost,2.96228,3.8359,0.85904,3
+ml_models,domestic,main,stability_heavy,Linear Regression,4.10823,2.32814,1.26258,2
+ml_models,domestic,main,stability_heavy,Random Forest,4.41687,1.87632,1.36834,1
+ml_models,domestic,main,stability_heavy,AdaBoost,3.74946,2.88203,1.13321,3
+ml_models,domestic,main,double_accuracy,Linear Regression,4.25238,2.15443,1.3097,2
+ml_models,domestic,main,double_accuracy,Random Forest,4.34461,1.88597,1.34861,1
+ml_models,domestic,main,double_accuracy,AdaBoost,3.22885,3.51156,0.95538,3
+ml_models,domestic,main,double_seed_stability,Linear Regression,4.25238,2.15443,1.3097,2
+ml_models,domestic,main,double_seed_stability,Random Forest,4.60061,1.57042,1.43288,1
+ml_models,domestic,main,double_seed_stability,AdaBoost,3.87099,2.68538,1.17889,3
+ml_models,domestic,main,double_year_stability,Linear Regression,3.83372,2.71442,1.16827,2
+ml_models,domestic,main,double_year_stability,Random Forest,4.29261,2.05357,1.3261,1
+ml_models,domestic,main,double_year_stability,AdaBoost,3.22885,3.51156,0.95538,3
+ml_models,domestic,main,double_explanation_stability,Linear Regression,3.81358,2.81727,1.15325,2
+ml_models,domestic,main,double_explanation_stability,Random Forest,4.60061,1.57042,1.43288,1
+ml_models,domestic,main,double_explanation_stability,AdaBoost,3.34828,3.22497,1.0185,3
+ml_models,domestic,main,double_top_feature_usefulness,Linear Regression,3.81358,2.81727,1.15325,2
+ml_models,domestic,main,double_top_feature_usefulness,Random Forest,4.60061,1.57042,1.43288,1
+ml_models,domestic,main,double_top_feature_usefulness,AdaBoost,3.22885,3.51156,0.95538,3
+ml_models,domestic,half_as_wide,equal,Linear Regression,3.61128,3.01709,1.09089,2
+ml_models,domestic,half_as_wide,equal,Random Forest,4.21188,2.09128,1.30358,1
+ml_models,domestic,half_as_wide,equal,AdaBoost,2.55754,3.98107,0.78534,3
+ml_models,domestic,half_as_wide,accuracy_heavy,Linear Regression,4.34551,1.99408,1.34319,1
+ml_models,domestic,half_as_wide,accuracy_heavy,Random Forest,3.74837,2.66704,1.15599,2
+ml_models,domestic,half_as_wide,accuracy_heavy,AdaBoost,2.22196,4.33624,0.67331,3
+ml_models,domestic,half_as_wide,stability_heavy,Linear Regression,3.50958,3.06473,1.06686,2
+ml_models,domestic,half_as_wide,stability_heavy,Random Forest,3.97103,2.40035,1.22588,1
+ml_models,domestic,half_as_wide,stability_heavy,AdaBoost,2.84778,3.68695,0.87489,3
+ml_models,domestic,half_as_wide,double_accuracy,Linear Regression,3.99247,2.5099,1.22142,2
+ml_models,domestic,half_as_wide,double_accuracy,Random Forest,4.02713,2.32999,1.2438,1
+ml_models,domestic,half_as_wide,double_accuracy,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,domestic,half_as_wide,double_seed_stability,Linear Regression,3.68498,2.81727,1.12814,2
+ml_models,domestic,half_as_wide,double_seed_stability,Random Forest,4.17907,2.07578,1.29649,1
+ml_models,domestic,half_as_wide,double_seed_stability,AdaBoost,2.94424,3.54954,0.91112,3
+ml_models,domestic,half_as_wide,double_year_stability,Linear Regression,3.42463,3.2821,1.02226,2
+ml_models,domestic,half_as_wide,double_year_stability,Random Forest,4.00992,2.41827,1.23303,1
+ml_models,domestic,half_as_wide,double_year_stability,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,domestic,half_as_wide,double_explanation_stability,Linear Regression,3.42463,3.2821,1.02226,2
+ml_models,domestic,half_as_wide,double_explanation_stability,Random Forest,4.39175,1.84931,1.36288,1
+ml_models,domestic,half_as_wide,double_explanation_stability,AdaBoost,2.48254,3.98422,0.77803,3
+ml_models,domestic,half_as_wide,double_top_feature_usefulness,Linear Regression,3.42463,3.2821,1.02226,2
+ml_models,domestic,half_as_wide,double_top_feature_usefulness,Random Forest,4.39175,1.84931,1.36288,1
+ml_models,domestic,half_as_wide,double_top_feature_usefulness,AdaBoost,2.42098,4.13519,0.73833,3
+ml_models,domestic,twice_as_wide,equal,Linear Regression,4.09016,2.26793,1.26278,2
+ml_models,domestic,twice_as_wide,equal,Random Forest,4.59531,1.51572,1.43313,1
+ml_models,domestic,twice_as_wide,equal,AdaBoost,3.63954,2.8854,1.11198,3
+ml_models,domestic,twice_as_wide,accuracy_heavy,Linear Regression,4.52897,1.66828,1.40858,1
+ml_models,domestic,twice_as_wide,accuracy_heavy,Random Forest,4.40693,1.68179,1.37421,2
+ml_models,domestic,twice_as_wide,accuracy_heavy,AdaBoost,3.24386,3.26138,0.99743,3
+ml_models,domestic,twice_as_wide,stability_heavy,Linear Regression,4.20059,2.07304,1.3019,2
+ml_models,domestic,twice_as_wide,stability_heavy,Random Forest,4.5001,1.66248,1.40063,1
+ml_models,domestic,twice_as_wide,stability_heavy,AdaBoost,3.87277,2.65032,1.18272,3
+ml_models,domestic,twice_as_wide,double_accuracy,Linear Regression,4.30619,1.9786,1.33382,2
+ml_models,domestic,twice_as_wide,double_accuracy,Random Forest,4.51565,1.5874,1.40777,1
+ml_models,domestic,twice_as_wide,double_accuracy,AdaBoost,3.47862,3.04683,1.06393,3
+ml_models,domestic,twice_as_wide,double_seed_stability,Linear Regression,4.30619,1.9786,1.33382,2
+ml_models,domestic,twice_as_wide,double_seed_stability,Random Forest,4.6759,1.41421,1.46021,1
+ml_models,domestic,twice_as_wide,double_seed_stability,AdaBoost,4.00992,2.41827,1.23303,3
+ml_models,domestic,twice_as_wide,double_year_stability,Linear Regression,3.96243,2.37618,1.22591,2
+ml_models,domestic,twice_as_wide,double_year_stability,Random Forest,4.4042,1.7818,1.36931,1
+ml_models,domestic,twice_as_wide,double_year_stability,AdaBoost,3.45191,3.16228,1.04402,3
+ml_models,domestic,twice_as_wide,double_explanation_stability,Linear Regression,3.90917,2.49288,1.20485,2
+ml_models,domestic,twice_as_wide,double_explanation_stability,Random Forest,4.6759,1.41421,1.46021,1
+ml_models,domestic,twice_as_wide,double_explanation_stability,AdaBoost,3.70725,2.71442,1.14329,3
+ml_models,domestic,twice_as_wide,double_top_feature_usefulness,Linear Regression,3.89023,2.58734,1.19238,2
+ml_models,domestic,twice_as_wide,double_top_feature_usefulness,Random Forest,4.6759,1.41421,1.46021,1
+ml_models,domestic,twice_as_wide,double_top_feature_usefulness,AdaBoost,3.45191,3.16228,1.04402,3

@@ -1,0 +1,91 @@
+target,horizon,method,against,mae_difference,statistic,p_value,p_holm,verdict
+total,1,Seasonal naive,Naive + latest growth,448.85863,5.15131,1e-05,0.00025,significantly worse
+total,1,Trend + month,Naive + latest growth,544.84191,7.0735,0.0,0.0,significantly worse
+total,1,Trend + month,Seasonal naive,95.98328,1.56464,0.12667,1.0,no clear difference
+total,1,Naive + latest growth,Seasonal naive,-448.85863,-5.15131,1e-05,0.00025,significantly better
+total,1,Linear Regression,Naive + latest growth,535.82713,4.50819,7e-05,0.00147,significantly worse
+total,1,Linear Regression,Seasonal naive,86.9685,0.78923,0.43529,1.0,no clear difference
+total,1,Random Forest,Naive + latest growth,421.62003,5.62007,0.0,7e-05,significantly worse
+total,1,Random Forest,Seasonal naive,-27.2386,-0.34342,0.73334,1.0,no clear difference
+total,1,AdaBoost,Naive + latest growth,587.23271,6.91566,0.0,0.0,significantly worse
+total,1,AdaBoost,Seasonal naive,138.37409,1.48942,0.14533,1.0,no clear difference
+commercial,1,Seasonal naive,Naive + latest growth,310.60703,4.29887,0.00013,0.00261,significantly worse
+commercial,1,Trend + month,Naive + latest growth,603.00708,9.54505,0.0,0.0,significantly worse
+commercial,1,Trend + month,Seasonal naive,292.40004,4.68673,4e-05,0.00095,significantly worse
+commercial,1,Naive + latest growth,Seasonal naive,-310.60703,-4.29887,0.00013,0.00261,significantly better
+commercial,1,Linear Regression,Naive + latest growth,402.38007,4.64118,5e-05,0.00104,significantly worse
+commercial,1,Linear Regression,Seasonal naive,91.77304,0.97563,0.33594,1.0,no clear difference
+commercial,1,Random Forest,Naive + latest growth,245.04164,3.73453,0.00067,0.01135,significantly worse
+commercial,1,Random Forest,Seasonal naive,-65.56539,-0.88263,0.38346,1.0,no clear difference
+commercial,1,AdaBoost,Naive + latest growth,356.71242,5.44162,0.0,0.00011,significantly worse
+commercial,1,AdaBoost,Seasonal naive,46.10538,0.62594,0.53542,1.0,no clear difference
+domestic,1,Seasonal naive,Naive + latest growth,85.18522,3.32066,0.00211,0.03373,significantly worse
+domestic,1,Trend + month,Naive + latest growth,24.34411,1.20506,0.23627,1.0,no clear difference
+domestic,1,Trend + month,Seasonal naive,-60.84111,-1.91991,0.06305,0.69354,no clear difference
+domestic,1,Naive + latest growth,Seasonal naive,-85.18522,-3.32066,0.00211,0.03373,significantly better
+domestic,1,Linear Regression,Naive + latest growth,43.42132,2.15701,0.03795,0.49341,no clear difference
+domestic,1,Linear Regression,Seasonal naive,-41.7639,-2.11832,0.04132,0.49585,no clear difference
+domestic,1,Random Forest,Naive + latest growth,53.07347,2.74935,0.00938,0.13136,no clear difference
+domestic,1,Random Forest,Seasonal naive,-32.11175,-1.57736,0.12371,1.0,no clear difference
+domestic,1,AdaBoost,Naive + latest growth,100.52035,4.14406,0.00021,0.0037,significantly worse
+domestic,1,AdaBoost,Seasonal naive,15.33513,0.68232,0.49953,1.0,no clear difference
+total,3,Seasonal naive,Naive + latest growth,175.28494,0.78331,0.43871,1.0,no clear difference
+total,3,Trend + month,Naive + latest growth,337.58754,1.61759,0.11473,1.0,no clear difference
+total,3,Trend + month,Seasonal naive,162.3026,1.65257,0.10736,1.0,no clear difference
+total,3,Naive + latest growth,Seasonal naive,-175.28494,-0.78331,0.43871,1.0,no clear difference
+total,3,Linear Regression,Naive + latest growth,621.23621,3.52096,0.00122,0.03526,significantly worse
+total,3,Linear Regression,Seasonal naive,445.95126,2.27956,0.02884,0.63449,no clear difference
+total,3,Random Forest,Naive + latest growth,285.79454,2.67356,0.01133,0.29446,no clear difference
+total,3,Random Forest,Seasonal naive,110.5096,0.66533,0.5102,1.0,no clear difference
+total,3,AdaBoost,Naive + latest growth,379.07288,3.34451,0.00198,0.05532,no clear difference
+total,3,AdaBoost,Seasonal naive,203.78794,0.97626,0.33564,1.0,no clear difference
+commercial,3,Seasonal naive,Naive + latest growth,56.41168,0.28839,0.77475,1.0,no clear difference
+commercial,3,Trend + month,Naive + latest growth,427.73341,2.12663,0.04058,0.8521,no clear difference
+commercial,3,Trend + month,Seasonal naive,371.32173,3.95807,0.00035,0.01057,significantly worse
+commercial,3,Naive + latest growth,Seasonal naive,-56.41168,-0.28839,0.77475,1.0,no clear difference
+commercial,3,Linear Regression,Naive + latest growth,584.8781,2.50647,0.01699,0.3908,no clear difference
+commercial,3,Linear Regression,Seasonal naive,528.46642,2.56487,0.01477,0.35441,no clear difference
+commercial,3,Random Forest,Naive + latest growth,159.3903,1.36922,0.17965,1.0,no clear difference
+commercial,3,Random Forest,Seasonal naive,102.97862,0.81962,0.41798,1.0,no clear difference
+commercial,3,AdaBoost,Naive + latest growth,116.03867,0.70296,0.48673,1.0,no clear difference
+commercial,3,AdaBoost,Seasonal naive,59.62699,0.51378,0.61063,1.0,no clear difference
+domestic,3,Seasonal naive,Naive + latest growth,51.14686,1.19986,0.23825,1.0,no clear difference
+domestic,3,Trend + month,Naive + latest growth,-1.08142,-0.02294,0.98183,1.0,no clear difference
+domestic,3,Trend + month,Seasonal naive,-52.22829,-0.78387,0.43839,1.0,no clear difference
+domestic,3,Naive + latest growth,Seasonal naive,-51.14686,-1.19986,0.23825,1.0,no clear difference
+domestic,3,Linear Regression,Naive + latest growth,43.10404,0.70907,0.48298,1.0,no clear difference
+domestic,3,Linear Regression,Seasonal naive,-8.04283,-0.10584,0.91631,1.0,no clear difference
+domestic,3,Random Forest,Naive + latest growth,73.68819,2.67276,0.01135,0.29446,no clear difference
+domestic,3,Random Forest,Seasonal naive,22.54133,0.51802,0.60771,1.0,no clear difference
+domestic,3,AdaBoost,Naive + latest growth,99.4017,3.06512,0.00417,0.1127,no clear difference
+domestic,3,AdaBoost,Seasonal naive,48.25484,1.02474,0.31251,1.0,no clear difference
+total,12,Seasonal naive,Naive + latest growth,-190.39736,-0.64304,0.52439,1.0,no clear difference
+total,12,Trend + month,Naive + latest growth,352.50941,0.73477,0.46738,1.0,no clear difference
+total,12,Trend + month,Seasonal naive,542.90678,2.85004,0.00728,0.19653,no clear difference
+total,12,Naive + latest growth,Seasonal naive,190.39736,0.64304,0.52439,1.0,no clear difference
+total,12,Linear Regression,Naive + latest growth,488.10776,1.30557,0.20022,1.0,no clear difference
+total,12,Linear Regression,Seasonal naive,678.50512,1.01212,0.31843,1.0,no clear difference
+total,12,Random Forest,Naive + latest growth,451.85755,0.80416,0.42673,1.0,no clear difference
+total,12,Random Forest,Seasonal naive,642.25491,2.38614,0.02257,0.58675,no clear difference
+total,12,AdaBoost,Naive + latest growth,464.0253,0.79144,0.43402,1.0,no clear difference
+total,12,AdaBoost,Seasonal naive,654.42266,2.30204,0.0274,0.685,no clear difference
+commercial,12,Seasonal naive,Naive + latest growth,-315.17319,-1.01464,0.31724,1.0,no clear difference
+commercial,12,Trend + month,Naive + latest growth,481.55551,0.91617,0.36585,1.0,no clear difference
+commercial,12,Trend + month,Seasonal naive,796.7287,4.50236,7e-05,0.00214,significantly worse
+commercial,12,Naive + latest growth,Seasonal naive,315.17319,1.01464,0.31724,1.0,no clear difference
+commercial,12,Linear Regression,Naive + latest growth,624.65856,1.81521,0.07807,1.0,no clear difference
+commercial,12,Linear Regression,Seasonal naive,939.83175,1.40846,0.16782,1.0,no clear difference
+commercial,12,Random Forest,Naive + latest growth,38.90968,0.05929,0.95306,1.0,no clear difference
+commercial,12,Random Forest,Seasonal naive,354.08287,1.00356,0.32248,1.0,no clear difference
+commercial,12,AdaBoost,Naive + latest growth,66.06315,0.09634,0.9238,1.0,no clear difference
+commercial,12,AdaBoost,Seasonal naive,381.23634,0.93494,0.35622,1.0,no clear difference
+domestic,12,Seasonal naive,Naive + latest growth,-73.91192,-1.17258,0.24888,1.0,no clear difference
+domestic,12,Trend + month,Naive + latest growth,-88.46961,-2.89085,0.00656,0.18366,no clear difference
+domestic,12,Trend + month,Seasonal naive,-14.55769,-0.11669,0.90777,1.0,no clear difference
+domestic,12,Naive + latest growth,Seasonal naive,73.91192,1.17258,0.24888,1.0,no clear difference
+domestic,12,Linear Regression,Naive + latest growth,101.944,1.94846,0.05941,1.0,no clear difference
+domestic,12,Linear Regression,Seasonal naive,175.85593,3.37433,0.00182,0.05282,no clear difference
+domestic,12,Random Forest,Naive + latest growth,-15.07983,-0.14095,0.88871,1.0,no clear difference
+domestic,12,Random Forest,Seasonal naive,58.83209,0.94004,0.35364,1.0,no clear difference
+domestic,12,AdaBoost,Naive + latest growth,161.34314,1.78499,0.08293,1.0,no clear difference
+domestic,12,AdaBoost,Seasonal naive,235.25506,1.51315,0.13922,1.0,no clear difference

@@ -1,0 +1,9 @@
+table,method,settings,times_first,best_rank,worst_rank,flag
+all_methods,AdaBoost,18,0,3,3,no skill shown
+all_methods,Logistic Regression,18,1,1,2,no skill shown
+all_methods,Mean reversion,18,0,4,5,no skill shown
+all_methods,Momentum,18,17,1,2,
+all_methods,Random Forest,18,0,4,4,
+ml_models,Logistic Regression,24,6,1,2,no skill shown
+ml_models,Random Forest,24,18,1,2,
+ml_models,AdaBoost,24,0,3,3,no skill shown

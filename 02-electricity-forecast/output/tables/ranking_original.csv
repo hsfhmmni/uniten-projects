@@ -1,0 +1,28 @@
+table,target,method,good,bad,score,rank
+all_methods,total,Seasonal naive,3.83372,2.71442,1.16827,2
+all_methods,total,Trend + month,3.83372,2.71442,1.16827,2
+all_methods,total,Naive + latest growth,4.5809,1.5874,1.42652,1
+all_methods,total,Linear Regression,2.15742,4.21716,0.69927,6
+all_methods,total,Random Forest,3.79311,2.92402,1.13692,4
+all_methods,total,AdaBoost,2.90315,3.68403,0.8818,5
+all_methods,commercial,Seasonal naive,3.83372,2.71442,1.16827,2
+all_methods,commercial,Trend + month,3.79311,2.92402,1.13692,3
+all_methods,commercial,Naive + latest growth,4.55968,1.70998,1.41573,1
+all_methods,commercial,Linear Regression,2.15742,4.21716,0.69927,6
+all_methods,commercial,Random Forest,3.79311,2.92402,1.13692,3
+all_methods,commercial,AdaBoost,3.79311,2.92402,1.13692,3
+all_methods,domestic,Seasonal naive,3.79311,2.92402,1.13692,4
+all_methods,domestic,Trend + month,3.83372,2.71442,1.16827,3
+all_methods,domestic,Naive + latest growth,4.63997,1.44225,1.44859,1
+all_methods,domestic,Linear Regression,3.87304,2.51984,1.1949,2
+all_methods,domestic,Random Forest,3.79311,2.92402,1.13692,4
+all_methods,domestic,AdaBoost,3.79311,2.92402,1.13692,4
+ml_models,total,Linear Regression,2.36041,3.89806,0.78667,2
+ml_models,total,Random Forest,3.99095,2.62653,1.2104,1
+ml_models,total,AdaBoost,2.55754,3.98107,0.78534,3
+ml_models,commercial,Linear Regression,1.86352,4.5144,0.60402,3
+ml_models,commercial,Random Forest,3.99095,2.62653,1.2104,1
+ml_models,commercial,AdaBoost,3.40775,3.27195,1.02104,2
+ml_models,domestic,Linear Regression,4.01189,2.51189,1.22557,2
+ml_models,domestic,Random Forest,4.49654,1.71877,1.3974,1
+ml_models,domestic,AdaBoost,3.40775,3.27195,1.02104,3

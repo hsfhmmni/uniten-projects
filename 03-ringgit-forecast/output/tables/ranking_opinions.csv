@@ -1,0 +1,91 @@
+table,bands,method,criterion,value,distance_pct,opinion,source
+all_methods,main,AdaBoost,edge_over_chance,-2.7006,186.87547,Considerable shift,Rule-based opinions defined by the author
+all_methods,main,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,AdaBoost,year_stability,5.35804,10.71608,Moderate discrepancy,Rule-based opinions defined by the author
+all_methods,main,Logistic Regression,edge_over_chance,-0.88871,128.58889,Considerable shift,Rule-based opinions defined by the author
+all_methods,main,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,Logistic Regression,year_stability,4.35582,8.71164,Minimal difference,Rule-based opinions defined by the author
+all_methods,main,Mean reversion,edge_over_chance,-3.10859,200.0,Considerable shift,Rule-based opinions defined by the author
+all_methods,main,Mean reversion,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,Mean reversion,year_stability,11.49612,22.99224,Substantial variation,Rule-based opinions defined by the author
+all_methods,main,Momentum,edge_over_chance,3.10859,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,Momentum,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,Momentum,year_stability,11.49612,22.99224,Substantial variation,Rule-based opinions defined by the author
+all_methods,main,Random Forest,edge_over_chance,1.42626,54.11873,Considerable shift,Rule-based opinions defined by the author
+all_methods,main,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+all_methods,main,Random Forest,year_stability,17.05414,34.10829,Substantial variation,Rule-based opinions defined by the author
+all_methods,half_as_wide,AdaBoost,edge_over_chance,-2.7006,186.87547,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,AdaBoost,year_stability,5.35804,10.71608,Substantial variation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Logistic Regression,edge_over_chance,-0.88871,128.58889,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Logistic Regression,year_stability,4.35582,8.71164,Moderate discrepancy,Rule-based opinions defined by the author
+all_methods,half_as_wide,Mean reversion,edge_over_chance,-3.10859,200.0,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,Mean reversion,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Mean reversion,year_stability,11.49612,22.99224,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,Momentum,edge_over_chance,3.10859,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Momentum,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Momentum,year_stability,11.49612,22.99224,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,Random Forest,edge_over_chance,1.42626,54.11873,Considerable shift,Rule-based opinions defined by the author
+all_methods,half_as_wide,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+all_methods,half_as_wide,Random Forest,year_stability,17.05414,34.10829,Considerable shift,Rule-based opinions defined by the author
+all_methods,twice_as_wide,AdaBoost,edge_over_chance,-2.7006,186.87547,Considerable shift,Rule-based opinions defined by the author
+all_methods,twice_as_wide,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,AdaBoost,year_stability,5.35804,10.71608,Minimal difference,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Logistic Regression,edge_over_chance,-0.88871,128.58889,Considerable shift,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Logistic Regression,year_stability,4.35582,8.71164,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Mean reversion,edge_over_chance,-3.10859,200.0,Considerable shift,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Mean reversion,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Mean reversion,year_stability,11.49612,22.99224,Moderate discrepancy,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Momentum,edge_over_chance,3.10859,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Momentum,seed_stability,0.0,0.0,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Momentum,year_stability,11.49612,22.99224,Moderate discrepancy,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Random Forest,edge_over_chance,1.42626,54.11873,Substantial variation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+all_methods,twice_as_wide,Random Forest,year_stability,17.05414,34.10829,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,main,Logistic Regression,edge_over_chance,-0.88871,162.31059,Considerable shift,Rule-based opinions defined by the author
+ml_models,main,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+ml_models,main,Logistic Regression,year_stability,4.35582,8.71164,Minimal difference,Rule-based opinions defined by the author
+ml_models,main,Logistic Regression,explanation_stability,2.48,17.33333,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,main,Logistic Regression,top_feature_usefulness,-0.35509,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,main,Random Forest,edge_over_chance,1.42626,0.0,Negligible deviation,Rule-based opinions defined by the author
+ml_models,main,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+ml_models,main,Random Forest,year_stability,17.05414,34.10829,Substantial variation,Rule-based opinions defined by the author
+ml_models,main,Random Forest,explanation_stability,1.8,40.0,Substantial variation,Rule-based opinions defined by the author
+ml_models,main,Random Forest,top_feature_usefulness,-0.40317,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,main,AdaBoost,edge_over_chance,-2.7006,289.34844,Considerable shift,Rule-based opinions defined by the author
+ml_models,main,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+ml_models,main,AdaBoost,year_stability,5.35804,10.71608,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,main,AdaBoost,explanation_stability,1.90667,36.44444,Substantial variation,Rule-based opinions defined by the author
+ml_models,main,AdaBoost,top_feature_usefulness,-2.23336,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,Logistic Regression,edge_over_chance,-0.88871,162.31059,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+ml_models,half_as_wide,Logistic Regression,year_stability,4.35582,8.71164,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,half_as_wide,Logistic Regression,explanation_stability,2.48,17.33333,Substantial variation,Rule-based opinions defined by the author
+ml_models,half_as_wide,Logistic Regression,top_feature_usefulness,-0.35509,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,Random Forest,edge_over_chance,1.42626,0.0,Negligible deviation,Rule-based opinions defined by the author
+ml_models,half_as_wide,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+ml_models,half_as_wide,Random Forest,year_stability,17.05414,34.10829,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,Random Forest,explanation_stability,1.8,40.0,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,Random Forest,top_feature_usefulness,-0.40317,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,AdaBoost,edge_over_chance,-2.7006,289.34844,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+ml_models,half_as_wide,AdaBoost,year_stability,5.35804,10.71608,Substantial variation,Rule-based opinions defined by the author
+ml_models,half_as_wide,AdaBoost,explanation_stability,1.90667,36.44444,Considerable shift,Rule-based opinions defined by the author
+ml_models,half_as_wide,AdaBoost,top_feature_usefulness,-2.23336,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Logistic Regression,edge_over_chance,-0.88871,162.31059,Considerable shift,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Logistic Regression,seed_stability,0.10419,0.20838,Negligible deviation,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Logistic Regression,year_stability,4.35582,8.71164,Negligible deviation,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Logistic Regression,explanation_stability,2.48,17.33333,Minimal difference,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Logistic Regression,top_feature_usefulness,-0.35509,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Random Forest,edge_over_chance,1.42626,0.0,Negligible deviation,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Random Forest,seed_stability,0.50521,1.01043,Negligible deviation,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Random Forest,year_stability,17.05414,34.10829,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Random Forest,explanation_stability,1.8,40.0,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,twice_as_wide,Random Forest,top_feature_usefulness,-0.40317,inf,Considerable shift,Rule-based opinions defined by the author
+ml_models,twice_as_wide,AdaBoost,edge_over_chance,-2.7006,289.34844,Considerable shift,Rule-based opinions defined by the author
+ml_models,twice_as_wide,AdaBoost,seed_stability,0.66079,1.32158,Negligible deviation,Rule-based opinions defined by the author
+ml_models,twice_as_wide,AdaBoost,year_stability,5.35804,10.71608,Minimal difference,Rule-based opinions defined by the author
+ml_models,twice_as_wide,AdaBoost,explanation_stability,1.90667,36.44444,Moderate discrepancy,Rule-based opinions defined by the author
+ml_models,twice_as_wide,AdaBoost,top_feature_usefulness,-2.23336,inf,Considerable shift,Rule-based opinions defined by the author

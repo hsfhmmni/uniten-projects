@@ -1,0 +1,163 @@
+table,bands,weights,method,good,bad,score,rank,flag
+all_methods,main,equal,AdaBoost,3.83372,2.71442,1.16827,2,no skill shown
+all_methods,main,equal,Logistic Regression,3.83372,2.71442,1.16827,2,
+all_methods,main,equal,Mean reversion,3.83372,2.71442,1.16827,2,no skill shown
+all_methods,main,equal,Momentum,4.5809,1.5874,1.42652,1,
+all_methods,main,equal,Random Forest,3.83372,2.71442,1.16827,2,no skill shown
+all_methods,main,accuracy_heavy,AdaBoost,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,accuracy_heavy,Logistic Regression,3.5307,3.16228,1.05736,2,
+all_methods,main,accuracy_heavy,Mean reversion,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,accuracy_heavy,Momentum,4.70431,1.41421,1.46889,1,
+all_methods,main,accuracy_heavy,Random Forest,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,stability_heavy,AdaBoost,3.72105,2.8854,1.12731,2,no skill shown
+all_methods,main,stability_heavy,Logistic Regression,3.72105,2.8854,1.12731,2,
+all_methods,main,stability_heavy,Mean reversion,3.72105,2.8854,1.12731,2,no skill shown
+all_methods,main,stability_heavy,Momentum,4.63208,1.51572,1.444,1,
+all_methods,main,stability_heavy,Random Forest,3.72105,2.8854,1.12731,2,no skill shown
+all_methods,main,double_edge_over_chance,AdaBoost,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,double_edge_over_chance,Logistic Regression,3.5307,3.16228,1.05736,2,
+all_methods,main,double_edge_over_chance,Mean reversion,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,double_edge_over_chance,Momentum,4.70431,1.41421,1.46889,1,
+all_methods,main,double_edge_over_chance,Random Forest,3.5307,3.16228,1.05736,2,no skill shown
+all_methods,main,double_seed_stability,AdaBoost,4.25943,2.11474,1.31398,2,no skill shown
+all_methods,main,double_seed_stability,Logistic Regression,4.25943,2.11474,1.31398,2,
+all_methods,main,double_seed_stability,Mean reversion,4.25943,2.11474,1.31398,2,no skill shown
+all_methods,main,double_seed_stability,Momentum,4.70431,1.41421,1.46889,1,
+all_methods,main,double_seed_stability,Random Forest,4.25943,2.11474,1.31398,2,no skill shown
+all_methods,main,double_year_stability,AdaBoost,3.5682,2.9907,1.08649,2,no skill shown
+all_methods,main,double_year_stability,Logistic Regression,3.5682,2.9907,1.08649,2,
+all_methods,main,double_year_stability,Mean reversion,3.5682,2.9907,1.08649,2,no skill shown
+all_methods,main,double_year_stability,Momentum,4.28033,2.0,1.32602,1,
+all_methods,main,double_year_stability,Random Forest,3.5682,2.9907,1.08649,2,no skill shown
+all_methods,half_as_wide,equal,AdaBoost,3.79311,2.92402,1.13692,2,no skill shown
+all_methods,half_as_wide,equal,Logistic Regression,3.79311,2.92402,1.13692,2,
+all_methods,half_as_wide,equal,Mean reversion,3.79311,2.92402,1.13692,2,no skill shown
+all_methods,half_as_wide,equal,Momentum,4.55968,1.70998,1.41573,1,
+all_methods,half_as_wide,equal,Random Forest,3.79311,2.92402,1.13692,2,no skill shown
+all_methods,half_as_wide,accuracy_heavy,AdaBoost,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,accuracy_heavy,Logistic Regression,3.49206,3.3437,1.02408,2,
+all_methods,half_as_wide,accuracy_heavy,Mean reversion,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,accuracy_heavy,Momentum,4.69026,1.49535,1.4622,1,
+all_methods,half_as_wide,accuracy_heavy,Random Forest,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,2,no skill shown
+all_methods,half_as_wide,stability_heavy,Logistic Regression,3.68111,3.08517,1.09498,2,
+all_methods,half_as_wide,stability_heavy,Mean reversion,3.68111,3.08517,1.09498,2,no skill shown
+all_methods,half_as_wide,stability_heavy,Momentum,4.61393,1.62066,1.43503,1,
+all_methods,half_as_wide,stability_heavy,Random Forest,3.68111,3.08517,1.09498,2,no skill shown
+all_methods,half_as_wide,double_edge_over_chance,AdaBoost,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,double_edge_over_chance,Logistic Regression,3.49206,3.3437,1.02408,2,
+all_methods,half_as_wide,double_edge_over_chance,Mean reversion,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,double_edge_over_chance,Momentum,4.69026,1.49535,1.4622,1,
+all_methods,half_as_wide,double_edge_over_chance,Random Forest,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,double_seed_stability,AdaBoost,4.23815,2.23607,1.30067,2,no skill shown
+all_methods,half_as_wide,double_seed_stability,Logistic Regression,4.23815,2.23607,1.30067,2,
+all_methods,half_as_wide,double_seed_stability,Mean reversion,4.23815,2.23607,1.30067,2,no skill shown
+all_methods,half_as_wide,double_seed_stability,Momentum,4.69026,1.49535,1.4622,1,
+all_methods,half_as_wide,double_seed_stability,Random Forest,4.23815,2.23607,1.30067,2,no skill shown
+all_methods,half_as_wide,double_year_stability,AdaBoost,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,double_year_stability,Logistic Regression,3.49206,3.3437,1.02408,2,
+all_methods,half_as_wide,double_year_stability,Mean reversion,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,half_as_wide,double_year_stability,Momentum,4.23815,2.23607,1.30067,1,
+all_methods,half_as_wide,double_year_stability,Random Forest,3.49206,3.3437,1.02408,2,no skill shown
+all_methods,twice_as_wide,equal,AdaBoost,3.94429,2.46621,1.21464,2,no skill shown
+all_methods,twice_as_wide,equal,Logistic Regression,3.94429,2.46621,1.21464,2,
+all_methods,twice_as_wide,equal,Mean reversion,3.94429,2.46621,1.21464,2,no skill shown
+all_methods,twice_as_wide,equal,Momentum,4.63997,1.44225,1.44859,1,
+all_methods,twice_as_wide,equal,Random Forest,3.94429,2.46621,1.21464,2,no skill shown
+all_methods,twice_as_wide,accuracy_heavy,AdaBoost,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,accuracy_heavy,Logistic Regression,3.63633,2.94283,1.10462,2,
+all_methods,twice_as_wide,accuracy_heavy,Mean reversion,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,accuracy_heavy,Momentum,4.74385,1.31607,1.48369,1,
+all_methods,twice_as_wide,accuracy_heavy,Random Forest,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,stability_heavy,AdaBoost,3.83,2.64682,1.17425,2,no skill shown
+all_methods,twice_as_wide,stability_heavy,Logistic Regression,3.83,2.64682,1.17425,2,
+all_methods,twice_as_wide,stability_heavy,Mean reversion,3.83,2.64682,1.17425,2,no skill shown
+all_methods,twice_as_wide,stability_heavy,Momentum,4.68284,1.39039,1.46297,1,
+all_methods,twice_as_wide,stability_heavy,Random Forest,3.83,2.64682,1.17425,2,no skill shown
+all_methods,twice_as_wide,double_edge_over_chance,AdaBoost,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,double_edge_over_chance,Logistic Regression,3.63633,2.94283,1.10462,2,
+all_methods,twice_as_wide,double_edge_over_chance,Mean reversion,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,double_edge_over_chance,Momentum,4.74385,1.31607,1.48369,1,
+all_methods,twice_as_wide,double_edge_over_chance,Random Forest,3.63633,2.94283,1.10462,2,no skill shown
+all_methods,twice_as_wide,double_seed_stability,AdaBoost,4.31891,1.96799,1.33768,2,no skill shown
+all_methods,twice_as_wide,double_seed_stability,Logistic Regression,4.31891,1.96799,1.33768,2,
+all_methods,twice_as_wide,double_seed_stability,Mean reversion,4.31891,1.96799,1.33768,2,no skill shown
+all_methods,twice_as_wide,double_seed_stability,Momentum,4.74385,1.31607,1.48369,1,
+all_methods,twice_as_wide,double_seed_stability,Random Forest,4.31891,1.96799,1.33768,2,no skill shown
+all_methods,twice_as_wide,double_year_stability,AdaBoost,3.76589,2.59002,1.16682,2,no skill shown
+all_methods,twice_as_wide,double_year_stability,Logistic Regression,3.76589,2.59002,1.16682,2,
+all_methods,twice_as_wide,double_year_stability,Mean reversion,3.76589,2.59002,1.16682,2,no skill shown
+all_methods,twice_as_wide,double_year_stability,Momentum,4.39433,1.73205,1.36879,1,
+all_methods,twice_as_wide,double_year_stability,Random Forest,3.76589,2.59002,1.16682,2,no skill shown
+ml_models,main,equal,Logistic Regression,4.47037,1.7411,1.38916,1,
+ml_models,main,equal,Random Forest,3.44085,3.12913,1.04675,2,no skill shown
+ml_models,main,equal,AdaBoost,3.34262,3.31445,1.00433,3,no skill shown
+ml_models,main,accuracy_heavy,Logistic Regression,4.70431,1.41421,1.46889,1,
+ml_models,main,accuracy_heavy,Random Forest,2.99178,3.73039,0.88365,2,no skill shown
+ml_models,main,accuracy_heavy,AdaBoost,2.90437,3.86697,0.84572,3,no skill shown
+ml_models,main,stability_heavy,Logistic Regression,4.41055,1.82344,1.36914,1,
+ml_models,main,stability_heavy,Random Forest,3.78733,2.69542,1.16084,2,no skill shown
+ml_models,main,stability_heavy,AdaBoost,3.7384,2.80082,1.14016,3,no skill shown
+ml_models,main,double_edge_over_chance,Logistic Regression,4.5809,1.5874,1.42652,1,
+ml_models,main,double_edge_over_chance,Random Forest,3.26061,3.38336,0.98118,2,no skill shown
+ml_models,main,double_edge_over_chance,AdaBoost,3.16642,3.54954,0.93993,3,no skill shown
+ml_models,main,double_seed_stability,Logistic Regression,4.5809,1.5874,1.42652,1,
+ml_models,main,double_seed_stability,Random Forest,3.89023,2.58734,1.19238,2,no skill shown
+ml_models,main,double_seed_stability,AdaBoost,3.83372,2.71442,1.16827,3,no skill shown
+ml_models,main,double_year_stability,Logistic Regression,4.28033,2.0,1.32602,1,
+ml_models,main,double_year_stability,Random Forest,3.2916,3.25984,1.00473,2,no skill shown
+ml_models,main,double_year_stability,AdaBoost,3.19977,3.41995,0.96649,3,no skill shown
+ml_models,main,double_explanation_stability,Logistic Regression,4.28033,2.0,1.32602,1,
+ml_models,main,double_explanation_stability,Random Forest,3.37722,3.10723,1.03944,2,no skill shown
+ml_models,main,double_explanation_stability,AdaBoost,3.19977,3.41995,0.96649,3,no skill shown
+ml_models,main,double_top_feature_usefulness,Logistic Regression,4.5809,1.5874,1.42652,1,
+ml_models,main,double_top_feature_usefulness,Random Forest,3.26061,3.38336,0.98118,2,no skill shown
+ml_models,main,double_top_feature_usefulness,AdaBoost,3.16642,3.54954,0.93993,3,no skill shown
+ml_models,half_as_wide,equal,Logistic Regression,4.44203,1.90365,1.37384,1,
+ml_models,half_as_wide,equal,Random Forest,3.30684,3.46572,0.97469,2,no skill shown
+ml_models,half_as_wide,equal,AdaBoost,3.27002,3.6239,0.94155,3,no skill shown
+ml_models,half_as_wide,accuracy_heavy,Logistic Regression,4.69026,1.49535,1.4622,1,
+ml_models,half_as_wide,accuracy_heavy,Random Forest,2.87265,3.97635,0.81867,2,no skill shown
+ml_models,half_as_wide,accuracy_heavy,AdaBoost,2.84008,4.08883,0.78958,3,no skill shown
+ml_models,half_as_wide,stability_heavy,Logistic Regression,4.37808,2.00857,1.35099,1,
+ml_models,half_as_wide,stability_heavy,Random Forest,3.69901,2.99473,1.10997,2,no skill shown
+ml_models,half_as_wide,stability_heavy,AdaBoost,3.68111,3.08517,1.09498,3,no skill shown
+ml_models,half_as_wide,double_edge_over_chance,Logistic Regression,4.55968,1.70998,1.41573,1,
+ml_models,half_as_wide,double_edge_over_chance,Random Forest,3.13217,3.68403,0.91078,2,no skill shown
+ml_models,half_as_wide,double_edge_over_chance,AdaBoost,3.09695,3.82362,0.87871,3,no skill shown
+ml_models,half_as_wide,double_seed_stability,Logistic Regression,4.55968,1.70998,1.41573,1,
+ml_models,half_as_wide,double_seed_stability,Random Forest,3.81358,2.81727,1.15325,2,no skill shown
+ml_models,half_as_wide,double_seed_stability,AdaBoost,3.79311,2.92402,1.13692,3,no skill shown
+ml_models,half_as_wide,double_year_stability,Logistic Regression,4.23815,2.23607,1.30067,1,
+ml_models,half_as_wide,double_year_stability,Random Forest,3.13217,3.68403,0.91078,2,no skill shown
+ml_models,half_as_wide,double_year_stability,AdaBoost,3.09695,3.82362,0.87871,3,no skill shown
+ml_models,half_as_wide,double_explanation_stability,Logistic Regression,4.23815,2.23607,1.30067,1,
+ml_models,half_as_wide,double_explanation_stability,Random Forest,3.16642,3.54954,0.93993,2,no skill shown
+ml_models,half_as_wide,double_explanation_stability,AdaBoost,3.09695,3.82362,0.87871,3,no skill shown
+ml_models,half_as_wide,double_top_feature_usefulness,Logistic Regression,4.55968,1.70998,1.41573,1,
+ml_models,half_as_wide,double_top_feature_usefulness,Random Forest,3.13217,3.68403,0.91078,2,no skill shown
+ml_models,half_as_wide,double_top_feature_usefulness,AdaBoost,3.09695,3.82362,0.87871,3,no skill shown
+ml_models,twice_as_wide,equal,Logistic Regression,4.54842,1.55185,1.41834,1,
+ml_models,twice_as_wide,equal,Random Forest,3.71796,2.72407,1.14435,2,no skill shown
+ml_models,twice_as_wide,equal,AdaBoost,3.53204,2.95418,1.08464,3,no skill shown
+ml_models,twice_as_wide,accuracy_heavy,Logistic Regression,4.74385,1.31607,1.48369,1,
+ml_models,twice_as_wide,accuracy_heavy,Random Forest,3.24133,3.42078,0.97234,2,no skill shown
+ml_models,twice_as_wide,accuracy_heavy,AdaBoost,3.07341,3.59862,0.91865,3,no skill shown
+ml_models,twice_as_wide,stability_heavy,Logistic Regression,4.49946,1.60973,1.40241,1,
+ml_models,twice_as_wide,stability_heavy,Random Forest,3.98752,2.34243,1.23403,2,no skill shown
+ml_models,twice_as_wide,stability_heavy,AdaBoost,3.8909,2.47255,1.20273,3,no skill shown
+ml_models,twice_as_wide,double_edge_over_chance,Logistic Regression,4.63997,1.44225,1.44859,1,
+ml_models,twice_as_wide,double_edge_over_chance,Random Forest,3.52771,3.01423,1.07646,2,no skill shown
+ml_models,twice_as_wide,double_edge_over_chance,AdaBoost,3.34828,3.22497,1.0185,3,no skill shown
+ml_models,twice_as_wide,double_seed_stability,Logistic Regression,4.63997,1.44225,1.44859,1,
+ml_models,twice_as_wide,double_seed_stability,Random Forest,4.05906,2.30506,1.25292,2,no skill shown
+ml_models,twice_as_wide,double_seed_stability,AdaBoost,3.94429,2.46621,1.21464,3,no skill shown
+ml_models,twice_as_wide,double_year_stability,Logistic Regression,4.39433,1.73205,1.36879,1,
+ml_models,twice_as_wide,double_year_stability,Random Forest,3.62308,2.76823,1.12197,2,no skill shown
+ml_models,twice_as_wide,double_year_stability,AdaBoost,3.45746,2.96177,1.07106,3,no skill shown
+ml_models,twice_as_wide,double_explanation_stability,Logistic Regression,4.39433,1.73205,1.36879,1,
+ml_models,twice_as_wide,double_explanation_stability,Random Forest,3.7696,2.58734,1.1678,2,no skill shown
+ml_models,twice_as_wide,double_explanation_stability,AdaBoost,3.45746,2.96177,1.07106,3,no skill shown
+ml_models,twice_as_wide,double_top_feature_usefulness,Logistic Regression,4.63997,1.44225,1.44859,1,
+ml_models,twice_as_wide,double_top_feature_usefulness,Random Forest,3.52771,3.01423,1.07646,2,no skill shown
+ml_models,twice_as_wide,double_top_feature_usefulness,AdaBoost,3.34828,3.22497,1.0185,3,no skill shown

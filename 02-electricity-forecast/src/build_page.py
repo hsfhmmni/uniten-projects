@@ -1,8 +1,8 @@
 """
-build_page.py  -  STEP 7: put the results on one web page.
+build_page.py  -  STEP 11: put the results on one web page.
 
 Run from the 02-electricity-forecast folder with:   python src/build_page.py
-(report.py must be run first)
+(every other step must be run first)
 
 It makes   output/forecast.html   a page that works without internet
 
@@ -32,6 +32,14 @@ GROWTH = "Naive + latest growth"                # the best simple method
 NAIVE = "Seasonal naive"                        # the main baseline
 CATALOGUE = "https://open.dosm.gov.my/data-catalogue/"   # DOSM dataset pages
 
+# Short names for the criteria of the ranking.
+CRITERIA_NAMES = {
+    "accuracy": "Accuracy", "seed_stability": "Stability across random starts",
+    "year_stability": "Stability across years",
+    "explanation_stability": "Same top features every year",
+    "top_feature_usefulness": "Usefulness of the top features",
+}
+
 # Every source, in number order: authors, title, details and link.
 REFERENCES = [
     ("N. A. Mohd Noor, M. F. Sulaima, M. K. Rahmat, N. Mohamad and H. Mokhlis (2026)",
@@ -56,7 +64,31 @@ REFERENCES = [
           ("Monthly labour force statistics", "Unemployment rate", "lfs_month"),
           ("Monthly Electricity Supply", "Used in project 1, for the 2023 recording change",
            "electricity_supply"),
-          ("Quarterly real GDP", "Not used, because it is quarterly", "gdp_qtr_real")]],
+          ("Quarterly real GDP", "Not used, because it is quarterly", "gdp_qtr_real"),
+          ("Population by state", "Weights for the five cities", "population_state")]],
+    ("G. G. Shayea, M. H. M. Zabil et al. (2024)",
+     "Fuzzy Evaluation and Benchmarking Framework for Robust Machine Learning Model in Real-Time "
+     "Autism Triage Applications", "International Journal of Computational Intelligence Systems, "
+     "17:151. The ranking method", "https://doi.org/10.1007/s44196-024-00543-3"),
+    ("G. G. Shayea, M. H. M. Zabil et al. (2025)",
+     "Validation Framework for Robust and Explainable Machine Learning Models in Autism Spectrum "
+     "Disorder Triage", "Mesopotamian Journal of Big Data, 2025, 448-475. The weight check",
+     "https://doi.org/10.58496/MJBD/2025/027"),
+    ("S. Hooker, D. Erhan, P.-J. Kindermans and B. Kim (2019)",
+     "A Benchmark for Interpretability Methods in Deep Neural Networks",
+     "Advances in Neural Information Processing Systems, 32", "https://arxiv.org/abs/1806.10758"),
+    ("F. X. Diebold and R. S. Mariano (1995)", "Comparing Predictive Accuracy",
+     "Journal of Business & Economic Statistics, 13(3), 253-263",
+     "https://doi.org/10.1080/07350015.1995.10524599"),
+    ("D. Harvey, S. Leybourne and P. Newbold (1997)",
+     "Testing the equality of prediction mean squared errors",
+     "International Journal of Forecasting, 13(2), 281-291",
+     "https://doi.org/10.1016/S0169-2070(96)00719-4"),
+    ("P. Zippenfenig (2023)", "Open-Meteo.com Weather API", "Zenodo. Temperature data",
+     "https://doi.org/10.5281/ZENODO.7970649"),
+    ("H. Hersbach et al. (2023)", "ERA5 hourly data on single levels from 1940 to present",
+     "Copernicus Climate Change Service (C3S). Temperature data",
+     "https://doi.org/10.24381/cds.adbb2d47"),
 ]
 
 
@@ -137,73 +169,135 @@ def shap_data():
             for target in s.TARGETS}
 
 
-def headlines(summary, real):
+def ranking_data():
+    """Ranks, scores, opinions and how far each rank moves, for both tables."""
+    ranks = pd.read_csv(s.TABLES / "ranking.csv")            # the main setting
+    every = pd.read_csv(s.TABLES / "ranking_sensitivity.csv")    # every setting
+    opinions = pd.read_csv(s.TABLES / "ranking_opinions.csv")
+    opinions = opinions[opinions["bands"] == "main"]
+    result = {}                                              # one entry per table
+    for group in s.RANKING_TABLES:
+        result[group] = {}
+        for target in s.TARGETS:
+            def pick(source, method):
+                """The rows of one method, in this table and sector."""
+                return source[(source["table"] == group) & (source["target"] == target)
+                              & (source["method"] == method)]
+            rows = []                                        # one row per method
+            here = ranks[(ranks["table"] == group) & (ranks["target"] == target)]
+            for r in here.itertuples():
+                mine, words = pick(every, r.method), pick(opinions, r.method)
+                by_weight = mine[mine["bands"] == "main"]["rank"]       # weights change
+                by_band = mine[mine["weights"] == "equal"]["rank"]      # bands change
+                rows.append({"method": r.method, "rank": r.rank, "score": r.score,
+                             "opinions": [f"{CRITERIA_NAMES[w.criterion]}: {w.opinion.lower()}"
+                                          for w in words.itertuples()],
+                             "weights": [int(by_weight.min()), int(by_weight.max())],
+                             "bands": [int(by_band.min()), int(by_band.max())],
+                             "both": [int(mine["rank"].min()), int(mine["rank"].max())]})
+            result[group][target] = rows
+    return result
+
+
+def horizon_data():
+    """The average miss 1, 3 and 12 months ahead."""
+    rows = pd.read_csv(s.TABLES / "horizons.csv")
+    wide = rows.pivot_table(index=["target", "method"], columns="horizon", values="mape_pct")
+    return {target: [{"method": m, **{str(h): wide.loc[(target, m), h] for h in s.HORIZONS}}
+                     for m in METHODS] for target in s.TARGETS}
+
+
+def removal_data():
+    """The miss with all features, without the top ones and without random ones."""
+    rows = pd.read_csv(s.TABLES / "removal.csv").set_index(["target", "model"])
+    full = pd.read_csv(s.TABLES / "removal_runs.csv").groupby(["target", "model"])["mape_full"].mean()
+    return {target: {m: {"all": full[(target, m)],
+                         "top": full[(target, m)] + rows.loc[(target, m), "harm_top"],
+                         "random": full[(target, m)] + rows.loc[(target, m), "harm_random"]}
+                     for m in MODELS} for target in s.TARGETS}
+
+
+def headlines(summary):
     """The three big numbers at the top of the page."""
     total = summary[summary["target"] == "total"].set_index("method")["mape_pct"]
+    ranks = pd.read_csv(s.TABLES / "ranking_summary.csv")
+    formula = ranks[(ranks["table"] == "all_methods") & (ranks["method"] == GROWTH)]
+    assert (formula["times_first"] == formula["settings"]).all()     # first everywhere
     items = [("Best simple method: average miss, total use", f"{total[GROWTH]:.1f}%",
-              "same month last year times the latest yearly growth"),
+              "same month last year, adjusted for the latest yearly growth"),
              ("Best ML model: average miss, total use", f"{total[BEST]:.1f}%",
               f"{BEST}, against {total[NAIVE]:.1f}% for repeating last year"),
-             ("Indicators with a proven benefit",
-              f"{real[real['genuine_help']]['added'].nunique()} of {len(s.INDICATORS)}",
-              f"after {len(real)} tests across sectors and models")]
+             ("Simple formula ranked first", f"{formula['settings'].iloc[0]} of "
+              f"{formula['settings'].iloc[0]}", "ranking settings, in every sector")]
     return "".join(f"<div class='stat'><p>{a}</p><strong>{b}</strong><span>{c}</span></div>"
                    for a, b, c in items)
 
 
 def findings(summary, monthly):
-    """Six questions and answers. The numbers are read from the tables."""
-    mape = summary.set_index(["target", "method"])           # quick look-up
+    """Eight questions and answers. The numbers are read from the tables."""
+    mape = summary.set_index(["target", "method"])["mape_pct"]       # quick look-up
     value = economics_lookup()                               # effect of economic data
-    stable = pd.read_csv(s.TABLES / "shap_stability.csv").set_index(["target", "method"])
-    shared = stable["top3_shared_across_years"].xs(BEST, level="method")
-    variants = pd.read_csv(s.TABLES / "variants.csv")        # all seven designs
+    variants = pd.read_csv(s.TABLES / "variants.csv")        # every design
+    tests = pd.read_csv(s.TABLES / "diebold_mariano.csv")    # is it luck?
+    ranks = pd.read_csv(s.TABLES / "ranking_summary.csv")    # over all settings
+    ahead = pd.read_csv(s.TABLES / "horizons.csv").set_index(["target", "horizon", "method"])
+    drivers = pd.read_csv(s.TABLES / "driver_verdicts.csv")  # one driver at a time
+    removal = pd.read_csv(s.TABLES / "removal.csv").set_index(["target", "model"])
     yearly = monthly["total"].groupby(monthly.index.year).sum().pct_change() * 100
     # How many months of 2024 were higher than every earlier month?
     records = (monthly.loc["2024", "total"] > monthly.loc[:"2023", "total"].max()).sum()
-    ml = summary[summary["method"].isin(MODELS)]             # only the ML rows
 
     # Stop if a future run changes a conclusion that is written in words below.
-    assert not (ml["meaningfully_beats_naive"] == True).any()        # noqa: E712
+    ml_tests = tests[tests["method"].isin(MODELS)]
+    now = ml_tests[(ml_tests["horizon"] == 1) & (ml_tests["against"] == GROWTH)]
+    assert (now[now["target"] != "domestic"]["verdict"] == "significantly worse").all()
+    assert not (ml_tests["verdict"] == "significantly better").any()
     assert (variants["saving_vs_growth_pct"] < 0).all()
-    for target in s.TARGETS:                                 # the formula must win
-        best_ml = ml[ml["target"] == target]["mape_pct"].min()
-        assert best_ml > mape.loc[(target, GROWTH), "mape_pct"]
+    assert (removal["harm_top"].drop("domestic") < 0).all()
+    assert (removal["harm_top"].loc["domestic"] > 0).all()
+    forest_first = ranks[(ranks["table"] == "ml_models") & (ranks["method"] == BEST)]
+    temperature = drivers[drivers["added"] == "temperature"]
+    others = drivers[drivers["added"] != "temperature"]
+    assert not others["genuine_help"].any()
+    boost = value.loc[("commercial", "AdaBoost")]
 
-    forest, boost = value.loc[("total", BEST)], value.loc[("commercial", "AdaBoost")]
-    linear = mape.loc[("total", "Linear Regression")]
     items = [
-        ("Does ML beat repeating last year?",
-         f"Not convincingly. For total consumption, {BEST} missed by "
-         f"{mape.loc[('total', BEST), 'mape_pct']:.1f}% on average, against "
-         f"{mape.loc[('total', NAIVE), 'mape_pct']:.1f}% for repeating the same month last year. "
-         "None of the nine model and sector combinations passed our rule for a clear win."),
-        ("What worked best?",
-         "A one-line formula: the same month last year, times the latest yearly growth. It missed "
-         + ", ".join(f"{name} by {mape.loc[(t, GROWTH), 'mape_pct']:.1f}%" for t, name in
-                     [("total", "total"), ("commercial", "commercial")])
-         + f" and domestic by {mape.loc[('domestic', GROWTH), 'mape_pct']:.1f}%. No ML model had a "
-         f"lower average miss, in any of the {variants['variant'].nunique()} designs we tried."),
+        ("Does ML beat a simple formula?",
+         f"No. For total use, {BEST} missed by {mape['total', BEST]:.1f}% on average. The same "
+         f"month last year, adjusted for the latest yearly growth, missed by "
+         f"{mape['total', GROWTH]:.1f}%. For total and commercial use, that gap is very unlikely "
+         "to be luck."),
+        ("Does judging on more criteria change that?",
+         "No. Ranking on accuracy and stability together gives the same winner in every sector. "
+         f"Among the ML models, {BEST} came first in {forest_first['times_first'].sum()} of "
+         f"{forest_first['settings'].sum()} settings."),
+        ("What about forecasting further ahead?",
+         "A simple method is still best, but not the same one. For total use 12 months ahead, the "
+         f"formula misses by {ahead.loc[('total', 12, GROWTH), 'mape_pct']:.1f}% and repeating "
+         f"last year misses by {ahead.loc[('total', 12, NAIVE), 'mape_pct']:.1f}%."),
         ("Which economic indicators helped?",
-         "None that we can trust, in any sector. Consumer prices were often picked by the models, "
-         "but mostly because prices and electricity use both rise over time. Being picked is not "
-         "the same as helping."),
-        ("Could an apparent gain be luck?",
-         f"Yes. In one design, the five indicators together cut the error by "
-         f"{forest.saving_from_economics_pct:.0f}% in one case and "
-         f"{boost.saving_from_economics_pct:.0f}% in another. But groups of five random series "
-         f"did at least as well {forest.fake_groups_as_good_pct:.0f}% and "
-         f"{boost.fake_groups_as_good_pct:.0f}% of the time."),
+         "None that we can trust. Five indicators together cut one model's miss by "
+         f"{boost.saving_from_economics_pct:.0f}%, but five series of random numbers did at least "
+         f"as well {boost.fake_groups_as_good_pct:.0f}% of the time."),
+        ("Does temperature help?",
+         f"There is weak evidence. It passed {temperature['genuine_help'].sum()} of "
+         f"{len(temperature)} tests. That fits what we expect, because homes use more cooling in "
+         "hot months, but it is not strong proof. Working days and Ramadan passed none."),
+        ("Do the models rely on useful things?",
+         "Not for total and commercial use. Taking away the features they relied on most made "
+         "their forecasts better, which suggests they learned patterns that did not last. "
+         "Domestic use is the exception."),
         ("How stable were the results?",
-         f"Unstable from year to year. Linear Regression missed total consumption by "
-         f"{linear.mape_2024:.1f}% in 2024 but {linear.mape_2023:.1f}% in 2023. The {BEST}'s three "
-         f"main inputs also changed: two different years shared only {shared['total']:.1f} of 3 "
-         f"for total, but {shared['domestic']:.0f} of 3 for homes."),
+         "Unstable from year to year. Linear Regression missed total use by "
+         f"{summary.set_index(['target', 'method']).loc[('total', 'Linear Regression'), 'mape_2024']:.1f}% "
+         "in 2024 but "
+         f"{summary.set_index(['target', 'method']).loc[('total', 'Linear Regression'), 'mape_2023']:.1f}% "
+         "in 2023."),
         ("Why did ML struggle?",
-         f"Probably growth and little data. Total consumption grew {yearly[2022]:.1f}%, "
-         f"{yearly[2023]:.1f}% and {yearly[2024]:.1f}% in the three test years. Tree models such as "
-         f"{BEST} cannot forecast above what they have seen, and {records} months of 2024 set new "
-         "records. The first models had only 36 months to learn from."),
+         f"Probably growth and little data. Total use grew {yearly[2022]:.1f}%, "
+         f"{yearly[2023]:.1f}% and {yearly[2024]:.1f}% in the three test years. Tree models such "
+         f"as {BEST} cannot forecast above what they have seen, and {records} months of 2024 set "
+         "new records."),
     ]
     return "".join(f"<li><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></li>" for q, a in items)
 
@@ -230,6 +324,61 @@ def result_tables(summary):
         return table(["Method", "MAE (MKWh)", "MAPE", *map(str, s.TEST_YEARS),
                       "Seed spread", "Clearly beats same month last year?"], rows, words=(7,))
     return per_sector(make)
+
+
+def ranking_tables():
+    """Every value and opinion behind the ranking of the six methods."""
+    rows = pd.read_csv(s.TABLES / "ranking_opinions.csv")
+    rows = rows[rows["bands"] == "main"]                     # the main bands
+    def make(target):
+        """Both tables of one sector, one opinion per line."""
+        part = rows[rows["target"] == target]
+        words = {"all_methods": "Six methods", "ml_models": "ML models only"}
+        return table(["Method", "Table", "Criterion", "Value", "Distance from ideal", "Opinion"],
+                     [[PLAIN_NAMES[r.method], words[r.table], CRITERIA_NAMES[r.criterion],
+                       f"{r.value:.2f}", "none above 0" if r.distance_pct == float("inf")
+                       else f"{r.distance_pct:.1f}%", r.opinion] for r in part.itertuples()],
+                     words=(1, 2, 5))
+    return per_sector(make)
+
+
+def steady_tables(data):
+    """The range of ranks of each method, for both tables."""
+    words = {"all_methods": "Six methods", "ml_models": "ML models only"}
+    def make(target):
+        """One row per method and table."""
+        def span(pair):
+            """Write a range, or one number if the rank never changes."""
+            return str(pair[0]) if pair[0] == pair[1] else f"{pair[0]} to {pair[1]}"
+        return table(["Method", "Table", "Main rank", "Other weights", "Other bands", "Both"],
+                     [[PLAIN_NAMES[r["method"]], words[group], r["rank"], span(r["weights"]),
+                       span(r["bands"]), span(r["both"])]
+                      for group in data for r in data[group][target]], words=(1,))
+    return per_sector(make)
+
+
+def horizon_tables(data):
+    """The numbers behind the horizon chart, with the luck test."""
+    tests = pd.read_csv(s.TABLES / "diebold_mariano.csv")
+    tests = tests[tests["against"] == GROWTH].set_index(["target", "horizon", "method"])["p_holm"]
+    def chance(target, horizon, method):
+        """The strict p-value against the simple formula."""
+        if method == GROWTH:
+            return "-"
+        p = tests[target, horizon, method]
+        return "below 0.001" if p < 0.001 else f"{p:.3f}"
+    return per_sector(lambda target: table(
+        ["Method", *[f"{h} month{'s' * (h > 1)} ahead" for h in s.HORIZONS],
+         *[f"p-value, {h} month{'s' * (h > 1)}" for h in s.HORIZONS]],
+        [[PLAIN_NAMES[r["method"]], *[f"{r[str(h)]:.1f}%" for h in s.HORIZONS],
+          *[chance(target, h, r["method"]) for h in s.HORIZONS]] for r in data[target]]))
+
+
+def removal_tables(data):
+    """The numbers behind the removal chart."""
+    return per_sector(lambda target: table(
+        ["Model", "All 8 features", "Without its top features", "Without random features"],
+        [[m, *[f"{r[k]:.2f}%" for k in ("all", "top", "random")]] for m, r in data[target].items()]))
 
 
 def forecast_tables(data):
@@ -297,23 +446,25 @@ def font_css():
 
 
 def main():
-    """Run step 7 from start to finish."""
+    """Run step 11 from start to finish."""
     monthly = pd.read_csv(s.CLEAN / "monthly.csv", index_col="date", parse_dates=True)
     summary = pd.read_csv(s.TABLES / "summary.csv")          # the main results
     real, _ = make_indicator_verdicts()                      # indicator tests
     forecasts, economy, shap = forecast_data(load_errors()), economy_data(), shap_data()
     data = {"forecast": forecasts, "errors": error_data(summary), "shap": shap,
-            "economy": economy, "names": PLAIN_NAMES}
+            "economy": economy, "names": PLAIN_NAMES, "ranking": ranking_data(),
+            "horizons": horizon_data(), "removal": removal_data()}
 
     parts = {                                                # placeholder -> content
         "FONTS": font_css(),
         "STYLE": (PAGE / "style.css").read_text(encoding="utf-8"),
         "SCRIPT": (PAGE / "script.js").read_text(encoding="utf-8"),
-        "HEADLINES": headlines(summary, real),
+        "HEADLINES": headlines(summary),
         "FINDINGS": findings(summary, monthly),
         # One Sector menu for each chart, and one for the results table.
         **{f"MENU_{c.upper()}": sector_menu(c)
-           for c in ("forecast", "errors", "economy", "shap", "results")},
+           for c in ("forecast", "errors", "economy", "shap", "results", "ranking", "steady",
+                     "horizons", "removal")},
         "TESTS": str(len(real)),                             # how many tests were run
         "REFERENCES": reference_list(),
         "FORECAST_TABLES": forecast_tables(forecasts),
@@ -322,6 +473,10 @@ def main():
         "INDICATOR_TABLES": indicator_tables(real),
         "SHAP_TABLES": shap_tables(shap),
         "RESULT_TABLES": result_tables(summary),
+        "RANKING_TABLES": ranking_tables(),
+        "STEADY_TABLES": steady_tables(data["ranking"]),
+        "HORIZON_TABLES": horizon_tables(data["horizons"]),
+        "REMOVAL_TABLES": removal_tables(data["removal"]),
         # "<\\/" stops the browser from thinking the script has ended early.
         "DATA": json.dumps(data, allow_nan=False).replace("</", "<\\/"),
         "PLOTLY": get_plotlyjs(),                            # last: it is huge

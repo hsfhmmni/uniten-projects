@@ -1,0 +1,55 @@
+design,target,model,added,change_2022,change_2023,change_2024,change_mean,years_helped,shuffled_as_good,genuine_help
+main,commercial,AdaBoost,ramadan_share,0.55,-10.199,1.845,-2.601,1,4,False
+main,commercial,AdaBoost,temperature,4.071,-12.991,4.15,-1.59,1,8,False
+main,commercial,AdaBoost,working_days,0.709,-1.802,3.572,0.826,1,19,False
+main,commercial,Linear Regression,ramadan_share,-0.061,-0.007,0.763,0.232,2,5,False
+main,commercial,Linear Regression,temperature,5.285,-1.211,4.119,2.731,1,17,False
+main,commercial,Linear Regression,working_days,-5.408,4.467,-10.565,-3.835,2,0,False
+main,commercial,Random Forest,ramadan_share,0.197,0.172,-0.056,0.104,1,11,False
+main,commercial,Random Forest,temperature,1.153,0.393,4.567,2.038,0,16,False
+main,commercial,Random Forest,working_days,-1.685,0.486,-0.991,-0.73,2,1,False
+main,domestic,AdaBoost,ramadan_share,-2.727,3.335,-0.726,-0.039,2,6,False
+main,domestic,AdaBoost,temperature,0.6,6.623,-2.229,1.665,1,9,False
+main,domestic,AdaBoost,working_days,-0.515,4.184,-1.818,0.617,2,4,False
+main,domestic,Linear Regression,ramadan_share,20.234,1.169,-6.279,5.041,1,14,False
+main,domestic,Linear Regression,temperature,6.113,23.329,1.967,10.47,0,10,False
+main,domestic,Linear Regression,working_days,138.312,4.498,13.769,52.193,0,20,False
+main,domestic,Random Forest,ramadan_share,-2.122,-4.806,0.051,-2.292,2,0,False
+main,domestic,Random Forest,temperature,-1.463,-2.024,-2.779,-2.089,3,1,True
+main,domestic,Random Forest,working_days,-2.292,0.036,2.704,0.15,1,5,False
+main,total,AdaBoost,ramadan_share,1.346,2.651,1.047,1.681,0,2,False
+main,total,AdaBoost,temperature,5.092,11.401,9.392,8.628,0,18,False
+main,total,AdaBoost,working_days,18.077,2.375,5.551,8.668,0,19,False
+main,total,Linear Regression,ramadan_share,2.832,0.119,1.454,1.468,0,8,False
+main,total,Linear Regression,temperature,-2.809,6.051,9.071,4.104,1,15,False
+main,total,Linear Regression,working_days,-2.656,0.37,-6.577,-2.954,2,4,False
+main,total,Random Forest,ramadan_share,-0.344,0.513,-0.156,0.004,2,10,False
+main,total,Random Forest,temperature,-4.5,2.326,1.792,-0.127,1,4,False
+main,total,Random Forest,working_days,2.436,0.477,-0.108,0.935,1,15,False
+predict_change,commercial,AdaBoost,ramadan_share,7.769,-19.028,-0.463,-3.907,2,0,False
+predict_change,commercial,AdaBoost,temperature,10.049,-12.238,3.9,0.57,1,4,False
+predict_change,commercial,AdaBoost,working_days,1.32,-0.354,-0.125,0.28,2,4,False
+predict_change,commercial,Linear Regression,ramadan_share,-0.061,-0.007,0.763,0.232,2,5,False
+predict_change,commercial,Linear Regression,temperature,5.285,-1.211,4.119,2.731,1,17,False
+predict_change,commercial,Linear Regression,working_days,-5.408,4.467,-10.565,-3.835,2,0,False
+predict_change,commercial,Random Forest,ramadan_share,6.612,-0.357,0.692,2.316,1,20,False
+predict_change,commercial,Random Forest,temperature,-2.43,-1.147,-3.018,-2.198,3,0,True
+predict_change,commercial,Random Forest,working_days,-1.188,-0.185,0.758,-0.205,2,9,False
+predict_change,domestic,AdaBoost,ramadan_share,13.945,-8.207,10.772,5.503,1,20,False
+predict_change,domestic,AdaBoost,temperature,0.879,-4.624,-12.428,-5.391,2,0,False
+predict_change,domestic,AdaBoost,working_days,-6.872,3.281,-3.282,-2.291,2,5,False
+predict_change,domestic,Linear Regression,ramadan_share,20.234,1.169,-6.279,5.041,1,14,False
+predict_change,domestic,Linear Regression,temperature,6.113,23.329,1.967,10.47,0,10,False
+predict_change,domestic,Linear Regression,working_days,138.312,4.498,13.769,52.193,0,20,False
+predict_change,domestic,Random Forest,ramadan_share,10.941,-1.931,-0.279,2.91,2,20,False
+predict_change,domestic,Random Forest,temperature,-8.54,-7.083,-8.082,-7.902,3,0,True
+predict_change,domestic,Random Forest,working_days,-0.15,-0.437,-1.071,-0.553,3,7,False
+predict_change,total,AdaBoost,ramadan_share,-4.385,2.827,0.575,-0.327,1,3,False
+predict_change,total,AdaBoost,temperature,-3.834,-8.53,3.149,-3.071,2,1,False
+predict_change,total,AdaBoost,working_days,22.312,3.386,0.256,8.651,0,19,False
+predict_change,total,Linear Regression,ramadan_share,2.832,0.119,1.454,1.468,0,8,False
+predict_change,total,Linear Regression,temperature,-2.809,6.051,9.071,4.104,1,15,False
+predict_change,total,Linear Regression,working_days,-2.656,0.37,-6.577,-2.954,2,4,False
+predict_change,total,Random Forest,ramadan_share,0.608,-0.548,0.272,0.111,1,17,False
+predict_change,total,Random Forest,temperature,-3.365,0.256,-1.879,-1.663,2,0,False
+predict_change,total,Random Forest,working_days,0.029,-1.874,1.833,-0.004,1,11,False

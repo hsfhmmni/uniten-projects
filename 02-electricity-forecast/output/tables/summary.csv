@@ -2,18 +2,18 @@ target,method,mae_mkwh,mape_pct,mape_2022,mape_2023,mape_2024,mape_sd_seeds,mape
 total,Seasonal naive,774.74857,5.54315,5.08814,6.49147,5.04984,0.0,1.44163,False,False,,,,,,,,,
 total,Trend + month,870.73185,6.20311,5.23504,7.2449,6.12937,0.0,2.00986,,False,-12.38896,-227.97488,46.43485,0.0,False,,,,
 total,Naive + latest growth,325.88994,2.38013,3.12981,2.27483,1.73574,0.0,1.39407,True,,57.93604,185.46611,745.74386,3.0,True,,,,
-total,Linear Regression,851.89226,6.08424,3.66034,11.93639,2.65599,1.07605,9.2804,False,False,-9.95725,-514.11529,330.75079,2.0,False,"cpi_lag1, cpi_lag3, exports_lag1",2.26667,2.73333,1.53333
-total,Random Forest,744.19672,5.33987,5.73827,6.62733,3.65401,0.12598,2.97332,False,False,3.94345,-140.66535,237.10564,1.0,False,"cpi_lag1, cpi_lag3, exports_lag1",0.86667,2.43333,1.46667
-total,AdaBoost,902.30308,6.54866,9.23095,6.90762,3.50742,0.31494,5.72353,False,False,-16.46399,-413.38064,167.08819,1.0,False,"cpi_lag1, cpi_lag3, consumption_lag12",0.93333,1.9,1.06667
+total,Linear Regression,861.71707,6.1788,5.26612,10.61429,2.65599,0.86779,7.9583,False,False,-11.22538,-427.76504,239.54266,1.0,False,"cpi_lag1, cpi_lag3, ipi_manufacturing_lag1",1.86667,2.36667,1.4
+total,Random Forest,747.50997,5.36365,5.77829,6.65864,3.65401,0.16211,3.00463,False,False,3.5158,-139.29735,232.45792,1.0,False,"cpi_lag1, cpi_lag3, consumption_lag1",0.86667,2.3,1.53333
+total,AdaBoost,913.12266,6.61861,9.32229,7.0261,3.50742,0.47669,5.81488,False,False,-17.86052,-392.1832,144.3616,1.0,False,"cpi_lag3, cpi_lag1, consumption_lag3",1.2,2.1,1.06667
 commercial,Seasonal naive,623.15196,5.96455,6.73031,6.69667,4.46666,0.0,2.26365,True,False,,,,,,,,,
 commercial,Trend + month,915.55201,8.74096,9.02432,9.9446,7.25396,0.0,2.69063,,False,-46.92275,-415.44937,-163.35613,0.0,False,,,,
 commercial,Naive + latest growth,312.54493,3.04696,4.42616,2.95692,1.75779,0.0,2.66836,True,,49.84451,119.52903,513.87459,3.0,True,,,,
-commercial,Linear Regression,827.57078,7.88987,6.13669,14.90087,2.63206,0.66497,12.26881,False,False,-32.80401,-629.49262,185.17505,2.0,False,"cpi_lag3, cpi_lag1, consumption_lag1",1.73333,2.63333,1.53333
-commercial,Random Forest,542.63654,5.1926,6.14597,6.51046,2.92137,0.16209,3.58909,True,False,12.92067,-70.32057,247.00398,3.0,False,"cpi_lag3, consumption_lag1, cpi_lag1",1.26667,2.66667,1.46667
-commercial,AdaBoost,614.24313,5.87628,6.90151,7.75335,2.97398,0.24187,4.77937,True,False,1.42964,-162.50557,190.54663,1.0,False,"cpi_lag3, cpi_lag1, consumption_lag1",1.0,2.43333,1.06667
+commercial,Linear Regression,714.925,6.81805,6.87373,10.58887,2.99154,1.28171,7.59732,False,False,-14.72723,-349.23066,152.82299,1.0,False,"cpi_lag3, cpi_lag1, consumption_lag1",1.73333,2.06667,1.4
+commercial,Random Forest,557.58657,5.33734,6.32213,6.75011,2.93978,0.15041,3.81033,True,False,10.52157,-77.62326,220.9439,2.0,False,"cpi_lag3, cpi_lag1, consumption_lag1",1.33333,2.56667,1.53333
+commercial,AdaBoost,669.25735,6.41859,8.18019,7.88059,3.195,0.3007,4.98519,True,False,-7.39874,-192.37978,102.19339,1.0,False,"cpi_lag3, consumption_lag2, cpi_lag1",1.2,2.36667,1.06667
 domestic,Seasonal naive,193.01792,5.48342,2.77401,6.44064,7.2356,0.0,4.46159,False,False,,,,,,,,,
 domestic,Trend + month,132.17681,3.97179,6.41912,2.25491,3.24134,0.0,4.16421,,False,31.52097,-61.22562,180.33999,2.0,False,,,,
 domestic,Naive + latest growth,107.8327,3.1366,3.24731,2.56116,3.60133,0.0,1.04016,False,,44.13332,3.74818,177.56507,2.0,False,,,,
-domestic,Linear Regression,137.19898,4.00611,3.79461,3.42564,4.79808,0.15434,1.37244,False,False,28.91904,-27.28299,136.78161,2.0,False,"cpi_lag3, cpi_lag1, unemployment_lag1",1.33333,2.66667,1.53333
-domestic,Random Forest,165.6525,4.7258,2.98312,5.25469,5.93959,0.14308,2.95647,False,False,14.17766,-27.93998,94.46283,2.0,False,"consumption_lag1, consumption_lag12, cpi_lag3",3.0,3.0,1.46667
-domestic,AdaBoost,213.04364,6.04072,3.2076,6.57834,8.33624,0.16722,5.12864,False,False,-10.37506,-83.66329,49.23014,0.0,False,"consumption_lag12, cpi_lag3, consumption_lag1",2.86667,2.86667,1.06667
+domestic,Linear Regression,151.25402,4.39637,3.55161,5.00969,4.62781,0.1517,1.45807,False,False,21.63732,-31.17898,112.90036,2.0,False,"cpi_lag3, cpi_lag1, unemployment_lag1",1.53333,2.63333,1.4
+domestic,Random Forest,160.90616,4.5858,2.88523,5.0107,5.86146,0.08311,2.97623,False,False,16.63667,-22.34202,99.25166,2.0,False,"consumption_lag12, consumption_lag1, cpi_lag3",2.86667,2.86667,1.53333
+domestic,AdaBoost,208.35305,5.90012,3.1267,6.05187,8.5218,0.13069,5.39511,False,False,-7.94493,-83.32859,58.30859,1.0,False,"consumption_lag12, consumption_lag1, cpi_lag3",2.6,2.66667,1.06667

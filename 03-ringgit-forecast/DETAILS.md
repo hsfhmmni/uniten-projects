@@ -349,6 +349,104 @@ be proved from the repository, because the rules and the results were first uplo
 **Is momentum real?** Its gain over 50% is +3.1 points, with a 95% range from -1.3 to
 +6.3. The range includes zero, so it could be luck.
 
+### The rules of the fuzzy ranking
+
+The ranking method, its bands, its weights and its rule for ties are the same as in
+[project 2](../02-electricity-forecast/DETAILS.md#2-fuzzy-multi-criteria-ranking). The opinions are
+rule-based opinions defined by the author, not expert opinions. Every rule is in section 9 of
+`src/settings.py`, which was committed before any ranking of this project was calculated. The rules are
+not fully blind, because this project's accuracy and stability results were already known.
+
+**Why accuracy is measured differently from project 2.** Project 2 measures the size of a miss, where
+zero error is perfect and is the natural starting point. This project gives a yes or no prediction, and
+a coin flip already gets half of them right. The meaningful zero point is therefore a coin flip, not
+zero error. We use the edge over chance: balanced accuracy minus 50. The distance from the ideal is
+(best edge - edge) / best edge, so a method at or below chance is 100% or more away from the best.
+
+**Seed and year stability** are divided by 50, the score of a coin flip, so that every method is divided
+by the same number.
+
+**Two methods are not ranked.** "Random guess" and "Most common class" know nothing about the market.
+"Most common class" always scores exactly 50%, which would earn it perfect marks for stability without any
+skill. Both are shown as reference lines.
+
+**"No skill shown"** marks any ranked method whose average is 50% or less. Its score is not changed.
+
+### Results of the fuzzy ranking
+
+Each cell shows the rank, the score in brackets (0 to 2, higher is better) and the range of ranks over all
+settings: 18 for the five methods and 24 for the ML models. "=" marks a tie.
+
+**Five methods, three criteria**
+
+| Method | Rank, main design | Flag | Rank, without BNM indicators | Flag |
+|---|---|---|---|---|
+| Momentum | 1 (1.427), 1 to 2 | - | 1 (1.427), always 1 | - |
+| Logistic Regression | 2 (1.288), 1 to 2 | no skill shown | =2 (1.168), always 2 | - |
+| AdaBoost | 3 (1.215), always 3 | no skill shown | =2 (1.168), always 2 | no skill shown |
+| Mean reversion | =4 (1.168), 4 to 5 | no skill shown | =2 (1.168), always 2 | no skill shown |
+| Random Forest | =4 (1.168), always 4 | - | =2 (1.168), always 2 | no skill shown |
+
+**Three ML models, five criteria**
+
+| Method | Rank, main design | Flag | Rank, without BNM indicators | Flag |
+|---|---|---|---|---|
+| Random Forest | 1 (1.239), 1 to 2 | - | 2 (1.047), always 2 | no skill shown |
+| Logistic Regression | 2 (1.144), 1 to 2 | no skill shown | 1 (1.389), always 1 | - |
+| AdaBoost | 3 (1.047), always 3 | no skill shown | 3 (1.004), always 3 | no skill shown |
+
+**Reference lines, not ranked**
+
+| Method | Edge over chance | Seed spread | Year range |
+|---|---|---|---|
+| Random guess | -0.40 | 0.66 | 3.50 |
+| Most common class | +0.00 | 0.00 | 0.00 |
+
+**What it shows**
+
+- **Momentum, a simple rule, is first** in 17 of 18 settings, and in all 18 without the BNM indicators. This
+  confirms the accuracy result.
+- **Rank without skill means little.** Logistic Regression and AdaBoost rank above Random Forest among the five
+  methods, although neither beats a coin flip. They are only steadier from year to year. Logistic Regression is even
+  first in one setting. That is why the flag is shown beside every rank.
+- **There is no reliable best ML model.** Random Forest is first in 18 of 24 settings with the BNM indicators.
+  Without them, Logistic Regression is first in all 24, and Random Forest falls below a coin flip. In project 2
+  the order of the ML models did not depend on the design.
+
+**Every value, distance and opinion** (main design, main bands)
+
+| Method | Edge over chance | Seed stability | Year stability |
+|---|---|---|---|
+| AdaBoost | -2.70; 186.9%; considerable | +0.66; 1.3%; negligible | +5.36; 10.7%; moderate |
+| Logistic Regression | -0.89; 128.6%; considerable | +0.10; 0.2%; negligible | +4.36; 8.7%; minimal |
+| Mean reversion | -3.11; 200.0%; considerable | +0.00; 0.0%; negligible | +11.50; 23.0%; substantial |
+| Momentum | +3.11; 0.0%; negligible | +0.00; 0.0%; negligible | +11.50; 23.0%; substantial |
+| Random Forest | +1.43; 54.1%; considerable | +0.51; 1.0%; negligible | +17.05; 34.1%; substantial |
+
+| Method | Edge over chance | Seed stability | Year stability | Explanation stability | Usefulness of top features |
+|---|---|---|---|---|---|
+| Logistic Regression | -0.89; 162.3%; considerable | +0.10; 0.2%; negligible | +4.36; 8.7%; minimal | +2.48; 17.3%; moderate | -0.36; none above 0; considerable |
+| Random Forest | +1.43; 0.0%; negligible | +0.51; 1.0%; negligible | +17.05; 34.1%; substantial | +1.80; 40.0%; substantial | -0.40; none above 0; considerable |
+| AdaBoost | -2.70; 289.3%; considerable | +0.66; 1.3%; negligible | +5.36; 10.7%; moderate | +1.91; 36.4%; substantial | -2.23; none above 0; considerable |
+
+### Do the top features help? A remove-and-retrain test
+
+This is a RemOve And Retrain (ROAR) style test, after [Hooker et al. (2019)](https://arxiv.org/abs/1806.10758). We
+removed the top 1, 2 and 3 of the 6 features, trained again, and compared the fall in balanced accuracy with
+removing every possible choice of the same number. Below 0 means the predictions got better.
+
+| Design | Model | Top features removed | Random features removed | Years top hurt more | Useful? |
+|---|---|---|---|---|---|
+| Main | Logistic Regression | -0.83 | -0.47 | 2 of 6 | No |
+| Main | Random Forest | +0.99 | +1.39 | 3 of 6 | No |
+| Main | AdaBoost | -4.28 | -2.05 | 2 of 6 | No |
+| Without BNM indicators | Logistic Regression | +0.65 | +0.07 | 4 of 6 | No |
+| Without BNM indicators | Random Forest | -1.55 | -0.46 | 2 of 6 | No |
+| Without BNM indicators | AdaBoost | -0.52 | +0.04 | 3 of 6 | No |
+
+No model passed our rule. In the main design, the features each model relied on most were no more useful than
+features picked at random. The test shows whether features are useful, not whether SHAP describes the model correctly.
+
 ## 7. Limitations
 
 1. **A shorter history than planned.** The 2019 test learned from 587 days.
@@ -376,6 +474,11 @@ be proved from the repository, because the rules and the results were first uplo
     them, such as busy weeks.
 15. **SHAP shares credit between similar inputs.** The conventional and Islamic rates move almost
     together, so their separate shares should not be over-read.
+16. **The ranking orders small differences.** The edges over chance are 1 to 3 points, and the
+    bootstrap test found no method reliably better than the others. The fuzzy ranking therefore
+    orders methods whose differences are not statistically reliable, and should be read alongside
+    that result. (Only momentum and Random Forest have an edge above zero. The bootstrap compared
+    each ML model with each simple method.)
 
 ## 8. Files
 
@@ -391,7 +494,10 @@ be proved from the repository, because the rules and the results were first uplo
 | 5 | `src/walk_forward.py` | Trains and tests every method, real and fake |
 | 6 | `src/explain.py` | Calculates SHAP |
 | 7 | `src/report.py` | Makes the tables and charts |
-| 8 | `src/build_page.py` | Makes the web page, from the files in `src/page` |
+| 8 | `src/removal.py` | Takes the top features away and trains again |
+| 9 | `src/ranking.py` | Ranks every method on several criteria |
+| 10 | `src/build_page.py` | Makes the web page, from the files in `src/page` |
+| - | `../framework/fuzzy_ranking.py` | The ranking method, shared by every project |
 
 The page font is Fira Sans, under the SIL Open Font License. The charts use the Plotly library.
 

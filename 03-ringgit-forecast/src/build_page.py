@@ -1,5 +1,5 @@
 """
-build_page.py  -  STEP 8: put the results on one web page.
+build_page.py  -  STEP 10: put the results on one web page.
 
 Run from the 03-ringgit-forecast folder with:   python src/build_page.py
 (report.py must be run first)
@@ -29,6 +29,19 @@ FONTS = s.ROOT / "assets" / "fonts"             # the page font
 BEST = "Random Forest"                          # the best ML model
 RULE = "Momentum"                               # the best simple method
 YEARS = [str(year) for year in s.TEST_YEARS]    # "2019" to "2024"
+
+# The two designs, with the name shown to readers.
+DESIGNS = {s.RANKING_DESIGN: "With BNM's indicators", s.RANKING_CHECK_DESIGN: "Without them"}
+# The two ranking tables, with the name shown to readers.
+GROUPS = {"all_methods": "Five methods", "ml_models": "ML models only"}
+# Short names for the criteria of the ranking.
+CRITERIA_NAMES = {
+    "edge_over_chance": "Edge over a coin flip",
+    "seed_stability": "Stability across random starts",
+    "year_stability": "Stability across years",
+    "explanation_stability": "Same top features every year",
+    "top_feature_usefulness": "Usefulness of the top features",
+}
 
 # Every source, in number order: author, title, details and link.
 REFERENCES = [
@@ -61,6 +74,18 @@ REFERENCES = [
     ("S. M. Lundberg and S.-I. Lee (2017)",
      "A Unified Approach to Interpreting Model Predictions", "The source of SHAP",
      "https://arxiv.org/abs/1705.07874"),
+    ("G. G. Shayea, M. H. M. Zabil et al. (2024)",
+     "Fuzzy Evaluation and Benchmarking Framework for Robust Machine Learning Model in Real-Time "
+     "Autism Triage Applications", "International Journal of Computational Intelligence Systems, "
+     "17:151. The ranking method", "https://doi.org/10.1007/s44196-024-00543-3"),
+    ("G. G. Shayea, M. H. M. Zabil et al. (2025)",
+     "Validation Framework for Robust and Explainable Machine Learning Models in Autism Spectrum "
+     "Disorder Triage", "Mesopotamian Journal of Big Data, 2025, 448-475. The weight check",
+     "https://doi.org/10.58496/MJBD/2025/027"),
+    ("S. Hooker, D. Erhan, P.-J. Kindermans and B. Kim (2019)",
+     "A Benchmark for Interpretability Methods in Deep Neural Networks",
+     "Advances in Neural Information Processing Systems, 32. The source of the removal test",
+     "https://arxiv.org/abs/1806.10758"),
 ]
 
 
@@ -87,8 +112,82 @@ def reference_list():
                    for number, (author, title, detail, link) in enumerate(REFERENCES, start=1))
 
 
+def ranking_data():
+    """Ranks, scores, opinions and how far each rank moves, for both designs."""
+    result = {}                                                # one entry per design
+    for design in DESIGNS:
+        ending = s.ending(design)                              # for the file names
+        ranks = pd.read_csv(s.TABLES / f"ranking{ending}.csv").fillna("")
+        every = pd.read_csv(s.TABLES / f"ranking_sensitivity{ending}.csv")
+        opinions = pd.read_csv(s.TABLES / f"ranking_opinions{ending}.csv")
+        opinions = opinions[opinions["bands"] == "main"]       # the main bands
+        result[design] = {}
+        for group in GROUPS:
+            rows = []                                          # one row per method
+            for r in ranks[ranks["table"] == group].itertuples():
+                mine = every[(every["table"] == group) & (every["method"] == r.method)]
+                words = opinions[(opinions["table"] == group) & (opinions["method"] == r.method)]
+                by_weight = mine[mine["bands"] == "main"]["rank"]       # weights change
+                by_band = mine[mine["weights"] == "equal"]["rank"]      # bands change
+                rows.append({"method": r.method, "rank": r.rank, "score": r.score, "flag": r.flag,
+                             "opinions": [f"{CRITERIA_NAMES[w.criterion]}: {w.opinion.lower()}"
+                                          for w in words.itertuples()],
+                             "weights": [int(by_weight.min()), int(by_weight.max())],
+                             "bands": [int(by_band.min()), int(by_band.max())],
+                             "both": [int(mine["rank"].min()), int(mine["rank"].max())]})
+            result[design][group] = rows
+    return result
+
+
+def removal_data():
+    """The score with all features, without the top ones and without random ones."""
+    result = {}                                                # one entry per design
+    for design in DESIGNS:
+        rows = pd.read_csv(s.TABLES / f"removal{s.ending(design)}.csv").set_index("model")
+        full = (pd.read_csv(s.TABLES / f"removal_runs{s.ending(design)}.csv")
+                .groupby("model")["score_full"].mean())
+        # "Harm" is how far the score falls, so take it away from the full score.
+        result[design] = {m: {"all": full[m], "top": full[m] - rows.loc[m, "harm_top"],
+                              "random": full[m] - rows.loc[m, "harm_random"]} for m in MODELS}
+    return result
+
+
+def opinion_table():
+    """Every value and opinion behind the ranking, for both designs."""
+    rows = []                                                  # collects the rows
+    for design, words in DESIGNS.items():
+        part = pd.read_csv(s.TABLES / f"ranking_opinions{s.ending(design)}.csv")
+        for r in part[part["bands"] == "main"].itertuples():
+            far = "none above 0" if r.distance_pct == float("inf") else f"{r.distance_pct:.1f}%"
+            rows.append([r.method, words, GROUPS[r.table], CRITERIA_NAMES[r.criterion],
+                         f"{r.value:+.2f}", far, r.opinion])
+    return table(["Method", "Design", "Table", "Criterion", "Value", "Distance from ideal",
+                  "Opinion"], rows, words=(1, 2, 3, 6))
+
+
+def steady_table(data):
+    """The range of ranks of each method, with its warning."""
+    def span(pair):
+        """Write a range, or one number if the rank never changes."""
+        return str(pair[0]) if pair[0] == pair[1] else f"{pair[0]} to {pair[1]}"
+    return table(["Method", "Warning", "Design", "Table", "Main rank", "Other weights",
+                  "Other bands", "Both"],
+                 [[r["method"], r["flag"] or "-", DESIGNS[design], GROUPS[group], r["rank"],
+                   span(r["weights"]), span(r["bands"]), span(r["both"])]
+                  for design in data for group in data[design] for r in data[design][group]],
+                 words=(1, 2, 3))
+
+
+def removal_table(data):
+    """The numbers behind the removal chart."""
+    return table(["Model", "Design", "All 6 features", "Without its top features",
+                  "Without random features"],
+                 [[m, DESIGNS[design], *[f"{r[k]:.1f}%" for k in ("all", "top", "random")]]
+                  for design in data for m, r in data[design].items()], words=(1,))
+
+
 def page_data(summary, versus, shares):
-    """All the numbers that the four charts need."""
+    """All the numbers that the seven charts need."""
     fakes = pd.read_csv(s.TABLES / "placebo_groups.csv")       # 100 random sets
     placebo = {}                                               # one entry per model
     for row in versus.itertuples():
@@ -99,7 +198,7 @@ def page_data(summary, versus, shares):
             "scores": [{"method": r.method, "average": r.balanced_accuracy,
                         **{y: getattr(r, f"ba_{y}") for y in YEARS}}
                        for r in summary.itertuples()],
-            "placebo": placebo,
+            "placebo": placebo, "ranking": ranking_data(), "removal": removal_data(),
             "shap": {model: shares[shares["model"] == model].drop(columns="model")
                      .to_dict("records") for model in MODELS}}
 
@@ -118,14 +217,27 @@ def headlines(scores):
 
 
 def findings(scores, versus, verdicts, stability, checks, calls):
-    """Six questions and answers. The numbers are read from the tables."""
+    """Eight questions and answers. The numbers are read from the tables."""
     best, rule = scores.loc[BEST], scores.loc[RULE]
     as_good = versus.set_index("model")["fakes_as_good_pct"]
     by_year = {y: best[f"ba_{y}"] for y in YEARS}             # the best model's years
     top_year, low_year = max(by_year, key=by_year.get), min(by_year, key=by_year.get)
     passed = verdicts[verdicts["real_signal"]]                # indicators that passed
 
+    # The ranking: how often was each method first, with and without the indicators?
+    def firsts(design):
+        """Times first and number of settings, for each table and method."""
+        table = pd.read_csv(s.TABLES / f"ranking_summary{s.ending(design)}.csv")
+        return table.set_index(["table", "method"])
+    with_bnm, without = firsts(s.RANKING_DESIGN), firsts(s.RANKING_CHECK_DESIGN)
+    top_rule = with_bnm.loc[("all_methods", RULE)]
+    forest = with_bnm.loc[("ml_models", BEST)]
+    other = without.loc[("ml_models", "Logistic Regression")]
+
     # Stop if a future run changes a conclusion that is written in words below.
+    assert top_rule["times_first"] > 0.9 * top_rule["settings"]
+    assert forest["times_first"] < forest["settings"] and other["times_first"] == other["settings"]
+    assert without.loc[("ml_models", BEST), "flag"] == s.NO_SKILL_FLAG
     assert not scores.loc[MODELS, "meaningfully_beats"].astype(bool).any()
     others = scores.loc[[m for m in MODELS if m != BEST], "balanced_accuracy"]
     assert others.max() < 50 < best["balanced_accuracy"] < rule["balanced_accuracy"]
@@ -146,6 +258,14 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          f"Not proven. The 95% range for its gain over a coin flip runs from "
          f"{checks['momentum_gain_low']:.1f} to +{checks['momentum_gain_high']:.1f} percentage "
          "points, so it could be luck too. This check was added after the first results."),
+        ("Does judging on more criteria change that?",
+         f"No. Ranking on skill and stability together, {RULE.lower()} came first in "
+         f"{top_rule['times_first']} of {top_rule['settings']} settings. But steadier is not better: "
+         "two models that cannot beat a coin flip still ranked above Random Forest."),
+        ("Is there a best ML model?",
+         f"Not one to rely on. With BNM's indicators, {BEST} came first in {forest['times_first']} of "
+         f"{forest['settings']} settings. Without them, Logistic Regression came first in all "
+         f"{other['settings']}, and {BEST} fell below a coin flip."),
         ("Do BNM's indicators carry a real signal?",
          f"None that we can trust. Out of 100 sets of random numbers, {as_good[BEST]:.0f} did as "
          f"well as the real indicators for {BEST}, {as_good['Logistic Regression']:.0f} for "
@@ -232,7 +352,7 @@ def font_css():
 
 
 def main():
-    """Run step 8 from start to finish."""
+    """Run step 10 from start to finish."""
     def read(name):
         """Read one saved result table."""
         return pd.read_csv(s.TABLES / f"{name}.csv")
@@ -257,6 +377,9 @@ def main():
         "SHAP_TABLE": shap_table(shares),
         "RESULT_TABLE": result_table(scores),
         "REFERENCES": reference_list(),
+        "OPINION_TABLE": opinion_table(),
+        "STEADY_TABLE": steady_table(ranking_data()),
+        "REMOVAL_TABLE": removal_table(removal_data()),
         "TESTS": str(len(verdicts)),                         # how many tests were run
         # "<\\/" stops the browser from thinking the script has ended early.
         "DATA": json.dumps(page_data(summary, versus, shares),

@@ -13,11 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent  # the 03-ringgit-forecast folder
 STEPS = [
     "src/download.py",             # step 1: save BNM's raw answers (if missing)
     "src/load_clean.py",           # step 2: check and line up the data
+    "../framework/tests/test_fuzzy_ranking.py",   # check the shared ranking tool
     "tests/test_leakage.py",       # steps 3-4: check that nothing sees the future
     "src/walk_forward.py",         # step 5: train and test every method
     "src/explain.py",              # step 6: SHAP explanations
     "src/report.py",               # step 7: tables and charts
-    "src/build_page.py",           # step 8: the web page
+    "src/removal.py",              # step 8: do the top features really help?
+    "src/ranking.py",              # step 9: rank every method
+    "src/build_page.py",           # step 10: the web page
 ]
 
 for step in STEPS:                             # one after another

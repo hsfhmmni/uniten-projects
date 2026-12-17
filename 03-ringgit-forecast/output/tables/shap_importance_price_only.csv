@@ -1,0 +1,541 @@
+model,test_year,seed,feature,importance
+Logistic Regression,2019,0,usd_return_1,1.37462
+Logistic Regression,2019,0,usd_return_5,1.69414
+Logistic Regression,2019,0,usd_return_20,1.32250
+Logistic Regression,2019,0,usd_volatility,1.00824
+Logistic Regression,2019,0,weekday_monday,0.69593
+Logistic Regression,2019,0,weekday_wednesday,0.83975
+Random Forest,2019,0,usd_return_1,1.43419
+Random Forest,2019,0,usd_return_5,4.09283
+Random Forest,2019,0,usd_return_20,4.36830
+Random Forest,2019,0,usd_volatility,2.08764
+Random Forest,2019,0,weekday_monday,0.36136
+Random Forest,2019,0,weekday_wednesday,0.21501
+AdaBoost,2019,0,usd_return_1,0.18881
+AdaBoost,2019,0,usd_return_5,3.52400
+AdaBoost,2019,0,usd_return_20,5.74294
+AdaBoost,2019,0,usd_volatility,1.16412
+AdaBoost,2019,0,weekday_monday,0.00000
+AdaBoost,2019,0,weekday_wednesday,0.00000
+Logistic Regression,2019,1,usd_return_1,1.35311
+Logistic Regression,2019,1,usd_return_5,1.69259
+Logistic Regression,2019,1,usd_return_20,1.32193
+Logistic Regression,2019,1,usd_volatility,1.01974
+Logistic Regression,2019,1,weekday_monday,0.87621
+Logistic Regression,2019,1,weekday_friday,0.07211
+Random Forest,2019,1,usd_return_1,1.70407
+Random Forest,2019,1,usd_return_5,4.00324
+Random Forest,2019,1,usd_return_20,4.43703
+Random Forest,2019,1,usd_volatility,2.10542
+Random Forest,2019,1,weekday_monday,0.38806
+Random Forest,2019,1,weekday_friday,0.08648
+AdaBoost,2019,1,usd_return_1,0.18881
+AdaBoost,2019,1,usd_return_5,3.52400
+AdaBoost,2019,1,usd_return_20,5.74294
+AdaBoost,2019,1,usd_volatility,1.16412
+AdaBoost,2019,1,weekday_monday,0.00000
+AdaBoost,2019,1,weekday_friday,0.00000
+Logistic Regression,2019,2,usd_return_1,1.34990
+Logistic Regression,2019,2,usd_return_5,1.70491
+Logistic Regression,2019,2,usd_return_20,1.31729
+Logistic Regression,2019,2,usd_volatility,1.00892
+Logistic Regression,2019,2,weekday_tuesday,0.22444
+Logistic Regression,2019,2,weekday_thursday,0.37563
+Random Forest,2019,2,usd_return_1,1.57342
+Random Forest,2019,2,usd_return_5,3.98383
+Random Forest,2019,2,usd_return_20,4.24882
+Random Forest,2019,2,usd_volatility,1.84143
+Random Forest,2019,2,weekday_tuesday,0.12802
+Random Forest,2019,2,weekday_thursday,0.09777
+AdaBoost,2019,2,usd_return_1,0.18881
+AdaBoost,2019,2,usd_return_5,3.52400
+AdaBoost,2019,2,usd_return_20,5.74294
+AdaBoost,2019,2,usd_volatility,1.16412
+AdaBoost,2019,2,weekday_tuesday,0.00000
+AdaBoost,2019,2,weekday_thursday,0.00000
+Logistic Regression,2019,3,usd_return_1,1.37017
+Logistic Regression,2019,3,usd_return_5,1.70277
+Logistic Regression,2019,3,usd_return_20,1.32011
+Logistic Regression,2019,3,usd_volatility,1.00230
+Logistic Regression,2019,3,weekday_wednesday,1.00027
+Logistic Regression,2019,3,weekday_thursday,0.03067
+Random Forest,2019,3,usd_return_1,1.95980
+Random Forest,2019,3,usd_return_5,4.48448
+Random Forest,2019,3,usd_return_20,4.79442
+Random Forest,2019,3,usd_volatility,2.29257
+Random Forest,2019,3,weekday_wednesday,0.18746
+Random Forest,2019,3,weekday_thursday,0.13431
+AdaBoost,2019,3,usd_return_1,0.18881
+AdaBoost,2019,3,usd_return_5,3.52400
+AdaBoost,2019,3,usd_return_20,5.74294
+AdaBoost,2019,3,usd_volatility,1.16412
+AdaBoost,2019,3,weekday_wednesday,0.00000
+AdaBoost,2019,3,weekday_thursday,0.00000
+Logistic Regression,2019,4,usd_return_1,1.35220
+Logistic Regression,2019,4,usd_return_5,1.69583
+Logistic Regression,2019,4,usd_return_20,1.31814
+Logistic Regression,2019,4,usd_volatility,1.01569
+Logistic Regression,2019,4,weekday_monday,1.01915
+Logistic Regression,2019,4,weekday_thursday,0.60487
+Random Forest,2019,4,usd_return_1,2.15191
+Random Forest,2019,4,usd_return_5,3.71784
+Random Forest,2019,4,usd_return_20,4.74106
+Random Forest,2019,4,usd_volatility,2.19312
+Random Forest,2019,4,weekday_monday,0.24419
+Random Forest,2019,4,weekday_thursday,0.09474
+AdaBoost,2019,4,usd_return_1,0.18881
+AdaBoost,2019,4,usd_return_5,3.52400
+AdaBoost,2019,4,usd_return_20,5.74294
+AdaBoost,2019,4,usd_volatility,1.16412
+AdaBoost,2019,4,weekday_monday,0.00000
+AdaBoost,2019,4,weekday_thursday,0.00000
+Logistic Regression,2020,0,usd_return_1,3.55968
+Logistic Regression,2020,0,usd_return_5,1.16692
+Logistic Regression,2020,0,usd_return_20,1.75245
+Logistic Regression,2020,0,usd_volatility,2.70931
+Logistic Regression,2020,0,weekday_monday,1.03753
+Logistic Regression,2020,0,weekday_wednesday,0.71971
+Random Forest,2020,0,usd_return_1,2.36387
+Random Forest,2020,0,usd_return_5,2.41856
+Random Forest,2020,0,usd_return_20,2.67761
+Random Forest,2020,0,usd_volatility,2.85047
+Random Forest,2020,0,weekday_monday,0.20298
+Random Forest,2020,0,weekday_wednesday,0.22787
+AdaBoost,2020,0,usd_return_1,3.78219
+AdaBoost,2020,0,usd_return_5,0.46929
+AdaBoost,2020,0,usd_return_20,5.31356
+AdaBoost,2020,0,usd_volatility,4.48508
+AdaBoost,2020,0,weekday_monday,0.00000
+AdaBoost,2020,0,weekday_wednesday,0.00000
+Logistic Regression,2020,1,usd_return_1,3.53521
+Logistic Regression,2020,1,usd_return_5,1.18351
+Logistic Regression,2020,1,usd_return_20,1.74039
+Logistic Regression,2020,1,usd_volatility,2.68837
+Logistic Regression,2020,1,weekday_wednesday,1.19083
+Logistic Regression,2020,1,weekday_friday,0.77139
+Random Forest,2020,1,usd_return_1,2.19486
+Random Forest,2020,1,usd_return_5,2.30396
+Random Forest,2020,1,usd_return_20,2.67170
+Random Forest,2020,1,usd_volatility,3.39056
+Random Forest,2020,1,weekday_wednesday,0.37972
+Random Forest,2020,1,weekday_friday,0.12366
+AdaBoost,2020,1,usd_return_1,3.78219
+AdaBoost,2020,1,usd_return_5,0.46929
+AdaBoost,2020,1,usd_return_20,5.31356
+AdaBoost,2020,1,usd_volatility,4.48508
+AdaBoost,2020,1,weekday_wednesday,0.00000
+AdaBoost,2020,1,weekday_friday,0.00000
+Logistic Regression,2020,2,usd_return_1,3.50800
+Logistic Regression,2020,2,usd_return_5,1.17830
+Logistic Regression,2020,2,usd_return_20,1.75135
+Logistic Regression,2020,2,usd_volatility,2.72034
+Logistic Regression,2020,2,weekday_monday,1.16486
+Logistic Regression,2020,2,weekday_friday,0.09997
+Random Forest,2020,2,usd_return_1,2.48907
+Random Forest,2020,2,usd_return_5,2.01572
+Random Forest,2020,2,usd_return_20,2.51063
+Random Forest,2020,2,usd_volatility,3.18283
+Random Forest,2020,2,weekday_monday,0.25768
+Random Forest,2020,2,weekday_friday,0.11128
+AdaBoost,2020,2,usd_return_1,3.78219
+AdaBoost,2020,2,usd_return_5,0.46929
+AdaBoost,2020,2,usd_return_20,5.31356
+AdaBoost,2020,2,usd_volatility,4.48508
+AdaBoost,2020,2,weekday_monday,0.00000
+AdaBoost,2020,2,weekday_friday,0.00000
+Logistic Regression,2020,3,usd_return_1,3.53521
+Logistic Regression,2020,3,usd_return_5,1.18351
+Logistic Regression,2020,3,usd_return_20,1.74039
+Logistic Regression,2020,3,usd_volatility,2.68837
+Logistic Regression,2020,3,weekday_wednesday,1.19083
+Logistic Regression,2020,3,weekday_friday,0.77139
+Random Forest,2020,3,usd_return_1,2.40319
+Random Forest,2020,3,usd_return_5,2.53996
+Random Forest,2020,3,usd_return_20,2.53427
+Random Forest,2020,3,usd_volatility,3.17741
+Random Forest,2020,3,weekday_wednesday,0.26746
+Random Forest,2020,3,weekday_friday,0.36969
+AdaBoost,2020,3,usd_return_1,3.78219
+AdaBoost,2020,3,usd_return_5,0.46929
+AdaBoost,2020,3,usd_return_20,5.31356
+AdaBoost,2020,3,usd_volatility,4.48508
+AdaBoost,2020,3,weekday_wednesday,0.00000
+AdaBoost,2020,3,weekday_friday,0.00000
+Logistic Regression,2020,4,usd_return_1,3.55968
+Logistic Regression,2020,4,usd_return_5,1.16692
+Logistic Regression,2020,4,usd_return_20,1.75245
+Logistic Regression,2020,4,usd_volatility,2.70931
+Logistic Regression,2020,4,weekday_monday,1.03753
+Logistic Regression,2020,4,weekday_wednesday,0.71971
+Random Forest,2020,4,usd_return_1,2.38633
+Random Forest,2020,4,usd_return_5,1.73234
+Random Forest,2020,4,usd_return_20,2.68278
+Random Forest,2020,4,usd_volatility,3.26500
+Random Forest,2020,4,weekday_monday,0.23997
+Random Forest,2020,4,weekday_wednesday,0.18835
+AdaBoost,2020,4,usd_return_1,3.78219
+AdaBoost,2020,4,usd_return_5,0.46929
+AdaBoost,2020,4,usd_return_20,5.31356
+AdaBoost,2020,4,usd_volatility,4.48508
+AdaBoost,2020,4,weekday_monday,0.00000
+AdaBoost,2020,4,weekday_wednesday,0.00000
+Logistic Regression,2021,0,usd_return_1,1.83601
+Logistic Regression,2021,0,usd_return_5,1.28536
+Logistic Regression,2021,0,usd_return_20,2.18246
+Logistic Regression,2021,0,usd_volatility,1.25317
+Logistic Regression,2021,0,weekday_monday,0.04064
+Logistic Regression,2021,0,weekday_wednesday,1.25707
+Random Forest,2021,0,usd_return_1,1.48636
+Random Forest,2021,0,usd_return_5,2.15759
+Random Forest,2021,0,usd_return_20,4.78595
+Random Forest,2021,0,usd_volatility,3.58215
+Random Forest,2021,0,weekday_monday,0.11693
+Random Forest,2021,0,weekday_wednesday,0.26378
+AdaBoost,2021,0,usd_return_1,2.22267
+AdaBoost,2021,0,usd_return_5,0.66660
+AdaBoost,2021,0,usd_return_20,7.07057
+AdaBoost,2021,0,usd_volatility,4.85643
+AdaBoost,2021,0,weekday_monday,0.00000
+AdaBoost,2021,0,weekday_wednesday,0.00000
+Logistic Regression,2021,1,usd_return_1,1.83601
+Logistic Regression,2021,1,usd_return_5,1.28536
+Logistic Regression,2021,1,usd_return_20,2.18246
+Logistic Regression,2021,1,usd_volatility,1.25317
+Logistic Regression,2021,1,weekday_monday,0.04064
+Logistic Regression,2021,1,weekday_wednesday,1.25707
+Random Forest,2021,1,usd_return_1,1.86255
+Random Forest,2021,1,usd_return_5,1.84280
+Random Forest,2021,1,usd_return_20,4.82457
+Random Forest,2021,1,usd_volatility,2.94075
+Random Forest,2021,1,weekday_monday,0.20846
+Random Forest,2021,1,weekday_wednesday,0.35072
+AdaBoost,2021,1,usd_return_1,2.22267
+AdaBoost,2021,1,usd_return_5,0.66660
+AdaBoost,2021,1,usd_return_20,7.07057
+AdaBoost,2021,1,usd_volatility,4.85643
+AdaBoost,2021,1,weekday_monday,0.00000
+AdaBoost,2021,1,weekday_wednesday,0.00000
+Logistic Regression,2021,2,usd_return_1,1.83621
+Logistic Regression,2021,2,usd_return_5,1.28508
+Logistic Regression,2021,2,usd_return_20,2.18237
+Logistic Regression,2021,2,usd_volatility,1.25281
+Logistic Regression,2021,2,weekday_tuesday,0.01054
+Logistic Regression,2021,2,weekday_wednesday,1.26374
+Random Forest,2021,2,usd_return_1,1.40862
+Random Forest,2021,2,usd_return_5,1.70627
+Random Forest,2021,2,usd_return_20,5.33988
+Random Forest,2021,2,usd_volatility,3.80004
+Random Forest,2021,2,weekday_tuesday,0.10500
+Random Forest,2021,2,weekday_wednesday,0.37187
+AdaBoost,2021,2,usd_return_1,2.22267
+AdaBoost,2021,2,usd_return_5,0.66660
+AdaBoost,2021,2,usd_return_20,7.07057
+AdaBoost,2021,2,usd_volatility,4.85643
+AdaBoost,2021,2,weekday_tuesday,0.00000
+AdaBoost,2021,2,weekday_wednesday,0.00000
+Logistic Regression,2021,3,usd_return_1,1.83601
+Logistic Regression,2021,3,usd_return_5,1.28536
+Logistic Regression,2021,3,usd_return_20,2.18246
+Logistic Regression,2021,3,usd_volatility,1.25317
+Logistic Regression,2021,3,weekday_monday,0.04064
+Logistic Regression,2021,3,weekday_wednesday,1.25707
+Random Forest,2021,3,usd_return_1,1.31191
+Random Forest,2021,3,usd_return_5,1.87745
+Random Forest,2021,3,usd_return_20,4.60517
+Random Forest,2021,3,usd_volatility,3.49529
+Random Forest,2021,3,weekday_monday,0.09564
+Random Forest,2021,3,weekday_wednesday,0.19904
+AdaBoost,2021,3,usd_return_1,2.22267
+AdaBoost,2021,3,usd_return_5,0.66660
+AdaBoost,2021,3,usd_return_20,7.07057
+AdaBoost,2021,3,usd_volatility,4.85643
+AdaBoost,2021,3,weekday_monday,0.00000
+AdaBoost,2021,3,weekday_wednesday,0.00000
+Logistic Regression,2021,4,usd_return_1,1.83601
+Logistic Regression,2021,4,usd_return_5,1.28536
+Logistic Regression,2021,4,usd_return_20,2.18246
+Logistic Regression,2021,4,usd_volatility,1.25317
+Logistic Regression,2021,4,weekday_monday,0.04064
+Logistic Regression,2021,4,weekday_wednesday,1.25707
+Random Forest,2021,4,usd_return_1,1.68942
+Random Forest,2021,4,usd_return_5,1.66316
+Random Forest,2021,4,usd_return_20,5.00913
+Random Forest,2021,4,usd_volatility,3.31789
+Random Forest,2021,4,weekday_monday,0.09507
+Random Forest,2021,4,weekday_wednesday,0.31733
+AdaBoost,2021,4,usd_return_1,2.22267
+AdaBoost,2021,4,usd_return_5,0.66660
+AdaBoost,2021,4,usd_return_20,7.07057
+AdaBoost,2021,4,usd_volatility,4.85643
+AdaBoost,2021,4,weekday_monday,0.00000
+AdaBoost,2021,4,weekday_wednesday,0.00000
+Logistic Regression,2022,0,usd_return_1,1.75870
+Logistic Regression,2022,0,usd_return_5,0.69580
+Logistic Regression,2022,0,usd_return_20,2.00038
+Logistic Regression,2022,0,usd_volatility,1.57078
+Logistic Regression,2022,0,weekday_wednesday,0.90603
+Logistic Regression,2022,0,weekday_friday,0.36637
+Random Forest,2022,0,usd_return_1,1.79349
+Random Forest,2022,0,usd_return_5,2.87227
+Random Forest,2022,0,usd_return_20,2.67748
+Random Forest,2022,0,usd_volatility,1.71697
+Random Forest,2022,0,weekday_wednesday,0.20001
+Random Forest,2022,0,weekday_friday,0.13680
+AdaBoost,2022,0,usd_return_1,2.33923
+AdaBoost,2022,0,usd_return_5,3.69361
+AdaBoost,2022,0,usd_return_20,3.68206
+AdaBoost,2022,0,usd_volatility,2.99632
+AdaBoost,2022,0,weekday_wednesday,0.00000
+AdaBoost,2022,0,weekday_friday,0.00000
+Logistic Regression,2022,1,usd_return_1,1.74872
+Logistic Regression,2022,1,usd_return_5,0.69250
+Logistic Regression,2022,1,usd_return_20,2.00622
+Logistic Regression,2022,1,usd_volatility,1.56629
+Logistic Regression,2022,1,weekday_tuesday,0.40231
+Logistic Regression,2022,1,weekday_wednesday,0.68423
+Random Forest,2022,1,usd_return_1,2.06662
+Random Forest,2022,1,usd_return_5,2.61027
+Random Forest,2022,1,usd_return_20,2.50285
+Random Forest,2022,1,usd_volatility,2.41365
+Random Forest,2022,1,weekday_tuesday,0.09704
+Random Forest,2022,1,weekday_wednesday,0.33414
+AdaBoost,2022,1,usd_return_1,2.33923
+AdaBoost,2022,1,usd_return_5,3.69361
+AdaBoost,2022,1,usd_return_20,3.68206
+AdaBoost,2022,1,usd_volatility,2.99632
+AdaBoost,2022,1,weekday_tuesday,0.00000
+AdaBoost,2022,1,weekday_wednesday,0.00000
+Logistic Regression,2022,2,usd_return_1,1.75075
+Logistic Regression,2022,2,usd_return_5,0.69126
+Logistic Regression,2022,2,usd_return_20,2.00128
+Logistic Regression,2022,2,usd_volatility,1.57086
+Logistic Regression,2022,2,weekday_wednesday,0.81109
+Logistic Regression,2022,2,weekday_thursday,0.00039
+Random Forest,2022,2,usd_return_1,1.65474
+Random Forest,2022,2,usd_return_5,2.56550
+Random Forest,2022,2,usd_return_20,2.60816
+Random Forest,2022,2,usd_volatility,2.34576
+Random Forest,2022,2,weekday_wednesday,0.20748
+Random Forest,2022,2,weekday_thursday,0.09957
+AdaBoost,2022,2,usd_return_1,2.33923
+AdaBoost,2022,2,usd_return_5,3.69361
+AdaBoost,2022,2,usd_return_20,3.68206
+AdaBoost,2022,2,usd_volatility,2.99632
+AdaBoost,2022,2,weekday_wednesday,0.00000
+AdaBoost,2022,2,weekday_thursday,0.00000
+Logistic Regression,2022,3,usd_return_1,1.75075
+Logistic Regression,2022,3,usd_return_5,0.69126
+Logistic Regression,2022,3,usd_return_20,2.00128
+Logistic Regression,2022,3,usd_volatility,1.57086
+Logistic Regression,2022,3,weekday_wednesday,0.81109
+Logistic Regression,2022,3,weekday_thursday,0.00039
+Random Forest,2022,3,usd_return_1,1.95078
+Random Forest,2022,3,usd_return_5,3.10855
+Random Forest,2022,3,usd_return_20,2.40888
+Random Forest,2022,3,usd_volatility,1.88004
+Random Forest,2022,3,weekday_wednesday,0.18927
+Random Forest,2022,3,weekday_thursday,0.06443
+AdaBoost,2022,3,usd_return_1,2.33923
+AdaBoost,2022,3,usd_return_5,3.69361
+AdaBoost,2022,3,usd_return_20,3.68206
+AdaBoost,2022,3,usd_volatility,2.99632
+AdaBoost,2022,3,weekday_wednesday,0.00000
+AdaBoost,2022,3,weekday_thursday,0.00000
+Logistic Regression,2022,4,usd_return_1,1.75075
+Logistic Regression,2022,4,usd_return_5,0.69126
+Logistic Regression,2022,4,usd_return_20,2.00128
+Logistic Regression,2022,4,usd_volatility,1.57086
+Logistic Regression,2022,4,weekday_wednesday,0.81109
+Logistic Regression,2022,4,weekday_thursday,0.00039
+Random Forest,2022,4,usd_return_1,1.82411
+Random Forest,2022,4,usd_return_5,2.65301
+Random Forest,2022,4,usd_return_20,2.35460
+Random Forest,2022,4,usd_volatility,2.03255
+Random Forest,2022,4,weekday_wednesday,0.41827
+Random Forest,2022,4,weekday_thursday,0.06608
+AdaBoost,2022,4,usd_return_1,2.33923
+AdaBoost,2022,4,usd_return_5,3.69361
+AdaBoost,2022,4,usd_return_20,3.68206
+AdaBoost,2022,4,usd_volatility,2.99632
+AdaBoost,2022,4,weekday_wednesday,0.00000
+AdaBoost,2022,4,weekday_thursday,0.00000
+Logistic Regression,2023,0,usd_return_1,2.08425
+Logistic Regression,2023,0,usd_return_5,0.25624
+Logistic Regression,2023,0,usd_return_20,2.83135
+Logistic Regression,2023,0,usd_volatility,0.43314
+Logistic Regression,2023,0,weekday_tuesday,0.30792
+Logistic Regression,2023,0,weekday_wednesday,0.74627
+Random Forest,2023,0,usd_return_1,1.37887
+Random Forest,2023,0,usd_return_5,1.50556
+Random Forest,2023,0,usd_return_20,3.29739
+Random Forest,2023,0,usd_volatility,1.42275
+Random Forest,2023,0,weekday_tuesday,0.20561
+Random Forest,2023,0,weekday_wednesday,0.16486
+AdaBoost,2023,0,usd_return_1,5.62670
+AdaBoost,2023,0,usd_return_5,1.74046
+AdaBoost,2023,0,usd_return_20,13.24733
+AdaBoost,2023,0,usd_volatility,0.00000
+AdaBoost,2023,0,weekday_tuesday,0.00000
+AdaBoost,2023,0,weekday_wednesday,0.00000
+Logistic Regression,2023,1,usd_return_1,2.09248
+Logistic Regression,2023,1,usd_return_5,0.26008
+Logistic Regression,2023,1,usd_return_20,2.83069
+Logistic Regression,2023,1,usd_volatility,0.43620
+Logistic Regression,2023,1,weekday_wednesday,0.83307
+Logistic Regression,2023,1,weekday_thursday,0.05899
+Random Forest,2023,1,usd_return_1,1.42997
+Random Forest,2023,1,usd_return_5,1.20158
+Random Forest,2023,1,usd_return_20,3.65747
+Random Forest,2023,1,usd_volatility,1.59103
+Random Forest,2023,1,weekday_wednesday,0.35201
+Random Forest,2023,1,weekday_thursday,0.08848
+AdaBoost,2023,1,usd_return_1,5.62670
+AdaBoost,2023,1,usd_return_5,1.74046
+AdaBoost,2023,1,usd_return_20,13.24733
+AdaBoost,2023,1,usd_volatility,0.00000
+AdaBoost,2023,1,weekday_wednesday,0.00000
+AdaBoost,2023,1,weekday_thursday,0.00000
+Logistic Regression,2023,2,usd_return_1,2.09248
+Logistic Regression,2023,2,usd_return_5,0.26008
+Logistic Regression,2023,2,usd_return_20,2.83069
+Logistic Regression,2023,2,usd_volatility,0.43620
+Logistic Regression,2023,2,weekday_wednesday,0.83307
+Logistic Regression,2023,2,weekday_thursday,0.05899
+Random Forest,2023,2,usd_return_1,1.24273
+Random Forest,2023,2,usd_return_5,1.20394
+Random Forest,2023,2,usd_return_20,3.57725
+Random Forest,2023,2,usd_volatility,1.49102
+Random Forest,2023,2,weekday_wednesday,0.29515
+Random Forest,2023,2,weekday_thursday,0.13668
+AdaBoost,2023,2,usd_return_1,5.62670
+AdaBoost,2023,2,usd_return_5,1.74046
+AdaBoost,2023,2,usd_return_20,13.24733
+AdaBoost,2023,2,usd_volatility,0.00000
+AdaBoost,2023,2,weekday_wednesday,0.00000
+AdaBoost,2023,2,weekday_thursday,0.00000
+Logistic Regression,2023,3,usd_return_1,2.08425
+Logistic Regression,2023,3,usd_return_5,0.25624
+Logistic Regression,2023,3,usd_return_20,2.83135
+Logistic Regression,2023,3,usd_volatility,0.43314
+Logistic Regression,2023,3,weekday_tuesday,0.30792
+Logistic Regression,2023,3,weekday_wednesday,0.74627
+Random Forest,2023,3,usd_return_1,1.32397
+Random Forest,2023,3,usd_return_5,1.24465
+Random Forest,2023,3,usd_return_20,3.38361
+Random Forest,2023,3,usd_volatility,1.38185
+Random Forest,2023,3,weekday_tuesday,0.08096
+Random Forest,2023,3,weekday_wednesday,0.20131
+AdaBoost,2023,3,usd_return_1,5.62670
+AdaBoost,2023,3,usd_return_5,1.74046
+AdaBoost,2023,3,usd_return_20,13.24733
+AdaBoost,2023,3,usd_volatility,0.00000
+AdaBoost,2023,3,weekday_tuesday,0.00000
+AdaBoost,2023,3,weekday_wednesday,0.00000
+Logistic Regression,2023,4,usd_return_1,2.09248
+Logistic Regression,2023,4,usd_return_5,0.26008
+Logistic Regression,2023,4,usd_return_20,2.83069
+Logistic Regression,2023,4,usd_volatility,0.43620
+Logistic Regression,2023,4,weekday_wednesday,0.83307
+Logistic Regression,2023,4,weekday_thursday,0.05899
+Random Forest,2023,4,usd_return_1,1.69789
+Random Forest,2023,4,usd_return_5,1.30440
+Random Forest,2023,4,usd_return_20,3.30636
+Random Forest,2023,4,usd_volatility,1.42766
+Random Forest,2023,4,weekday_wednesday,0.39407
+Random Forest,2023,4,weekday_thursday,0.09219
+AdaBoost,2023,4,usd_return_1,5.62670
+AdaBoost,2023,4,usd_return_5,1.74046
+AdaBoost,2023,4,usd_return_20,13.24733
+AdaBoost,2023,4,usd_volatility,0.00000
+AdaBoost,2023,4,weekday_wednesday,0.00000
+AdaBoost,2023,4,weekday_thursday,0.00000
+Logistic Regression,2024,0,usd_return_1,1.56692
+Logistic Regression,2024,0,usd_return_5,0.92406
+Logistic Regression,2024,0,usd_return_20,2.33129
+Logistic Regression,2024,0,usd_volatility,0.89397
+Logistic Regression,2024,0,weekday_tuesday,0.65153
+Logistic Regression,2024,0,weekday_wednesday,0.37601
+Random Forest,2024,0,usd_return_1,1.36802
+Random Forest,2024,0,usd_return_5,1.98645
+Random Forest,2024,0,usd_return_20,2.32032
+Random Forest,2024,0,usd_volatility,1.27976
+Random Forest,2024,0,weekday_tuesday,0.31164
+Random Forest,2024,0,weekday_wednesday,0.12090
+AdaBoost,2024,0,usd_return_1,4.77986
+AdaBoost,2024,0,usd_return_5,6.83473
+AdaBoost,2024,0,usd_return_20,5.83757
+AdaBoost,2024,0,usd_volatility,3.45673
+AdaBoost,2024,0,weekday_tuesday,0.00000
+AdaBoost,2024,0,weekday_wednesday,0.00000
+Logistic Regression,2024,1,usd_return_1,1.53854
+Logistic Regression,2024,1,usd_return_5,0.92932
+Logistic Regression,2024,1,usd_return_20,2.33078
+Logistic Regression,2024,1,usd_volatility,0.89541
+Logistic Regression,2024,1,weekday_tuesday,0.71018
+Logistic Regression,2024,1,weekday_thursday,0.17944
+Random Forest,2024,1,usd_return_1,1.46830
+Random Forest,2024,1,usd_return_5,1.67365
+Random Forest,2024,1,usd_return_20,2.48507
+Random Forest,2024,1,usd_volatility,1.68077
+Random Forest,2024,1,weekday_tuesday,0.23788
+Random Forest,2024,1,weekday_thursday,0.11607
+AdaBoost,2024,1,usd_return_1,4.77986
+AdaBoost,2024,1,usd_return_5,6.83473
+AdaBoost,2024,1,usd_return_20,5.83757
+AdaBoost,2024,1,usd_volatility,3.45673
+AdaBoost,2024,1,weekday_tuesday,0.00000
+AdaBoost,2024,1,weekday_thursday,0.00000
+Logistic Regression,2024,2,usd_return_1,1.58535
+Logistic Regression,2024,2,usd_return_5,0.91954
+Logistic Regression,2024,2,usd_return_20,2.33187
+Logistic Regression,2024,2,usd_volatility,0.90319
+Logistic Regression,2024,2,weekday_monday,0.18237
+Logistic Regression,2024,2,weekday_wednesday,0.48400
+Random Forest,2024,2,usd_return_1,1.25492
+Random Forest,2024,2,usd_return_5,1.65065
+Random Forest,2024,2,usd_return_20,2.70840
+Random Forest,2024,2,usd_volatility,1.51901
+Random Forest,2024,2,weekday_monday,0.09513
+Random Forest,2024,2,weekday_wednesday,0.15117
+AdaBoost,2024,2,usd_return_1,4.77986
+AdaBoost,2024,2,usd_return_5,6.83473
+AdaBoost,2024,2,usd_return_20,5.83757
+AdaBoost,2024,2,usd_volatility,3.45673
+AdaBoost,2024,2,weekday_monday,0.00000
+AdaBoost,2024,2,weekday_wednesday,0.00000
+Logistic Regression,2024,3,usd_return_1,1.54025
+Logistic Regression,2024,3,usd_return_5,0.92585
+Logistic Regression,2024,3,usd_return_20,2.33850
+Logistic Regression,2024,3,usd_volatility,0.90334
+Logistic Regression,2024,3,weekday_monday,0.49573
+Logistic Regression,2024,3,weekday_tuesday,0.88490
+Random Forest,2024,3,usd_return_1,1.19417
+Random Forest,2024,3,usd_return_5,2.06760
+Random Forest,2024,3,usd_return_20,2.44129
+Random Forest,2024,3,usd_volatility,1.45545
+Random Forest,2024,3,weekday_monday,0.10503
+Random Forest,2024,3,weekday_tuesday,0.16925
+AdaBoost,2024,3,usd_return_1,4.77986
+AdaBoost,2024,3,usd_return_5,6.83473
+AdaBoost,2024,3,usd_return_20,5.83757
+AdaBoost,2024,3,usd_volatility,3.45673
+AdaBoost,2024,3,weekday_monday,0.00000
+AdaBoost,2024,3,weekday_tuesday,0.00000
+Logistic Regression,2024,4,usd_return_1,1.56692
+Logistic Regression,2024,4,usd_return_5,0.92406
+Logistic Regression,2024,4,usd_return_20,2.33129
+Logistic Regression,2024,4,usd_volatility,0.89397
+Logistic Regression,2024,4,weekday_tuesday,0.65153
+Logistic Regression,2024,4,weekday_wednesday,0.37601
+Random Forest,2024,4,usd_return_1,1.52808
+Random Forest,2024,4,usd_return_5,1.79296
+Random Forest,2024,4,usd_return_20,2.36499
+Random Forest,2024,4,usd_volatility,1.67762
+Random Forest,2024,4,weekday_tuesday,0.36438
+Random Forest,2024,4,weekday_wednesday,0.20211
+AdaBoost,2024,4,usd_return_1,4.77986
+AdaBoost,2024,4,usd_return_5,6.83473
+AdaBoost,2024,4,usd_return_20,5.83757
+AdaBoost,2024,4,usd_volatility,3.45673
+AdaBoost,2024,4,weekday_tuesday,0.00000
+AdaBoost,2024,4,weekday_wednesday,0.00000

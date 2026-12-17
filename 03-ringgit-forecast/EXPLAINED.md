@@ -183,6 +183,36 @@ a restaurant bill fairly. Random Forest relied most on OPR decisions (31%) and p
 moves (26%). That shows what the **model** used. It does not show what moves the ringgit, and
 a model can rely on something and still be wrong.
 
+## Step 11: Do the top features really help?
+
+**File:** `src/removal.py`
+
+Suppose a student says one textbook helped them most. Take the book away, let them study again, and repeat the exam. If
+the marks do not fall more than when you take away any other book, it was not that helpful.
+
+We remove the top 1, 2 and 3 features, train again, and compare with removing every other possible choice. This is called a
+**RemOve And Retrain (ROAR)** style test. No model passed: their favourite features were no more useful than features
+picked at random.
+
+## Step 12: Judge on several criteria at once (fuzzy ranking)
+
+**Files:** `../framework/fuzzy_ranking.py` and `src/ranking.py`
+
+Each method gets an opinion in words on every criterion, and the opinions are combined into one score from 0 to 2. The
+method is called 2TLFFDOSM. Project 2 has a [worked example](../02-electricity-forecast/EXPLAINED.md) you can follow with a
+calculator. The opinions come from fixed rules that I set. They are not from experts.
+
+**Skill is measured from a coin flip.** In project 2, zero error is perfect. Here the question is yes or no, and a coin
+flip already gets half of them right. So we use the **edge**: the score minus 50. Momentum's edge is 53.1 - 50 = 3.1 points.
+Random Forest's is 1.4. It is (3.1 - 1.4) / 3.1, or about 54%, away from the best, which counts as a "considerable shift".
+
+**Steady is not the same as good.** Someone who answers "up" every single day is perfectly steady and knows nothing. So two
+no-skill methods are not ranked at all, and any ranked method with an average of 50% or less carries the warning "no skill
+shown".
+
+**The rules came first.** They were published online before any ranking was calculated, so nobody can say they were chosen to
+get a nice result. They are not fully blind, though, because the accuracy results were already known.
+
 ## Questions you may be asked
 
 **Is "no" a failed project?**
@@ -212,6 +242,14 @@ exactly 50% in four of six years, which is no better than a coin.
 **Why not use accuracy, the plain share of right answers?**
 In 2022 the rate was higher on 63.4% of days. Always answering "up" would look good that year
 without any skill.
+
+**Which ML model is the best?**
+We cannot say. Random Forest is first with BNM's indicators, and Logistic Regression is first without them. In project 2, the
+best model stayed the same. A ranking should always be shown with how much it changes.
+
+**Why does Logistic Regression rank second if it is worse than a coin flip?**
+Because it was steady from year to year, and stability counts in the score. That is exactly why the warning is shown next to
+the rank.
 
 **What would you do next?**
 Add US interest rates and the strength of the dollar against other currencies, and test whether

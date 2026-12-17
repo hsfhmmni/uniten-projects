@@ -12,11 +12,17 @@ ROOT = Path(__file__).resolve().parent.parent  # the 02-electricity-forecast fol
 
 STEPS = [
     "src/load_clean.py",           # step 1: read and check the data
-    "tests/test_leakage.py",       # steps 2-3: check that nothing sees the future
-    "src/walk_forward.py",         # step 4: train and test every method
-    "src/explain.py",              # step 5: SHAP explanations
-    "src/report.py",               # step 6: tables and charts
-    "src/build_page.py",           # step 7: the web page
+    "src/drivers.py",              # step 2: temperature, working days, Ramadan
+    "../framework/tests/test_fuzzy_ranking.py",   # check the shared ranking tool
+    "../framework/tests/test_significance.py",    # check the shared luck test
+    "tests/test_leakage.py",       # steps 3-4: check that nothing sees the future
+    "src/walk_forward.py",         # step 5: train and test every method
+    "src/explain.py",              # step 6: SHAP explanations
+    "src/removal.py",              # step 7: do the top features really help?
+    "src/report.py",               # step 8: tables and charts
+    "src/compare.py",              # step 9: horizons, drivers and significance
+    "src/ranking.py",              # step 10: rank every method
+    "src/build_page.py",           # step 11: the web page
 ]
 
 for step in STEPS:                             # one after another

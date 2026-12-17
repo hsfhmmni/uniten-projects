@@ -86,6 +86,54 @@
   </section>
 
   <section class="card">
+    <h3>Which method is best on several criteria together?</h3>
+    <p class="say" id="say-fuzzy" role="status"></p>
+    <div class="controls"><label>Compare <select id="fuzzy-group" autocomplete="off">
+        <option value="all_methods">Five methods</option>
+        <option value="ml_models">ML models only</option></select></label>
+      <label>Design <select id="fuzzy-design" autocomplete="off">
+        <option value="main">With BNM's indicators</option>
+        <option value="price_only">Without them</option></select></label></div>
+    <div class="chart" id="chart-fuzzy" role="img" aria-label="Bar chart of the ranking score of each method. The opinions are in the table below."></div>
+    <div class="notes">
+      <p>Methods are judged on their edge over a coin flip, stability across random starts and stability
+      across years. The ML models are also judged on their explanations. <strong>No skill shown</strong>
+      means the method averaged 50% or less. Being steady is then no use. Click a bar to see each opinion.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. The method is 2TLFFDOSM, the 2-Tuple Linguistic Fermatean Fuzzy Decision by Opinion Score
+      Method <a href="#ref-14">[14]</a>. <strong>The opinions are rule-based and defined by the author. They
+      are not expert opinions.</strong> Random guess and Most common class are not ranked: always giving the
+      same answer looks perfectly steady, but takes no skill.</p>
+    </div>
+    <details><summary>View every opinion</summary>@@OPINION_TABLE@@</details>
+  </section>
+
+  <section class="card">
+    <h3>Does the ranking change with the settings?</h3>
+    <p class="say" id="say-steady" role="status"></p>
+    <div class="controls"><label>Compare <select id="steady-group" autocomplete="off">
+        <option value="all_methods">Five methods</option>
+        <option value="ml_models">ML models only</option></select></label>
+      <label>Design <select id="steady-design" autocomplete="off">
+        <option value="main">With BNM's indicators</option>
+        <option value="price_only">Without them</option></select></label>
+      <label>Change <select id="steady-change" autocomplete="off">
+        <option value="both">weights and bands</option>
+        <option value="weights">the weights</option>
+        <option value="bands">the band widths</option></select></label></div>
+    <div class="chart" id="chart-steady" role="img" aria-label="Chart of the range of ranks of each method. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>The dot is the main rank. The grey bar shows how far it moves. A dot without a bar never changes.
+      Try the ML models with and without BNM's indicators: the best one changes.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. The weights were equal, accuracy-heavy and stability-heavy, and then each criterion was doubled in
+      turn <a href="#ref-15">[15]</a>. The bands decide how far from the best counts as a large gap. They were tried
+      at half and at twice the main width.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@STEADY_TABLE@@</details>
+  </section>
+
+  <section class="card">
     <h3>Did BNM's indicators help more than random numbers?</h3>
     <p class="say" id="say-placebo" role="status"></p>
     <div class="controls">
@@ -132,6 +180,28 @@
     <details><summary>View the numbers for the Random Forest</summary>@@SHAP_TABLE@@</details>
   </section>
 
+  <section class="card">
+    <h3>Do the features a model relies on really help?</h3>
+    <p class="say" id="say-removal" role="status"></p>
+    <div class="controls">
+      <label>Model <select id="removal-model" autocomplete="off">
+        <option>Random Forest</option><option>Logistic Regression</option>
+        <option>AdaBoost</option></select></label>
+      <label>Design <select id="removal-design" autocomplete="off">
+        <option value="main">With BNM's indicators</option>
+        <option value="price_only">Without them</option></select></label></div>
+    <div class="chart" id="chart-removal" role="img" aria-label="Bar chart of the score with all features, without the top features and without random features. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>If the top features were useful, the middle bar would be clearly the shortest. No model passed our
+      rule. This shows whether features are useful, not whether SHAP described the model correctly.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-16">[16]</a>: take features away, train
+      again and measure the score. The bars average the removal of 1, 2 and 3 features, and random means every
+      possible choice.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@REMOVAL_TABLE@@</details>
+  </section>
+
   <h2 id="results">Results table</h2>
   <section class="card">
     <h3>Every method, on performance and stability</h3>
@@ -166,6 +236,11 @@
     <li><strong>Late data waits.</strong> Only the exchange rate itself is used on the same day. Every
       other series waits one more trading day, because it is published later or its timing could not be
       confirmed.</li>
+    <li><strong>Rules first.</strong> The ranking rules were published in the project's repository before any
+      ranking was calculated. Our code reproduces the published scores of the ranking method
+      <a href="#ref-14">[14]</a>.</li>
+    <li><strong>Skill is measured from a coin flip.</strong> For a yes or no question, a coin flip already gets
+      half right. So the ranking uses the edge over 50%, not the score itself.</li>
   </ul>
   <p>For every step in plain language, read the
     <a href="https://github.com/hsfhmmni/uniten-projects/blob/main/03-ringgit-forecast/EXPLAINED.md">beginner's
@@ -211,6 +286,11 @@
         sensible choices. Others might do better.</li>
     <li><strong>Many comparisons.</strong> With @@TESTS@@ indicator tests, some can pass by luck. That is
         why random series are included.</li>
+    <li><strong>The ranking orders small differences.</strong> Only momentum and Random Forest have an edge over
+        a coin flip, of 1 to 3 points, and no ML model was reliably better than any simple method. Read the
+        ranking alongside that result.</li>
+    <li><strong>Rule-based opinions.</strong> The ranking uses rules set by one author, who already knew this
+        project's accuracy results. Experts might judge differently.</li>
     <li><strong>Best was judged afterwards.</strong> The best simple method and the best model were both
         picked on the test years, so their scores are slightly flattering.</li>
     <li><strong>Checks added later.</strong> Two checks were added after the first results: whether

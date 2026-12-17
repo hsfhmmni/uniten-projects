@@ -1,1081 +1,1081 @@
 target,model,test_year,seed,feature,importance
-total,Linear Regression,2022,0,consumption_lag1,112.7564
-total,Linear Regression,2022,0,consumption_lag3,175.3702
-total,Linear Regression,2022,0,consumption_lag12,41.1842
-total,Linear Regression,2022,0,ipi_manufacturing_lag1,434.0791
-total,Linear Regression,2022,0,cpi_lag1,965.3982
-total,Linear Regression,2022,0,cpi_lag3,1298.3548
-total,Linear Regression,2022,0,exports_lag1,1071.6247
-total,Linear Regression,2022,0,unemployment_lag1,72.3014
-total,Random Forest,2022,0,consumption_lag1,55.3047
-total,Random Forest,2022,0,consumption_lag3,101.1641
-total,Random Forest,2022,0,consumption_lag12,40.6759
-total,Random Forest,2022,0,ipi_manufacturing_lag1,93.9230
-total,Random Forest,2022,0,cpi_lag1,39.7177
-total,Random Forest,2022,0,cpi_lag3,200.0031
-total,Random Forest,2022,0,exports_lag1,70.6308
-total,Random Forest,2022,0,unemployment_lag1,44.5417
-total,AdaBoost,2022,0,consumption_lag1,0.1275
-total,AdaBoost,2022,0,consumption_lag3,171.4481
-total,AdaBoost,2022,0,consumption_lag12,270.3786
-total,AdaBoost,2022,0,ipi_manufacturing_lag1,172.7688
-total,AdaBoost,2022,0,cpi_lag1,22.4863
-total,AdaBoost,2022,0,cpi_lag3,177.7962
-total,AdaBoost,2022,0,exports_lag1,20.7179
-total,AdaBoost,2022,0,unemployment_lag1,95.2111
-total,Linear Regression,2022,1,consumption_lag1,112.7564
-total,Linear Regression,2022,1,consumption_lag3,175.3702
-total,Linear Regression,2022,1,consumption_lag12,41.1842
-total,Linear Regression,2022,1,ipi_manufacturing_lag1,434.0791
-total,Linear Regression,2022,1,cpi_lag1,965.3982
-total,Linear Regression,2022,1,cpi_lag3,1298.3548
-total,Linear Regression,2022,1,exports_lag1,1071.6247
-total,Linear Regression,2022,1,unemployment_lag1,72.3014
-total,Random Forest,2022,1,consumption_lag1,54.6791
-total,Random Forest,2022,1,consumption_lag3,77.2627
-total,Random Forest,2022,1,consumption_lag12,60.0714
-total,Random Forest,2022,1,ipi_manufacturing_lag1,111.7630
-total,Random Forest,2022,1,cpi_lag1,65.1322
-total,Random Forest,2022,1,cpi_lag3,176.8286
-total,Random Forest,2022,1,exports_lag1,39.4924
-total,Random Forest,2022,1,unemployment_lag1,54.1723
-total,AdaBoost,2022,1,consumption_lag1,44.3821
-total,AdaBoost,2022,1,consumption_lag3,167.9105
-total,AdaBoost,2022,1,consumption_lag12,225.1943
-total,AdaBoost,2022,1,ipi_manufacturing_lag1,156.1214
-total,AdaBoost,2022,1,cpi_lag1,80.2761
-total,AdaBoost,2022,1,cpi_lag3,205.6205
-total,AdaBoost,2022,1,exports_lag1,64.8556
-total,AdaBoost,2022,1,unemployment_lag1,54.4112
-total,Linear Regression,2022,2,consumption_lag1,112.7564
-total,Linear Regression,2022,2,consumption_lag3,175.3702
-total,Linear Regression,2022,2,consumption_lag12,41.1842
-total,Linear Regression,2022,2,ipi_manufacturing_lag1,434.0791
-total,Linear Regression,2022,2,cpi_lag1,965.3982
-total,Linear Regression,2022,2,cpi_lag3,1298.3548
-total,Linear Regression,2022,2,exports_lag1,1071.6247
-total,Linear Regression,2022,2,unemployment_lag1,72.3014
-total,Random Forest,2022,2,consumption_lag1,78.1461
-total,Random Forest,2022,2,consumption_lag3,35.1561
-total,Random Forest,2022,2,consumption_lag12,48.4493
-total,Random Forest,2022,2,ipi_manufacturing_lag1,100.5549
-total,Random Forest,2022,2,cpi_lag1,47.7215
-total,Random Forest,2022,2,cpi_lag3,158.0869
-total,Random Forest,2022,2,exports_lag1,68.9689
-total,Random Forest,2022,2,unemployment_lag1,61.8326
-total,AdaBoost,2022,2,consumption_lag1,162.7202
-total,AdaBoost,2022,2,consumption_lag3,156.4183
-total,AdaBoost,2022,2,consumption_lag12,205.4305
-total,AdaBoost,2022,2,ipi_manufacturing_lag1,86.4776
-total,AdaBoost,2022,2,cpi_lag1,23.4244
-total,AdaBoost,2022,2,cpi_lag3,301.7915
-total,AdaBoost,2022,2,exports_lag1,3.5334
-total,AdaBoost,2022,2,unemployment_lag1,21.1978
-total,Linear Regression,2022,3,consumption_lag1,112.7564
-total,Linear Regression,2022,3,consumption_lag3,175.3702
-total,Linear Regression,2022,3,consumption_lag12,41.1842
-total,Linear Regression,2022,3,ipi_manufacturing_lag1,434.0791
-total,Linear Regression,2022,3,cpi_lag1,965.3982
-total,Linear Regression,2022,3,cpi_lag3,1298.3548
-total,Linear Regression,2022,3,exports_lag1,1071.6247
-total,Linear Regression,2022,3,unemployment_lag1,72.3014
-total,Random Forest,2022,3,consumption_lag1,65.4491
-total,Random Forest,2022,3,consumption_lag3,85.2113
-total,Random Forest,2022,3,consumption_lag12,35.8494
-total,Random Forest,2022,3,ipi_manufacturing_lag1,102.6858
-total,Random Forest,2022,3,cpi_lag1,45.9360
-total,Random Forest,2022,3,cpi_lag3,185.5897
-total,Random Forest,2022,3,exports_lag1,72.6572
-total,Random Forest,2022,3,unemployment_lag1,60.7536
-total,AdaBoost,2022,3,consumption_lag1,95.7274
-total,AdaBoost,2022,3,consumption_lag3,288.9134
-total,AdaBoost,2022,3,consumption_lag12,323.0726
-total,AdaBoost,2022,3,ipi_manufacturing_lag1,21.1151
-total,AdaBoost,2022,3,cpi_lag1,42.7768
-total,AdaBoost,2022,3,cpi_lag3,195.6736
-total,AdaBoost,2022,3,exports_lag1,15.5979
-total,AdaBoost,2022,3,unemployment_lag1,40.6178
-total,Linear Regression,2022,4,consumption_lag1,112.7564
-total,Linear Regression,2022,4,consumption_lag3,175.3702
-total,Linear Regression,2022,4,consumption_lag12,41.1842
-total,Linear Regression,2022,4,ipi_manufacturing_lag1,434.0791
-total,Linear Regression,2022,4,cpi_lag1,965.3982
-total,Linear Regression,2022,4,cpi_lag3,1298.3548
-total,Linear Regression,2022,4,exports_lag1,1071.6247
-total,Linear Regression,2022,4,unemployment_lag1,72.3014
-total,Random Forest,2022,4,consumption_lag1,72.2791
-total,Random Forest,2022,4,consumption_lag3,73.6578
-total,Random Forest,2022,4,consumption_lag12,42.9618
-total,Random Forest,2022,4,ipi_manufacturing_lag1,115.6256
-total,Random Forest,2022,4,cpi_lag1,35.8268
-total,Random Forest,2022,4,cpi_lag3,171.6367
-total,Random Forest,2022,4,exports_lag1,46.6867
-total,Random Forest,2022,4,unemployment_lag1,47.5376
-total,AdaBoost,2022,4,consumption_lag1,74.2180
-total,AdaBoost,2022,4,consumption_lag3,32.3253
-total,AdaBoost,2022,4,consumption_lag12,546.3690
-total,AdaBoost,2022,4,ipi_manufacturing_lag1,15.6932
-total,AdaBoost,2022,4,cpi_lag1,28.6107
-total,AdaBoost,2022,4,cpi_lag3,14.3685
-total,AdaBoost,2022,4,exports_lag1,0.0000
-total,AdaBoost,2022,4,unemployment_lag1,61.6093
-total,Linear Regression,2023,0,consumption_lag1,375.4568
-total,Linear Regression,2023,0,consumption_lag3,213.1035
-total,Linear Regression,2023,0,ipi_manufacturing_lag1,447.5297
-total,Linear Regression,2023,0,cpi_lag1,2051.9128
-total,Linear Regression,2023,0,cpi_lag3,2288.1397
-total,Linear Regression,2023,0,exports_lag1,311.3761
-total,Linear Regression,2023,0,exports_lag3,243.5728
-total,Linear Regression,2023,0,imports_lag3,86.7330
-total,Random Forest,2023,0,consumption_lag1,81.4806
-total,Random Forest,2023,0,consumption_lag3,27.1588
-total,Random Forest,2023,0,ipi_manufacturing_lag1,45.9138
-total,Random Forest,2023,0,cpi_lag1,188.2343
-total,Random Forest,2023,0,cpi_lag3,28.1230
-total,Random Forest,2023,0,exports_lag1,193.7469
-total,Random Forest,2023,0,exports_lag3,56.4994
-total,Random Forest,2023,0,imports_lag3,24.7679
-total,AdaBoost,2023,0,consumption_lag1,32.9467
-total,AdaBoost,2023,0,consumption_lag3,12.7020
-total,AdaBoost,2023,0,ipi_manufacturing_lag1,114.8898
-total,AdaBoost,2023,0,cpi_lag1,52.5318
-total,AdaBoost,2023,0,cpi_lag3,129.8599
-total,AdaBoost,2023,0,exports_lag1,146.6493
-total,AdaBoost,2023,0,exports_lag3,36.6435
-total,AdaBoost,2023,0,imports_lag3,50.8519
-total,Linear Regression,2023,1,consumption_lag1,418.9635
-total,Linear Regression,2023,1,consumption_lag3,191.8679
-total,Linear Regression,2023,1,ipi_manufacturing_lag1,519.1740
-total,Linear Regression,2023,1,cpi_lag1,2223.6825
-total,Linear Regression,2023,1,cpi_lag3,2179.8825
-total,Linear Regression,2023,1,exports_lag1,532.2307
-total,Linear Regression,2023,1,exports_lag3,294.9711
-total,Linear Regression,2023,1,imports_lag1,287.7858
-total,Random Forest,2023,1,consumption_lag1,68.5753
-total,Random Forest,2023,1,consumption_lag3,24.8332
-total,Random Forest,2023,1,ipi_manufacturing_lag1,92.2044
-total,Random Forest,2023,1,cpi_lag1,149.0157
-total,Random Forest,2023,1,cpi_lag3,4.2815
-total,Random Forest,2023,1,exports_lag1,94.9446
-total,Random Forest,2023,1,exports_lag3,81.3890
-total,Random Forest,2023,1,imports_lag1,84.8321
-total,AdaBoost,2023,1,consumption_lag1,73.9925
-total,AdaBoost,2023,1,consumption_lag3,55.3977
-total,AdaBoost,2023,1,ipi_manufacturing_lag1,89.6260
-total,AdaBoost,2023,1,cpi_lag1,109.6170
-total,AdaBoost,2023,1,cpi_lag3,11.3479
-total,AdaBoost,2023,1,exports_lag1,78.9467
-total,AdaBoost,2023,1,exports_lag3,127.0135
-total,AdaBoost,2023,1,imports_lag1,71.9841
-total,Linear Regression,2023,2,consumption_lag1,119.6170
-total,Linear Regression,2023,2,ipi_manufacturing_lag1,730.9756
-total,Linear Regression,2023,2,cpi_lag1,1927.1266
-total,Linear Regression,2023,2,cpi_lag3,2983.1533
-total,Linear Regression,2023,2,exports_lag1,1246.8961
-total,Linear Regression,2023,2,exports_lag3,399.0810
-total,Linear Regression,2023,2,imports_lag1,600.6299
-total,Linear Regression,2023,2,unemployment_lag1,232.1584
-total,Random Forest,2023,2,consumption_lag1,75.1342
-total,Random Forest,2023,2,ipi_manufacturing_lag1,49.3586
-total,Random Forest,2023,2,cpi_lag1,157.1247
-total,Random Forest,2023,2,cpi_lag3,10.0071
-total,Random Forest,2023,2,exports_lag1,112.7791
-total,Random Forest,2023,2,exports_lag3,49.1369
-total,Random Forest,2023,2,imports_lag1,82.9082
-total,Random Forest,2023,2,unemployment_lag1,37.6429
-total,AdaBoost,2023,2,consumption_lag1,11.3544
-total,AdaBoost,2023,2,ipi_manufacturing_lag1,85.9869
-total,AdaBoost,2023,2,cpi_lag1,197.7128
-total,AdaBoost,2023,2,cpi_lag3,6.8930
-total,AdaBoost,2023,2,exports_lag1,126.0952
-total,AdaBoost,2023,2,exports_lag3,71.9946
-total,AdaBoost,2023,2,imports_lag1,41.0012
-total,AdaBoost,2023,2,unemployment_lag1,42.2659
-total,Linear Regression,2023,3,consumption_lag1,119.6170
-total,Linear Regression,2023,3,ipi_manufacturing_lag1,730.9756
-total,Linear Regression,2023,3,cpi_lag1,1927.1266
-total,Linear Regression,2023,3,cpi_lag3,2983.1533
-total,Linear Regression,2023,3,exports_lag1,1246.8961
-total,Linear Regression,2023,3,exports_lag3,399.0810
-total,Linear Regression,2023,3,imports_lag1,600.6299
-total,Linear Regression,2023,3,unemployment_lag1,232.1584
-total,Random Forest,2023,3,consumption_lag1,89.2094
-total,Random Forest,2023,3,ipi_manufacturing_lag1,73.8326
-total,Random Forest,2023,3,cpi_lag1,184.1577
-total,Random Forest,2023,3,cpi_lag3,4.4847
-total,Random Forest,2023,3,exports_lag1,107.2141
-total,Random Forest,2023,3,exports_lag3,46.1431
-total,Random Forest,2023,3,imports_lag1,64.1381
-total,Random Forest,2023,3,unemployment_lag1,28.7439
-total,AdaBoost,2023,3,consumption_lag1,46.6294
-total,AdaBoost,2023,3,ipi_manufacturing_lag1,152.7872
-total,AdaBoost,2023,3,cpi_lag1,131.6118
-total,AdaBoost,2023,3,cpi_lag3,21.6707
-total,AdaBoost,2023,3,exports_lag1,43.1452
-total,AdaBoost,2023,3,exports_lag3,98.4492
-total,AdaBoost,2023,3,imports_lag1,86.1935
-total,AdaBoost,2023,3,unemployment_lag1,26.5811
-total,Linear Regression,2023,4,consumption_lag1,66.2835
-total,Linear Regression,2023,4,consumption_lag3,385.8893
-total,Linear Regression,2023,4,ipi_manufacturing_lag1,581.4501
-total,Linear Regression,2023,4,cpi_lag1,1496.2839
-total,Linear Regression,2023,4,cpi_lag3,2994.6633
-total,Linear Regression,2023,4,exports_lag1,735.1315
-total,Linear Regression,2023,4,exports_lag3,583.0967
-total,Linear Regression,2023,4,unemployment_lag1,265.2127
-total,Random Forest,2023,4,consumption_lag1,74.6932
-total,Random Forest,2023,4,consumption_lag3,19.7594
-total,Random Forest,2023,4,ipi_manufacturing_lag1,62.3978
-total,Random Forest,2023,4,cpi_lag1,161.2998
-total,Random Forest,2023,4,cpi_lag3,6.6252
-total,Random Forest,2023,4,exports_lag1,177.3198
-total,Random Forest,2023,4,exports_lag3,52.8483
-total,Random Forest,2023,4,unemployment_lag1,34.1898
-total,AdaBoost,2023,4,consumption_lag1,64.2836
-total,AdaBoost,2023,4,consumption_lag3,54.4784
-total,AdaBoost,2023,4,ipi_manufacturing_lag1,63.3667
-total,AdaBoost,2023,4,cpi_lag1,158.8572
-total,AdaBoost,2023,4,cpi_lag3,44.8206
-total,AdaBoost,2023,4,exports_lag1,193.5434
-total,AdaBoost,2023,4,exports_lag3,74.3039
-total,AdaBoost,2023,4,unemployment_lag1,39.6186
-total,Linear Regression,2024,0,consumption_lag1,817.3605
-total,Linear Regression,2024,0,consumption_lag2,277.3562
-total,Linear Regression,2024,0,consumption_lag3,192.7570
-total,Linear Regression,2024,0,ipi_manufacturing_lag1,562.1778
+total,Linear Regression,2022,0,consumption_lag1,278.4923
+total,Linear Regression,2022,0,ipi_manufacturing_lag1,352.4373
+total,Linear Regression,2022,0,working_days,114.5022
+total,Linear Regression,2022,0,temperature_lag1,116.7312
+total,Linear Regression,2022,0,consumption_lag3,269.8208
+total,Linear Regression,2022,0,cpi_lag1,948.8531
+total,Linear Regression,2022,0,cpi_lag3,683.1217
+total,Linear Regression,2022,0,unemployment_lag1,26.6666
+total,Random Forest,2022,0,consumption_lag1,50.6020
+total,Random Forest,2022,0,ipi_manufacturing_lag1,100.8939
+total,Random Forest,2022,0,working_days,47.3808
+total,Random Forest,2022,0,temperature_lag1,46.7779
+total,Random Forest,2022,0,consumption_lag3,111.2335
+total,Random Forest,2022,0,cpi_lag1,25.2198
+total,Random Forest,2022,0,cpi_lag3,186.5558
+total,Random Forest,2022,0,unemployment_lag1,44.9825
+total,AdaBoost,2022,0,consumption_lag1,52.8378
+total,AdaBoost,2022,0,ipi_manufacturing_lag1,56.5040
+total,AdaBoost,2022,0,working_days,65.7910
+total,AdaBoost,2022,0,temperature_lag1,89.0398
+total,AdaBoost,2022,0,consumption_lag3,470.8485
+total,AdaBoost,2022,0,cpi_lag1,43.8173
+total,AdaBoost,2022,0,cpi_lag3,268.4556
+total,AdaBoost,2022,0,unemployment_lag1,21.4019
+total,Linear Regression,2022,1,consumption_lag1,278.4923
+total,Linear Regression,2022,1,ipi_manufacturing_lag1,352.4373
+total,Linear Regression,2022,1,working_days,114.5022
+total,Linear Regression,2022,1,temperature_lag1,116.7312
+total,Linear Regression,2022,1,consumption_lag3,269.8208
+total,Linear Regression,2022,1,cpi_lag1,948.8531
+total,Linear Regression,2022,1,cpi_lag3,683.1217
+total,Linear Regression,2022,1,unemployment_lag1,26.6666
+total,Random Forest,2022,1,consumption_lag1,56.6294
+total,Random Forest,2022,1,ipi_manufacturing_lag1,128.0005
+total,Random Forest,2022,1,working_days,36.9029
+total,Random Forest,2022,1,temperature_lag1,74.5675
+total,Random Forest,2022,1,consumption_lag3,78.5463
+total,Random Forest,2022,1,cpi_lag1,62.9511
+total,Random Forest,2022,1,cpi_lag3,167.1884
+total,Random Forest,2022,1,unemployment_lag1,53.8570
+total,AdaBoost,2022,1,consumption_lag1,29.7812
+total,AdaBoost,2022,1,ipi_manufacturing_lag1,82.0376
+total,AdaBoost,2022,1,working_days,78.0729
+total,AdaBoost,2022,1,temperature_lag1,72.6232
+total,AdaBoost,2022,1,consumption_lag3,435.6475
+total,AdaBoost,2022,1,cpi_lag1,34.8242
+total,AdaBoost,2022,1,cpi_lag3,348.9801
+total,AdaBoost,2022,1,unemployment_lag1,8.9971
+total,Linear Regression,2022,2,consumption_lag1,226.5581
+total,Linear Regression,2022,2,ipi_manufacturing_lag1,262.6771
+total,Linear Regression,2022,2,working_days,160.1981
+total,Linear Regression,2022,2,temperature_lag1,97.6456
+total,Linear Regression,2022,2,consumption_lag3,288.9552
+total,Linear Regression,2022,2,cpi_lag3,602.1565
+total,Linear Regression,2022,2,imports_lag1,969.7732
+total,Linear Regression,2022,2,unemployment_lag1,55.6678
+total,Random Forest,2022,2,consumption_lag1,65.1730
+total,Random Forest,2022,2,ipi_manufacturing_lag1,94.4957
+total,Random Forest,2022,2,working_days,49.5615
+total,Random Forest,2022,2,temperature_lag1,43.7241
+total,Random Forest,2022,2,consumption_lag3,49.2535
+total,Random Forest,2022,2,cpi_lag3,140.6675
+total,Random Forest,2022,2,imports_lag1,73.1309
+total,Random Forest,2022,2,unemployment_lag1,45.5812
+total,AdaBoost,2022,2,consumption_lag1,42.6452
+total,AdaBoost,2022,2,ipi_manufacturing_lag1,129.2324
+total,AdaBoost,2022,2,working_days,43.1203
+total,AdaBoost,2022,2,temperature_lag1,80.6043
+total,AdaBoost,2022,2,consumption_lag3,220.7049
+total,AdaBoost,2022,2,cpi_lag3,181.6452
+total,AdaBoost,2022,2,imports_lag1,15.5256
+total,AdaBoost,2022,2,unemployment_lag1,37.3312
+total,Linear Regression,2022,3,consumption_lag1,181.0616
+total,Linear Regression,2022,3,ipi_manufacturing_lag1,616.6827
+total,Linear Regression,2022,3,exports_lag1,1576.2892
+total,Linear Regression,2022,3,working_days,169.3784
+total,Linear Regression,2022,3,temperature_lag1,101.6759
+total,Linear Regression,2022,3,consumption_lag3,254.3876
+total,Linear Regression,2022,3,cpi_lag3,826.0587
+total,Linear Regression,2022,3,unemployment_lag1,102.5447
+total,Random Forest,2022,3,consumption_lag1,62.4852
+total,Random Forest,2022,3,ipi_manufacturing_lag1,94.0731
+total,Random Forest,2022,3,exports_lag1,75.8194
+total,Random Forest,2022,3,working_days,35.8641
+total,Random Forest,2022,3,temperature_lag1,48.0010
+total,Random Forest,2022,3,consumption_lag3,102.8371
+total,Random Forest,2022,3,cpi_lag3,189.5386
+total,Random Forest,2022,3,unemployment_lag1,59.2692
+total,AdaBoost,2022,3,consumption_lag1,58.0806
+total,AdaBoost,2022,3,ipi_manufacturing_lag1,18.0889
+total,AdaBoost,2022,3,exports_lag1,40.5287
+total,AdaBoost,2022,3,working_days,37.4437
+total,AdaBoost,2022,3,temperature_lag1,75.6215
+total,AdaBoost,2022,3,consumption_lag3,305.7799
+total,AdaBoost,2022,3,cpi_lag3,327.1814
+total,AdaBoost,2022,3,unemployment_lag1,14.2925
+total,Linear Regression,2022,4,consumption_lag1,278.4923
+total,Linear Regression,2022,4,ipi_manufacturing_lag1,352.4373
+total,Linear Regression,2022,4,working_days,114.5022
+total,Linear Regression,2022,4,temperature_lag1,116.7312
+total,Linear Regression,2022,4,consumption_lag3,269.8208
+total,Linear Regression,2022,4,cpi_lag1,948.8531
+total,Linear Regression,2022,4,cpi_lag3,683.1217
+total,Linear Regression,2022,4,unemployment_lag1,26.6666
+total,Random Forest,2022,4,consumption_lag1,73.1312
+total,Random Forest,2022,4,ipi_manufacturing_lag1,132.2568
+total,Random Forest,2022,4,working_days,41.4630
+total,Random Forest,2022,4,temperature_lag1,38.6398
+total,Random Forest,2022,4,consumption_lag3,60.7419
+total,Random Forest,2022,4,cpi_lag1,48.4162
+total,Random Forest,2022,4,cpi_lag3,161.3213
+total,Random Forest,2022,4,unemployment_lag1,50.2444
+total,AdaBoost,2022,4,consumption_lag1,53.7932
+total,AdaBoost,2022,4,ipi_manufacturing_lag1,79.4670
+total,AdaBoost,2022,4,working_days,53.2841
+total,AdaBoost,2022,4,temperature_lag1,69.0964
+total,AdaBoost,2022,4,consumption_lag3,389.2482
+total,AdaBoost,2022,4,cpi_lag1,42.6543
+total,AdaBoost,2022,4,cpi_lag3,341.1064
+total,AdaBoost,2022,4,unemployment_lag1,14.2088
+total,Linear Regression,2023,0,exports_lag1,376.9908
+total,Linear Regression,2023,0,cpi_lag1,2161.4918
+total,Linear Regression,2023,0,ipi_manufacturing_lag1,554.3874
+total,Linear Regression,2023,0,consumption_lag1,406.6913
+total,Linear Regression,2023,0,exports_lag3,67.7819
+total,Linear Regression,2023,0,imports_lag3,177.3360
+total,Linear Regression,2023,0,cpi_lag3,2474.7059
+total,Linear Regression,2023,0,temperature_lag1,89.1754
+total,Random Forest,2023,0,exports_lag1,187.9783
+total,Random Forest,2023,0,cpi_lag1,202.7773
+total,Random Forest,2023,0,ipi_manufacturing_lag1,43.2178
+total,Random Forest,2023,0,consumption_lag1,96.0775
+total,Random Forest,2023,0,exports_lag3,37.1221
+total,Random Forest,2023,0,imports_lag3,5.7158
+total,Random Forest,2023,0,cpi_lag3,14.7222
+total,Random Forest,2023,0,temperature_lag1,25.8059
+total,AdaBoost,2023,0,exports_lag1,121.0870
+total,AdaBoost,2023,0,cpi_lag1,129.2730
+total,AdaBoost,2023,0,ipi_manufacturing_lag1,119.6181
+total,AdaBoost,2023,0,consumption_lag1,99.6978
+total,AdaBoost,2023,0,exports_lag3,59.3652
+total,AdaBoost,2023,0,imports_lag3,5.0091
+total,AdaBoost,2023,0,cpi_lag3,121.6996
+total,AdaBoost,2023,0,temperature_lag1,52.8899
+total,Linear Regression,2023,1,exports_lag1,645.3604
+total,Linear Regression,2023,1,cpi_lag1,2360.3132
+total,Linear Regression,2023,1,ipi_manufacturing_lag1,621.7105
+total,Linear Regression,2023,1,imports_lag1,364.3795
+total,Linear Regression,2023,1,consumption_lag1,452.8582
+total,Linear Regression,2023,1,exports_lag3,187.8689
+total,Linear Regression,2023,1,cpi_lag3,2262.8393
+total,Linear Regression,2023,1,temperature_lag1,75.4675
+total,Random Forest,2023,1,exports_lag1,75.8663
+total,Random Forest,2023,1,cpi_lag1,179.0159
+total,Random Forest,2023,1,ipi_manufacturing_lag1,91.3313
+total,Random Forest,2023,1,imports_lag1,101.7456
+total,Random Forest,2023,1,consumption_lag1,59.3221
+total,Random Forest,2023,1,exports_lag3,86.9021
+total,Random Forest,2023,1,cpi_lag3,15.0416
+total,Random Forest,2023,1,temperature_lag1,27.4375
+total,AdaBoost,2023,1,exports_lag1,102.4428
+total,AdaBoost,2023,1,cpi_lag1,222.7281
+total,AdaBoost,2023,1,ipi_manufacturing_lag1,27.9134
+total,AdaBoost,2023,1,imports_lag1,83.7928
+total,AdaBoost,2023,1,consumption_lag1,85.2475
+total,AdaBoost,2023,1,exports_lag3,43.2245
+total,AdaBoost,2023,1,cpi_lag3,28.6280
+total,AdaBoost,2023,1,temperature_lag1,75.2824
+total,Linear Regression,2023,2,exports_lag1,1082.5346
+total,Linear Regression,2023,2,cpi_lag1,2211.8075
+total,Linear Regression,2023,2,ipi_manufacturing_lag1,688.0102
+total,Linear Regression,2023,2,imports_lag1,508.0359
+total,Linear Regression,2023,2,consumption_lag1,159.8372
+total,Linear Regression,2023,2,cpi_lag3,2291.6372
+total,Linear Regression,2023,2,temperature_lag1,99.5182
+total,Linear Regression,2023,2,unemployment_lag1,179.9989
+total,Random Forest,2023,2,exports_lag1,116.3675
+total,Random Forest,2023,2,cpi_lag1,189.5980
+total,Random Forest,2023,2,ipi_manufacturing_lag1,59.6656
+total,Random Forest,2023,2,imports_lag1,74.4299
+total,Random Forest,2023,2,consumption_lag1,80.0098
+total,Random Forest,2023,2,cpi_lag3,4.9626
+total,Random Forest,2023,2,temperature_lag1,21.0632
+total,Random Forest,2023,2,unemployment_lag1,39.4440
+total,AdaBoost,2023,2,exports_lag1,140.7189
+total,AdaBoost,2023,2,cpi_lag1,215.3167
+total,AdaBoost,2023,2,ipi_manufacturing_lag1,40.9038
+total,AdaBoost,2023,2,imports_lag1,6.1211
+total,AdaBoost,2023,2,consumption_lag1,61.8449
+total,AdaBoost,2023,2,cpi_lag3,81.3471
+total,AdaBoost,2023,2,temperature_lag1,31.8369
+total,AdaBoost,2023,2,unemployment_lag1,33.4114
+total,Linear Regression,2023,3,exports_lag1,722.7255
+total,Linear Regression,2023,3,cpi_lag1,1734.8325
+total,Linear Regression,2023,3,ipi_manufacturing_lag1,627.6692
+total,Linear Regression,2023,3,consumption_lag1,130.6747
+total,Linear Regression,2023,3,exports_lag3,325.9004
+total,Linear Regression,2023,3,cpi_lag3,2953.4817
+total,Linear Regression,2023,3,temperature_lag1,80.6967
+total,Linear Regression,2023,3,unemployment_lag1,196.4687
+total,Random Forest,2023,3,exports_lag1,170.1870
+total,Random Forest,2023,3,cpi_lag1,168.7294
+total,Random Forest,2023,3,ipi_manufacturing_lag1,70.5581
+total,Random Forest,2023,3,consumption_lag1,84.4727
+total,Random Forest,2023,3,exports_lag3,59.1008
+total,Random Forest,2023,3,cpi_lag3,7.4745
+total,Random Forest,2023,3,temperature_lag1,22.1272
+total,Random Forest,2023,3,unemployment_lag1,29.0170
+total,AdaBoost,2023,3,exports_lag1,54.6499
+total,AdaBoost,2023,3,cpi_lag1,120.8728
+total,AdaBoost,2023,3,ipi_manufacturing_lag1,83.7136
+total,AdaBoost,2023,3,consumption_lag1,93.5115
+total,AdaBoost,2023,3,exports_lag3,108.7625
+total,AdaBoost,2023,3,cpi_lag3,47.5512
+total,AdaBoost,2023,3,temperature_lag1,98.9150
+total,AdaBoost,2023,3,unemployment_lag1,65.9573
+total,Linear Regression,2023,4,exports_lag1,722.7255
+total,Linear Regression,2023,4,cpi_lag1,1734.8325
+total,Linear Regression,2023,4,ipi_manufacturing_lag1,627.6692
+total,Linear Regression,2023,4,consumption_lag1,130.6747
+total,Linear Regression,2023,4,exports_lag3,325.9004
+total,Linear Regression,2023,4,cpi_lag3,2953.4817
+total,Linear Regression,2023,4,temperature_lag1,80.6967
+total,Linear Regression,2023,4,unemployment_lag1,196.4687
+total,Random Forest,2023,4,exports_lag1,173.9337
+total,Random Forest,2023,4,cpi_lag1,160.9044
+total,Random Forest,2023,4,ipi_manufacturing_lag1,62.5215
+total,Random Forest,2023,4,consumption_lag1,81.1846
+total,Random Forest,2023,4,exports_lag3,54.3586
+total,Random Forest,2023,4,cpi_lag3,31.5486
+total,Random Forest,2023,4,temperature_lag1,16.8059
+total,Random Forest,2023,4,unemployment_lag1,38.7492
+total,AdaBoost,2023,4,exports_lag1,124.4751
+total,AdaBoost,2023,4,cpi_lag1,143.2324
+total,AdaBoost,2023,4,ipi_manufacturing_lag1,84.7811
+total,AdaBoost,2023,4,consumption_lag1,57.2978
+total,AdaBoost,2023,4,exports_lag3,23.8898
+total,AdaBoost,2023,4,cpi_lag3,55.1242
+total,AdaBoost,2023,4,temperature_lag1,73.1578
+total,AdaBoost,2023,4,unemployment_lag1,58.8044
 total,Linear Regression,2024,0,cpi_lag1,2651.1494
+total,Linear Regression,2024,0,consumption_lag1,817.3605
 total,Linear Regression,2024,0,cpi_lag3,1235.7137
-total,Linear Regression,2024,0,exports_lag1,537.7178
+total,Linear Regression,2024,0,consumption_lag2,277.3562
 total,Linear Regression,2024,0,imports_lag1,864.8755
-total,Random Forest,2024,0,consumption_lag1,167.9650
-total,Random Forest,2024,0,consumption_lag2,110.5129
-total,Random Forest,2024,0,consumption_lag3,31.6513
-total,Random Forest,2024,0,ipi_manufacturing_lag1,18.1904
-total,Random Forest,2024,0,cpi_lag1,552.7167
-total,Random Forest,2024,0,cpi_lag3,387.7453
-total,Random Forest,2024,0,exports_lag1,72.9664
-total,Random Forest,2024,0,imports_lag1,43.0278
-total,AdaBoost,2024,0,consumption_lag1,75.1440
-total,AdaBoost,2024,0,consumption_lag2,102.6838
-total,AdaBoost,2024,0,consumption_lag3,3.4117
-total,AdaBoost,2024,0,ipi_manufacturing_lag1,68.6401
-total,AdaBoost,2024,0,cpi_lag1,626.0490
-total,AdaBoost,2024,0,cpi_lag3,450.7648
-total,AdaBoost,2024,0,exports_lag1,108.2082
-total,AdaBoost,2024,0,imports_lag1,103.4151
-total,Linear Regression,2024,1,consumption_lag1,788.2939
-total,Linear Regression,2024,1,consumption_lag2,17.0993
-total,Linear Regression,2024,1,consumption_lag12,502.2857
-total,Linear Regression,2024,1,ipi_manufacturing_lag1,512.6250
+total,Linear Regression,2024,0,exports_lag1,537.7178
+total,Linear Regression,2024,0,ipi_manufacturing_lag1,562.1778
+total,Linear Regression,2024,0,consumption_lag3,192.7570
+total,Random Forest,2024,0,cpi_lag1,488.0221
+total,Random Forest,2024,0,consumption_lag1,136.8429
+total,Random Forest,2024,0,cpi_lag3,449.4753
+total,Random Forest,2024,0,consumption_lag2,142.8280
+total,Random Forest,2024,0,imports_lag1,52.4551
+total,Random Forest,2024,0,exports_lag1,72.2819
+total,Random Forest,2024,0,ipi_manufacturing_lag1,18.5514
+total,Random Forest,2024,0,consumption_lag3,28.5651
+total,AdaBoost,2024,0,cpi_lag1,359.9372
+total,AdaBoost,2024,0,consumption_lag1,97.2866
+total,AdaBoost,2024,0,cpi_lag3,696.3496
+total,AdaBoost,2024,0,consumption_lag2,114.5319
+total,AdaBoost,2024,0,imports_lag1,53.5365
+total,AdaBoost,2024,0,exports_lag1,83.8893
+total,AdaBoost,2024,0,ipi_manufacturing_lag1,87.6329
+total,AdaBoost,2024,0,consumption_lag3,24.4613
 total,Linear Regression,2024,1,cpi_lag1,3147.7809
+total,Linear Regression,2024,1,consumption_lag1,788.2939
 total,Linear Regression,2024,1,cpi_lag3,2010.0615
+total,Linear Regression,2024,1,consumption_lag2,17.0993
 total,Linear Regression,2024,1,exports_lag1,147.0275
+total,Linear Regression,2024,1,ipi_manufacturing_lag1,512.6250
 total,Linear Regression,2024,1,imports_lag3,226.4286
-total,Random Forest,2024,1,consumption_lag1,167.1021
-total,Random Forest,2024,1,consumption_lag2,200.5414
-total,Random Forest,2024,1,consumption_lag12,28.3677
-total,Random Forest,2024,1,ipi_manufacturing_lag1,35.0661
-total,Random Forest,2024,1,cpi_lag1,504.0283
-total,Random Forest,2024,1,cpi_lag3,334.0518
-total,Random Forest,2024,1,exports_lag1,99.5678
-total,Random Forest,2024,1,imports_lag3,35.2557
-total,AdaBoost,2024,1,consumption_lag1,147.7667
-total,AdaBoost,2024,1,consumption_lag2,102.0714
-total,AdaBoost,2024,1,consumption_lag12,210.8774
-total,AdaBoost,2024,1,ipi_manufacturing_lag1,41.5190
-total,AdaBoost,2024,1,cpi_lag1,389.5620
-total,AdaBoost,2024,1,cpi_lag3,500.0326
-total,AdaBoost,2024,1,exports_lag1,77.9025
-total,AdaBoost,2024,1,imports_lag3,21.7740
-total,Linear Regression,2024,2,consumption_lag1,548.8064
-total,Linear Regression,2024,2,consumption_lag2,44.6981
-total,Linear Regression,2024,2,ipi_manufacturing_lag1,312.6455
+total,Linear Regression,2024,1,consumption_lag12,502.2857
+total,Random Forest,2024,1,cpi_lag1,460.9892
+total,Random Forest,2024,1,consumption_lag1,204.2705
+total,Random Forest,2024,1,cpi_lag3,406.8195
+total,Random Forest,2024,1,consumption_lag2,150.7372
+total,Random Forest,2024,1,exports_lag1,99.5192
+total,Random Forest,2024,1,ipi_manufacturing_lag1,27.6689
+total,Random Forest,2024,1,imports_lag3,34.0464
+total,Random Forest,2024,1,consumption_lag12,18.4873
+total,AdaBoost,2024,1,cpi_lag1,443.6279
+total,AdaBoost,2024,1,consumption_lag1,48.0297
+total,AdaBoost,2024,1,cpi_lag3,538.8279
+total,AdaBoost,2024,1,consumption_lag2,184.3939
+total,AdaBoost,2024,1,exports_lag1,117.9124
+total,AdaBoost,2024,1,ipi_manufacturing_lag1,24.1898
+total,AdaBoost,2024,1,imports_lag3,0.0000
+total,AdaBoost,2024,1,consumption_lag12,106.0597
 total,Linear Regression,2024,2,cpi_lag1,2733.1879
+total,Linear Regression,2024,2,consumption_lag1,548.8064
 total,Linear Regression,2024,2,cpi_lag3,1137.8400
+total,Linear Regression,2024,2,consumption_lag2,44.6981
 total,Linear Regression,2024,2,exports_lag1,71.2257
+total,Linear Regression,2024,2,ipi_manufacturing_lag1,312.6455
 total,Linear Regression,2024,2,imports_lag3,402.1832
 total,Linear Regression,2024,2,unemployment_lag1,3.9486
-total,Random Forest,2024,2,consumption_lag1,145.3539
-total,Random Forest,2024,2,consumption_lag2,140.2975
-total,Random Forest,2024,2,ipi_manufacturing_lag1,36.9073
-total,Random Forest,2024,2,cpi_lag1,507.8380
-total,Random Forest,2024,2,cpi_lag3,373.0865
-total,Random Forest,2024,2,exports_lag1,102.9726
-total,Random Forest,2024,2,imports_lag3,6.5023
-total,Random Forest,2024,2,unemployment_lag1,93.3107
-total,AdaBoost,2024,2,consumption_lag1,163.6364
-total,AdaBoost,2024,2,consumption_lag2,132.9916
-total,AdaBoost,2024,2,ipi_manufacturing_lag1,39.7416
-total,AdaBoost,2024,2,cpi_lag1,531.2593
-total,AdaBoost,2024,2,cpi_lag3,333.3103
-total,AdaBoost,2024,2,exports_lag1,125.4147
-total,AdaBoost,2024,2,imports_lag3,41.4667
-total,AdaBoost,2024,2,unemployment_lag1,56.6126
-total,Linear Regression,2024,3,consumption_lag1,788.2939
-total,Linear Regression,2024,3,consumption_lag2,17.0993
-total,Linear Regression,2024,3,consumption_lag12,502.2857
-total,Linear Regression,2024,3,ipi_manufacturing_lag1,512.6250
+total,Random Forest,2024,2,cpi_lag1,490.6288
+total,Random Forest,2024,2,consumption_lag1,140.1098
+total,Random Forest,2024,2,cpi_lag3,429.6536
+total,Random Forest,2024,2,consumption_lag2,110.2291
+total,Random Forest,2024,2,exports_lag1,106.3734
+total,Random Forest,2024,2,ipi_manufacturing_lag1,31.2682
+total,Random Forest,2024,2,imports_lag3,6.2602
+total,Random Forest,2024,2,unemployment_lag1,87.2714
+total,AdaBoost,2024,2,cpi_lag1,442.0388
+total,AdaBoost,2024,2,consumption_lag1,120.0058
+total,AdaBoost,2024,2,cpi_lag3,455.3860
+total,AdaBoost,2024,2,consumption_lag2,115.4248
+total,AdaBoost,2024,2,exports_lag1,141.3834
+total,AdaBoost,2024,2,ipi_manufacturing_lag1,19.8681
+total,AdaBoost,2024,2,imports_lag3,48.1846
+total,AdaBoost,2024,2,unemployment_lag1,96.0497
 total,Linear Regression,2024,3,cpi_lag1,3147.7809
+total,Linear Regression,2024,3,consumption_lag1,788.2939
 total,Linear Regression,2024,3,cpi_lag3,2010.0615
+total,Linear Regression,2024,3,consumption_lag2,17.0993
 total,Linear Regression,2024,3,exports_lag1,147.0275
+total,Linear Regression,2024,3,ipi_manufacturing_lag1,512.6250
 total,Linear Regression,2024,3,imports_lag3,226.4286
-total,Random Forest,2024,3,consumption_lag1,126.4819
-total,Random Forest,2024,3,consumption_lag2,163.0883
-total,Random Forest,2024,3,consumption_lag12,51.3256
-total,Random Forest,2024,3,ipi_manufacturing_lag1,33.9997
-total,Random Forest,2024,3,cpi_lag1,472.2446
-total,Random Forest,2024,3,cpi_lag3,389.6308
-total,Random Forest,2024,3,exports_lag1,112.5837
-total,Random Forest,2024,3,imports_lag3,48.2130
-total,AdaBoost,2024,3,consumption_lag1,37.2814
-total,AdaBoost,2024,3,consumption_lag2,185.9263
-total,AdaBoost,2024,3,consumption_lag12,90.7482
-total,AdaBoost,2024,3,ipi_manufacturing_lag1,80.2341
-total,AdaBoost,2024,3,cpi_lag1,603.1890
-total,AdaBoost,2024,3,cpi_lag3,379.3889
-total,AdaBoost,2024,3,exports_lag1,124.4063
-total,AdaBoost,2024,3,imports_lag3,25.2481
-total,Linear Regression,2024,4,consumption_lag1,779.5068
-total,Linear Regression,2024,4,consumption_lag2,198.6556
-total,Linear Regression,2024,4,consumption_lag3,274.2144
-total,Linear Regression,2024,4,ipi_manufacturing_lag1,332.2061
+total,Linear Regression,2024,3,consumption_lag12,502.2857
+total,Random Forest,2024,3,cpi_lag1,557.8388
+total,Random Forest,2024,3,consumption_lag1,152.7337
+total,Random Forest,2024,3,cpi_lag3,265.4523
+total,Random Forest,2024,3,consumption_lag2,169.2715
+total,Random Forest,2024,3,exports_lag1,102.5658
+total,Random Forest,2024,3,ipi_manufacturing_lag1,36.6781
+total,Random Forest,2024,3,imports_lag3,44.9853
+total,Random Forest,2024,3,consumption_lag12,52.8186
+total,AdaBoost,2024,3,cpi_lag1,332.3322
+total,AdaBoost,2024,3,consumption_lag1,133.5699
+total,AdaBoost,2024,3,cpi_lag3,438.0392
+total,AdaBoost,2024,3,consumption_lag2,166.7580
+total,AdaBoost,2024,3,exports_lag1,83.1886
+total,AdaBoost,2024,3,ipi_manufacturing_lag1,105.2668
+total,AdaBoost,2024,3,imports_lag3,9.5130
+total,AdaBoost,2024,3,consumption_lag12,181.7947
 total,Linear Regression,2024,4,cpi_lag1,2469.6518
+total,Linear Regression,2024,4,consumption_lag1,779.5068
 total,Linear Regression,2024,4,cpi_lag3,1155.2317
+total,Linear Regression,2024,4,consumption_lag2,198.6556
 total,Linear Regression,2024,4,exports_lag1,49.4348
+total,Linear Regression,2024,4,ipi_manufacturing_lag1,332.2061
+total,Linear Regression,2024,4,consumption_lag3,274.2144
 total,Linear Regression,2024,4,unemployment_lag1,34.8435
-total,Random Forest,2024,4,consumption_lag1,111.8615
-total,Random Forest,2024,4,consumption_lag2,147.7570
-total,Random Forest,2024,4,consumption_lag3,63.3710
-total,Random Forest,2024,4,ipi_manufacturing_lag1,37.7849
-total,Random Forest,2024,4,cpi_lag1,472.1082
-total,Random Forest,2024,4,cpi_lag3,432.4069
-total,Random Forest,2024,4,exports_lag1,79.9943
-total,Random Forest,2024,4,unemployment_lag1,45.5053
-total,AdaBoost,2024,4,consumption_lag1,164.7081
-total,AdaBoost,2024,4,consumption_lag2,218.8002
-total,AdaBoost,2024,4,consumption_lag3,27.1533
-total,AdaBoost,2024,4,ipi_manufacturing_lag1,79.8983
-total,AdaBoost,2024,4,cpi_lag1,470.4118
-total,AdaBoost,2024,4,cpi_lag3,389.5327
-total,AdaBoost,2024,4,exports_lag1,118.1414
-total,AdaBoost,2024,4,unemployment_lag1,55.5012
-commercial,Linear Regression,2022,0,consumption_lag1,163.3643
-commercial,Linear Regression,2022,0,consumption_lag2,126.3911
-commercial,Linear Regression,2022,0,ipi_manufacturing_lag1,78.3936
-commercial,Linear Regression,2022,0,cpi_lag1,1028.0224
-commercial,Linear Regression,2022,0,cpi_lag3,1454.7444
-commercial,Linear Regression,2022,0,exports_lag1,298.3658
-commercial,Linear Regression,2022,0,unemployment_lag1,104.4883
-commercial,Linear Regression,2022,0,month_02,106.2671
-commercial,Random Forest,2022,0,consumption_lag1,138.8862
-commercial,Random Forest,2022,0,consumption_lag2,16.3718
-commercial,Random Forest,2022,0,ipi_manufacturing_lag1,74.3058
-commercial,Random Forest,2022,0,cpi_lag1,6.9427
-commercial,Random Forest,2022,0,cpi_lag3,325.8290
-commercial,Random Forest,2022,0,exports_lag1,56.9907
-commercial,Random Forest,2022,0,unemployment_lag1,45.1133
-commercial,Random Forest,2022,0,month_02,7.8420
-commercial,AdaBoost,2022,0,consumption_lag1,95.3618
-commercial,AdaBoost,2022,0,consumption_lag2,106.0655
-commercial,AdaBoost,2022,0,ipi_manufacturing_lag1,108.5775
-commercial,AdaBoost,2022,0,cpi_lag1,35.6656
-commercial,AdaBoost,2022,0,cpi_lag3,584.5274
-commercial,AdaBoost,2022,0,exports_lag1,185.1778
-commercial,AdaBoost,2022,0,unemployment_lag1,22.6693
-commercial,AdaBoost,2022,0,month_02,19.7496
-commercial,Linear Regression,2022,1,consumption_lag1,163.3643
-commercial,Linear Regression,2022,1,consumption_lag2,126.3911
-commercial,Linear Regression,2022,1,ipi_manufacturing_lag1,78.3936
-commercial,Linear Regression,2022,1,cpi_lag1,1028.0224
-commercial,Linear Regression,2022,1,cpi_lag3,1454.7444
-commercial,Linear Regression,2022,1,exports_lag1,298.3658
-commercial,Linear Regression,2022,1,unemployment_lag1,104.4883
-commercial,Linear Regression,2022,1,month_02,106.2671
-commercial,Random Forest,2022,1,consumption_lag1,148.8730
-commercial,Random Forest,2022,1,consumption_lag2,11.8472
-commercial,Random Forest,2022,1,ipi_manufacturing_lag1,93.6017
-commercial,Random Forest,2022,1,cpi_lag1,12.3976
-commercial,Random Forest,2022,1,cpi_lag3,251.6376
-commercial,Random Forest,2022,1,exports_lag1,54.9547
-commercial,Random Forest,2022,1,unemployment_lag1,71.4560
-commercial,Random Forest,2022,1,month_02,5.3946
-commercial,AdaBoost,2022,1,consumption_lag1,79.8866
-commercial,AdaBoost,2022,1,consumption_lag2,87.2441
-commercial,AdaBoost,2022,1,ipi_manufacturing_lag1,157.1985
-commercial,AdaBoost,2022,1,cpi_lag1,31.5495
-commercial,AdaBoost,2022,1,cpi_lag3,529.9708
-commercial,AdaBoost,2022,1,exports_lag1,245.3690
-commercial,AdaBoost,2022,1,unemployment_lag1,41.9302
-commercial,AdaBoost,2022,1,month_02,12.0166
-commercial,Linear Regression,2022,2,consumption_lag1,163.3643
-commercial,Linear Regression,2022,2,consumption_lag2,126.3911
-commercial,Linear Regression,2022,2,ipi_manufacturing_lag1,78.3936
-commercial,Linear Regression,2022,2,cpi_lag1,1028.0224
-commercial,Linear Regression,2022,2,cpi_lag3,1454.7444
-commercial,Linear Regression,2022,2,exports_lag1,298.3658
-commercial,Linear Regression,2022,2,unemployment_lag1,104.4883
-commercial,Linear Regression,2022,2,month_02,106.2671
-commercial,Random Forest,2022,2,consumption_lag1,142.6943
-commercial,Random Forest,2022,2,consumption_lag2,21.5334
-commercial,Random Forest,2022,2,ipi_manufacturing_lag1,73.0350
-commercial,Random Forest,2022,2,cpi_lag1,1.8826
-commercial,Random Forest,2022,2,cpi_lag3,285.8875
-commercial,Random Forest,2022,2,exports_lag1,60.2762
-commercial,Random Forest,2022,2,unemployment_lag1,84.5332
-commercial,Random Forest,2022,2,month_02,12.1640
-commercial,AdaBoost,2022,2,consumption_lag1,86.7220
-commercial,AdaBoost,2022,2,consumption_lag2,108.7957
-commercial,AdaBoost,2022,2,ipi_manufacturing_lag1,164.3858
-commercial,AdaBoost,2022,2,cpi_lag1,10.7997
-commercial,AdaBoost,2022,2,cpi_lag3,570.4145
-commercial,AdaBoost,2022,2,exports_lag1,223.8997
-commercial,AdaBoost,2022,2,unemployment_lag1,41.3734
-commercial,AdaBoost,2022,2,month_02,11.9337
-commercial,Linear Regression,2022,3,consumption_lag1,163.3643
-commercial,Linear Regression,2022,3,consumption_lag2,126.3911
-commercial,Linear Regression,2022,3,ipi_manufacturing_lag1,78.3936
-commercial,Linear Regression,2022,3,cpi_lag1,1028.0224
-commercial,Linear Regression,2022,3,cpi_lag3,1454.7444
-commercial,Linear Regression,2022,3,exports_lag1,298.3658
-commercial,Linear Regression,2022,3,unemployment_lag1,104.4883
-commercial,Linear Regression,2022,3,month_02,106.2671
-commercial,Random Forest,2022,3,consumption_lag1,134.5352
-commercial,Random Forest,2022,3,consumption_lag2,19.8109
-commercial,Random Forest,2022,3,ipi_manufacturing_lag1,96.8091
-commercial,Random Forest,2022,3,cpi_lag1,7.3641
-commercial,Random Forest,2022,3,cpi_lag3,289.8410
-commercial,Random Forest,2022,3,exports_lag1,41.6494
-commercial,Random Forest,2022,3,unemployment_lag1,65.6620
-commercial,Random Forest,2022,3,month_02,10.7958
-commercial,AdaBoost,2022,3,consumption_lag1,85.3087
-commercial,AdaBoost,2022,3,consumption_lag2,49.6113
-commercial,AdaBoost,2022,3,ipi_manufacturing_lag1,106.2085
-commercial,AdaBoost,2022,3,cpi_lag1,15.8062
-commercial,AdaBoost,2022,3,cpi_lag3,585.5924
-commercial,AdaBoost,2022,3,exports_lag1,263.2721
-commercial,AdaBoost,2022,3,unemployment_lag1,16.0793
-commercial,AdaBoost,2022,3,month_02,11.5908
-commercial,Linear Regression,2022,4,consumption_lag1,163.3643
-commercial,Linear Regression,2022,4,consumption_lag2,126.3911
-commercial,Linear Regression,2022,4,ipi_manufacturing_lag1,78.3936
-commercial,Linear Regression,2022,4,cpi_lag1,1028.0224
-commercial,Linear Regression,2022,4,cpi_lag3,1454.7444
-commercial,Linear Regression,2022,4,exports_lag1,298.3658
-commercial,Linear Regression,2022,4,unemployment_lag1,104.4883
-commercial,Linear Regression,2022,4,month_02,106.2671
-commercial,Random Forest,2022,4,consumption_lag1,132.6949
-commercial,Random Forest,2022,4,consumption_lag2,16.0445
-commercial,Random Forest,2022,4,ipi_manufacturing_lag1,89.1643
-commercial,Random Forest,2022,4,cpi_lag1,14.5642
-commercial,Random Forest,2022,4,cpi_lag3,321.5568
-commercial,Random Forest,2022,4,exports_lag1,37.3668
-commercial,Random Forest,2022,4,unemployment_lag1,63.8514
-commercial,Random Forest,2022,4,month_02,7.2921
-commercial,AdaBoost,2022,4,consumption_lag1,113.9053
-commercial,AdaBoost,2022,4,consumption_lag2,95.6248
-commercial,AdaBoost,2022,4,ipi_manufacturing_lag1,140.1297
-commercial,AdaBoost,2022,4,cpi_lag1,53.7690
-commercial,AdaBoost,2022,4,cpi_lag3,412.5754
-commercial,AdaBoost,2022,4,exports_lag1,177.0357
-commercial,AdaBoost,2022,4,unemployment_lag1,49.6933
-commercial,AdaBoost,2022,4,month_02,18.9472
-commercial,Linear Regression,2023,0,consumption_lag1,215.9911
-commercial,Linear Regression,2023,0,consumption_lag2,229.8368
-commercial,Linear Regression,2023,0,ipi_manufacturing_lag1,296.2757
-commercial,Linear Regression,2023,0,cpi_lag1,1627.6823
-commercial,Linear Regression,2023,0,cpi_lag3,2956.5036
-commercial,Linear Regression,2023,0,exports_lag1,392.3316
-commercial,Linear Regression,2023,0,exports_lag3,438.5828
-commercial,Linear Regression,2023,0,unemployment_lag1,314.9140
-commercial,Random Forest,2023,0,consumption_lag1,131.3222
-commercial,Random Forest,2023,0,consumption_lag2,19.0373
-commercial,Random Forest,2023,0,ipi_manufacturing_lag1,79.0119
-commercial,Random Forest,2023,0,cpi_lag1,9.5912
-commercial,Random Forest,2023,0,cpi_lag3,29.0890
-commercial,Random Forest,2023,0,exports_lag1,67.0470
-commercial,Random Forest,2023,0,exports_lag3,48.7181
-commercial,Random Forest,2023,0,unemployment_lag1,140.6507
-commercial,AdaBoost,2023,0,consumption_lag1,88.1698
-commercial,AdaBoost,2023,0,consumption_lag2,12.5408
-commercial,AdaBoost,2023,0,ipi_manufacturing_lag1,152.3748
-commercial,AdaBoost,2023,0,cpi_lag1,37.6874
-commercial,AdaBoost,2023,0,cpi_lag3,43.6833
-commercial,AdaBoost,2023,0,exports_lag1,2.4614
-commercial,AdaBoost,2023,0,exports_lag3,19.7357
-commercial,AdaBoost,2023,0,unemployment_lag1,155.9428
-commercial,Linear Regression,2023,1,consumption_lag1,140.6368
-commercial,Linear Regression,2023,1,consumption_lag2,241.7635
-commercial,Linear Regression,2023,1,ipi_manufacturing_lag1,49.5532
-commercial,Linear Regression,2023,1,cpi_lag3,1852.0605
-commercial,Linear Regression,2023,1,exports_lag1,508.6174
-commercial,Linear Regression,2023,1,exports_lag3,697.9794
-commercial,Linear Regression,2023,1,imports_lag3,306.0340
-commercial,Linear Regression,2023,1,unemployment_lag1,404.9725
-commercial,Random Forest,2023,1,consumption_lag1,128.7255
-commercial,Random Forest,2023,1,consumption_lag2,18.8803
-commercial,Random Forest,2023,1,ipi_manufacturing_lag1,107.9613
-commercial,Random Forest,2023,1,cpi_lag3,21.7568
-commercial,Random Forest,2023,1,exports_lag1,41.5979
-commercial,Random Forest,2023,1,exports_lag3,51.4047
-commercial,Random Forest,2023,1,imports_lag3,21.8843
-commercial,Random Forest,2023,1,unemployment_lag1,107.1112
-commercial,AdaBoost,2023,1,consumption_lag1,104.9829
-commercial,AdaBoost,2023,1,consumption_lag2,60.4389
-commercial,AdaBoost,2023,1,ipi_manufacturing_lag1,88.5249
-commercial,AdaBoost,2023,1,cpi_lag3,69.4131
-commercial,AdaBoost,2023,1,exports_lag1,62.7902
-commercial,AdaBoost,2023,1,exports_lag3,14.4315
-commercial,AdaBoost,2023,1,imports_lag3,35.3997
-commercial,AdaBoost,2023,1,unemployment_lag1,119.5395
-commercial,Linear Regression,2023,2,consumption_lag1,276.0265
-commercial,Linear Regression,2023,2,consumption_lag2,82.2289
-commercial,Linear Regression,2023,2,ipi_manufacturing_lag1,192.3818
-commercial,Linear Regression,2023,2,cpi_lag3,1150.5645
-commercial,Linear Regression,2023,2,imports_lag1,138.1370
-commercial,Linear Regression,2023,2,imports_lag3,311.6812
-commercial,Linear Regression,2023,2,unemployment_lag1,188.9917
-commercial,Linear Regression,2023,2,month_02,121.6574
-commercial,Random Forest,2023,2,consumption_lag1,114.8060
-commercial,Random Forest,2023,2,consumption_lag2,31.0193
-commercial,Random Forest,2023,2,ipi_manufacturing_lag1,87.0108
-commercial,Random Forest,2023,2,cpi_lag3,9.2075
-commercial,Random Forest,2023,2,imports_lag1,18.1726
-commercial,Random Forest,2023,2,imports_lag3,59.5215
-commercial,Random Forest,2023,2,unemployment_lag1,146.3699
-commercial,Random Forest,2023,2,month_02,35.1331
-commercial,AdaBoost,2023,2,consumption_lag1,53.8112
-commercial,AdaBoost,2023,2,consumption_lag2,54.2934
-commercial,AdaBoost,2023,2,ipi_manufacturing_lag1,83.1173
-commercial,AdaBoost,2023,2,cpi_lag3,22.2047
-commercial,AdaBoost,2023,2,imports_lag1,40.1364
-commercial,AdaBoost,2023,2,imports_lag3,13.4985
-commercial,AdaBoost,2023,2,unemployment_lag1,89.0076
-commercial,AdaBoost,2023,2,month_02,21.1170
-commercial,Linear Regression,2023,3,consumption_lag1,200.7923
-commercial,Linear Regression,2023,3,consumption_lag2,144.5515
-commercial,Linear Regression,2023,3,ipi_manufacturing_lag1,15.4583
-commercial,Linear Regression,2023,3,cpi_lag3,1738.4939
-commercial,Linear Regression,2023,3,exports_lag1,372.0562
-commercial,Linear Regression,2023,3,exports_lag3,417.6043
-commercial,Linear Regression,2023,3,unemployment_lag1,321.4870
-commercial,Linear Regression,2023,3,month_02,104.1770
-commercial,Random Forest,2023,3,consumption_lag1,123.9299
-commercial,Random Forest,2023,3,consumption_lag2,14.7096
-commercial,Random Forest,2023,3,ipi_manufacturing_lag1,85.6866
-commercial,Random Forest,2023,3,cpi_lag3,39.5725
-commercial,Random Forest,2023,3,exports_lag1,37.3281
-commercial,Random Forest,2023,3,exports_lag3,64.3763
-commercial,Random Forest,2023,3,unemployment_lag1,135.7556
-commercial,Random Forest,2023,3,month_02,23.9633
-commercial,AdaBoost,2023,3,consumption_lag1,86.7514
-commercial,AdaBoost,2023,3,consumption_lag2,118.3056
-commercial,AdaBoost,2023,3,ipi_manufacturing_lag1,102.5653
-commercial,AdaBoost,2023,3,cpi_lag3,64.5472
-commercial,AdaBoost,2023,3,exports_lag1,62.2678
-commercial,AdaBoost,2023,3,exports_lag3,4.7486
-commercial,AdaBoost,2023,3,unemployment_lag1,71.5691
-commercial,AdaBoost,2023,3,month_02,38.4640
-commercial,Linear Regression,2023,4,consumption_lag1,200.7923
-commercial,Linear Regression,2023,4,consumption_lag2,144.5515
-commercial,Linear Regression,2023,4,ipi_manufacturing_lag1,15.4583
-commercial,Linear Regression,2023,4,cpi_lag3,1738.4939
-commercial,Linear Regression,2023,4,exports_lag1,372.0562
-commercial,Linear Regression,2023,4,exports_lag3,417.6043
-commercial,Linear Regression,2023,4,unemployment_lag1,321.4870
-commercial,Linear Regression,2023,4,month_02,104.1770
-commercial,Random Forest,2023,4,consumption_lag1,123.0833
-commercial,Random Forest,2023,4,consumption_lag2,15.4391
-commercial,Random Forest,2023,4,ipi_manufacturing_lag1,87.4473
-commercial,Random Forest,2023,4,cpi_lag3,29.1691
-commercial,Random Forest,2023,4,exports_lag1,55.0370
-commercial,Random Forest,2023,4,exports_lag3,32.6213
-commercial,Random Forest,2023,4,unemployment_lag1,154.5405
-commercial,Random Forest,2023,4,month_02,27.8181
-commercial,AdaBoost,2023,4,consumption_lag1,45.6555
-commercial,AdaBoost,2023,4,consumption_lag2,66.2941
-commercial,AdaBoost,2023,4,ipi_manufacturing_lag1,120.6178
-commercial,AdaBoost,2023,4,cpi_lag3,94.3408
-commercial,AdaBoost,2023,4,exports_lag1,81.9917
-commercial,AdaBoost,2023,4,exports_lag3,9.3124
-commercial,AdaBoost,2023,4,unemployment_lag1,58.4778
-commercial,AdaBoost,2023,4,month_02,55.5384
-commercial,Linear Regression,2024,0,consumption_lag1,690.5902
-commercial,Linear Regression,2024,0,consumption_lag2,185.7088
-commercial,Linear Regression,2024,0,consumption_lag12,327.2740
-commercial,Linear Regression,2024,0,ipi_manufacturing_lag1,378.1665
-commercial,Linear Regression,2024,0,cpi_lag1,3202.0413
-commercial,Linear Regression,2024,0,cpi_lag3,2308.2710
-commercial,Linear Regression,2024,0,exports_lag1,14.7279
-commercial,Linear Regression,2024,0,unemployment_lag1,42.8894
-commercial,Random Forest,2024,0,consumption_lag1,137.9848
-commercial,Random Forest,2024,0,consumption_lag2,145.5333
-commercial,Random Forest,2024,0,consumption_lag12,32.2660
-commercial,Random Forest,2024,0,ipi_manufacturing_lag1,35.2823
-commercial,Random Forest,2024,0,cpi_lag1,401.0605
-commercial,Random Forest,2024,0,cpi_lag3,318.8572
-commercial,Random Forest,2024,0,exports_lag1,35.3334
-commercial,Random Forest,2024,0,unemployment_lag1,71.0955
-commercial,AdaBoost,2024,0,consumption_lag1,136.1804
-commercial,AdaBoost,2024,0,consumption_lag2,137.3948
-commercial,AdaBoost,2024,0,consumption_lag12,39.4395
-commercial,AdaBoost,2024,0,ipi_manufacturing_lag1,74.4327
-commercial,AdaBoost,2024,0,cpi_lag1,455.2053
-commercial,AdaBoost,2024,0,cpi_lag3,359.6298
-commercial,AdaBoost,2024,0,exports_lag1,0.0000
-commercial,AdaBoost,2024,0,unemployment_lag1,28.4496
-commercial,Linear Regression,2024,1,consumption_lag1,690.3129
-commercial,Linear Regression,2024,1,consumption_lag2,109.6071
-commercial,Linear Regression,2024,1,consumption_lag3,214.8117
-commercial,Linear Regression,2024,1,consumption_lag12,317.4916
-commercial,Linear Regression,2024,1,ipi_manufacturing_lag1,358.3965
-commercial,Linear Regression,2024,1,cpi_lag1,2989.6415
-commercial,Linear Regression,2024,1,cpi_lag3,2021.2006
-commercial,Linear Regression,2024,1,unemployment_lag1,69.4207
-commercial,Random Forest,2024,1,consumption_lag1,129.5620
-commercial,Random Forest,2024,1,consumption_lag2,150.1505
-commercial,Random Forest,2024,1,consumption_lag3,57.3594
-commercial,Random Forest,2024,1,consumption_lag12,34.3873
-commercial,Random Forest,2024,1,ipi_manufacturing_lag1,81.1982
-commercial,Random Forest,2024,1,cpi_lag1,356.4892
-commercial,Random Forest,2024,1,cpi_lag3,333.7116
-commercial,Random Forest,2024,1,unemployment_lag1,42.4605
-commercial,AdaBoost,2024,1,consumption_lag1,121.4754
-commercial,AdaBoost,2024,1,consumption_lag2,213.2324
-commercial,AdaBoost,2024,1,consumption_lag3,24.2914
-commercial,AdaBoost,2024,1,consumption_lag12,12.5642
-commercial,AdaBoost,2024,1,ipi_manufacturing_lag1,58.9674
-commercial,AdaBoost,2024,1,cpi_lag1,321.8352
-commercial,AdaBoost,2024,1,cpi_lag3,305.3142
-commercial,AdaBoost,2024,1,unemployment_lag1,100.4835
-commercial,Linear Regression,2024,2,consumption_lag1,690.3129
-commercial,Linear Regression,2024,2,consumption_lag2,109.6071
-commercial,Linear Regression,2024,2,consumption_lag3,214.8117
-commercial,Linear Regression,2024,2,consumption_lag12,317.4916
-commercial,Linear Regression,2024,2,ipi_manufacturing_lag1,358.3965
-commercial,Linear Regression,2024,2,cpi_lag1,2989.6415
-commercial,Linear Regression,2024,2,cpi_lag3,2021.2006
-commercial,Linear Regression,2024,2,unemployment_lag1,69.4207
-commercial,Random Forest,2024,2,consumption_lag1,127.0034
-commercial,Random Forest,2024,2,consumption_lag2,160.0539
-commercial,Random Forest,2024,2,consumption_lag3,37.2835
-commercial,Random Forest,2024,2,consumption_lag12,44.5074
-commercial,Random Forest,2024,2,ipi_manufacturing_lag1,38.7996
-commercial,Random Forest,2024,2,cpi_lag1,442.4304
-commercial,Random Forest,2024,2,cpi_lag3,282.7952
-commercial,Random Forest,2024,2,unemployment_lag1,81.1150
-commercial,AdaBoost,2024,2,consumption_lag1,134.7707
-commercial,AdaBoost,2024,2,consumption_lag2,174.9410
-commercial,AdaBoost,2024,2,consumption_lag3,9.3067
-commercial,AdaBoost,2024,2,consumption_lag12,32.4223
-commercial,AdaBoost,2024,2,ipi_manufacturing_lag1,73.2624
-commercial,AdaBoost,2024,2,cpi_lag1,218.3898
-commercial,AdaBoost,2024,2,cpi_lag3,397.2391
-commercial,AdaBoost,2024,2,unemployment_lag1,134.5904
-commercial,Linear Regression,2024,3,consumption_lag1,664.0719
-commercial,Linear Regression,2024,3,consumption_lag3,249.3264
-commercial,Linear Regression,2024,3,consumption_lag12,315.3341
-commercial,Linear Regression,2024,3,ipi_manufacturing_lag1,355.3300
-commercial,Linear Regression,2024,3,cpi_lag1,2884.3873
-commercial,Linear Regression,2024,3,cpi_lag3,1962.7588
-commercial,Linear Regression,2024,3,exports_lag1,11.0166
-commercial,Linear Regression,2024,3,unemployment_lag1,58.3168
-commercial,Random Forest,2024,3,consumption_lag1,152.6173
-commercial,Random Forest,2024,3,consumption_lag3,59.2722
-commercial,Random Forest,2024,3,consumption_lag12,23.4407
-commercial,Random Forest,2024,3,ipi_manufacturing_lag1,48.8457
-commercial,Random Forest,2024,3,cpi_lag1,312.5525
-commercial,Random Forest,2024,3,cpi_lag3,395.5672
-commercial,Random Forest,2024,3,exports_lag1,45.9719
-commercial,Random Forest,2024,3,unemployment_lag1,68.5236
-commercial,AdaBoost,2024,3,consumption_lag1,169.7119
-commercial,AdaBoost,2024,3,consumption_lag3,71.8017
-commercial,AdaBoost,2024,3,consumption_lag12,3.6106
-commercial,AdaBoost,2024,3,ipi_manufacturing_lag1,29.3060
-commercial,AdaBoost,2024,3,cpi_lag1,417.5882
-commercial,AdaBoost,2024,3,cpi_lag3,206.5590
-commercial,AdaBoost,2024,3,exports_lag1,77.6051
-commercial,AdaBoost,2024,3,unemployment_lag1,154.0242
-commercial,Linear Regression,2024,4,consumption_lag1,690.3129
-commercial,Linear Regression,2024,4,consumption_lag2,109.6071
-commercial,Linear Regression,2024,4,consumption_lag3,214.8117
-commercial,Linear Regression,2024,4,consumption_lag12,317.4916
-commercial,Linear Regression,2024,4,ipi_manufacturing_lag1,358.3965
-commercial,Linear Regression,2024,4,cpi_lag1,2989.6415
-commercial,Linear Regression,2024,4,cpi_lag3,2021.2006
-commercial,Linear Regression,2024,4,unemployment_lag1,69.4207
-commercial,Random Forest,2024,4,consumption_lag1,129.9237
-commercial,Random Forest,2024,4,consumption_lag2,123.4343
-commercial,Random Forest,2024,4,consumption_lag3,46.8784
-commercial,Random Forest,2024,4,consumption_lag12,39.3587
-commercial,Random Forest,2024,4,ipi_manufacturing_lag1,55.5188
-commercial,Random Forest,2024,4,cpi_lag1,363.2783
-commercial,Random Forest,2024,4,cpi_lag3,367.2039
-commercial,Random Forest,2024,4,unemployment_lag1,66.9199
-commercial,AdaBoost,2024,4,consumption_lag1,188.4564
-commercial,AdaBoost,2024,4,consumption_lag2,188.6696
-commercial,AdaBoost,2024,4,consumption_lag3,40.4866
-commercial,AdaBoost,2024,4,consumption_lag12,7.6422
-commercial,AdaBoost,2024,4,ipi_manufacturing_lag1,79.8819
-commercial,AdaBoost,2024,4,cpi_lag1,194.2296
-commercial,AdaBoost,2024,4,cpi_lag3,317.1807
-commercial,AdaBoost,2024,4,unemployment_lag1,99.4600
-domestic,Linear Regression,2022,0,consumption_lag1,90.4694
-domestic,Linear Regression,2022,0,consumption_lag2,36.2248
-domestic,Linear Regression,2022,0,consumption_lag3,49.0174
-domestic,Linear Regression,2022,0,consumption_lag12,113.3689
-domestic,Linear Regression,2022,0,ipi_manufacturing_lag1,231.7669
-domestic,Linear Regression,2022,0,cpi_lag3,330.8910
-domestic,Linear Regression,2022,0,exports_lag3,96.4609
-domestic,Linear Regression,2022,0,unemployment_lag1,57.7430
-domestic,Random Forest,2022,0,consumption_lag1,68.0790
-domestic,Random Forest,2022,0,consumption_lag2,12.1460
-domestic,Random Forest,2022,0,consumption_lag3,10.2765
-domestic,Random Forest,2022,0,consumption_lag12,128.0200
-domestic,Random Forest,2022,0,ipi_manufacturing_lag1,13.8188
-domestic,Random Forest,2022,0,cpi_lag3,85.8159
-domestic,Random Forest,2022,0,exports_lag3,1.1136
-domestic,Random Forest,2022,0,unemployment_lag1,5.6902
-domestic,AdaBoost,2022,0,consumption_lag1,22.9584
-domestic,AdaBoost,2022,0,consumption_lag2,9.0155
-domestic,AdaBoost,2022,0,consumption_lag3,4.0468
-domestic,AdaBoost,2022,0,consumption_lag12,187.7238
-domestic,AdaBoost,2022,0,ipi_manufacturing_lag1,14.1095
-domestic,AdaBoost,2022,0,cpi_lag3,80.9165
-domestic,AdaBoost,2022,0,exports_lag3,5.3087
-domestic,AdaBoost,2022,0,unemployment_lag1,3.9222
-domestic,Linear Regression,2022,1,consumption_lag1,89.5884
-domestic,Linear Regression,2022,1,consumption_lag2,35.3686
-domestic,Linear Regression,2022,1,consumption_lag3,38.8108
-domestic,Linear Regression,2022,1,consumption_lag12,97.5736
-domestic,Linear Regression,2022,1,ipi_manufacturing_lag1,225.6375
-domestic,Linear Regression,2022,1,cpi_lag3,418.4896
-domestic,Linear Regression,2022,1,unemployment_lag1,56.6637
-domestic,Linear Regression,2022,1,unemployment_lag3,8.0625
-domestic,Random Forest,2022,1,consumption_lag1,62.2127
-domestic,Random Forest,2022,1,consumption_lag2,5.3008
-domestic,Random Forest,2022,1,consumption_lag3,14.1850
-domestic,Random Forest,2022,1,consumption_lag12,147.1010
-domestic,Random Forest,2022,1,ipi_manufacturing_lag1,19.2164
-domestic,Random Forest,2022,1,cpi_lag3,69.6621
-domestic,Random Forest,2022,1,unemployment_lag1,12.6935
-domestic,Random Forest,2022,1,unemployment_lag3,3.6142
-domestic,AdaBoost,2022,1,consumption_lag1,30.2793
-domestic,AdaBoost,2022,1,consumption_lag2,0.6353
-domestic,AdaBoost,2022,1,consumption_lag3,3.5197
-domestic,AdaBoost,2022,1,consumption_lag12,158.0078
-domestic,AdaBoost,2022,1,ipi_manufacturing_lag1,12.8687
-domestic,AdaBoost,2022,1,cpi_lag3,107.2021
-domestic,AdaBoost,2022,1,unemployment_lag1,9.6814
-domestic,AdaBoost,2022,1,unemployment_lag3,0.6562
-domestic,Linear Regression,2022,2,consumption_lag1,89.5884
-domestic,Linear Regression,2022,2,consumption_lag2,35.3686
-domestic,Linear Regression,2022,2,consumption_lag3,38.8108
-domestic,Linear Regression,2022,2,consumption_lag12,97.5736
-domestic,Linear Regression,2022,2,ipi_manufacturing_lag1,225.6375
-domestic,Linear Regression,2022,2,cpi_lag3,418.4896
-domestic,Linear Regression,2022,2,unemployment_lag1,56.6637
-domestic,Linear Regression,2022,2,unemployment_lag3,8.0625
-domestic,Random Forest,2022,2,consumption_lag1,63.8638
-domestic,Random Forest,2022,2,consumption_lag2,7.1464
-domestic,Random Forest,2022,2,consumption_lag3,8.0061
-domestic,Random Forest,2022,2,consumption_lag12,130.4278
-domestic,Random Forest,2022,2,ipi_manufacturing_lag1,10.6524
-domestic,Random Forest,2022,2,cpi_lag3,84.9170
-domestic,Random Forest,2022,2,unemployment_lag1,4.5512
-domestic,Random Forest,2022,2,unemployment_lag3,3.9928
-domestic,AdaBoost,2022,2,consumption_lag1,26.7767
-domestic,AdaBoost,2022,2,consumption_lag2,0.7434
-domestic,AdaBoost,2022,2,consumption_lag3,8.4804
-domestic,AdaBoost,2022,2,consumption_lag12,165.9130
-domestic,AdaBoost,2022,2,ipi_manufacturing_lag1,15.3815
-domestic,AdaBoost,2022,2,cpi_lag3,89.1317
-domestic,AdaBoost,2022,2,unemployment_lag1,1.7616
-domestic,AdaBoost,2022,2,unemployment_lag3,0.5484
-domestic,Linear Regression,2022,3,consumption_lag1,89.5884
-domestic,Linear Regression,2022,3,consumption_lag2,35.3686
-domestic,Linear Regression,2022,3,consumption_lag3,38.8108
-domestic,Linear Regression,2022,3,consumption_lag12,97.5736
-domestic,Linear Regression,2022,3,ipi_manufacturing_lag1,225.6375
-domestic,Linear Regression,2022,3,cpi_lag3,418.4896
-domestic,Linear Regression,2022,3,unemployment_lag1,56.6637
-domestic,Linear Regression,2022,3,unemployment_lag3,8.0625
-domestic,Random Forest,2022,3,consumption_lag1,55.3506
-domestic,Random Forest,2022,3,consumption_lag2,4.7481
-domestic,Random Forest,2022,3,consumption_lag3,8.8615
-domestic,Random Forest,2022,3,consumption_lag12,140.8202
-domestic,Random Forest,2022,3,ipi_manufacturing_lag1,12.1666
-domestic,Random Forest,2022,3,cpi_lag3,73.4164
-domestic,Random Forest,2022,3,unemployment_lag1,10.6779
-domestic,Random Forest,2022,3,unemployment_lag3,1.4698
-domestic,AdaBoost,2022,3,consumption_lag1,39.1514
-domestic,AdaBoost,2022,3,consumption_lag2,1.5324
-domestic,AdaBoost,2022,3,consumption_lag3,3.3739
-domestic,AdaBoost,2022,3,consumption_lag12,159.6647
-domestic,AdaBoost,2022,3,ipi_manufacturing_lag1,12.9710
-domestic,AdaBoost,2022,3,cpi_lag3,68.3596
-domestic,AdaBoost,2022,3,unemployment_lag1,14.7507
-domestic,AdaBoost,2022,3,unemployment_lag3,3.3139
-domestic,Linear Regression,2022,4,consumption_lag1,89.5884
-domestic,Linear Regression,2022,4,consumption_lag2,35.3686
-domestic,Linear Regression,2022,4,consumption_lag3,38.8108
-domestic,Linear Regression,2022,4,consumption_lag12,97.5736
-domestic,Linear Regression,2022,4,ipi_manufacturing_lag1,225.6375
-domestic,Linear Regression,2022,4,cpi_lag3,418.4896
-domestic,Linear Regression,2022,4,unemployment_lag1,56.6637
-domestic,Linear Regression,2022,4,unemployment_lag3,8.0625
-domestic,Random Forest,2022,4,consumption_lag1,66.5889
-domestic,Random Forest,2022,4,consumption_lag2,4.9124
-domestic,Random Forest,2022,4,consumption_lag3,9.9292
-domestic,Random Forest,2022,4,consumption_lag12,124.9091
-domestic,Random Forest,2022,4,ipi_manufacturing_lag1,14.3533
-domestic,Random Forest,2022,4,cpi_lag3,78.4944
-domestic,Random Forest,2022,4,unemployment_lag1,5.2770
-domestic,Random Forest,2022,4,unemployment_lag3,1.6546
-domestic,AdaBoost,2022,4,consumption_lag1,14.2964
-domestic,AdaBoost,2022,4,consumption_lag2,4.7376
-domestic,AdaBoost,2022,4,consumption_lag3,5.8904
-domestic,AdaBoost,2022,4,consumption_lag12,198.8026
-domestic,AdaBoost,2022,4,ipi_manufacturing_lag1,13.2515
-domestic,AdaBoost,2022,4,cpi_lag3,60.9672
-domestic,AdaBoost,2022,4,unemployment_lag1,9.6817
-domestic,AdaBoost,2022,4,unemployment_lag3,0.4158
-domestic,Linear Regression,2023,0,consumption_lag1,10.0078
-domestic,Linear Regression,2023,0,consumption_lag2,25.1067
-domestic,Linear Regression,2023,0,consumption_lag3,11.7302
-domestic,Linear Regression,2023,0,consumption_lag12,34.5896
-domestic,Linear Regression,2023,0,cpi_lag3,472.7735
-domestic,Linear Regression,2023,0,imports_lag3,67.6780
-domestic,Linear Regression,2023,0,unemployment_lag1,131.0223
-domestic,Linear Regression,2023,0,month_05,35.5041
-domestic,Random Forest,2023,0,consumption_lag1,86.2102
-domestic,Random Forest,2023,0,consumption_lag2,1.5211
-domestic,Random Forest,2023,0,consumption_lag3,6.2687
-domestic,Random Forest,2023,0,consumption_lag12,107.0925
-domestic,Random Forest,2023,0,cpi_lag3,20.3256
-domestic,Random Forest,2023,0,imports_lag3,5.9987
-domestic,Random Forest,2023,0,unemployment_lag1,10.1119
-domestic,Random Forest,2023,0,month_05,9.5119
-domestic,AdaBoost,2023,0,consumption_lag1,26.7613
-domestic,AdaBoost,2023,0,consumption_lag2,8.3301
-domestic,AdaBoost,2023,0,consumption_lag3,6.2407
-domestic,AdaBoost,2023,0,consumption_lag12,73.8267
-domestic,AdaBoost,2023,0,cpi_lag3,50.1525
-domestic,AdaBoost,2023,0,imports_lag3,2.7985
-domestic,AdaBoost,2023,0,unemployment_lag1,21.4166
-domestic,AdaBoost,2023,0,month_05,9.9360
-domestic,Linear Regression,2023,1,consumption_lag1,31.9008
-domestic,Linear Regression,2023,1,consumption_lag2,32.7200
-domestic,Linear Regression,2023,1,consumption_lag12,58.9351
-domestic,Linear Regression,2023,1,cpi_lag3,525.9678
-domestic,Linear Regression,2023,1,exports_lag1,73.6068
-domestic,Linear Regression,2023,1,imports_lag3,28.1646
-domestic,Linear Regression,2023,1,unemployment_lag1,135.0876
-domestic,Linear Regression,2023,1,month_05,34.4058
-domestic,Random Forest,2023,1,consumption_lag1,79.8125
-domestic,Random Forest,2023,1,consumption_lag2,5.3419
-domestic,Random Forest,2023,1,consumption_lag12,110.9130
-domestic,Random Forest,2023,1,cpi_lag3,32.5961
-domestic,Random Forest,2023,1,exports_lag1,7.0623
-domestic,Random Forest,2023,1,imports_lag3,6.0380
-domestic,Random Forest,2023,1,unemployment_lag1,10.2208
-domestic,Random Forest,2023,1,month_05,10.9711
-domestic,AdaBoost,2023,1,consumption_lag1,35.1857
-domestic,AdaBoost,2023,1,consumption_lag2,4.2141
-domestic,AdaBoost,2023,1,consumption_lag12,83.0786
-domestic,AdaBoost,2023,1,cpi_lag3,51.7148
-domestic,AdaBoost,2023,1,exports_lag1,8.2340
-domestic,AdaBoost,2023,1,imports_lag3,1.7180
-domestic,AdaBoost,2023,1,unemployment_lag1,6.3245
-domestic,AdaBoost,2023,1,month_05,14.0698
-domestic,Linear Regression,2023,2,consumption_lag1,10.0078
-domestic,Linear Regression,2023,2,consumption_lag2,25.1067
-domestic,Linear Regression,2023,2,consumption_lag3,11.7302
-domestic,Linear Regression,2023,2,consumption_lag12,34.5896
-domestic,Linear Regression,2023,2,cpi_lag3,472.7735
-domestic,Linear Regression,2023,2,imports_lag3,67.6780
-domestic,Linear Regression,2023,2,unemployment_lag1,131.0223
-domestic,Linear Regression,2023,2,month_05,35.5041
-domestic,Random Forest,2023,2,consumption_lag1,91.0879
-domestic,Random Forest,2023,2,consumption_lag2,2.3543
-domestic,Random Forest,2023,2,consumption_lag3,9.1637
-domestic,Random Forest,2023,2,consumption_lag12,95.7991
-domestic,Random Forest,2023,2,cpi_lag3,29.9559
-domestic,Random Forest,2023,2,imports_lag3,8.2314
-domestic,Random Forest,2023,2,unemployment_lag1,8.6554
-domestic,Random Forest,2023,2,month_05,13.2809
-domestic,AdaBoost,2023,2,consumption_lag1,28.2808
-domestic,AdaBoost,2023,2,consumption_lag2,2.9499
-domestic,AdaBoost,2023,2,consumption_lag3,2.1042
-domestic,AdaBoost,2023,2,consumption_lag12,123.6820
-domestic,AdaBoost,2023,2,cpi_lag3,22.1408
-domestic,AdaBoost,2023,2,imports_lag3,2.3758
-domestic,AdaBoost,2023,2,unemployment_lag1,4.2357
-domestic,AdaBoost,2023,2,month_05,11.3586
-domestic,Linear Regression,2023,3,consumption_lag1,10.0078
-domestic,Linear Regression,2023,3,consumption_lag2,25.1067
-domestic,Linear Regression,2023,3,consumption_lag3,11.7302
-domestic,Linear Regression,2023,3,consumption_lag12,34.5896
-domestic,Linear Regression,2023,3,cpi_lag3,472.7735
-domestic,Linear Regression,2023,3,imports_lag3,67.6780
-domestic,Linear Regression,2023,3,unemployment_lag1,131.0223
-domestic,Linear Regression,2023,3,month_05,35.5041
-domestic,Random Forest,2023,3,consumption_lag1,75.9258
-domestic,Random Forest,2023,3,consumption_lag2,6.3024
-domestic,Random Forest,2023,3,consumption_lag3,12.7559
-domestic,Random Forest,2023,3,consumption_lag12,114.0227
-domestic,Random Forest,2023,3,cpi_lag3,21.7661
-domestic,Random Forest,2023,3,imports_lag3,4.5157
-domestic,Random Forest,2023,3,unemployment_lag1,9.9620
-domestic,Random Forest,2023,3,month_05,10.7943
-domestic,AdaBoost,2023,3,consumption_lag1,19.6511
-domestic,AdaBoost,2023,3,consumption_lag2,9.5237
-domestic,AdaBoost,2023,3,consumption_lag3,3.9393
-domestic,AdaBoost,2023,3,consumption_lag12,111.8118
-domestic,AdaBoost,2023,3,cpi_lag3,35.5723
-domestic,AdaBoost,2023,3,imports_lag3,2.9540
-domestic,AdaBoost,2023,3,unemployment_lag1,14.5248
-domestic,AdaBoost,2023,3,month_05,8.2478
-domestic,Linear Regression,2023,4,consumption_lag1,33.9485
-domestic,Linear Regression,2023,4,consumption_lag2,22.2133
-domestic,Linear Regression,2023,4,consumption_lag3,23.3012
-domestic,Linear Regression,2023,4,consumption_lag12,59.3574
-domestic,Linear Regression,2023,4,cpi_lag3,491.7518
-domestic,Linear Regression,2023,4,exports_lag1,90.6665
-domestic,Linear Regression,2023,4,unemployment_lag1,132.3030
-domestic,Linear Regression,2023,4,month_05,37.9042
-domestic,Random Forest,2023,4,consumption_lag1,84.6380
-domestic,Random Forest,2023,4,consumption_lag2,8.6298
-domestic,Random Forest,2023,4,consumption_lag3,6.8922
-domestic,Random Forest,2023,4,consumption_lag12,97.1156
-domestic,Random Forest,2023,4,cpi_lag3,19.0742
-domestic,Random Forest,2023,4,exports_lag1,5.2216
-domestic,Random Forest,2023,4,unemployment_lag1,15.4325
-domestic,Random Forest,2023,4,month_05,11.8965
-domestic,AdaBoost,2023,4,consumption_lag1,17.8650
-domestic,AdaBoost,2023,4,consumption_lag2,5.7640
-domestic,AdaBoost,2023,4,consumption_lag3,5.0911
-domestic,AdaBoost,2023,4,consumption_lag12,94.6997
-domestic,AdaBoost,2023,4,cpi_lag3,42.5246
-domestic,AdaBoost,2023,4,exports_lag1,1.0725
-domestic,AdaBoost,2023,4,unemployment_lag1,16.7974
-domestic,AdaBoost,2023,4,month_05,10.6249
-domestic,Linear Regression,2024,0,consumption_lag1,9.8314
-domestic,Linear Regression,2024,0,consumption_lag2,88.4652
-domestic,Linear Regression,2024,0,consumption_lag12,138.2716
-domestic,Linear Regression,2024,0,cpi_lag1,456.5267
-domestic,Linear Regression,2024,0,cpi_lag3,888.7016
-domestic,Linear Regression,2024,0,imports_lag3,140.2014
-domestic,Linear Regression,2024,0,unemployment_lag1,96.1298
-domestic,Linear Regression,2024,0,month_05,18.3937
-domestic,Random Forest,2024,0,consumption_lag1,171.2486
-domestic,Random Forest,2024,0,consumption_lag2,22.6549
-domestic,Random Forest,2024,0,consumption_lag12,82.6507
-domestic,Random Forest,2024,0,cpi_lag1,13.4988
-domestic,Random Forest,2024,0,cpi_lag3,44.5137
-domestic,Random Forest,2024,0,imports_lag3,19.5868
-domestic,Random Forest,2024,0,unemployment_lag1,4.1710
-domestic,Random Forest,2024,0,month_05,14.4259
-domestic,AdaBoost,2024,0,consumption_lag1,86.7756
-domestic,AdaBoost,2024,0,consumption_lag2,3.4052
-domestic,AdaBoost,2024,0,consumption_lag12,41.7355
-domestic,AdaBoost,2024,0,cpi_lag1,55.4628
-domestic,AdaBoost,2024,0,cpi_lag3,66.2347
-domestic,AdaBoost,2024,0,imports_lag3,1.9863
-domestic,AdaBoost,2024,0,unemployment_lag1,4.7622
-domestic,AdaBoost,2024,0,month_05,25.6033
-domestic,Linear Regression,2024,1,consumption_lag1,20.6462
-domestic,Linear Regression,2024,1,consumption_lag2,71.9263
-domestic,Linear Regression,2024,1,consumption_lag3,33.7132
-domestic,Linear Regression,2024,1,consumption_lag12,110.9801
-domestic,Linear Regression,2024,1,cpi_lag1,509.6434
-domestic,Linear Regression,2024,1,cpi_lag3,767.2852
-domestic,Linear Regression,2024,1,unemployment_lag1,83.6311
-domestic,Linear Regression,2024,1,month_05,31.0970
-domestic,Random Forest,2024,1,consumption_lag1,176.9770
-domestic,Random Forest,2024,1,consumption_lag2,16.8239
-domestic,Random Forest,2024,1,consumption_lag3,5.0963
-domestic,Random Forest,2024,1,consumption_lag12,95.9615
-domestic,Random Forest,2024,1,cpi_lag1,21.4900
-domestic,Random Forest,2024,1,cpi_lag3,42.0789
-domestic,Random Forest,2024,1,unemployment_lag1,0.7328
-domestic,Random Forest,2024,1,month_05,14.3523
-domestic,AdaBoost,2024,1,consumption_lag1,93.1346
-domestic,AdaBoost,2024,1,consumption_lag2,9.5155
-domestic,AdaBoost,2024,1,consumption_lag3,5.1088
-domestic,AdaBoost,2024,1,consumption_lag12,46.0451
-domestic,AdaBoost,2024,1,cpi_lag1,5.6596
-domestic,AdaBoost,2024,1,cpi_lag3,67.8368
-domestic,AdaBoost,2024,1,unemployment_lag1,4.7438
-domestic,AdaBoost,2024,1,month_05,24.7971
-domestic,Linear Regression,2024,2,consumption_lag1,20.6462
-domestic,Linear Regression,2024,2,consumption_lag2,71.9263
-domestic,Linear Regression,2024,2,consumption_lag3,33.7132
-domestic,Linear Regression,2024,2,consumption_lag12,110.9801
-domestic,Linear Regression,2024,2,cpi_lag1,509.6434
-domestic,Linear Regression,2024,2,cpi_lag3,767.2852
-domestic,Linear Regression,2024,2,unemployment_lag1,83.6311
-domestic,Linear Regression,2024,2,month_05,31.0970
-domestic,Random Forest,2024,2,consumption_lag1,186.5513
-domestic,Random Forest,2024,2,consumption_lag2,19.0734
-domestic,Random Forest,2024,2,consumption_lag3,1.8214
-domestic,Random Forest,2024,2,consumption_lag12,64.7915
-domestic,Random Forest,2024,2,cpi_lag1,19.9251
-domestic,Random Forest,2024,2,cpi_lag3,47.0801
-domestic,Random Forest,2024,2,unemployment_lag1,12.6602
-domestic,Random Forest,2024,2,month_05,17.8320
-domestic,AdaBoost,2024,2,consumption_lag1,55.2524
-domestic,AdaBoost,2024,2,consumption_lag2,15.0678
-domestic,AdaBoost,2024,2,consumption_lag3,3.2229
-domestic,AdaBoost,2024,2,consumption_lag12,41.9200
-domestic,AdaBoost,2024,2,cpi_lag1,30.2113
-domestic,AdaBoost,2024,2,cpi_lag3,77.3389
-domestic,AdaBoost,2024,2,unemployment_lag1,4.9449
-domestic,AdaBoost,2024,2,month_05,20.7804
+total,Random Forest,2024,4,cpi_lag1,461.6363
+total,Random Forest,2024,4,consumption_lag1,97.3866
+total,Random Forest,2024,4,cpi_lag3,488.3427
+total,Random Forest,2024,4,consumption_lag2,160.5730
+total,Random Forest,2024,4,exports_lag1,60.4781
+total,Random Forest,2024,4,ipi_manufacturing_lag1,53.7571
+total,Random Forest,2024,4,consumption_lag3,47.9393
+total,Random Forest,2024,4,unemployment_lag1,34.8503
+total,AdaBoost,2024,4,cpi_lag1,715.9167
+total,AdaBoost,2024,4,consumption_lag1,122.1714
+total,AdaBoost,2024,4,cpi_lag3,356.0707
+total,AdaBoost,2024,4,consumption_lag2,64.2624
+total,AdaBoost,2024,4,exports_lag1,159.4292
+total,AdaBoost,2024,4,ipi_manufacturing_lag1,26.0115
+total,AdaBoost,2024,4,consumption_lag3,21.0238
+total,AdaBoost,2024,4,unemployment_lag1,65.6781
+commercial,Linear Regression,2022,0,consumption_lag1,266.4344
+commercial,Linear Regression,2022,0,ipi_manufacturing_lag1,244.7320
+commercial,Linear Regression,2022,0,unemployment_lag1,69.5768
+commercial,Linear Regression,2022,0,working_days,116.7033
+commercial,Linear Regression,2022,0,cpi_lag3,1116.7693
+commercial,Linear Regression,2022,0,temperature_lag1,102.0362
+commercial,Linear Regression,2022,0,consumption_lag2,151.4411
+commercial,Linear Regression,2022,0,cpi_lag1,976.1019
+commercial,Random Forest,2022,0,consumption_lag1,143.4784
+commercial,Random Forest,2022,0,ipi_manufacturing_lag1,36.2466
+commercial,Random Forest,2022,0,unemployment_lag1,48.0128
+commercial,Random Forest,2022,0,working_days,50.2414
+commercial,Random Forest,2022,0,cpi_lag3,279.3365
+commercial,Random Forest,2022,0,temperature_lag1,63.9000
+commercial,Random Forest,2022,0,consumption_lag2,10.6938
+commercial,Random Forest,2022,0,cpi_lag1,2.9085
+commercial,AdaBoost,2022,0,consumption_lag1,65.1248
+commercial,AdaBoost,2022,0,ipi_manufacturing_lag1,66.0509
+commercial,AdaBoost,2022,0,unemployment_lag1,22.9454
+commercial,AdaBoost,2022,0,working_days,50.0259
+commercial,AdaBoost,2022,0,cpi_lag3,547.7787
+commercial,AdaBoost,2022,0,temperature_lag1,141.5072
+commercial,AdaBoost,2022,0,consumption_lag2,129.8256
+commercial,AdaBoost,2022,0,cpi_lag1,84.2121
+commercial,Linear Regression,2022,1,consumption_lag1,181.5728
+commercial,Linear Regression,2022,1,ipi_manufacturing_lag1,280.0602
+commercial,Linear Regression,2022,1,unemployment_lag1,124.1478
+commercial,Linear Regression,2022,1,working_days,154.8541
+commercial,Linear Regression,2022,1,cpi_lag3,1025.5749
+commercial,Linear Regression,2022,1,temperature_lag1,89.6677
+commercial,Linear Regression,2022,1,consumption_lag2,102.8978
+commercial,Linear Regression,2022,1,exports_lag1,1000.6031
+commercial,Random Forest,2022,1,consumption_lag1,151.0227
+commercial,Random Forest,2022,1,ipi_manufacturing_lag1,59.4714
+commercial,Random Forest,2022,1,unemployment_lag1,64.6967
+commercial,Random Forest,2022,1,working_days,44.1478
+commercial,Random Forest,2022,1,cpi_lag3,215.6134
+commercial,Random Forest,2022,1,temperature_lag1,60.9700
+commercial,Random Forest,2022,1,consumption_lag2,12.3044
+commercial,Random Forest,2022,1,exports_lag1,34.2350
+commercial,AdaBoost,2022,1,consumption_lag1,113.8985
+commercial,AdaBoost,2022,1,ipi_manufacturing_lag1,52.2838
+commercial,AdaBoost,2022,1,unemployment_lag1,13.8911
+commercial,AdaBoost,2022,1,working_days,59.7165
+commercial,AdaBoost,2022,1,cpi_lag3,514.8656
+commercial,AdaBoost,2022,1,temperature_lag1,173.1080
+commercial,AdaBoost,2022,1,consumption_lag2,77.1134
+commercial,AdaBoost,2022,1,exports_lag1,57.7416
+commercial,Linear Regression,2022,2,consumption_lag1,266.4344
+commercial,Linear Regression,2022,2,ipi_manufacturing_lag1,244.7320
+commercial,Linear Regression,2022,2,unemployment_lag1,69.5768
+commercial,Linear Regression,2022,2,working_days,116.7033
+commercial,Linear Regression,2022,2,cpi_lag3,1116.7693
+commercial,Linear Regression,2022,2,temperature_lag1,102.0362
+commercial,Linear Regression,2022,2,consumption_lag2,151.4411
+commercial,Linear Regression,2022,2,cpi_lag1,976.1019
+commercial,Random Forest,2022,2,consumption_lag1,150.7499
+commercial,Random Forest,2022,2,ipi_manufacturing_lag1,60.2911
+commercial,Random Forest,2022,2,unemployment_lag1,77.2137
+commercial,Random Forest,2022,2,working_days,48.4872
+commercial,Random Forest,2022,2,cpi_lag3,266.7657
+commercial,Random Forest,2022,2,temperature_lag1,58.5005
+commercial,Random Forest,2022,2,consumption_lag2,16.5018
+commercial,Random Forest,2022,2,cpi_lag1,1.6076
+commercial,AdaBoost,2022,2,consumption_lag1,66.2857
+commercial,AdaBoost,2022,2,ipi_manufacturing_lag1,63.0330
+commercial,AdaBoost,2022,2,unemployment_lag1,18.5561
+commercial,AdaBoost,2022,2,working_days,49.3179
+commercial,AdaBoost,2022,2,cpi_lag3,414.5521
+commercial,AdaBoost,2022,2,temperature_lag1,175.5378
+commercial,AdaBoost,2022,2,consumption_lag2,130.4510
+commercial,AdaBoost,2022,2,cpi_lag1,15.9012
+commercial,Linear Regression,2022,3,consumption_lag1,266.4344
+commercial,Linear Regression,2022,3,ipi_manufacturing_lag1,244.7320
+commercial,Linear Regression,2022,3,unemployment_lag1,69.5768
+commercial,Linear Regression,2022,3,working_days,116.7033
+commercial,Linear Regression,2022,3,cpi_lag3,1116.7693
+commercial,Linear Regression,2022,3,temperature_lag1,102.0362
+commercial,Linear Regression,2022,3,consumption_lag2,151.4411
+commercial,Linear Regression,2022,3,cpi_lag1,976.1019
+commercial,Random Forest,2022,3,consumption_lag1,131.4310
+commercial,Random Forest,2022,3,ipi_manufacturing_lag1,65.5722
+commercial,Random Forest,2022,3,unemployment_lag1,66.5708
+commercial,Random Forest,2022,3,working_days,47.4529
+commercial,Random Forest,2022,3,cpi_lag3,281.1020
+commercial,Random Forest,2022,3,temperature_lag1,50.8559
+commercial,Random Forest,2022,3,consumption_lag2,17.1073
+commercial,Random Forest,2022,3,cpi_lag1,12.3749
+commercial,AdaBoost,2022,3,consumption_lag1,59.6068
+commercial,AdaBoost,2022,3,ipi_manufacturing_lag1,117.8195
+commercial,AdaBoost,2022,3,unemployment_lag1,28.1222
+commercial,AdaBoost,2022,3,working_days,44.2376
+commercial,AdaBoost,2022,3,cpi_lag3,575.2727
+commercial,AdaBoost,2022,3,temperature_lag1,159.1244
+commercial,AdaBoost,2022,3,consumption_lag2,70.3078
+commercial,AdaBoost,2022,3,cpi_lag1,15.1421
+commercial,Linear Regression,2022,4,consumption_lag1,143.7620
+commercial,Linear Regression,2022,4,ipi_manufacturing_lag1,464.0072
+commercial,Linear Regression,2022,4,unemployment_lag1,103.6050
+commercial,Linear Regression,2022,4,working_days,161.9319
+commercial,Linear Regression,2022,4,cpi_lag3,1484.5313
+commercial,Linear Regression,2022,4,temperature_lag1,75.7642
+commercial,Linear Regression,2022,4,cpi_lag1,608.4446
+commercial,Linear Regression,2022,4,exports_lag1,1069.9672
+commercial,Random Forest,2022,4,consumption_lag1,118.9639
+commercial,Random Forest,2022,4,ipi_manufacturing_lag1,61.3539
+commercial,Random Forest,2022,4,unemployment_lag1,57.3967
+commercial,Random Forest,2022,4,working_days,47.3948
+commercial,Random Forest,2022,4,cpi_lag3,318.7233
+commercial,Random Forest,2022,4,temperature_lag1,50.8702
+commercial,Random Forest,2022,4,cpi_lag1,8.9439
+commercial,Random Forest,2022,4,exports_lag1,34.0990
+commercial,AdaBoost,2022,4,consumption_lag1,96.1890
+commercial,AdaBoost,2022,4,ipi_manufacturing_lag1,106.0187
+commercial,AdaBoost,2022,4,unemployment_lag1,37.4462
+commercial,AdaBoost,2022,4,working_days,41.7271
+commercial,AdaBoost,2022,4,cpi_lag3,417.3375
+commercial,AdaBoost,2022,4,temperature_lag1,134.2629
+commercial,AdaBoost,2022,4,cpi_lag1,82.4594
+commercial,AdaBoost,2022,4,exports_lag1,68.5472
+commercial,Linear Regression,2023,0,consumption_lag1,371.7200
+commercial,Linear Regression,2023,0,ipi_manufacturing_lag1,95.0425
+commercial,Linear Regression,2023,0,unemployment_lag1,134.3498
+commercial,Linear Regression,2023,0,working_days,21.6292
+commercial,Linear Regression,2023,0,imports_lag3,345.5210
+commercial,Linear Regression,2023,0,month_02,122.5203
+commercial,Linear Regression,2023,0,temperature_lag1,106.2244
+commercial,Linear Regression,2023,0,cpi_lag3,870.3355
+commercial,Random Forest,2023,0,consumption_lag1,134.7471
+commercial,Random Forest,2023,0,ipi_manufacturing_lag1,72.2106
+commercial,Random Forest,2023,0,unemployment_lag1,164.3252
+commercial,Random Forest,2023,0,working_days,28.9863
+commercial,Random Forest,2023,0,imports_lag3,51.1616
+commercial,Random Forest,2023,0,month_02,26.0814
+commercial,Random Forest,2023,0,temperature_lag1,33.0121
+commercial,Random Forest,2023,0,cpi_lag3,15.4701
+commercial,AdaBoost,2023,0,consumption_lag1,66.2496
+commercial,AdaBoost,2023,0,ipi_manufacturing_lag1,43.6492
+commercial,AdaBoost,2023,0,unemployment_lag1,170.0675
+commercial,AdaBoost,2023,0,working_days,12.0553
+commercial,AdaBoost,2023,0,imports_lag3,7.3412
+commercial,AdaBoost,2023,0,month_02,18.7048
+commercial,AdaBoost,2023,0,temperature_lag1,95.8920
+commercial,AdaBoost,2023,0,cpi_lag3,17.8343
+commercial,Linear Regression,2023,1,consumption_lag1,421.5715
+commercial,Linear Regression,2023,1,ipi_manufacturing_lag1,90.5539
+commercial,Linear Regression,2023,1,unemployment_lag1,162.0344
+commercial,Linear Regression,2023,1,working_days,82.2742
+commercial,Linear Regression,2023,1,exports_lag3,194.5034
+commercial,Linear Regression,2023,1,consumption_lag2,177.3856
+commercial,Linear Regression,2023,1,temperature_lag1,83.3819
+commercial,Linear Regression,2023,1,cpi_lag3,378.9082
+commercial,Random Forest,2023,1,consumption_lag1,133.8810
+commercial,Random Forest,2023,1,ipi_manufacturing_lag1,82.6451
+commercial,Random Forest,2023,1,unemployment_lag1,111.2053
+commercial,Random Forest,2023,1,working_days,21.3648
+commercial,Random Forest,2023,1,exports_lag3,71.4156
+commercial,Random Forest,2023,1,consumption_lag2,42.3333
+commercial,Random Forest,2023,1,temperature_lag1,49.5346
+commercial,Random Forest,2023,1,cpi_lag3,12.5296
+commercial,AdaBoost,2023,1,consumption_lag1,109.6808
+commercial,AdaBoost,2023,1,ipi_manufacturing_lag1,93.6765
+commercial,AdaBoost,2023,1,unemployment_lag1,78.0119
+commercial,AdaBoost,2023,1,working_days,34.3878
+commercial,AdaBoost,2023,1,exports_lag3,9.2620
+commercial,AdaBoost,2023,1,consumption_lag2,148.6029
+commercial,AdaBoost,2023,1,temperature_lag1,93.6814
+commercial,AdaBoost,2023,1,cpi_lag3,52.6385
+commercial,Linear Regression,2023,2,consumption_lag1,360.8398
+commercial,Linear Regression,2023,2,ipi_manufacturing_lag1,179.8178
+commercial,Linear Regression,2023,2,unemployment_lag1,177.9046
+commercial,Linear Regression,2023,2,working_days,41.8161
+commercial,Linear Regression,2023,2,consumption_lag2,140.5227
+commercial,Linear Regression,2023,2,month_02,106.6416
+commercial,Linear Regression,2023,2,temperature_lag1,119.5402
+commercial,Linear Regression,2023,2,cpi_lag3,149.9247
+commercial,Random Forest,2023,2,consumption_lag1,120.2348
+commercial,Random Forest,2023,2,ipi_manufacturing_lag1,85.1811
+commercial,Random Forest,2023,2,unemployment_lag1,142.9652
+commercial,Random Forest,2023,2,working_days,16.5862
+commercial,Random Forest,2023,2,consumption_lag2,50.3356
+commercial,Random Forest,2023,2,month_02,32.3229
+commercial,Random Forest,2023,2,temperature_lag1,36.1887
+commercial,Random Forest,2023,2,cpi_lag3,21.7026
+commercial,AdaBoost,2023,2,consumption_lag1,81.9328
+commercial,AdaBoost,2023,2,ipi_manufacturing_lag1,70.0294
+commercial,AdaBoost,2023,2,unemployment_lag1,112.5132
+commercial,AdaBoost,2023,2,working_days,7.1013
+commercial,AdaBoost,2023,2,consumption_lag2,91.6498
+commercial,AdaBoost,2023,2,month_02,21.4371
+commercial,AdaBoost,2023,2,temperature_lag1,87.5179
+commercial,AdaBoost,2023,2,cpi_lag3,48.9546
+commercial,Linear Regression,2023,3,consumption_lag1,185.4401
+commercial,Linear Regression,2023,3,ipi_manufacturing_lag1,302.9268
+commercial,Linear Regression,2023,3,unemployment_lag1,291.2838
+commercial,Linear Regression,2023,3,exports_lag1,721.6147
+commercial,Linear Regression,2023,3,working_days,135.4083
+commercial,Linear Regression,2023,3,exports_lag3,150.5612
+commercial,Linear Regression,2023,3,temperature_lag1,106.1743
+commercial,Linear Regression,2023,3,cpi_lag3,1590.2221
+commercial,Random Forest,2023,3,consumption_lag1,139.9935
+commercial,Random Forest,2023,3,ipi_manufacturing_lag1,71.5638
+commercial,Random Forest,2023,3,unemployment_lag1,125.5701
+commercial,Random Forest,2023,3,exports_lag1,22.1829
+commercial,Random Forest,2023,3,working_days,14.9385
+commercial,Random Forest,2023,3,exports_lag3,71.2304
+commercial,Random Forest,2023,3,temperature_lag1,33.9993
+commercial,Random Forest,2023,3,cpi_lag3,39.0858
+commercial,AdaBoost,2023,3,consumption_lag1,66.6115
+commercial,AdaBoost,2023,3,ipi_manufacturing_lag1,82.6323
+commercial,AdaBoost,2023,3,unemployment_lag1,189.9606
+commercial,AdaBoost,2023,3,exports_lag1,39.2606
+commercial,AdaBoost,2023,3,working_days,14.7011
+commercial,AdaBoost,2023,3,exports_lag3,6.6223
+commercial,AdaBoost,2023,3,temperature_lag1,88.1135
+commercial,AdaBoost,2023,3,cpi_lag3,26.0662
+commercial,Linear Regression,2023,4,consumption_lag1,225.6425
+commercial,Linear Regression,2023,4,ipi_manufacturing_lag1,261.8022
+commercial,Linear Regression,2023,4,unemployment_lag1,291.3295
+commercial,Linear Regression,2023,4,exports_lag1,681.9015
+commercial,Linear Regression,2023,4,working_days,142.1588
+commercial,Linear Regression,2023,4,consumption_lag2,91.4383
+commercial,Linear Regression,2023,4,temperature_lag1,128.9612
+commercial,Linear Regression,2023,4,cpi_lag3,1173.0522
+commercial,Random Forest,2023,4,consumption_lag1,126.8024
+commercial,Random Forest,2023,4,ipi_manufacturing_lag1,72.9212
+commercial,Random Forest,2023,4,unemployment_lag1,160.5113
+commercial,Random Forest,2023,4,exports_lag1,46.3472
+commercial,Random Forest,2023,4,working_days,22.9121
+commercial,Random Forest,2023,4,consumption_lag2,33.6097
+commercial,Random Forest,2023,4,temperature_lag1,41.0420
+commercial,Random Forest,2023,4,cpi_lag3,27.2754
+commercial,AdaBoost,2023,4,consumption_lag1,100.7834
+commercial,AdaBoost,2023,4,ipi_manufacturing_lag1,16.2919
+commercial,AdaBoost,2023,4,unemployment_lag1,97.4509
+commercial,AdaBoost,2023,4,exports_lag1,74.2085
+commercial,AdaBoost,2023,4,working_days,47.7525
+commercial,AdaBoost,2023,4,consumption_lag2,104.9198
+commercial,AdaBoost,2023,4,temperature_lag1,101.2763
+commercial,AdaBoost,2023,4,cpi_lag3,46.1481
+commercial,Linear Regression,2024,0,consumption_lag1,669.2464
+commercial,Linear Regression,2024,0,cpi_lag1,1971.4491
+commercial,Linear Regression,2024,0,ipi_manufacturing_lag1,212.7183
+commercial,Linear Regression,2024,0,cpi_lag3,1141.4505
+commercial,Linear Regression,2024,0,consumption_lag2,95.5128
+commercial,Linear Regression,2024,0,unemployment_lag1,41.5153
+commercial,Linear Regression,2024,0,exports_lag1,34.4823
+commercial,Linear Regression,2024,0,working_days,128.4435
+commercial,Random Forest,2024,0,consumption_lag1,123.6034
+commercial,Random Forest,2024,0,cpi_lag1,441.5589
+commercial,Random Forest,2024,0,ipi_manufacturing_lag1,43.0572
+commercial,Random Forest,2024,0,cpi_lag3,280.8488
+commercial,Random Forest,2024,0,consumption_lag2,123.2817
+commercial,Random Forest,2024,0,unemployment_lag1,66.7893
+commercial,Random Forest,2024,0,exports_lag1,35.8832
+commercial,Random Forest,2024,0,working_days,30.7954
+commercial,AdaBoost,2024,0,consumption_lag1,42.8382
+commercial,AdaBoost,2024,0,cpi_lag1,420.0680
+commercial,AdaBoost,2024,0,ipi_manufacturing_lag1,110.5291
+commercial,AdaBoost,2024,0,cpi_lag3,209.8972
+commercial,AdaBoost,2024,0,consumption_lag2,161.9951
+commercial,AdaBoost,2024,0,unemployment_lag1,113.7783
+commercial,AdaBoost,2024,0,exports_lag1,30.9666
+commercial,AdaBoost,2024,0,working_days,14.4207
+commercial,Linear Regression,2024,1,consumption_lag1,557.9923
+commercial,Linear Regression,2024,1,cpi_lag1,2239.2009
+commercial,Linear Regression,2024,1,ipi_manufacturing_lag1,71.5680
+commercial,Linear Regression,2024,1,cpi_lag3,1155.0049
+commercial,Linear Regression,2024,1,consumption_lag2,91.7764
+commercial,Linear Regression,2024,1,unemployment_lag1,110.7721
+commercial,Linear Regression,2024,1,exports_lag1,180.3733
+commercial,Linear Regression,2024,1,consumption_lag3,244.8271
+commercial,Random Forest,2024,1,consumption_lag1,105.8085
+commercial,Random Forest,2024,1,cpi_lag1,379.8161
+commercial,Random Forest,2024,1,ipi_manufacturing_lag1,77.7113
+commercial,Random Forest,2024,1,cpi_lag3,259.9210
+commercial,Random Forest,2024,1,consumption_lag2,147.7337
+commercial,Random Forest,2024,1,unemployment_lag1,47.1992
+commercial,Random Forest,2024,1,exports_lag1,49.1449
+commercial,Random Forest,2024,1,consumption_lag3,53.2257
+commercial,AdaBoost,2024,1,consumption_lag1,97.6303
+commercial,AdaBoost,2024,1,cpi_lag1,194.9825
+commercial,AdaBoost,2024,1,ipi_manufacturing_lag1,72.0502
+commercial,AdaBoost,2024,1,cpi_lag3,272.0472
+commercial,AdaBoost,2024,1,consumption_lag2,273.5525
+commercial,AdaBoost,2024,1,unemployment_lag1,170.4970
+commercial,AdaBoost,2024,1,exports_lag1,11.5347
+commercial,AdaBoost,2024,1,consumption_lag3,45.5583
+commercial,Linear Regression,2024,2,consumption_lag1,557.9923
+commercial,Linear Regression,2024,2,cpi_lag1,2239.2009
+commercial,Linear Regression,2024,2,ipi_manufacturing_lag1,71.5680
+commercial,Linear Regression,2024,2,cpi_lag3,1155.0049
+commercial,Linear Regression,2024,2,consumption_lag2,91.7764
+commercial,Linear Regression,2024,2,unemployment_lag1,110.7721
+commercial,Linear Regression,2024,2,exports_lag1,180.3733
+commercial,Linear Regression,2024,2,consumption_lag3,244.8271
+commercial,Random Forest,2024,2,consumption_lag1,101.5442
+commercial,Random Forest,2024,2,cpi_lag1,364.5227
+commercial,Random Forest,2024,2,ipi_manufacturing_lag1,37.1894
+commercial,Random Forest,2024,2,cpi_lag3,293.0105
+commercial,Random Forest,2024,2,consumption_lag2,148.4379
+commercial,Random Forest,2024,2,unemployment_lag1,76.3685
+commercial,Random Forest,2024,2,exports_lag1,53.6937
+commercial,Random Forest,2024,2,consumption_lag3,52.9151
+commercial,AdaBoost,2024,2,consumption_lag1,118.8795
+commercial,AdaBoost,2024,2,cpi_lag1,176.3408
+commercial,AdaBoost,2024,2,ipi_manufacturing_lag1,75.6708
+commercial,AdaBoost,2024,2,cpi_lag3,319.8693
+commercial,AdaBoost,2024,2,consumption_lag2,297.1395
+commercial,AdaBoost,2024,2,unemployment_lag1,83.6662
+commercial,AdaBoost,2024,2,exports_lag1,38.6018
+commercial,AdaBoost,2024,2,consumption_lag3,19.5088
+commercial,Linear Regression,2024,3,consumption_lag1,557.9923
+commercial,Linear Regression,2024,3,cpi_lag1,2239.2009
+commercial,Linear Regression,2024,3,ipi_manufacturing_lag1,71.5680
+commercial,Linear Regression,2024,3,cpi_lag3,1155.0049
+commercial,Linear Regression,2024,3,consumption_lag2,91.7764
+commercial,Linear Regression,2024,3,unemployment_lag1,110.7721
+commercial,Linear Regression,2024,3,exports_lag1,180.3733
+commercial,Linear Regression,2024,3,consumption_lag3,244.8271
+commercial,Random Forest,2024,3,consumption_lag1,130.0212
+commercial,Random Forest,2024,3,cpi_lag1,358.9348
+commercial,Random Forest,2024,3,ipi_manufacturing_lag1,44.1185
+commercial,Random Forest,2024,3,cpi_lag3,289.2390
+commercial,Random Forest,2024,3,consumption_lag2,91.3655
+commercial,Random Forest,2024,3,unemployment_lag1,72.1034
+commercial,Random Forest,2024,3,exports_lag1,61.0582
+commercial,Random Forest,2024,3,consumption_lag3,43.7320
+commercial,AdaBoost,2024,3,consumption_lag1,125.1054
+commercial,AdaBoost,2024,3,cpi_lag1,246.0228
+commercial,AdaBoost,2024,3,ipi_manufacturing_lag1,43.5829
+commercial,AdaBoost,2024,3,cpi_lag3,251.9727
+commercial,AdaBoost,2024,3,consumption_lag2,217.8861
+commercial,AdaBoost,2024,3,unemployment_lag1,129.2636
+commercial,AdaBoost,2024,3,exports_lag1,29.4560
+commercial,AdaBoost,2024,3,consumption_lag3,56.3290
+commercial,Linear Regression,2024,4,consumption_lag1,557.9923
+commercial,Linear Regression,2024,4,cpi_lag1,2239.2009
+commercial,Linear Regression,2024,4,ipi_manufacturing_lag1,71.5680
+commercial,Linear Regression,2024,4,cpi_lag3,1155.0049
+commercial,Linear Regression,2024,4,consumption_lag2,91.7764
+commercial,Linear Regression,2024,4,unemployment_lag1,110.7721
+commercial,Linear Regression,2024,4,exports_lag1,180.3733
+commercial,Linear Regression,2024,4,consumption_lag3,244.8271
+commercial,Random Forest,2024,4,consumption_lag1,120.6347
+commercial,Random Forest,2024,4,cpi_lag1,387.5504
+commercial,Random Forest,2024,4,ipi_manufacturing_lag1,46.9278
+commercial,Random Forest,2024,4,cpi_lag3,298.4695
+commercial,Random Forest,2024,4,consumption_lag2,101.6029
+commercial,Random Forest,2024,4,unemployment_lag1,69.0542
+commercial,Random Forest,2024,4,exports_lag1,47.2409
+commercial,Random Forest,2024,4,consumption_lag3,41.2610
+commercial,AdaBoost,2024,4,consumption_lag1,117.9523
+commercial,AdaBoost,2024,4,cpi_lag1,292.1852
+commercial,AdaBoost,2024,4,ipi_manufacturing_lag1,38.4934
+commercial,AdaBoost,2024,4,cpi_lag3,262.0322
+commercial,AdaBoost,2024,4,consumption_lag2,239.6652
+commercial,AdaBoost,2024,4,unemployment_lag1,95.8622
+commercial,AdaBoost,2024,4,exports_lag1,60.6537
+commercial,AdaBoost,2024,4,consumption_lag3,23.9291
+domestic,Linear Regression,2022,0,unemployment_lag1,68.8430
+domestic,Linear Regression,2022,0,consumption_lag12,83.7742
+domestic,Linear Regression,2022,0,consumption_lag1,69.6826
+domestic,Linear Regression,2022,0,ramadan_share,8.9593
+domestic,Linear Regression,2022,0,consumption_lag3,42.2951
+domestic,Linear Regression,2022,0,working_days,20.3482
+domestic,Linear Regression,2022,0,ipi_manufacturing_lag1,159.8970
+domestic,Linear Regression,2022,0,cpi_lag3,401.6314
+domestic,Random Forest,2022,0,unemployment_lag1,5.0604
+domestic,Random Forest,2022,0,consumption_lag12,128.8534
+domestic,Random Forest,2022,0,consumption_lag1,73.4357
+domestic,Random Forest,2022,0,ramadan_share,3.0154
+domestic,Random Forest,2022,0,consumption_lag3,12.2336
+domestic,Random Forest,2022,0,working_days,10.6493
+domestic,Random Forest,2022,0,ipi_manufacturing_lag1,12.2747
+domestic,Random Forest,2022,0,cpi_lag3,72.1892
+domestic,AdaBoost,2022,0,unemployment_lag1,7.2236
+domestic,AdaBoost,2022,0,consumption_lag12,193.3585
+domestic,AdaBoost,2022,0,consumption_lag1,16.0356
+domestic,AdaBoost,2022,0,ramadan_share,10.1788
+domestic,AdaBoost,2022,0,consumption_lag3,4.2350
+domestic,AdaBoost,2022,0,working_days,13.7602
+domestic,AdaBoost,2022,0,ipi_manufacturing_lag1,5.1499
+domestic,AdaBoost,2022,0,cpi_lag3,50.9670
+domestic,Linear Regression,2022,1,unemployment_lag1,68.8430
+domestic,Linear Regression,2022,1,consumption_lag12,83.7742
+domestic,Linear Regression,2022,1,consumption_lag1,69.6826
+domestic,Linear Regression,2022,1,ramadan_share,8.9593
+domestic,Linear Regression,2022,1,consumption_lag3,42.2951
+domestic,Linear Regression,2022,1,working_days,20.3482
+domestic,Linear Regression,2022,1,ipi_manufacturing_lag1,159.8970
+domestic,Linear Regression,2022,1,cpi_lag3,401.6314
+domestic,Random Forest,2022,1,unemployment_lag1,7.1961
+domestic,Random Forest,2022,1,consumption_lag12,153.2374
+domestic,Random Forest,2022,1,consumption_lag1,51.6902
+domestic,Random Forest,2022,1,ramadan_share,7.6138
+domestic,Random Forest,2022,1,consumption_lag3,10.6896
+domestic,Random Forest,2022,1,working_days,8.4950
+domestic,Random Forest,2022,1,ipi_manufacturing_lag1,12.1162
+domestic,Random Forest,2022,1,cpi_lag3,64.5182
+domestic,AdaBoost,2022,1,unemployment_lag1,1.1589
+domestic,AdaBoost,2022,1,consumption_lag12,195.9930
+domestic,AdaBoost,2022,1,consumption_lag1,19.6073
+domestic,AdaBoost,2022,1,ramadan_share,12.8165
+domestic,AdaBoost,2022,1,consumption_lag3,3.2631
+domestic,AdaBoost,2022,1,working_days,9.1214
+domestic,AdaBoost,2022,1,ipi_manufacturing_lag1,8.3266
+domestic,AdaBoost,2022,1,cpi_lag3,88.2409
+domestic,Linear Regression,2022,2,unemployment_lag1,45.8335
+domestic,Linear Regression,2022,2,consumption_lag12,82.2493
+domestic,Linear Regression,2022,2,consumption_lag1,77.0263
+domestic,Linear Regression,2022,2,consumption_lag2,42.4571
+domestic,Linear Regression,2022,2,ramadan_share,12.5455
+domestic,Linear Regression,2022,2,unemployment_lag3,23.0477
+domestic,Linear Regression,2022,2,ipi_manufacturing_lag1,222.5030
+domestic,Linear Regression,2022,2,cpi_lag3,423.8421
+domestic,Random Forest,2022,2,unemployment_lag1,3.6772
+domestic,Random Forest,2022,2,consumption_lag12,135.7955
+domestic,Random Forest,2022,2,consumption_lag1,55.3804
+domestic,Random Forest,2022,2,consumption_lag2,7.8149
+domestic,Random Forest,2022,2,ramadan_share,5.6758
+domestic,Random Forest,2022,2,unemployment_lag3,2.2230
+domestic,Random Forest,2022,2,ipi_manufacturing_lag1,13.8236
+domestic,Random Forest,2022,2,cpi_lag3,74.7456
+domestic,AdaBoost,2022,2,unemployment_lag1,2.9267
+domestic,AdaBoost,2022,2,consumption_lag12,164.5861
+domestic,AdaBoost,2022,2,consumption_lag1,30.1163
+domestic,AdaBoost,2022,2,consumption_lag2,8.5533
+domestic,AdaBoost,2022,2,ramadan_share,8.8522
+domestic,AdaBoost,2022,2,unemployment_lag3,0.0000
+domestic,AdaBoost,2022,2,ipi_manufacturing_lag1,17.7817
+domestic,AdaBoost,2022,2,cpi_lag3,56.5851
+domestic,Linear Regression,2022,3,unemployment_lag1,63.5557
+domestic,Linear Regression,2022,3,consumption_lag12,90.3440
+domestic,Linear Regression,2022,3,consumption_lag1,85.9109
+domestic,Linear Regression,2022,3,consumption_lag2,35.8208
+domestic,Linear Regression,2022,3,ramadan_share,10.8277
+domestic,Linear Regression,2022,3,consumption_lag3,41.0158
+domestic,Linear Regression,2022,3,ipi_manufacturing_lag1,194.5928
+domestic,Linear Regression,2022,3,cpi_lag3,404.9630
+domestic,Random Forest,2022,3,unemployment_lag1,8.1894
+domestic,Random Forest,2022,3,consumption_lag12,145.0698
+domestic,Random Forest,2022,3,consumption_lag1,52.1050
+domestic,Random Forest,2022,3,consumption_lag2,1.4203
+domestic,Random Forest,2022,3,ramadan_share,6.5184
+domestic,Random Forest,2022,3,consumption_lag3,9.2210
+domestic,Random Forest,2022,3,ipi_manufacturing_lag1,6.4228
+domestic,Random Forest,2022,3,cpi_lag3,65.9906
+domestic,AdaBoost,2022,3,unemployment_lag1,8.4492
+domestic,AdaBoost,2022,3,consumption_lag12,188.3427
+domestic,AdaBoost,2022,3,consumption_lag1,23.9916
+domestic,AdaBoost,2022,3,consumption_lag2,2.0842
+domestic,AdaBoost,2022,3,ramadan_share,11.3177
+domestic,AdaBoost,2022,3,consumption_lag3,4.6558
+domestic,AdaBoost,2022,3,ipi_manufacturing_lag1,15.6255
+domestic,AdaBoost,2022,3,cpi_lag3,55.2951
+domestic,Linear Regression,2022,4,unemployment_lag1,63.5557
+domestic,Linear Regression,2022,4,consumption_lag12,90.3440
+domestic,Linear Regression,2022,4,consumption_lag1,85.9109
+domestic,Linear Regression,2022,4,consumption_lag2,35.8208
+domestic,Linear Regression,2022,4,ramadan_share,10.8277
+domestic,Linear Regression,2022,4,consumption_lag3,41.0158
+domestic,Linear Regression,2022,4,ipi_manufacturing_lag1,194.5928
+domestic,Linear Regression,2022,4,cpi_lag3,404.9630
+domestic,Random Forest,2022,4,unemployment_lag1,5.6244
+domestic,Random Forest,2022,4,consumption_lag12,125.5386
+domestic,Random Forest,2022,4,consumption_lag1,67.6198
+domestic,Random Forest,2022,4,consumption_lag2,3.3962
+domestic,Random Forest,2022,4,ramadan_share,5.6150
+domestic,Random Forest,2022,4,consumption_lag3,8.5423
+domestic,Random Forest,2022,4,ipi_manufacturing_lag1,12.5007
+domestic,Random Forest,2022,4,cpi_lag3,73.7638
+domestic,AdaBoost,2022,4,unemployment_lag1,10.6689
+domestic,AdaBoost,2022,4,consumption_lag12,188.6246
+domestic,AdaBoost,2022,4,consumption_lag1,8.9761
+domestic,AdaBoost,2022,4,consumption_lag2,3.6806
+domestic,AdaBoost,2022,4,ramadan_share,10.0829
+domestic,AdaBoost,2022,4,consumption_lag3,6.2295
+domestic,AdaBoost,2022,4,ipi_manufacturing_lag1,16.0669
+domestic,AdaBoost,2022,4,cpi_lag3,57.5420
+domestic,Linear Regression,2023,0,consumption_lag12,29.2273
+domestic,Linear Regression,2023,0,consumption_lag1,8.6072
+domestic,Linear Regression,2023,0,unemployment_lag1,122.9286
+domestic,Linear Regression,2023,0,consumption_lag2,22.2196
+domestic,Linear Regression,2023,0,month_05,27.3713
+domestic,Linear Regression,2023,0,cpi_lag3,315.6050
+domestic,Linear Regression,2023,0,ramadan_share,22.7393
+domestic,Linear Regression,2023,0,working_days,15.1718
+domestic,Random Forest,2023,0,consumption_lag12,107.6362
+domestic,Random Forest,2023,0,consumption_lag1,79.6267
+domestic,Random Forest,2023,0,unemployment_lag1,13.7449
+domestic,Random Forest,2023,0,consumption_lag2,11.5139
+domestic,Random Forest,2023,0,month_05,7.1031
+domestic,Random Forest,2023,0,cpi_lag3,17.4111
+domestic,Random Forest,2023,0,ramadan_share,16.2588
+domestic,Random Forest,2023,0,working_days,3.7506
+domestic,AdaBoost,2023,0,consumption_lag12,120.4918
+domestic,AdaBoost,2023,0,consumption_lag1,33.9535
+domestic,AdaBoost,2023,0,unemployment_lag1,8.1885
+domestic,AdaBoost,2023,0,consumption_lag2,17.8306
+domestic,AdaBoost,2023,0,month_05,4.4156
+domestic,AdaBoost,2023,0,cpi_lag3,1.8369
+domestic,AdaBoost,2023,0,ramadan_share,3.0254
+domestic,AdaBoost,2023,0,working_days,5.7707
+domestic,Linear Regression,2023,1,consumption_lag12,37.4246
+domestic,Linear Regression,2023,1,consumption_lag1,0.9078
+domestic,Linear Regression,2023,1,unemployment_lag1,128.8119
+domestic,Linear Regression,2023,1,consumption_lag3,4.7597
+domestic,Linear Regression,2023,1,month_05,25.8873
+domestic,Linear Regression,2023,1,cpi_lag3,320.5621
+domestic,Linear Regression,2023,1,ramadan_share,20.8540
+domestic,Linear Regression,2023,1,working_days,14.2538
+domestic,Random Forest,2023,1,consumption_lag12,122.2202
+domestic,Random Forest,2023,1,consumption_lag1,73.0633
+domestic,Random Forest,2023,1,unemployment_lag1,8.5542
+domestic,Random Forest,2023,1,consumption_lag3,3.2783
+domestic,Random Forest,2023,1,month_05,9.6815
+domestic,Random Forest,2023,1,cpi_lag3,21.3716
+domestic,Random Forest,2023,1,ramadan_share,15.9749
+domestic,Random Forest,2023,1,working_days,1.9809
+domestic,AdaBoost,2023,1,consumption_lag12,126.6437
+domestic,AdaBoost,2023,1,consumption_lag1,37.6989
+domestic,AdaBoost,2023,1,unemployment_lag1,9.7864
+domestic,AdaBoost,2023,1,consumption_lag3,0.5436
+domestic,AdaBoost,2023,1,month_05,4.2612
+domestic,AdaBoost,2023,1,cpi_lag3,26.8382
+domestic,AdaBoost,2023,1,ramadan_share,4.5564
+domestic,AdaBoost,2023,1,working_days,8.2552
+domestic,Linear Regression,2023,2,consumption_lag12,29.2273
+domestic,Linear Regression,2023,2,consumption_lag1,8.6072
+domestic,Linear Regression,2023,2,unemployment_lag1,122.9286
+domestic,Linear Regression,2023,2,consumption_lag2,22.2196
+domestic,Linear Regression,2023,2,month_05,27.3713
+domestic,Linear Regression,2023,2,cpi_lag3,315.6050
+domestic,Linear Regression,2023,2,ramadan_share,22.7393
+domestic,Linear Regression,2023,2,working_days,15.1718
+domestic,Random Forest,2023,2,consumption_lag12,98.4312
+domestic,Random Forest,2023,2,consumption_lag1,85.7847
+domestic,Random Forest,2023,2,unemployment_lag1,9.1102
+domestic,Random Forest,2023,2,consumption_lag2,6.9667
+domestic,Random Forest,2023,2,month_05,10.1942
+domestic,Random Forest,2023,2,cpi_lag3,20.5007
+domestic,Random Forest,2023,2,ramadan_share,8.0610
+domestic,Random Forest,2023,2,working_days,3.8251
+domestic,AdaBoost,2023,2,consumption_lag12,167.4436
+domestic,AdaBoost,2023,2,consumption_lag1,13.9978
+domestic,AdaBoost,2023,2,unemployment_lag1,0.6377
+domestic,AdaBoost,2023,2,consumption_lag2,20.9622
+domestic,AdaBoost,2023,2,month_05,0.0000
+domestic,AdaBoost,2023,2,cpi_lag3,0.4709
+domestic,AdaBoost,2023,2,ramadan_share,8.7770
+domestic,AdaBoost,2023,2,working_days,9.7182
+domestic,Linear Regression,2023,3,consumption_lag12,37.4246
+domestic,Linear Regression,2023,3,consumption_lag1,0.9078
+domestic,Linear Regression,2023,3,unemployment_lag1,128.8119
+domestic,Linear Regression,2023,3,consumption_lag3,4.7597
+domestic,Linear Regression,2023,3,month_05,25.8873
+domestic,Linear Regression,2023,3,cpi_lag3,320.5621
+domestic,Linear Regression,2023,3,ramadan_share,20.8540
+domestic,Linear Regression,2023,3,working_days,14.2538
+domestic,Random Forest,2023,3,consumption_lag12,115.9713
+domestic,Random Forest,2023,3,consumption_lag1,80.9433
+domestic,Random Forest,2023,3,unemployment_lag1,7.8931
+domestic,Random Forest,2023,3,consumption_lag3,7.8112
+domestic,Random Forest,2023,3,month_05,7.0329
+domestic,Random Forest,2023,3,cpi_lag3,17.0611
+domestic,Random Forest,2023,3,ramadan_share,11.4926
+domestic,Random Forest,2023,3,working_days,4.0631
+domestic,AdaBoost,2023,3,consumption_lag12,74.8320
+domestic,AdaBoost,2023,3,consumption_lag1,51.2897
+domestic,AdaBoost,2023,3,unemployment_lag1,5.2251
+domestic,AdaBoost,2023,3,consumption_lag3,11.7327
+domestic,AdaBoost,2023,3,month_05,11.8802
+domestic,AdaBoost,2023,3,cpi_lag3,29.0257
+domestic,AdaBoost,2023,3,ramadan_share,1.9679
+domestic,AdaBoost,2023,3,working_days,6.6344
+domestic,Linear Regression,2023,4,consumption_lag12,29.2273
+domestic,Linear Regression,2023,4,consumption_lag1,8.6072
+domestic,Linear Regression,2023,4,unemployment_lag1,122.9286
+domestic,Linear Regression,2023,4,consumption_lag2,22.2196
+domestic,Linear Regression,2023,4,month_05,27.3713
+domestic,Linear Regression,2023,4,cpi_lag3,315.6050
+domestic,Linear Regression,2023,4,ramadan_share,22.7393
+domestic,Linear Regression,2023,4,working_days,15.1718
+domestic,Random Forest,2023,4,consumption_lag12,100.9323
+domestic,Random Forest,2023,4,consumption_lag1,81.4683
+domestic,Random Forest,2023,4,unemployment_lag1,10.6518
+domestic,Random Forest,2023,4,consumption_lag2,13.4715
+domestic,Random Forest,2023,4,month_05,9.0044
+domestic,Random Forest,2023,4,cpi_lag3,13.2955
+domestic,Random Forest,2023,4,ramadan_share,15.4501
+domestic,Random Forest,2023,4,working_days,4.3236
+domestic,AdaBoost,2023,4,consumption_lag12,79.9622
+domestic,AdaBoost,2023,4,consumption_lag1,60.8328
+domestic,AdaBoost,2023,4,unemployment_lag1,7.4179
+domestic,AdaBoost,2023,4,consumption_lag2,0.4816
+domestic,AdaBoost,2023,4,month_05,9.1249
+domestic,AdaBoost,2023,4,cpi_lag3,33.0037
+domestic,AdaBoost,2023,4,ramadan_share,0.9544
+domestic,AdaBoost,2023,4,working_days,7.5405
+domestic,Linear Regression,2024,0,consumption_lag1,43.5289
+domestic,Linear Regression,2024,0,consumption_lag12,61.1917
+domestic,Linear Regression,2024,0,consumption_lag2,71.6016
+domestic,Linear Regression,2024,0,cpi_lag3,475.7490
+domestic,Linear Regression,2024,0,imports_lag3,126.9486
+domestic,Linear Regression,2024,0,month_05,26.5821
+domestic,Linear Regression,2024,0,ramadan_share,19.8303
+domestic,Linear Regression,2024,0,unemployment_lag1,108.3374
+domestic,Random Forest,2024,0,consumption_lag1,169.9225
+domestic,Random Forest,2024,0,consumption_lag12,83.4444
+domestic,Random Forest,2024,0,consumption_lag2,30.7327
+domestic,Random Forest,2024,0,cpi_lag3,46.6811
+domestic,Random Forest,2024,0,imports_lag3,16.2373
+domestic,Random Forest,2024,0,month_05,12.9408
+domestic,Random Forest,2024,0,ramadan_share,5.2723
+domestic,Random Forest,2024,0,unemployment_lag1,9.4431
+domestic,AdaBoost,2024,0,consumption_lag1,142.5572
+domestic,AdaBoost,2024,0,consumption_lag12,46.8075
+domestic,AdaBoost,2024,0,consumption_lag2,3.0838
+domestic,AdaBoost,2024,0,cpi_lag3,45.6653
+domestic,AdaBoost,2024,0,imports_lag3,5.5048
+domestic,AdaBoost,2024,0,month_05,14.1319
+domestic,AdaBoost,2024,0,ramadan_share,4.5882
+domestic,AdaBoost,2024,0,unemployment_lag1,4.6784
+domestic,Linear Regression,2024,1,consumption_lag1,24.4447
+domestic,Linear Regression,2024,1,consumption_lag12,95.3932
+domestic,Linear Regression,2024,1,consumption_lag2,110.4974
+domestic,Linear Regression,2024,1,cpi_lag3,699.0947
+domestic,Linear Regression,2024,1,cpi_lag1,432.2920
+domestic,Linear Regression,2024,1,month_05,25.2106
+domestic,Linear Regression,2024,1,ramadan_share,20.6286
+domestic,Linear Regression,2024,1,unemployment_lag1,83.3401
+domestic,Random Forest,2024,1,consumption_lag1,174.8136
+domestic,Random Forest,2024,1,consumption_lag12,95.0598
+domestic,Random Forest,2024,1,consumption_lag2,24.3562
+domestic,Random Forest,2024,1,cpi_lag3,43.2544
+domestic,Random Forest,2024,1,cpi_lag1,11.9447
+domestic,Random Forest,2024,1,month_05,14.5333
+domestic,Random Forest,2024,1,ramadan_share,6.6939
+domestic,Random Forest,2024,1,unemployment_lag1,4.0778
+domestic,AdaBoost,2024,1,consumption_lag1,102.2380
+domestic,AdaBoost,2024,1,consumption_lag12,56.4266
+domestic,AdaBoost,2024,1,consumption_lag2,17.6678
+domestic,AdaBoost,2024,1,cpi_lag3,49.9435
+domestic,AdaBoost,2024,1,cpi_lag1,17.5763
+domestic,AdaBoost,2024,1,month_05,22.4902
+domestic,AdaBoost,2024,1,ramadan_share,0.4564
+domestic,AdaBoost,2024,1,unemployment_lag1,2.5474
+domestic,Linear Regression,2024,2,consumption_lag1,24.4447
+domestic,Linear Regression,2024,2,consumption_lag12,95.3932
+domestic,Linear Regression,2024,2,consumption_lag2,110.4974
+domestic,Linear Regression,2024,2,cpi_lag3,699.0947
+domestic,Linear Regression,2024,2,cpi_lag1,432.2920
+domestic,Linear Regression,2024,2,month_05,25.2106
+domestic,Linear Regression,2024,2,ramadan_share,20.6286
+domestic,Linear Regression,2024,2,unemployment_lag1,83.3401
+domestic,Random Forest,2024,2,consumption_lag1,185.5946
+domestic,Random Forest,2024,2,consumption_lag12,66.1404
+domestic,Random Forest,2024,2,consumption_lag2,25.4147
+domestic,Random Forest,2024,2,cpi_lag3,50.8153
+domestic,Random Forest,2024,2,cpi_lag1,11.8794
+domestic,Random Forest,2024,2,month_05,16.6545
+domestic,Random Forest,2024,2,ramadan_share,7.5762
+domestic,Random Forest,2024,2,unemployment_lag1,13.7543
+domestic,AdaBoost,2024,2,consumption_lag1,52.0526
+domestic,AdaBoost,2024,2,consumption_lag12,52.8714
+domestic,AdaBoost,2024,2,consumption_lag2,8.5719
+domestic,AdaBoost,2024,2,cpi_lag3,95.0560
+domestic,AdaBoost,2024,2,cpi_lag1,9.7444
+domestic,AdaBoost,2024,2,month_05,22.7099
+domestic,AdaBoost,2024,2,ramadan_share,0.0000
+domestic,AdaBoost,2024,2,unemployment_lag1,5.8869
 domestic,Linear Regression,2024,3,consumption_lag1,20.6462
-domestic,Linear Regression,2024,3,consumption_lag2,71.9263
-domestic,Linear Regression,2024,3,consumption_lag3,33.7132
 domestic,Linear Regression,2024,3,consumption_lag12,110.9801
-domestic,Linear Regression,2024,3,cpi_lag1,509.6434
+domestic,Linear Regression,2024,3,consumption_lag2,71.9263
 domestic,Linear Regression,2024,3,cpi_lag3,767.2852
-domestic,Linear Regression,2024,3,unemployment_lag1,83.6311
+domestic,Linear Regression,2024,3,consumption_lag3,33.7132
+domestic,Linear Regression,2024,3,cpi_lag1,509.6434
 domestic,Linear Regression,2024,3,month_05,31.0970
-domestic,Random Forest,2024,3,consumption_lag1,172.4045
-domestic,Random Forest,2024,3,consumption_lag2,21.6955
-domestic,Random Forest,2024,3,consumption_lag3,1.9966
-domestic,Random Forest,2024,3,consumption_lag12,91.8610
-domestic,Random Forest,2024,3,cpi_lag1,10.6415
-domestic,Random Forest,2024,3,cpi_lag3,42.6345
-domestic,Random Forest,2024,3,unemployment_lag1,11.2143
-domestic,Random Forest,2024,3,month_05,15.7622
-domestic,AdaBoost,2024,3,consumption_lag1,97.6555
-domestic,AdaBoost,2024,3,consumption_lag2,0.3192
-domestic,AdaBoost,2024,3,consumption_lag3,6.0245
-domestic,AdaBoost,2024,3,consumption_lag12,60.8953
-domestic,AdaBoost,2024,3,cpi_lag1,23.4287
-domestic,AdaBoost,2024,3,cpi_lag3,50.3822
-domestic,AdaBoost,2024,3,unemployment_lag1,4.5062
-domestic,AdaBoost,2024,3,month_05,18.8212
-domestic,Linear Regression,2024,4,consumption_lag1,20.6462
-domestic,Linear Regression,2024,4,consumption_lag2,71.9263
-domestic,Linear Regression,2024,4,consumption_lag3,33.7132
-domestic,Linear Regression,2024,4,consumption_lag12,110.9801
-domestic,Linear Regression,2024,4,cpi_lag1,509.6434
-domestic,Linear Regression,2024,4,cpi_lag3,767.2852
-domestic,Linear Regression,2024,4,unemployment_lag1,83.6311
-domestic,Linear Regression,2024,4,month_05,31.0970
-domestic,Random Forest,2024,4,consumption_lag1,180.2307
-domestic,Random Forest,2024,4,consumption_lag2,19.3955
-domestic,Random Forest,2024,4,consumption_lag3,2.6021
-domestic,Random Forest,2024,4,consumption_lag12,76.1458
-domestic,Random Forest,2024,4,cpi_lag1,20.3659
-domestic,Random Forest,2024,4,cpi_lag3,49.7802
-domestic,Random Forest,2024,4,unemployment_lag1,1.8861
-domestic,Random Forest,2024,4,month_05,16.0090
-domestic,AdaBoost,2024,4,consumption_lag1,71.4990
-domestic,AdaBoost,2024,4,consumption_lag2,2.2976
-domestic,AdaBoost,2024,4,consumption_lag3,1.0209
-domestic,AdaBoost,2024,4,consumption_lag12,65.2459
-domestic,AdaBoost,2024,4,cpi_lag1,39.0557
-domestic,AdaBoost,2024,4,cpi_lag3,53.3712
-domestic,AdaBoost,2024,4,unemployment_lag1,1.5008
-domestic,AdaBoost,2024,4,month_05,22.7240
+domestic,Linear Regression,2024,3,unemployment_lag1,83.6311
+domestic,Random Forest,2024,3,consumption_lag1,168.7092
+domestic,Random Forest,2024,3,consumption_lag12,93.8641
+domestic,Random Forest,2024,3,consumption_lag2,20.8391
+domestic,Random Forest,2024,3,cpi_lag3,48.8402
+domestic,Random Forest,2024,3,consumption_lag3,2.0413
+domestic,Random Forest,2024,3,cpi_lag1,9.8844
+domestic,Random Forest,2024,3,month_05,15.8261
+domestic,Random Forest,2024,3,unemployment_lag1,9.0361
+domestic,AdaBoost,2024,3,consumption_lag1,117.1389
+domestic,AdaBoost,2024,3,consumption_lag12,35.5649
+domestic,AdaBoost,2024,3,consumption_lag2,12.6776
+domestic,AdaBoost,2024,3,cpi_lag3,45.9311
+domestic,AdaBoost,2024,3,consumption_lag3,4.3128
+domestic,AdaBoost,2024,3,cpi_lag1,2.8645
+domestic,AdaBoost,2024,3,month_05,22.7311
+domestic,AdaBoost,2024,3,unemployment_lag1,1.9322
+domestic,Linear Regression,2024,4,consumption_lag1,24.4447
+domestic,Linear Regression,2024,4,consumption_lag12,95.3932
+domestic,Linear Regression,2024,4,consumption_lag2,110.4974
+domestic,Linear Regression,2024,4,cpi_lag3,699.0947
+domestic,Linear Regression,2024,4,cpi_lag1,432.2920
+domestic,Linear Regression,2024,4,month_05,25.2106
+domestic,Linear Regression,2024,4,ramadan_share,20.6286
+domestic,Linear Regression,2024,4,unemployment_lag1,83.3401
+domestic,Random Forest,2024,4,consumption_lag1,182.7530
+domestic,Random Forest,2024,4,consumption_lag12,75.6098
+domestic,Random Forest,2024,4,consumption_lag2,27.4684
+domestic,Random Forest,2024,4,cpi_lag3,47.3142
+domestic,Random Forest,2024,4,cpi_lag1,18.6543
+domestic,Random Forest,2024,4,month_05,15.7718
+domestic,Random Forest,2024,4,ramadan_share,4.7519
+domestic,Random Forest,2024,4,unemployment_lag1,3.1704
+domestic,AdaBoost,2024,4,consumption_lag1,60.7687
+domestic,AdaBoost,2024,4,consumption_lag12,65.7999
+domestic,AdaBoost,2024,4,consumption_lag2,3.7819
+domestic,AdaBoost,2024,4,cpi_lag3,58.6203
+domestic,AdaBoost,2024,4,cpi_lag1,40.4054
+domestic,AdaBoost,2024,4,month_05,18.3709
+domestic,AdaBoost,2024,4,ramadan_share,3.1754
+domestic,AdaBoost,2024,4,unemployment_lag1,3.0563

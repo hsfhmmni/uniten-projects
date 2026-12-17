@@ -20,17 +20,28 @@ one row per month, one column per series. The code stops with an error if a valu
 missing, if a month appears twice, or if the two sectors do not add up to the total.
 Nothing was missing, so nothing had to be filled in.
 
+**File:** `src/drivers.py`
+
+Three more inputs, called the new drivers, are prepared here:
+
+- **Temperature.** The average of the previous month, from a worldwide weather record called ERA5. Five
+  cities are combined, and a city counts more if more people live near it.
+- **Working days.** Monday to Friday, minus public holidays. Holidays announced at the last minute are
+  left out, because a forecaster could not have known them.
+- **Ramadan.** The share of the month's days that fall in Ramadan.
+
 ## Step 2: Build the features
 
 **File:** `src/features.py`
 
-A **feature** is one piece of information given to the model. Each month gets 26:
+A **feature** is one piece of information given to the model. Each month gets 29:
 
 | Features | How many | Why |
 |---|---|---|
 | Consumption 1, 2, 3 and 12 months ago | 4 | Recent level, and the same season last year |
 | Five economic indicators, 1 and 3 months ago | 10 | The state of the economy |
 | Calendar month | 12 | Some months are regularly higher or lower |
+| Temperature last month, working days, Ramadan | 3 | Air conditioning, office hours, changed routines |
 
 An older value used as a feature is called a **lag**.
 
@@ -63,7 +74,7 @@ that a one-line formula does better.
 
 **File:** `src/models.py`, function `choose_features`
 
-With 26 features and only 36 months, a model can easily find patterns that are just
+With 29 features and only 36 months, a model can easily find patterns that are just
 coincidence. So we cut the list down in two stages:
 
 1. **Filter.** Score each feature on its own by **correlation** (how closely it moves
@@ -100,6 +111,10 @@ They are kept small because large models memorise small data.
 The months are never shuffled, because shuffling would let a model learn from 2024
 in order to "forecast" 2022. Learning starts in 2019 because the 12-month lag needs
 a year of history.
+
+**Forecasting further ahead.** We also forecast 3 and 12 months ahead. To forecast June three months
+early, you are standing in March, so nothing from April or May may be used. The same goes for training: the
+model may only learn from months that were already known. The leakage test checks this too.
 
 ## Step 7: Judge on three axes
 
@@ -145,23 +160,105 @@ time.
 One possible reason, which we did not test: the extra series push some weaker
 calendar-month columns out of the final eight features.
 
+The new drivers get their own version of this test. Their real values are shuffled, so that each number is
+realistic but belongs to the wrong month.
+
 ## Step 10: Does the design matter?
 
 The main experiment was repeated with one thing changed each time:
 
 | Name in the tables | What changes |
 |---|---|
-| `main` | Nothing. This is the original design |
-| `no_economics` | No economic data |
-| `publication_delay` | Only older data: consumption 12 months ago, indicators 3 months ago |
+| `main` | Nothing. This is the main design, with the new drivers |
+| `publication_delay` | Much older data, because official figures are published late |
 | `predict_change` | Forecast the change since last year, not the level |
-| `predict_change_no_economics` | The same, without economic data |
-| `mutual_information` | A different filter, which can also find links that are not straight lines |
-| `no_selection` | Use all 26 features |
+| `perfect_weather` | The real temperature of the forecast month. **Not a real forecast**, only an upper limit |
+| `original` and the rest | The designs from before the new drivers. They are in the appendix of DETAILS.md |
 
-When all features are used, Linear Regression gives the same answer for the level and
-for the change. Last year's value is already one of its features, so the two are the
-same sum written in two ways.
+Linear Regression gives exactly the same answer for the level and for the change whenever last year's value is
+one of its features, because the two are the same sum written in two ways.
+
+## Step 11: Is the difference more than luck?
+
+**File:** `framework/significance.py`
+
+The **Diebold-Mariano test** compares two methods month by month. If one is better by a steady amount, the
+difference is probably real. If the advantage jumps up and down, it may be luck.
+
+The answer is a **p-value**: the chance of seeing a difference at least this big if the two methods were really
+equally good. Below 5% is usually called significant. We use a correction for small samples, because 36 months is
+not many. We also use **Holm's correction**: if you run many tests, some look significant by luck alone, so the bar
+is raised.
+
+## Step 12: Do the top features really help?
+
+**File:** `src/removal.py`
+
+SHAP says which features the model relied on most. Suppose a student says one textbook helped them most. Take the
+book away, let them study again, and repeat the exam. If the marks go up, the book was not helping.
+
+We remove the top 1, 2 and 3 features, train again, and compare with removing every other possible choice. This is
+called a **RemOve And Retrain (ROAR)** style test. For total and commercial use, the forecasts got better without the
+top features. That suggests **overfitting**: the model learned patterns that were true only in the past.
+
+This does not mean that SHAP was wrong about the model. It means that what the model relied on was not useful.
+
+## Step 13: Judge on several criteria at once (fuzzy ranking)
+
+**Files:** `framework/fuzzy_ranking.py` and `src/ranking.py`
+
+A method can be accurate but unstable. How do we combine the two? We use **2TLFFDOSM**, the 2-Tuple Linguistic
+Fermatean Fuzzy Decision by Opinion Score Method. The name is long, but the idea is simple: turn every number into an
+opinion in words, then turn the words into one score.
+
+The example below uses **made-up numbers** for three models and three criteria. You can follow it with a calculator.
+
+| Model | MAPE | Seed spread | Top-3 features shared |
+|---|---|---|---|
+| A | 4.0 | 0.20 | 2.5 |
+| B | 4.3 | 0.06 | 2.3 |
+| C | 5.0 | 0.03 | 1.8 |
+
+**1. How far is each from the ideal?**
+
+- Accuracy: the ideal is the lowest MAPE, 4.0. For B: (4.3 - 4.0) / 4.0 = 7.5%.
+- Seed spread: the ideal is 0. Divide by one fixed number for everybody. In the real project that is the MAPE of "same
+  month last year". Here we pretend it is 4.0. For B: 0.06 / 4.0 = 1.5%.
+- Top-3 shared: the ideal is 3. For B: (3 - 2.3) / 3 = 23.3%.
+
+**2. Turn each distance into an opinion.** These are rule-based opinions defined by the author, not expert opinions.
+
+| Distance | Opinion | Good | Bad |
+|---|---|---|---|
+| up to 5% | Negligible deviation | 5 | 1 |
+| up to 10% | Minimal difference | 4 | 2 |
+| up to 20% | Moderate discrepancy | 3 | 3 |
+| up to 40% | Substantial variation | 2 | 4 |
+| over 40% | Considerable shift | 1 | 5 |
+
+| Model | MAPE | Seed spread | Top-3 shared |
+|---|---|---|---|
+| A | 0%, negligible | 5%, negligible | 16.7%, moderate |
+| B | 7.5%, minimal | 1.5%, negligible | 23.3%, substantial |
+| C | 25%, substantial | 0.8%, negligible | 40%, substantial |
+
+**3. Combine the opinions.** For B the good grades are 4, 5 and 2, and the bad grades are 2, 1 and 4. The weights are
+equal.
+
+- Good part: work out 1 - (grade / 6)^3 for each: 0.7037, 0.4213 and 0.9630. Multiply them: 0.2855. Take the cube root:
+  0.6585. Subtract from 1: **0.3415**.
+- Bad part: (2/6) x (1/6) x (4/6) = **0.0370**. (With three equal weights, a cube root and a cube cancel out.)
+
+**4. Score** = 1 + good part - bad part = 1 + 0.3415 - 0.0370 = **1.305**.
+
+| Model | Sum | Score | Rank |
+|---|---|---|---|
+| A | 1 + 0.4625 - 0.0139 | 1.449 | 1 |
+| B | 1 + 0.3415 - 0.0370 | 1.305 | 2 |
+| C | 1 + 0.2690 - 0.0741 | 1.195 | 3 |
+
+The test file checks this exact example. We then repeat the real ranking with other weights and wider or narrower bands.
+If the winner changes, we should not trust it. Here the winner never changed.
 
 ## Questions you may be asked
 
@@ -190,6 +287,17 @@ a simple method that also sees it, ML could win just by having fresher data.
 No. They ask a different question: what moves together over decades. We ask what
 improves a forecast for next month.
 
+**Did the fuzzy ranking change the answer?**
+No. It confirmed it. Its extra value is that it compares the ML models with each other and shows stability and
+explanations, not only accuracy.
+
+**Are the opinions from experts?**
+No. They come from a fixed rule that I set. The code can read real expert opinions from a file later.
+
+**Does temperature help?**
+There is weak evidence. It helped in 3 of 18 tests, all with Random Forest. That fits what we would expect, because
+hot months mean more air conditioning, but it is not strong proof.
+
 **What would you do next?**
-Add temperature, working days and festive dates, use more years once DOSM publishes
-them, and repeat the test with the data exactly as it was published at the time.
+Ask real experts for their opinions, use the same framework for the ringgit project, use more years once DOSM
+publishes them, and repeat the test with the data exactly as it was published at the time.

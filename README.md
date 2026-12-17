@@ -10,19 +10,39 @@ By Hasif Hammani Mohd Alizam
 
 They open in your browser, on a phone or a computer. Nothing to download.
 
-A set of data projects. These are student projects, not official UNITEN publications.
+## One framework, two case studies
 
-| # | Project | Status |
-|---|---|---|
-| 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | Finished |
-| 2 | [Can machine learning forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Finished |
-| 3 | [Can machine learning predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Finished |
+**The question:** does machine learning (ML) really beat simple methods, once the test is fair?
+ML programs learn patterns from past examples. Simple methods are ones anyone could do by hand.
 
-## 1. Malaysia's electricity, 2018-2024
+| # | Part | Role | Short answer |
+|---|---|---|---|
+| 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | The data foundation | Official sources disagree in places, so every figure is checked and traced |
+| 2 | [Can ML forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Case study 1 | Not better than a one-line formula |
+| 3 | [Can ML predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Case study 2 | No |
+
+**What both case studies share:** simple methods to beat, training only on the past, a test that catches
+any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
+whether the economic data really helps.
+
+**Judging on several criteria.** The [framework](framework) folder holds tools that any project here can use:
+
+- [fuzzy_ranking.py](framework/fuzzy_ranking.py) ranks methods on accuracy, stability and explanations
+  together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
+  reproduce that paper's published scores.
+- [significance.py](framework/significance.py) checks whether a difference is more than luck.
+
+Both case studies use the ranking. Case study 1 also uses the luck test. In both, a simple method came first. The order of the
+ML models was steady for electricity but not for the ringgit, where it changed when one group of inputs was removed. The
+ranking's opinions are rule-based and were defined by the author. They are not expert opinions.
+
+These are student projects, not official UNITEN publications.
+
+## 1. The data foundation: Malaysia's electricity, 2018-2024
 
 An interactive dashboard of Malaysia's electricity demand, supply and regional
-capacity. It has 11 charts, five findings and 20 references, and it works
-without internet.
+capacity. It has 11 charts, five findings and 21 references, and it works
+without internet. Project 2 reads its electricity data from here.
 
 [![Top of the dashboard, showing the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
@@ -30,36 +50,40 @@ without internet.
 [dashboard.html](01-energy-dashboard/output/dashboard.html), press the download
 button (Download raw file), then double-click the file.
 
-**To see how it was made:** read the
-[project README](01-energy-dashboard/README.md), which covers the data sources,
-the checks, the limitations and how to run the code.
+Read the [short version](01-energy-dashboard/README.md), the
+[data card](01-energy-dashboard/DATA_CARD.md) with every source, licence and known problem, the
+[step-by-step explanation for beginners](01-energy-dashboard/EXPLAINED.md), or
+[every detail](01-energy-dashboard/DETAILS.md).
 
-## 2. Can machine learning forecast Malaysia's electricity use?
+## 2. Case study 1: can machine learning forecast Malaysia's electricity use?
 
 Three machine learning models against simple methods, tested on 2022, 2023 and
-2024, with five economic indicators from the Department of Statistics Malaysia.
+2024. The models get past use, five economic indicators, temperature, working
+days and Ramadan.
 
-**Short answer:** not meaningfully. "Same month last year, times the latest
-yearly growth" beat every model, and no economic indicator helped more than
-random numbers did.
+**Short answer:** no. "Same month last year, adjusted for the latest yearly
+growth" beat every model one month ahead, and also came first when the methods
+were ranked on accuracy and stability together.
 
 [![Top of the page, showing the headline numbers. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
 
 **To use it without internet:** download
 [forecast.html](02-electricity-forecast/output/forecast.html), then double-click it.
 
-Read the [results and limitations](02-electricity-forecast/README.md), or the
-[step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md).
+Read the [short results](02-electricity-forecast/README.md), the
+[step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md), or
+[every table and limitation](02-electricity-forecast/DETAILS.md).
 
-## 3. Can machine learning predict the ringgit?
+## 3. Case study 2: can machine learning predict the ringgit?
 
 Three machine learning models against four simple methods. Each one answers the
 same question for every trading day from 2019 to 2024: will one US dollar cost
 more ringgit in 5 trading days? The data comes from Bank Negara Malaysia (BNM).
 
 **Short answer:** no. The best model scored 51.4%, where a coin flip scores 50%,
-and a simple rule scored 53.1%. BNM's market indicators did not clearly beat
-random numbers.
+and a simple rule scored 53.1%. The simple rule also came first when the methods
+were ranked on skill and stability together. BNM's market indicators did not
+clearly beat random numbers.
 
 [![Top of the page, showing the headline numbers. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 

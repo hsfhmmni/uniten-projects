@@ -1,5 +1,5 @@
 """
-walk_forward.py  -  STEP 4: test every method the way it would really be used.
+walk_forward.py  -  STEP 5: test every method the way it would really be used.
 
 Run from the 02-electricity-forecast folder with:   python src/walk_forward.py
 
@@ -17,6 +17,9 @@ It makes   output/tables/forecasts.csv          every forecast of every method
            output/tables/selected_features.csv  what feature selection kept
            output/tables/indicator_tests.csv    each indicator added alone
            output/tables/placebo_groups.csv     five fake indicators together
+           output/tables/horizon_forecasts.csv  1, 3 and 12 months ahead
+           output/tables/driver_tests.csv       each new driver added alone
+           output/tables/driver_placebos.csv    the three drivers, shuffled
 """
 
 import numpy as np                 # fast maths on lists of numbers
@@ -36,48 +39,53 @@ def rows_for(variant, target, method, seed, values, actual):
                          "actual": actual.loc[values.index].to_numpy()})
 
 
-def run_baselines(monthly):
+def run_baselines(monthly, horizon=1):
     """Forecast with the simple methods. They have no randomness, so seed 0."""
     rows = []                                          # collects the results
     for target in s.TARGETS:                           # total, commercial, domestic
         for year in s.TEST_YEARS:                      # 2022, 2023, 2024
             for name, method in BASELINES.items():     # each simple method
-                values = method(monthly[target], year)
+                values = method(monthly[target], year, horizon)
                 rows.append(rows_for("baseline", target, name, 0, values, monthly[target]))
-    return pd.concat(rows)                             # stack into one table
+    return pd.concat(rows).assign(horizon=horizon)     # stack into one table
 
 
-def run_models(monthly):
-    """Forecast with every ML model, in every variant, with every seed."""
+def run_one(monthly, variant_name, target, year, horizon=1):
+    """Forecast one target in one test year, with every model and every seed."""
+    variant = s.VARIANTS[variant_name]                 # the design to use
     rows, chosen_rows = [], []                         # collect the results
-    for variant_name, variant in s.VARIANTS.items():
-        print(f"  variant: {variant_name}", flush=True)   # show progress
-        for target in s.TARGETS:
-            y = monthly[target]                        # the series to forecast
-            X = make_features(monthly, target, variant)   # its inputs
-            for year in s.TEST_YEARS:
-                for seed in s.SEEDS:
-                    # Selection sees the training months ONLY. Selecting on all
-                    # the data first is a common and serious form of leakage.
-                    X_train, y_train, _, _ = split(X, y, year)
-                    if variant["select"]:
-                        after_filter, chosen = choose_features(
-                            X_train, y_train, variant["filter"], seed)
-                    else:                              # no selection: keep all
-                        after_filter = chosen = list(X.columns)
-                    for feature in X.columns:          # record what happened
-                        chosen_rows.append({
-                            "variant": variant_name, "target": target,
-                            "test_year": year, "seed": seed, "feature": feature,
-                            "passed_filter": feature in after_filter,
-                            "survived": feature in chosen})
-                    for model_name in MODELS:          # train and forecast
-                        # "*_" ignores the other things forecast() returns.
-                        values, *_ = forecast(X, y, year, model_name, seed,
-                                              chosen, variant["predict_change"])
-                        rows.append(rows_for(variant_name, target, model_name,
-                                             seed, values, y))
-    return pd.concat(rows), pd.DataFrame(chosen_rows)
+    y = monthly[target]                                # the series to forecast
+    X = make_features(monthly, target, variant, horizon)   # its inputs
+    for seed in s.SEEDS:
+        # Selection sees the training months ONLY. Selecting on all the data
+        # first is a common and serious form of leakage.
+        X_train, y_train, _, _ = split(X, y, year, horizon)
+        if variant["select"]:
+            after_filter, chosen = choose_features(X_train, y_train, variant["filter"], seed)
+        else:                                          # no selection: keep all
+            after_filter = chosen = list(X.columns)
+        for feature in X.columns:                      # record what happened
+            chosen_rows.append({
+                "variant": variant_name, "target": target, "test_year": year,
+                "seed": seed, "feature": feature,
+                "passed_filter": feature in after_filter, "survived": feature in chosen,
+                # The place in the model's list of inputs. Tree models break ties by
+                # this order, so later steps must use exactly the same one.
+                "position": chosen.index(feature) if feature in chosen else None})
+        for model_name in MODELS:                      # train and forecast
+            # "*_" ignores the other things forecast() returns.
+            values, *_ = forecast(X, y, year, model_name, seed, chosen,
+                                  variant["predict_change"], horizon)
+            rows.append(rows_for(variant_name, target, model_name, seed, values, y))
+    return pd.concat(rows).assign(horizon=horizon), pd.DataFrame(chosen_rows)
+
+
+def run_models(monthly, jobs):
+    """Run many (variant, target, year, horizon) jobs, using every core."""
+    # n_jobs=-1 means "use every core". The answers come back in the same order,
+    # and every job has fixed seeds, so the number of cores changes nothing.
+    results = Parallel(n_jobs=-1)(delayed(run_one)(monthly, *job) for job in jobs)
+    return pd.concat([r[0] for r in results]), pd.concat([r[1] for r in results])
 
 
 def make_placebos(monthly, count, seed):
@@ -106,7 +114,7 @@ def test_indicators(monthly, predict_change):
     table = pd.concat([monthly, placebos], axis=1)     # real and fake together
     rows = []                                          # collects the results
     for added in [None, *s.INDICATORS, *placebos.columns]:   # None = nothing added
-        variant = {**s.VARIANTS["main"], "indicators": [added] if added else []}
+        variant = {**s.VARIANTS["original"], "indicators": [added] if added else []}
         for target in s.TARGETS:
             y = monthly[target]                        # the series to forecast
             X = make_features(table, target, variant)  # its inputs
@@ -132,7 +140,7 @@ def test_one_group(monthly, group):
     # A different seed per group gives every group its own five fake series.
     fakes = make_placebos(monthly, len(s.INDICATORS), s.PLACEBO_SEED + group)
     table = pd.concat([monthly, fakes], axis=1)        # real data + the fakes
-    variant = {**s.VARIANTS["predict_change"], "indicators": list(fakes.columns)}
+    variant = {**s.VARIANTS["original_predict_change"], "indicators": list(fakes.columns)}
     rows = []                                          # collects the results
     for target in s.TARGETS:
         y = monthly[target]
@@ -149,26 +157,90 @@ def test_one_group(monthly, group):
     return pd.DataFrame(rows)
 
 
+def shuffled(monthly, seed):
+    """Copy the table, but put the three drivers' values in a random order.
+
+    The numbers stay realistic, but each belongs to the wrong month. Every
+    driver gets its own random order.
+    """
+    generator = np.random.default_rng(s.DRIVER_PLACEBO_SEED + seed)   # repeatable
+    return monthly.assign(**{name: generator.permutation(monthly[name].to_numpy())
+                             for name in s.DRIVERS})
+
+
+def test_drivers(monthly, copy):
+    """Test the new drivers, real (copy 0) or shuffled (copies 1 to 20).
+
+    Alone:    consumption lags + months + one driver, without feature selection
+    Together: the full design with all three drivers, with feature selection
+    """
+    table = monthly if copy == 0 else shuffled(monthly, copy)
+    alone, together = [], []                           # collect the results
+    for design in ("main", "predict_change"):
+        base = {**s.VARIANTS[design], "indicators": [], "select": False}
+        for target in s.TARGETS:
+            y = monthly[target]
+            for year in s.TEST_YEARS:
+                for added in [None, *s.DRIVERS]:       # None = nothing added
+                    if added is None and copy > 0:     # the same for every copy
+                        continue
+                    X = make_features(table, target, {**base, "drivers": [added] if added else []})
+                    for model_name in MODELS:
+                        # Linear Regression gives the same answer for every seed.
+                        seeds = [0] if model_name == "Linear Regression" else s.SEEDS
+                        errors = [(forecast(X, y, year, model_name, seed, list(X.columns),
+                                            base["predict_change"])[0] - y).abs().mean()
+                                  for seed in seeds]
+                        alone.append({"copy": copy, "design": design, "added": added or "nothing",
+                                      "target": target, "test_year": year,
+                                      "model": model_name, "mae": np.mean(errors)})
+                if copy > 0:                           # the real ones already ran
+                    rows, _ = run_one(table, design, target, year)
+                    rows["mae"] = (rows["forecast"] - rows["actual"]).abs()
+                    for model_name, part in rows.groupby("method"):
+                        together.append({"copy": copy, "design": design, "target": target,
+                                         "test_year": year, "model": model_name,
+                                         "mae": part["mae"].mean()})
+    return pd.DataFrame(alone), pd.DataFrame(together)
+
+
 def main():
-    """Run step 4 from start to finish."""
+    """Run step 5 from start to finish."""
     monthly = load_monthly()                           # the tidy table
-    print("Baselines", flush=True)
+    print("Every design", flush=True)
+    jobs = [(v, t, y) for v in s.VARIANTS for t in s.TARGETS for y in s.TEST_YEARS]
     baselines = run_baselines(monthly)
-    print("ML models", flush=True)
-    models, chosen = run_models(monthly)
+    models, chosen = run_models(monthly, jobs)
     everything = pd.concat([baselines, models])        # one long table
-    everything.to_csv(s.TABLES / "forecasts.csv", index=False, float_format="%.4f")
+    everything.drop(columns="horizon").to_csv(s.TABLES / "forecasts.csv", index=False,
+                                              float_format="%.4f")
     chosen.to_csv(s.TABLES / "selected_features.csv", index=False)
+
+    print("Longer horizons", flush=True)
+    longer = [h for h in s.HORIZONS if h != 1]         # 1 month ahead is done
+    jobs = [("main", t, y, h) for h in longer for t in s.TARGETS for y in s.TEST_YEARS]
+    horizons = [baselines, models[models["variant"] == "main"],
+                *[run_baselines(monthly, h) for h in longer], run_models(monthly, jobs)[0]]
+    pd.concat(horizons).to_csv(s.TABLES / "horizon_forecasts.csv", index=False,
+                               float_format="%.4f")
+
     print("One indicator at a time, real and placebo", flush=True)
     # Run the test twice: once for each way of setting up the forecast.
-    tests = pd.concat([test_indicators(monthly, False), test_indicators(monthly, True)])
+    tests = pd.concat(Parallel(n_jobs=-1)(delayed(test_indicators)(monthly, change)
+                                          for change in (False, True)))
     tests.to_csv(s.TABLES / "indicator_tests.csv", index=False, float_format="%.4f")
     print("Groups of five placebo indicators", flush=True)
-    # n_jobs=-1 means "use every core". The results do not depend on the number
-    # of cores, because every group has its own fixed seed.
     groups = Parallel(n_jobs=-1)(delayed(test_one_group)(monthly, g)
                                  for g in range(1, s.PLACEBO_GROUPS + 1))
     pd.concat(groups).to_csv(s.TABLES / "placebo_groups.csv", index=False, float_format="%.4f")
+
+    print("The new drivers, real and shuffled", flush=True)
+    results = Parallel(n_jobs=-1)(delayed(test_drivers)(monthly, copy)
+                                  for copy in range(s.DRIVER_PLACEBOS + 1))
+    pd.concat([r[0] for r in results]).to_csv(s.TABLES / "driver_tests.csv", index=False,
+                                              float_format="%.4f")
+    pd.concat([r[1] for r in results]).to_csv(s.TABLES / "driver_placebos.csv", index=False,
+                                              float_format="%.4f")
 
 
 if __name__ == "__main__":     # true only when this file is run directly

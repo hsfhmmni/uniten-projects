@@ -1,4 +1,4 @@
-/* script.js - draws the four charts and reacts to the menus.
+/* script.js - draws the eight charts and reacts to the menus.
    DATA is the list of results that build_page.py put in the page.
    Plotly is the charting library, also stored inside the page. */
 
@@ -210,9 +210,115 @@ function drawShap() {
   });
 }
 
+/* Split a list of methods into two sets of bars: simple in brass, ML in green.
+   rows need a method name; value() gives the number and label() its text. */
+function twoKinds(rows, value, label, longLabel) {
+  const kind = (title, ml) => {
+    const part = rows.filter((row) => isModel(row.method) === ml);
+    return part.length ? [bars(title, colourOf(part[0].method),
+      part.map((row) => wrap(DATA.names[row.method])), part.map(value),
+      part.map(label), part.map(longLabel))] : [];
+  };
+  return [...kind("Simple methods", false), ...kind("Machine learning", true)];
+}
+/* The side axis of a chart with one row per method, best at the top */
+const methodAxis = (rows) => axis("Method", {
+  autorange: "reversed", showgrid: false, categoryorder: "array",
+  categoryarray: rows.map((row) => wrap(DATA.names[row.method])) });
+
+/* Chart 5: the score of each method on several criteria together */
+function drawRanking() {
+  const rows = [...DATA.ranking[byId("group").value][sectorOf("ranking")]]
+    .sort((a, b) => a.rank - b.rank);
+  const first = rows.filter((row) => row.rank === 1).map((row) => DATA.names[row.method]);
+  say("ranking", `${first.join(" and ")} ranks first, with a score of ${rows[0].score.toFixed(2)} out of 2.`);
+  const traces = twoKinds(rows, (row) => row.score, (row) => row.score.toFixed(2), (row) =>
+    /* A click shows the rank, the score and the opinion on each criterion */
+    `${DATA.names[row.method]}<br>Rank ${row.rank}, score ${row.score.toFixed(3)}<br>${row.opinions.join("<br>")}`);
+  draw("ranking", traces, 90 + 55 * rows.length, {
+    xaxis: axis(narrow() ? "Score (0 to 2)" : "Score (0 to 2), longer is better", { range: [0, 2] }),
+    yaxis: methodAxis(rows),
+  });
+}
+
+/* Chart 6: how far each method's rank moves when the settings change */
+function drawSteady() {
+  const group = byId("steady-group").value, change = byId("change").value;
+  const rows = [...DATA.ranking[group][sectorOf("steady")]].sort((a, b) => a.rank - b.rank);
+  const names = rows.map((row) => wrap(DATA.names[row.method]));
+  const lowest = rows.map((row) => row[change][0]), highest = rows.map((row) => row[change][1]);
+  const text = rows.map((row, i) => `${DATA.names[row.method]}<br>Main rank: ${row.rank}<br>`
+    + (lowest[i] === highest[i] ? "Never changes" : `Ranges from ${lowest[i]} to ${highest[i]}`));
+  const fixed = rows.filter((row, i) => lowest[i] === highest[i]).length;
+  const leader = rows[0];
+  say("steady", (leader[change][1] === 1 ? `${DATA.names[leader.method]} stays first in every setting. `
+                                         : `${DATA.names[leader.method]} is usually first, but not always. `)
+      + `${fixed} of ${rows.length} methods always keep the same rank.`);
+  draw("steady", [
+    /* A thin bar from the best rank to the worst rank */
+    { name: "Range of ranks", type: "bar", orientation: "h", y: names, base: lowest,
+      x: highest.map((high, i) => high - lowest[i]), width: 0.16, text: text,
+      textposition: "none", marker: { color: "#8a938e" } },
+    /* A dot for the rank in the main setting */
+    { name: "Main rank", type: "scatter", mode: "markers", y: names, x: rows.map((row) => row.rank),
+      text: text, marker: { size: 16, color: INK } },
+  ], 90 + 50 * rows.length, {
+    xaxis: axis("Rank (1 = best)", { range: [0.5, rows.length + 0.5], dtick: 1 }),
+    yaxis: axis("Method", { autorange: "reversed", showgrid: false }),
+  });
+}
+
+/* Chart 7: the same comparison 1, 3 and 12 months ahead */
+function drawHorizons() {
+  const ahead = byId("ahead").value;            /* "1", "3" or "12" */
+  const all = DATA.horizons[sectorOf("horizons")];
+  const best = (months) => all.reduce((a, b) => (b[months] < a[months] ? b : a));
+  /* Join neighbouring horizons that have the same winner into one sentence */
+  const winners = [];
+  for (const months of ["1", "3", "12"]) {
+    const row = best(months), last = winners.at(-1);
+    if (last && last.row === row) last.months.push(months);
+    else winners.push({ row: row, months: [months] });
+  }
+  say("horizons", winners.map(({ row, months }) =>
+    `${DATA.names[row.method]} is best ${months.join(" and ")} month${months.at(-1) === "1" ? "" : "s"} ahead.`).join(" "));
+  const rows = [...all].sort((a, b) => a[ahead] - b[ahead]);
+  draw("horizons", twoKinds(rows, (row) => row[ahead], (row) => percent(row[ahead]), (row) =>
+    `${DATA.names[row.method]}<br>Average miss, ${ahead} month${ahead === "1" ? "" : "s"} ahead: ${percent(row[ahead])}`),
+  420, {
+    xaxis: axis(narrow() ? "Average miss (%)" : "Average miss (%), shorter is better",
+                { range: [0, (narrow() ? 1.35 : 1.15) * rows.at(-1)[ahead]], ticksuffix: "%" }),
+    yaxis: methodAxis(rows),
+  });
+}
+
+/* Chart 8: the miss after taking features away and training again */
+function drawRemoval() {
+  const row = DATA.removal[sectorOf("removal")][byId("removal-model").value];
+  const names = ["All 8 features", "Without its top features", "Without random features"];
+  const values = [row.all, row.top, row.random];
+  const change = (value) => {                   /* put the difference into words */
+    const size = value - row.all;
+    return Math.abs(size) < 0.05 ? "hardly changed the miss"
+      : `${size < 0 ? "cut" : "raised"} the miss by ${Math.abs(size).toFixed(1)} points`;
+  };
+  say("removal", `Taking away the top features ${change(row.top)}. Taking away random ones ${change(row.random)}.`);
+  const trace = bars("", null, names.map((name) => narrow() ? name.replace(" ", "<br>") : name), values,
+                     values.map((value) => value.toFixed(2) + "%"),
+                     values.map((value, i) => `${names[i]}<br>Average miss: ${value.toFixed(2)}%`));
+  trace.marker = { color: ["#8a938e", "#1f6f5f", "#b4452f"] };   /* same as chart 3 */
+  draw("removal", [trace], 300, {
+    showlegend: false,
+    xaxis: axis(narrow() ? "Average miss (%)" : "Average miss (%), shorter is better",
+                { range: [0, (narrow() ? 1.4 : 1.15) * Math.max(...values)], ticksuffix: "%" }),
+    yaxis: axis("Given to the model", { autorange: "reversed", showgrid: false }),
+  });
+}
+
 /* ------------------------------------------------------- 4. MENUS AND KEYS */
 /* Which function redraws which chart. The results table has no chart. */
-const CHARTS = { forecast: drawForecast, errors: drawErrors, economy: drawEconomy, shap: drawShap };
+const CHARTS = { forecast: drawForecast, errors: drawErrors, economy: drawEconomy, shap: drawShap,
+                 ranking: drawRanking, steady: drawSteady, horizons: drawHorizons, removal: drawRemoval };
 const SECTOR_MENUS = [...document.querySelectorAll(".sector-menu")];
 
 /* In one card, show only the table that matches its Sector menu */
@@ -238,6 +344,11 @@ byId("year").addEventListener("change", drawForecast);
 byId("year-errors").addEventListener("change", drawErrors);
 byId("model").addEventListener("change", drawEconomy);
 byId("year-shap").addEventListener("change", drawShap);
+byId("group").addEventListener("change", drawRanking);
+byId("steady-group").addEventListener("change", drawSteady);
+byId("change").addEventListener("change", drawSteady);
+byId("ahead").addEventListener("change", drawHorizons);
+byId("removal-model").addEventListener("change", drawRemoval);
 /* Reset: every menu back to its first choice */
 byId("reset").addEventListener("click", () => {
   for (const menu of document.querySelectorAll("select")) menu.selectedIndex = 0;

@@ -1,4 +1,4 @@
-/* script.js - draws the four charts and reacts to the menus.
+/* script.js - draws the seven charts and reacts to the menus.
    DATA is the list of results that build_page.py put in the page.
    Plotly is the charting library, also stored inside the page. */
 
@@ -192,10 +192,91 @@ function drawShap() {
   });
 }
 
+/* Chart 5: the score of each method on several criteria together */
+function drawFuzzy() {
+  const rows = [...DATA.ranking[byId("fuzzy-design").value][byId("fuzzy-group").value]]
+    .sort((a, b) => a.rank - b.rank);
+  const first = rows[0];
+  /* Methods that are not better than a coin flip always carry a warning */
+  const warned = rows.filter((row) => row.flag).length;
+  const word = ["None", "One", "Two", "Three", "Four", "Five"][warned];   /* easier to read */
+  say("fuzzy", `${first.method} ranks first, with a score of ${first.score.toFixed(2)} out of 2. `
+      + `${word} of these ${rows.length} methods ${warned === 1 ? "is" : "are"} no better than a coin flip.`);
+  const kind = (title, ml) => {                 /* ml = true for the models */
+    const part = rows.filter((row) => isModel(row.method) === ml);
+    return part.length ? [bars(title, colourOf(part[0].method), part.map((row) => wrap(row.method)),
+      part.map((row) => row.score),
+      part.map((row) => row.score.toFixed(2) + (row.flag ? (narrow() ? "<br>" : ", ") + row.flag : "")),
+      part.map((row) => `${row.method}<br>Rank ${row.rank}, score ${row.score.toFixed(3)}`
+        + `${row.flag ? "<br>Warning: " + row.flag : ""}<br>${row.opinions.join("<br>")}`))] : [];
+  };
+  draw("fuzzy", [...kind("Simple methods", false), ...kind("Machine learning", true)], 90 + 58 * rows.length, {
+    xaxis: axis(narrow() ? "Score (0 to 2)" : "Score (0 to 2), longer is better",
+                { range: [0, narrow() ? 2.4 : 2], tickvals: [0, 0.5, 1, 1.5, 2] }),
+    yaxis: axis("Method", { autorange: "reversed", showgrid: false, categoryorder: "array",
+                            categoryarray: rows.map((row) => wrap(row.method)) }),
+  });
+}
+
+/* Chart 6: how far each method's rank moves when the settings change */
+function drawSteady() {
+  const change = byId("steady-change").value;
+  const rows = [...DATA.ranking[byId("steady-design").value][byId("steady-group").value]]
+    .sort((a, b) => a.rank - b.rank);
+  const names = rows.map((row) => wrap(row.method));
+  const lowest = rows.map((row) => row[change][0]), highest = rows.map((row) => row[change][1]);
+  const text = rows.map((row, i) => `${row.method}<br>Main rank: ${row.rank}<br>`
+    + (lowest[i] === highest[i] ? "Never changes" : `Ranges from ${lowest[i]} to ${highest[i]}`)
+    + (row.flag ? `<br>Warning: ${row.flag}` : ""));
+  const leader = rows[0], rivals = rows.slice(1).filter((row) => row[change][0] === 1);
+  say("steady", leader[change][1] === 1 ? `${leader.method} stays first in every setting.`
+    : `${leader.method} is usually first, but ${rivals.map((row) => row.method).join(" and ")} `
+      + "is first in at least one setting.");
+  draw("steady", [
+    /* A thin bar from the best rank to the worst rank */
+    { name: "Range of ranks", type: "bar", orientation: "h", y: names, base: lowest,
+      x: highest.map((high, i) => high - lowest[i]), width: 0.16, text: text,
+      textposition: "none", marker: { color: "#8a938e" } },
+    /* A dot for the rank in the main setting */
+    { name: "Main rank", type: "scatter", mode: "markers", y: names, x: rows.map((row) => row.rank),
+      text: text, marker: { size: 16, color: INK } },
+  ], 90 + 50 * rows.length, {
+    xaxis: axis("Rank (1 = best)", { range: [0.5, rows.length + 0.5], dtick: 1 }),
+    yaxis: axis("Method", { autorange: "reversed", showgrid: false }),
+  });
+}
+
+/* Chart 7: the score after taking features away and training again */
+function drawRemoval() {
+  const model = byId("removal-model").value;
+  const row = DATA.removal[byId("removal-design").value][model];
+  const names = ["All 6 features", "Without its top features", "Without random features"];
+  const values = [row.all, row.top, row.random];
+  const change = (value) => {                   /* put the difference into words */
+    const size = value - row.all;
+    return Math.abs(size) < 0.05 ? "hardly changed the score"
+      : `${size > 0 ? "raised" : "lowered"} the score by ${Math.abs(size).toFixed(1)} points`;
+  };
+  say("removal", `${model}: taking away the top features ${change(row.top)}. Taking away random ones `
+      + `${change(row.random)}.`);
+  const trace = bars("", null, names.map((name) => narrow() ? name.replace(" ", "<br>") : name), values,
+                     values.map(percent), values.map((value, i) =>
+                       `${names[i]}<br>Balanced accuracy: ${percent(value)}`));
+  trace.marker = { color: ["#8a938e", "#1f6f5f", "#b4452f"] };
+  draw("removal", [trace], 300, {
+    showlegend: false,
+    shapes: [coin({ yref: "paper", y0: 0, y1: 1, x0: 50, x1: 50 })],
+    xaxis: axis(narrow() ? "Balanced accuracy" : "Balanced accuracy (dashed line = coin flip)",
+                { range: [0, narrow() ? 78 : 66], ticksuffix: "%", nticks: 6 }),
+    yaxis: axis("Given to the model", { autorange: "reversed", showgrid: false }),
+  });
+}
+
 /* ------------------------------------------------------- 4. MENUS AND KEYS */
 /* Redraw everything */
 function update() {
-  for (const redraw of [drawYears, drawRank, drawPlacebo, drawShap]) redraw();
+  for (const redraw of [drawYears, drawRank, drawFuzzy, drawSteady, drawPlacebo, drawShap,
+                        drawRemoval]) redraw();
 }
 /* Each menu redraws only its own chart */
 byId("method").addEventListener("change", drawYears);
@@ -203,6 +284,13 @@ byId("year-rank").addEventListener("change", drawRank);
 byId("model-placebo").addEventListener("change", drawPlacebo);
 byId("model-shap").addEventListener("change", drawShap);
 byId("year-shap").addEventListener("change", drawShap);
+byId("fuzzy-group").addEventListener("change", drawFuzzy);
+byId("fuzzy-design").addEventListener("change", drawFuzzy);
+byId("steady-group").addEventListener("change", drawSteady);
+byId("steady-design").addEventListener("change", drawSteady);
+byId("steady-change").addEventListener("change", drawSteady);
+byId("removal-model").addEventListener("change", drawRemoval);
+byId("removal-design").addEventListener("change", drawRemoval);
 /* Reset: every menu back to its first choice */
 byId("reset").addEventListener("click", () => {
   for (const menu of document.querySelectorAll("select")) menu.selectedIndex = 0;

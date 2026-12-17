@@ -1,0 +1,28 @@
+with,without,target,model,mae_with,mae_without,saving_pct,saving_low_mkwh,saving_high_mkwh,years_better,meaningful,mae_shuffled,shuffled_as_good
+main,original,total,Linear Regression,861.717,851.892,-1.153,-154.249,118.191,1,False,863.347,9.0
+main,original,total,Random Forest,747.51,744.197,-0.445,-19.511,10.095,0,False,735.85,18.0
+main,original,total,AdaBoost,913.123,902.303,-1.199,-126.772,82.753,0,False,853.079,19.0
+main,original,commercial,Linear Regression,714.925,827.571,13.612,-52.728,297.716,1,False,810.689,3.0
+main,original,commercial,Random Forest,557.587,542.637,-2.755,-35.924,4.057,0,False,544.011,18.0
+main,original,commercial,AdaBoost,669.257,614.243,-8.956,-135.167,0.822,0,False,614.628,19.0
+main,original,domestic,Linear Regression,151.254,137.199,-10.244,-48.692,10.902,2,False,137.199,20.0
+main,original,domestic,Random Forest,160.906,165.652,2.865,2.298,8.032,3,True,165.653,0.0
+main,original,domestic,AdaBoost,208.353,213.044,2.202,-2.975,13.296,2,False,213.044,1.0
+predict_change,original_predict_change,total,Linear Regression,618.438,662.885,6.705,-49.848,141.998,1,False,678.77,0.0
+predict_change,original_predict_change,total,Random Forest,440.207,434.784,-1.247,-82.334,66.221,1,False,450.093,1.0
+predict_change,original_predict_change,total,AdaBoost,401.467,538.747,25.481,19.475,280.119,2,False,424.767,0.0
+predict_change,original_predict_change,commercial,Linear Regression,569.897,594.221,4.093,-147.701,198.249,2,False,594.221,5.0
+predict_change,original_predict_change,commercial,Random Forest,410.835,439.312,6.482,-3.12,66.301,2,False,439.312,0.0
+predict_change,original_predict_change,commercial,AdaBoost,367.967,379.677,3.084,-30.581,56.21,2,False,379.677,1.0
+predict_change,original_predict_change,domestic,Linear Regression,151.254,137.199,-10.244,-48.692,10.902,2,False,137.199,20.0
+predict_change,original_predict_change,domestic,Random Forest,211.7,197.003,-7.46,-34.69,0.11,2,False,196.607,20.0
+predict_change,original_predict_change,domestic,AdaBoost,208.663,210.793,1.01,-9.172,10.596,2,False,210.793,4.0
+perfect_weather,main,total,Linear Regression,878.752,861.717,-1.977,-62.459,31.783,1,False,,
+perfect_weather,main,total,Random Forest,744.737,747.51,0.371,-7.342,14.729,1,False,,
+perfect_weather,main,total,AdaBoost,890.224,913.123,2.508,-4.119,62.831,1,False,,
+perfect_weather,main,commercial,Linear Regression,664.419,714.925,7.065,1.196,119.126,2,False,,
+perfect_weather,main,commercial,Random Forest,547.139,557.587,1.874,-1.619,24.684,2,False,,
+perfect_weather,main,commercial,AdaBoost,624.013,669.257,6.76,1.998,110.099,2,False,,
+perfect_weather,main,domestic,Linear Regression,133.247,151.254,11.905,6.579,30.954,2,False,,
+perfect_weather,main,domestic,Random Forest,148.333,160.906,7.814,-3.675,36.302,2,False,,
+perfect_weather,main,domestic,AdaBoost,179.522,208.353,13.838,-6.129,85.815,1,False,,

@@ -262,3 +262,11 @@ RANKING_CHECK_DESIGN = "price_only"            # without BNM's market indicators
 # for all three counts, and in at least 4 of the 6 test years.
 REMOVE_TOP = [1, 2, 3]
 USEFUL_YEARS = 4
+
+
+# ------------------------------------------------------------- 10. FILE NAMES
+# Not a rule. Added after the rules above were committed.
+def ending(design):
+    """Files for the main design have a plain name, such as ranking.csv. Files for
+    the check end in its name, such as ranking_price_only.csv."""
+    return "" if design == RANKING_DESIGN else f"_{design}"

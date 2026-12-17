@@ -1,0 +1,10 @@
+target,model,harm_top,harm_random,usefulness,choices_as_harmful_pct,years_top_hurts_more,top_features_useful
+commercial,AdaBoost,-0.95277,-0.16067,-0.79211,60.75397,1,False
+commercial,Linear Regression,-1.81372,-0.76996,-1.04376,56.30952,1,False
+commercial,Random Forest,-0.23775,-0.03503,-0.20272,38.73016,2,False
+domestic,AdaBoost,0.24429,-0.03401,0.2783,49.72222,2,False
+domestic,Linear Regression,0.31775,0.31181,0.00594,58.61111,1,False
+domestic,Random Forest,1.80236,0.30395,1.49842,27.06349,3,True
+total,AdaBoost,-1.25664,-0.43909,-0.81756,57.10317,2,False
+total,Linear Regression,-0.93423,-0.61779,-0.31644,46.42857,2,False
+total,Random Forest,-0.26256,-0.05146,-0.21111,55.0,1,False

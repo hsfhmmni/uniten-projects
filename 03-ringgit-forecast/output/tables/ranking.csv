@@ -1,0 +1,9 @@
+table,method,good,bad,score,rank,flag
+all_methods,AdaBoost,3.94429,2.46621,1.21464,3,no skill shown
+all_methods,Logistic Regression,4.16392,2.15443,1.28794,2,no skill shown
+all_methods,Mean reversion,3.83372,2.71442,1.16827,4,no skill shown
+all_methods,Momentum,4.5809,1.5874,1.42652,1,
+all_methods,Random Forest,3.83372,2.71442,1.16827,4,
+ml_models,Logistic Regression,3.71796,2.72407,1.14435,2,no skill shown
+ml_models,Random Forest,4.03248,2.40225,1.23939,1,
+ml_models,AdaBoost,3.44085,3.12913,1.04675,3,no skill shown

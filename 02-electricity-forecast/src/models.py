@@ -1,5 +1,5 @@
 """
-models.py  -  STEP 3: the baselines, the feature selection and the ML models.
+models.py  -  STEP 4: the baselines, the feature selection and the ML models.
 
 Words used in this file
   ML       = Machine Learning (a program learns patterns from past examples)
@@ -22,12 +22,13 @@ from sklearn.preprocessing import StandardScaler   # puts features on one scale
 from sklearn.tree import DecisionTreeRegressor     # one single decision tree
 
 import settings as s               # our own choices, from settings.py
-from features import MONTH_COLUMNS, split
+from features import MONTH_COLUMNS, last_training_month, split
 
 
 # -------------------------------------------------------------- 1. BASELINES
-def seasonal_naive(y, test_year):
-    """Forecast = the same month last year."""
+# "horizon" is how many months ahead the forecast is made.
+def seasonal_naive(y, test_year, horizon=1):
+    """Forecast = the same month last year. Known for any horizon up to 12."""
     return y.shift(12)[y.index.year == test_year]
 
 
@@ -41,22 +42,23 @@ def trend_inputs(index):
     return table
 
 
-def trend_and_month(y, test_year):
+def trend_and_month(y, test_year, horizon=1):
     """Forecast = a straight line through time + a fixed bump for each month."""
-    train = y[y.index.year < test_year]        # only years before the test year
+    train = y[y.index <= last_training_month(test_year, horizon)]   # the known past
     test_index = y.index[y.index.year == test_year]             # the 12 test months
     model = LinearRegression().fit(trend_inputs(train.index), train)   # learn
     return pd.Series(model.predict(trend_inputs(test_index)), index=test_index)
 
 
-def naive_with_growth(y, test_year):
+def naive_with_growth(y, test_year, horizon=1):
     """Forecast = same month last year x the latest yearly growth.
 
     This extra reference was not in the brief. The ML models see last month's
     consumption, but the two baselines above do not. This one does, so it shows
     whether ML adds anything beyond simply having fresher data.
     """
-    growth = y.shift(1) / y.shift(13)          # last month / same month year before
+    # The newest known month, divided by the same month one year before it.
+    growth = y.shift(horizon) / y.shift(horizon + 12)
     return (y.shift(12) * growth)[y.index.year == test_year]
 
 
@@ -119,12 +121,13 @@ def choose_features(X, y, method, seed):
 
 
 # ----------------------------------------------------------- 4. ONE FORECAST
-def forecast(X, y, test_year, model_name, seed, chosen, predict_change=False):
+def forecast(X, y, test_year, model_name, seed, chosen, predict_change=False,
+             horizon=1):
     """Train on the years before test_year, then forecast that year.
 
     It returns the forecasts, the trained model and the two feature tables.
     """
-    X_train, y_train, X_test, _ = split(X[chosen], y, test_year)
+    X_train, y_train, X_test, _ = split(X[chosen], y, test_year, horizon)
     model = new_model(model_name, seed)            # a fresh model every time
     if predict_change:
         # Learn the CHANGE since the same month last year, then add last

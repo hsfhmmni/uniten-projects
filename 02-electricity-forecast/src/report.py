@@ -1,5 +1,5 @@
 """
-report.py  -  STEP 6: turn the raw results into tables and charts.
+report.py  -  STEP 8: turn the raw results into tables and charts.
 
 Run from the 02-electricity-forecast folder with:   python src/report.py
 (walk_forward.py and explain.py must be run first)
@@ -94,9 +94,9 @@ def compare(table, target, method, reference):
 
 
 # ------------------------------------------------------- 2. SHAP STABILITY
-def shap_stability():
+def shap_stability(ending=""):
     """Measure whether the top three features stay the same."""
-    table = pd.read_csv(s.TABLES / "shap_importance.csv")      # from step 5
+    table = pd.read_csv(s.TABLES / f"shap_importance{ending}.csv")   # from step 6
 
     def top3(target, model, year, seed):
         """The three most important features of one trained model."""
@@ -134,10 +134,10 @@ def average_importance(table):
 
 
 # ----------------------------------------------------------- 3. MAIN SUMMARY
-def make_summary(errors, per_year, stability, importance):
+def make_summary(errors, per_year, stability, importance, design="main"):
     """One row per target and method, with all three axes side by side."""
-    main = per_year[per_year["variant"].isin(["baseline", "main"])]
-    main_errors = errors[errors["variant"].isin(["baseline", "main"])]
+    main = per_year[per_year["variant"].isin(["baseline", design])]
+    main_errors = errors[errors["variant"].isin(["baseline", design])]
     rows = []                                                  # collects results
     for target in s.TARGETS:
         for method in METHODS:
@@ -202,8 +202,9 @@ def make_variants(errors, per_year):
 
 def make_economics_value(errors):
     """Compare each model WITH economic data to the same model WITHOUT it."""
-    pairs = {"level": ("main", "no_economics"),
-             "change": ("predict_change", "predict_change_no_economics")}
+    # The designs from before the new drivers, so that only the economy differs.
+    pairs = {"level": ("original", "original_no_economics"),
+             "change": ("original_predict_change", "original_predict_change_no_economics")}
     groups = pd.read_csv(s.TABLES / "placebo_groups.csv")      # five fakes together
     rows = []                                                  # collects results
     for design, (with_it, without_it) in pairs.items():
@@ -293,6 +294,9 @@ INPUT_GROUPS = {
     "exports": "Exports",
     "imports": "Imports",
     "unemployment": "Unemployment rate",
+    "temperature": "Temperature",
+    "working_days": "Working days",
+    "ramadan_share": "Ramadan",
 }
 
 
@@ -323,9 +327,9 @@ def make_real_vs_random(errors):
         for model in MODELS:
             tries = groups[(groups["target"] == target) & (groups["model"] == model)]
             each_try = tries.groupby("group")["mae"].mean()    # one miss per try
-            real = miss["predict_change", target, model]
+            real = miss["original_predict_change", target, model]
             rows.append({"target": target, "model": model,
-                         "without": miss["predict_change_no_economics", target, model],
+                         "without": miss["original_predict_change_no_economics", target, model],
                          "real": real, "random": each_try.median(),
                          # In how many of the 20 tries was random at least as good?
                          "tries_as_good": (each_try <= real).sum()})
@@ -438,12 +442,18 @@ def chart_shap(shares, best):
 
 # -------------------------------------------------------------------- 7. RUN
 def main():
-    """Run step 6 from start to finish."""
+    """Run step 8 from start to finish."""
     errors = load_errors()                                     # every miss
     per_year = yearly(errors)                                  # yearly averages
     stability, shap_table = shap_stability()
     importance = average_importance(shap_table)
     summary = make_summary(errors, per_year, stability, importance)
+    # The same table for the design without the new drivers, as a check.
+    ending = s.RANKED_DESIGNS[s.RANKING_CHECK_DESIGN]
+    check, check_shap = shap_stability(ending)
+    make_summary(errors, per_year, check, average_importance(check_shap),
+                 s.RANKING_CHECK_DESIGN).round(5).to_csv(
+        s.TABLES / f"summary{ending}.csv", index=False)
     survivors = make_survivors()
     real, fake = make_indicator_verdicts()
 
