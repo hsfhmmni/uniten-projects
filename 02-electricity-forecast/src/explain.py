@@ -30,20 +30,28 @@ def main():
     chosen = pd.read_csv(s.TABLES / "selected_features.csv")   # from step 4
     # Keep only the main variant, and only the features that survived.
     chosen = chosen[(chosen["variant"] == "main") & chosen["survived"]]
+    # The saved forecasts, to check that we explain exactly the same models.
+    saved = pd.read_csv(s.TABLES / "forecasts.csv", parse_dates=["date"])
+    saved = saved[saved["variant"] == "main"].set_index(
+        ["target", "method", "seed", "date"])["forecast"].sort_index()
     rows = []                                          # collects the results
     for target in s.TARGETS:
         print(f"  SHAP: {target}", flush=True)         # show progress
         X = make_features(monthly, target, s.VARIANTS["main"])
         for year in s.TEST_YEARS:
             for seed in s.SEEDS:
-                # Pick out the 8 features kept for this target, year and seed.
+                # Pick out the 8 features kept for this target, year and seed,
+                # in the same order as the model received them.
                 match = ((chosen["target"] == target) & (chosen["test_year"] == year)
                          & (chosen["seed"] == seed))
-                names = chosen.loc[match, "feature"].tolist()
+                names = chosen[match].sort_values("position")["feature"].tolist()
                 for model_name in MODELS:
                     # Train the same model as in step 4 (same data, same seed).
                     values, model, X_train, X_test = forecast(
                         X, monthly[target], year, model_name, seed, names)
+                    # If this fails, SHAP would be explaining a different model.
+                    made = saved.loc[(target, model_name, seed)].loc[values.index]
+                    assert np.allclose(values, made, atol=0.001), "not the same model"
 
                     def predict(table, trained=model):
                         """Give SHAP's plain number grid its column names back."""

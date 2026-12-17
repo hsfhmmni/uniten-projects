@@ -2,9 +2,9 @@ target,method,top3_shared_across_years,top3_shared_across_seeds,top3_shared_acro
 total,Linear Regression,2.267,2.733,1.533
 commercial,Linear Regression,1.733,2.633,1.533
 domestic,Linear Regression,1.333,2.667,1.533
-total,Random Forest,0.867,2.433,1.467
-commercial,Random Forest,1.267,2.667,1.467
+total,Random Forest,0.933,2.3,1.467
+commercial,Random Forest,1.2,2.567,1.467
 domestic,Random Forest,3.0,3.0,1.467
-total,AdaBoost,0.933,1.9,1.067
-commercial,AdaBoost,1.0,2.433,1.067
-domestic,AdaBoost,2.867,2.867,1.067
+total,AdaBoost,0.733,1.967,0.933
+commercial,AdaBoost,0.8,2.1,0.933
+domestic,AdaBoost,2.6,2.667,0.933

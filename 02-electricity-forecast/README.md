@@ -136,7 +136,8 @@ both rise over time, so CPI mostly tells a model "it is later now".
   before it is random.
 - **Explanations across years: depends on the sector.** For Random Forest, the top
   three features in two different years shared on average 0.9 of 3 for total and
-  1.3 of 3 for commercial, but all 3 for domestic.
+  1.2 of 3 for commercial, but all 3 for domestic. These figures were corrected on 17
+  December 2026. See [DETAILS.md](DETAILS.md#corrections).
 - **Explanations across sectors: different.** Commercial and domestic shared about
   1 to 1.5 of their top three features.
 

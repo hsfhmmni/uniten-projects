@@ -70,7 +70,10 @@ def run_models(monthly):
                             "variant": variant_name, "target": target,
                             "test_year": year, "seed": seed, "feature": feature,
                             "passed_filter": feature in after_filter,
-                            "survived": feature in chosen})
+                            "survived": feature in chosen,
+                            # The place in the model's list of inputs. Tree models
+                            # break ties by this order, so explain.py needs it.
+                            "position": chosen.index(feature) if feature in chosen else None})
                     for model_name in MODELS:          # train and forecast
                         # "*_" ignores the other things forecast() returns.
                         values, *_ = forecast(X, y, year, model_name, seed,
