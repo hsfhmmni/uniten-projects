@@ -23,7 +23,7 @@ from plotly.offline import get_plotlyjs   # the charting library, as text
 
 import settings as s                # our own choices, from settings.py
 from models import MODELS           # the names of the three ML models
-from report import METHODS, average_importance, label, load_errors, make_indicator_verdicts
+from report import METHODS, PLAIN_NAMES, load_errors, make_indicator_verdicts
 
 PAGE = s.ROOT / "src" / "page"                  # the three page files
 FONTS = s.ROOT / "assets" / "fonts"             # the page font
@@ -123,35 +123,18 @@ def error_data(summary):
             for target in s.TARGETS}
 
 
-def indicator_data(real, fake):
-    """The change in error from adding each real, or random, series."""
-    def changes(source, target, design, model):
-        """The list of changes for one sector, one design and one model."""
-        match = ((source["target"] == target) & (source["design"] == design)
-                 & (source["model"] == model))
-        return source[match].set_index("added")["change_mean"].round(2)
-    return {target: {design: {model: {
-                "real": changes(real, target, design, model)[list(s.INDICATORS)].tolist(),
-                "random": changes(fake, target, design, model).tolist()}
-            for model in MODELS} for design in ("level", "change")} for target in s.TARGETS}
+def economy_data():
+    """The miss without economic data, with it, and with random numbers."""
+    rows = pd.read_csv(s.TABLES / "real_vs_random.csv").set_index(["target", "model"])
+    return {target: {model: rows.loc[(target, model)].to_dict() for model in MODELS}
+            for target in s.TARGETS}
 
 
 def shap_data():
-    """The eight most important features of the Random Forest."""
-    shap = pd.read_csv(s.TABLES / "shap_importance.csv")     # from step 5
-    average = average_importance(shap)                       # over all 15 runs
-    result = {}                                              # one entry per sector
-    for target in s.TARGETS:
-        top = average[(average["target"] == target) & (average["model"] == BEST)]
-        rows = shap[(shap["target"] == target) & (shap["model"] == BEST)]
-        # One column per year. Not selected in a run counts as zero, so we add
-        # up the runs and divide by the number of seeds.
-        years = (rows.pivot_table(index="feature", columns="test_year",
-                                  values="importance", aggfunc="sum").fillna(0) / len(s.SEEDS))
-        result[target] = [{"feature": plain(label(r.feature)), "average": round(r.importance, 1),
-                           **{str(y): round(years.loc[r.feature, y], 1) for y in s.TEST_YEARS}}
-                          for r in top.nlargest(8, "importance").itertuples()]
-    return result
+    """How the Random Forest shared its attention between the inputs, in %."""
+    rows = pd.read_csv(s.TABLES / "shap_shares.csv")
+    return {target: rows[rows["target"] == target].drop(columns="target").to_dict("records")
+            for target in s.TARGETS}
 
 
 def headlines(summary, real):
@@ -239,13 +222,13 @@ def result_tables(summary):
 
     def make(target):
         """The rows for one sector."""
-        rows = [[r.method, f"{r.mae_mkwh:,.0f}", f"{r.mape_pct:.1f}%",
+        rows = [[PLAIN_NAMES[r.method], f"{r.mae_mkwh:,.0f}", f"{r.mape_pct:.1f}%",
                  *[f"{getattr(r, f'mape_{y}'):.1f}%" for y in s.TEST_YEARS],
                  f"{r.mape_sd_seeds:.2f}" if r.method in MODELS else "none",
                  verdict(r.meaningfully_beats_naive)]
                 for r in summary[summary["target"] == target].itertuples()]
         return table(["Method", "MAE (MKWh)", "MAPE", *map(str, s.TEST_YEARS),
-                      "Seed spread", "Clearly beats seasonal naive?"], rows, words=(7,))
+                      "Seed spread", "Clearly beats same month last year?"], rows, words=(7,))
     return per_sector(make)
 
 
@@ -256,7 +239,7 @@ def forecast_tables(data):
         lines = data[target]["lines"]
         rows = [[pd.Timestamp(day).strftime("%b %Y"), *[f"{lines[n][i]:,.0f}" for n in lines]]
                 for i, day in enumerate(data[target]["dates"])]
-        return table(["Month", *lines], rows)
+        return table(["Month", *[PLAIN_NAMES.get(n, n) for n in lines]], rows)
     return per_sector(make)
 
 
@@ -275,12 +258,31 @@ def indicator_tables(real):
     return per_sector(make)
 
 
-def shap_tables(data):
-    """The numbers behind the fourth chart, in MKWh."""
+def economy_tables(data):
+    """The numbers behind the third chart, for all three models."""
     return per_sector(lambda target: table(
-        ["Input", "Average (MKWh)", *map(str, s.TEST_YEARS)],
-        [[r["feature"], f"{r['average']:,.0f}", *[f"{r[str(y)]:,.0f}" for y in s.TEST_YEARS]]
-         for r in data[target]]))
+        ["Model", "No economic data (MKWh)", "Real economic data (MKWh)", "Random numbers (MKWh)"],
+        [[model, *[f"{row[k]:,.0f}" for k in ("without", "real", "random")]]
+         for model, row in data[target].items()]))
+
+
+def indicator_summary(real):
+    """One row per indicator: how many of its tests went well."""
+    rows = []                                                # collects the rows
+    for name, words in s.INDICATORS.items():
+        tests = real[real["added"] == name]                  # all its tests
+        rows.append([plain(words), len(tests), (tests["years_helped"] == 3).sum(),
+                     tests["genuine_help"].sum()])
+    return table(["Indicator", "Tests", "Reduced the miss in all three years",
+                  "Also beat 95% of random series"], rows)
+
+
+def shap_tables(data):
+    """The numbers behind the fourth chart."""
+    return per_sector(lambda target: table(
+        ["Input", "2022-2024", *map(str, s.TEST_YEARS)],
+        [[r["input"], *[f"{r[k]:.0f}%" for k in ("average", *map(str, s.TEST_YEARS))]]
+         for r in sorted(data[target], key=lambda r: -r["average"])]))
 
 
 def font_css():
@@ -298,13 +300,10 @@ def main():
     """Run step 7 from start to finish."""
     monthly = pd.read_csv(s.CLEAN / "monthly.csv", index_col="date", parse_dates=True)
     summary = pd.read_csv(s.TABLES / "summary.csv")          # the main results
-    real, fake = make_indicator_verdicts()                   # indicator tests
-    forecasts, shap = forecast_data(load_errors()), shap_data()
+    real, _ = make_indicator_verdicts()                      # indicator tests
+    forecasts, economy, shap = forecast_data(load_errors()), economy_data(), shap_data()
     data = {"forecast": forecasts, "errors": error_data(summary), "shap": shap,
-            "indicators": indicator_data(real, fake),
-            "indicator_names": [plain(name) for name in s.INDICATORS.values()],
-            # One scale for all sectors: a little more than the largest error.
-            "error_limit": 1.05 * summary[[f"mape_{y}" for y in s.TEST_YEARS]].max().max()}
+            "economy": economy, "names": PLAIN_NAMES}
 
     parts = {                                                # placeholder -> content
         "FONTS": font_css(),
@@ -314,10 +313,12 @@ def main():
         "FINDINGS": findings(summary, monthly),
         # One Sector menu for each chart, and one for the results table.
         **{f"MENU_{c.upper()}": sector_menu(c)
-           for c in ("forecast", "errors", "indicators", "shap", "results")},
+           for c in ("forecast", "errors", "economy", "shap", "results")},
         "TESTS": str(len(real)),                             # how many tests were run
         "REFERENCES": reference_list(),
         "FORECAST_TABLES": forecast_tables(forecasts),
+        "ECONOMY_TABLES": economy_tables(economy),
+        "INDICATOR_SUMMARY": indicator_summary(real),
         "INDICATOR_TABLES": indicator_tables(real),
         "SHAP_TABLES": shap_tables(shap),
         "RESULT_TABLES": result_tables(summary),

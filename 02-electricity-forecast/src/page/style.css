@@ -90,6 +90,9 @@ select:hover { border-color: var(--accent); }
         border: 1px solid var(--line); border-radius: 3px; min-width: 0; }
 .chart { overflow: hidden; }   /* a chart can never stick out of its card */
 .small { color: var(--muted); font-size: .875rem; max-width: 95ch; }
+/* The takeaway sentence above each chart */
+.say { margin: 0 0 16px; font-size: 1.1875rem; line-height: 1.4; max-width: 95ch; }
+.second { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 /* Under a chart: the explanation on the left, the source on the right */
 .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 12px; }
 .notes p { margin: 4px 0 8px; }

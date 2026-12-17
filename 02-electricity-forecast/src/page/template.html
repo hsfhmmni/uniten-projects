@@ -46,66 +46,90 @@
   </div>
 
   <section class="card">
-    <h3>Actual and forecast electricity consumption</h3>
+    <h3>How close were the forecasts?</h3>
+    <p class="say" id="say-forecast" role="status"></p>
     <div class="controls">@@MENU_FORECAST@@
+      <label>Forecast <select id="method" autocomplete="off">
+        <optgroup label="Simple methods">
+          <option value="Naive + latest growth">Last year + latest growth</option>
+          <option value="Seasonal naive">Same month last year</option>
+          <option value="Trend + month">Straight-line trend</option></optgroup>
+        <optgroup label="Machine learning">
+          <option>Random Forest</option><option>Linear Regression</option>
+          <option>AdaBoost</option></optgroup></select></label>
       <label>Year <select id="year" autocomplete="off">
         <option value="all">2022-2024</option><option>2022</option>
         <option>2023</option><option>2024</option></select></label></div>
-    <p id="zoom" class="small"></p>
-    <div class="chart" id="chart-forecast" role="img" aria-label="Line chart of actual and forecast consumption. The numbers are in the table below."></div>
+    <div class="chart" id="chart-forecast" role="img" aria-label="Line chart of actual consumption and one forecast. The numbers are in the table below."></div>
     <div class="notes">
-      <p>Click a name above the chart to switch its line on or off. The Random Forest line for
-      total consumption is almost flat in 2024, because the model cannot forecast higher than the
-      months it learned from.</p>
+      <p id="zoom"></p>
       <p class="small">Source: Department of Statistics Malaysia (DOSM) <a href="#ref-4">[4]</a>, and
-      this project's forecasts, made from DOSM data <a href="#ref-4">[4]</a> to <a href="#ref-8">[8]</a>. MKWh means millions of kilowatt-hours. ML lines are the average of
-      five runs. DOSM counts industry and mining as commercial, and public lighting as domestic.</p>
+      this project's forecasts, made from DOSM data <a href="#ref-4">[4]</a> to
+      <a href="#ref-8">[8]</a>. MKWh means millions of kilowatt-hours. Machine learning forecasts are the
+      average of five runs. DOSM counts industry and mining as commercial, and public lighting as
+      domestic.</p>
     </div>
     <details><summary>View the numbers</summary>@@FORECAST_TABLES@@</details>
   </section>
 
   <section class="card">
-    <h3>Size of the miss in each test year</h3>
-    <div class="controls">@@MENU_ERRORS@@</div>
-    <div class="chart" id="chart-errors" role="img" aria-label="Dot chart of the average miss of each method in each year. The numbers are in the results table."></div>
+    <h3>Which method missed by the least?</h3>
+    <p class="say" id="say-errors" role="status"></p>
+    <div class="controls">@@MENU_ERRORS@@
+      <label>Year <select id="year-errors" autocomplete="off">
+        <option value="average">2022-2024</option><option>2022</option>
+        <option>2023</option><option>2024</option></select></label></div>
+    <div class="chart" id="chart-errors" role="img" aria-label="Bar chart of the average miss of each method. The numbers are in the results table."></div>
     <div class="notes">
-      <p>Further left is better. Marks far apart mean the method was good in one year and poor in
-      another, so it is hard to rely on.</p>
+      <p>Try changing the year. The order moves around, so one good year does not prove that a
+      method is reliable.</p>
       <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
-      <a href="#ref-8">[8]</a>. MAPE
-      (mean absolute percentage error) is the average miss as a percentage of the true value. The
-      numbers are in the <a href="#results">results table</a>.</p>
+      <a href="#ref-8">[8]</a>. The miss is the MAPE (mean absolute percentage error): the average
+      distance from the true value, as a percentage. All the numbers are in the
+      <a href="#results">results table</a>.</p>
     </div>
   </section>
 
   <section class="card">
-    <h3>Does adding one economic indicator reduce the error?</h3>
-    <div class="controls">@@MENU_INDICATORS@@
-      <label>Forecasting <select id="design" autocomplete="off">
-        <option value="level">the amount used</option>
-        <option value="change">the change since last year</option></select></label></div>
-    <div class="chart" id="chart-indicators" role="img" aria-label="Dot chart of the change in error from adding each indicator. The numbers are in the table below."></div>
+    <h3>Did economic data help more than random numbers?</h3>
+    <p class="say" id="say-economy" role="status"></p>
+    <div class="controls">@@MENU_ECONOMY@@
+      <label>Model <select id="model" autocomplete="off">
+        <option>Random Forest</option><option>Linear Regression</option>
+        <option>AdaBoost</option></select></label></div>
+    <div class="chart" id="chart-economy" role="img" aria-label="Bar chart of the average miss with no economic data, real economic data and random numbers. The numbers are in the table below."></div>
     <div class="notes">
-      <p>Marks to the left of the upright line helped. The bottom row shows 20 made-up series of
-      random numbers. Where they do just as well as a real indicator, its help may only be luck.</p>
+      <p>Random numbers know nothing about the economy. If they help as much as real data does, the
+      help is probably luck.</p>
       <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
-      <a href="#ref-8">[8]</a>. To pass our rule, an indicator had to reduce the error in all three years
-      and beat at least 95% of the random series. None of the @@TESTS@@ tests passed. The random
-      series are used only for this check.</p>
+      <a href="#ref-8">[8]</a>. Real data means all five indicators together. Random numbers means five
+      made-up series, and the bar is the middle result of 20 tries. The models forecast the change
+      since last year, the only design where economic data seemed to help.</p>
     </div>
-    <details><summary>View the numbers</summary>@@INDICATOR_TABLES@@</details>
+    <details><summary>View the numbers</summary>@@ECONOMY_TABLES@@</details>
+    <h3 class="second">Each indicator on its own</h3>
+    <p>Each one was added alone, across all sectors, models and two designs. To pass, it had to reduce
+    the miss in all three years and beat at least 95% of random series. <strong>None of the
+    @@TESTS@@ tests passed.</strong></p>
+    @@INDICATOR_SUMMARY@@
+    <details><summary>View every test for the chosen sector</summary>@@INDICATOR_TABLES@@</details>
   </section>
 
   <section class="card">
-    <h3>What the Random Forest relied on</h3>
-    <div class="controls">@@MENU_SHAP@@</div>
-    <div class="chart" id="chart-shap" role="img" aria-label="Bar chart of the importance of each input. The numbers are in the table below."></div>
+    <h3>What did the Random Forest rely on?</h3>
+    <p class="say" id="say-shap" role="status"></p>
+    <div class="controls">@@MENU_SHAP@@
+      <label>Year <select id="year-shap" autocomplete="off">
+        <option value="average">2022-2024</option><option>2022</option>
+        <option>2023</option><option>2024</option></select></label></div>
+    <div class="chart" id="chart-shap" role="img" aria-label="Bar chart of how much each input mattered. The numbers are in the table below."></div>
     <div class="notes">
-      <p>Longer bars mattered more to the model. Marks far apart mean the model's reasons changed
-      from year to year. This shows what the model used, not what causes electricity use.</p>
+      <p>The bars add up to 100%. They show what the model used, not what causes electricity use.
+      Consumer prices rank high mostly because prices and electricity use both rise over time.</p>
       <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
       <a href="#ref-8">[8]</a>, using SHAP (SHapley Additive exPlanations), a method that shares each forecast
-      out between the inputs. Average covers 15 runs: three years and five random starts.</p>
+      out between the inputs. Each bar adds up all versions of an input, such as prices 1 and 3
+      months ago.</p>
     </div>
     <details><summary>View the numbers</summary>@@SHAP_TABLES@@</details>
   </section>
@@ -134,9 +158,10 @@
       month, and five economic indicators 1 and 3 months earlier: manufacturing output, consumer
       prices, exports, imports and unemployment. A two-stage selection kept the 8 most useful
       inputs out of 26.</li>
-    <li><strong>The simple methods.</strong> Seasonal naive repeats the same month last year.
-      Trend + month draws a straight line plus a fixed amount for each month. Naive + latest
-      growth multiplies the same month last year by the latest yearly growth.</li>
+    <li><strong>The simple methods.</strong> Same month last year repeats that number (experts
+      call it seasonal naive). Straight-line trend draws a line through time, plus a fixed amount
+      for each month. Last year + latest growth takes the same month last year and adds the latest
+      yearly growth.</li>
     <li><strong>No peeking.</strong> A test replaced all later months with nonsense and ran
       everything again. The earlier forecasts did not change.</li>
   </ul>
@@ -168,8 +193,8 @@
         data the models learned from, above all for the 2022 test.</li>
     <li><strong>Optimistic timing.</strong> On 17 December 2026, DOSM's electricity file ended in June
         2026 and the indicators in October, so a real forecaster would not have last month's
-        numbers. This flatters the ML models and Naive + latest growth. With much older inputs, no
-        ML model clearly beat the seasonal baseline.</li>
+        numbers. This flatters the ML models and Last year + latest growth. With much older inputs,
+        no ML model clearly beat the same month last year.</li>
     <li><strong>One month ahead only.</strong> Longer forecasts would be harder.</li>
     <li><strong>Only two sectors.</strong> Factories cannot be separated from shops and offices.
         <a href="#ref-4">[4]</a></li>
@@ -188,13 +213,13 @@
         sensible choices. Others might do better.</li>
     <li><strong>Many comparisons.</strong> With this many tests, some look good by luck. That is why
         the random series are included.</li>
-    <li><strong>Checks added later.</strong> Naive + latest growth was not in the original brief. Testing
+    <li><strong>Checks added later.</strong> Last year + latest growth was not in the original brief. Testing
         indicators on the yearly change, and the groups of random series, were added after the
         first results.</li>
     <li><strong>The best model was chosen on the test years,</strong> so its score is slightly
         flattering.</li>
-    <li><strong>SHAP shares credit between similar inputs.</strong> Consumer prices 1 and 3 months ago are
-        almost the same, so do not read too much into their separate bars.</li>
+    <li><strong>SHAP shares credit between similar inputs.</strong> Consumer prices, exports and past
+        electricity use often rise together, so do not read too much into small differences.</li>
   </ul>
 
   <h2 id="references">References</h2>

@@ -12,6 +12,8 @@ It makes, in output/tables:
     surviving_features.csv   how often each feature survived selection
     indicator_verdicts.csv   which economic indicators really helped
     shap_stability.csv    do the top features stay the same?
+    shap_shares.csv       how much each family of inputs mattered, in %
+    real_vs_random.csv    real economic data against random numbers
 and four charts in output/charts.
 
 Words used in this file
@@ -33,11 +35,12 @@ import settings as s                # our own choices, from settings.py
 from models import BASELINES, MODELS
 
 NAIVE = "Seasonal naive"            # the baseline every method is compared with
+GROWTH = "Naive + latest growth"    # the best simple method
 METHODS = [*BASELINES, *MODELS]     # all six methods, simple ones first
 
 # Colours, checked for colour-blind readers. Text stays black or grey.
-INK, GREY, GRID = "#191919", "#666666", "#e6e6e6"
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+INK, GREY, GRID, LIGHT_GREY = "#1c2421", "#55605a", "#e2e5e0", "#8a938e"
+BRASS, GREEN, PINE, RED = "#b8821b", "#2a8c74", "#1f6f5f", "#b4452f"
 
 
 # ----------------------------------------------------------------- 1. ERRORS
@@ -271,150 +274,169 @@ def make_indicator_verdicts():
     return real, table[fake]
 
 
-# ----------------------------------------------------------------- 5. CHARTS
+# ------------------------------------------- 5. NUMBERS FOR THE SIMPLE CHARTS
+# Plain names for readers who do not know the technical ones.
+PLAIN_NAMES = {
+    "Seasonal naive": "Same month last year",
+    "Trend + month": "Straight-line trend",
+    "Naive + latest growth": "Last year + latest growth",
+    **{model: model for model in MODELS},                      # models keep theirs
+}
+
+# Many features are versions of the same thing, such as CPI 1 and 3 months ago.
+# This gives each family of features one plain name.
+INPUT_GROUPS = {
+    "consumption": "Past electricity use",
+    "month": "Time of year",
+    "ipi_manufacturing": "Manufacturing output",
+    "cpi": "Consumer prices",
+    "exports": "Exports",
+    "imports": "Imports",
+    "unemployment": "Unemployment rate",
+}
+
+
+def make_shap_shares(shap_table, model):
+    """Share of the total SHAP importance for each family of inputs, in %."""
+    rows = shap_table[shap_table["model"] == model].copy()
+    # Cut off the ending: cpi_lag3 -> cpi, and month_02 -> month.
+    family = rows["feature"].str.replace(r"(_lag\d+|_\d\d)$", "", regex=True)
+    rows["input"] = family.map(INPUT_GROUPS)
+    by_year = (rows.groupby(["target", "input", "test_year"])["importance"].sum()
+               .unstack("test_year").fillna(0))                # one column per year
+    by_year["average"] = by_year.sum(axis=1)                   # all years together
+    # Divide by each sector's total, so that every column adds up to 100%.
+    shares = 100 * by_year / by_year.groupby("target").transform("sum")
+    return shares.reset_index()
+
+
+def make_real_vs_random(errors):
+    """The miss with no economic data, with real data, and with random numbers.
+
+    This uses the "yearly change" design, the only one where economic data
+    seemed to help. For random numbers we take the middle one of 20 tries.
+    """
+    groups = pd.read_csv(s.TABLES / "placebo_groups.csv")      # random series
+    miss = errors.groupby(["variant", "target", "method"])["miss"].mean()
+    rows = []                                                  # collects results
+    for target in s.TARGETS:
+        for model in MODELS:
+            tries = groups[(groups["target"] == target) & (groups["model"] == model)]
+            each_try = tries.groupby("group")["mae"].mean()    # one miss per try
+            real = miss["predict_change", target, model]
+            rows.append({"target": target, "model": model,
+                         "without": miss["predict_change_no_economics", target, model],
+                         "real": real, "random": each_try.median(),
+                         # In how many of the 20 tries was random at least as good?
+                         "tries_as_good": (each_try <= real).sum()})
+    return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------- 6. CHARTS
+# Each chart has one message, written in its title.
 def tidy(axis, title):
     """Give every chart the same plain look."""
     axis.set_title(title, loc="left", fontsize=11, color=INK, fontweight="bold")
     for side in ("top", "right", "left"):
         axis.spines[side].set_visible(False)                   # remove the box
     axis.spines["bottom"].set_color(GRID)
-    axis.tick_params(colors=GREY, labelsize=9, length=0)
+    axis.tick_params(colors=INK, labelsize=10, length=0)
     axis.set_axisbelow(True)                                   # grid behind data
 
 
-def label(feature):
-    """Turn a column name such as cpi_lag3 into words."""
-    if feature.startswith("month_"):                           # month_02 -> Feb
-        return pd.Timestamp(2024, int(feature[-2:]), 1).strftime("%B")
-    name, lag = feature.rsplit("_lag", 1)
-    words = "Consumption" if name == "consumption" else s.INDICATORS[name]
-    return f"{words}, {lag} month{'' if lag == '1' else 's'} ago"
+def draw_bars(axis, names, values, colours, words):
+    """Sideways bars, first one on top, with the value written beside each."""
+    position = np.arange(len(values))                          # one row per bar
+    axis.barh(position, values, color=colours, height=0.65)
+    for row, (value, word) in enumerate(zip(values, words)):
+        axis.text(value + 0.02 * max(values), row, word, va="center", fontsize=10, color=INK)
+    axis.set_yticks(position, names)
+    axis.invert_yaxis()                                        # first bar on top
+    axis.set_xlim(0, 1.25 * max(values))                       # room for the words
+    axis.set_xticks([])                                        # the words are enough
+
+
+def finish(figure, title, note, file_name):
+    """Add the title and the note, then save the picture."""
+    figure.suptitle(title, x=0.01, ha="left", fontsize=14, color=INK, fontweight="bold")
+    figure.text(0.01, 0.01, note, fontsize=9, color=GREY)
+    figure.savefig(s.CHARTS / file_name, dpi=150)
+    plt.close(figure)
 
 
 def chart_forecasts(errors, best):
-    """Actual against forecast for 2024, one panel per target."""
+    """2024: the real line, the simple formula and the best ML model."""
     figure, axes = plt.subplots(3, 1, figsize=(9, 10.5), sharex=True)
-    lines = [(NAIVE, ORANGE, "baseline"), ("Trend + month", AQUA, "baseline"),
-             (best, BLUE, "main")]
+    lines = [(GROWTH, BRASS, "baseline"), (best, GREEN, "main")]
     for axis, (target, name) in zip(axes, s.TARGETS.items()):
         for method, colour, variant in lines:
             rows = errors[(errors["target"] == target) & (errors["method"] == method)
                           & (errors["variant"] == variant) & (errors["year"] == 2024)]
             values = rows.groupby("date")["forecast"].mean()   # average of seeds
-            axis.plot(values.index, values, color=colour, linewidth=2, label=method)
+            axis.plot(values.index, values, color=colour, linewidth=2.2,
+                      label=f"Forecast: {PLAIN_NAMES[method]}")
         actual = rows.groupby("date")["actual"].first()        # the real numbers
-        axis.plot(actual.index, actual, color=INK, linewidth=2, marker="o",
+        axis.plot(actual.index, actual, color=INK, linewidth=2.6, marker="o",
                   markersize=5, label="Actual")
         tidy(axis, name)
         axis.grid(axis="y", color=GRID, linewidth=0.8)
-        axis.set_ylabel("MKWh", color=GREY, fontsize=9)
+        axis.set_ylabel("MKWh", color=GREY, fontsize=10)
         axis.yaxis.set_major_formatter(lambda value, _: f"{value:,.0f}")
     axes[-1].set_xticks(actual.index, [d.strftime("%b") for d in actual.index])
     handles, names = axes[0].get_legend_handles_labels()
-    figure.legend(handles, names, loc="upper left", bbox_to_anchor=(0.06, 0.955),
-                  ncols=4, frameon=False, fontsize=10)
-    figure.suptitle("Electricity consumption in 2024: actual against forecast",
-                    x=0.07, ha="left", fontsize=14, color=INK, fontweight="bold")
-    figure.text(0.07, 0.01, "The vertical axes do not start at zero and differ between panels. "
-                f"{best} is the average of five seeds.", fontsize=8.5, color=GREY)
-    figure.tight_layout(rect=(0, 0.025, 1, 0.93))
-    figure.savefig(s.CHARTS / "forecast_2024.png", dpi=150)
-    plt.close(figure)
+    figure.legend(handles, names, loc="upper left", bbox_to_anchor=(0.0, 0.965),
+                  ncols=3, frameon=False, fontsize=10)
+    figure.tight_layout(rect=(0, 0.03, 1, 0.94))
+    finish(figure, "2024: the simple formula follows the real line more closely",
+           "MKWh = millions of kilowatt-hours. The vertical axes do not start at zero.",
+           "forecast_2024.png")
 
 
-def chart_accuracy(summary):
-    """The error in each year. Dots far apart mean an unstable method."""
-    figure, axes = plt.subplots(1, 3, figsize=(11, 4.4), sharey=True, sharex=True)
+def chart_average_miss(summary):
+    """One bar per method, from the smallest miss to the largest."""
+    figure, axes = plt.subplots(1, 3, figsize=(14, 4.2))
     for axis, (target, name) in zip(axes, s.TARGETS.items()):
-        rows = summary[summary["target"] == target].set_index("method").loc[METHODS[::-1]]
-        years = rows[[f"mape_{y}" for y in s.TEST_YEARS]]      # three columns
-        position = np.arange(len(rows))                        # one line per method
-        axis.hlines(position, years.min(axis=1), years.max(axis=1), color=GRID, linewidth=4)
-        for column, colour, shape in zip(years, [BLUE, ORANGE, AQUA], "osD"):
-            axis.scatter(years[column], position, color=colour, marker=shape, s=55, zorder=3,
-                         edgecolor="white", linewidth=1, label=column[-4:])
-        axis.scatter(rows["mape_pct"], position, color=INK, marker="|", s=190,
-                     linewidth=2.5, zorder=4, label="Average")
-        axis.set_yticks(position, rows.index)
+        rows = summary[summary["target"] == target].sort_values("mape_pct")
+        draw_bars(axis, [PLAIN_NAMES[m] for m in rows["method"]], rows["mape_pct"].tolist(),
+                  [GREEN if m in MODELS else BRASS for m in rows["method"]],
+                  [f"{value:.1f}%" for value in rows["mape_pct"]])
         tidy(axis, name)
-        axis.grid(axis="x", color=GRID, linewidth=0.8)
-        axis.set_xlabel("Average miss (MAPE, %)", color=GREY, fontsize=9)
-    # Set the limits last, once every dot is drawn, so that none is cut off.
-    axes[0].set_xlim(0, 1.05 * summary[[f"mape_{y}" for y in s.TEST_YEARS]].max().max())
-    handles, names = axes[0].get_legend_handles_labels()
-    figure.legend(handles, names, loc="upper left", bbox_to_anchor=(0.005, 0.93),
-                  ncols=4, frameon=False, fontsize=10)
-    figure.suptitle("Forecast error in each test year (further left is better)",
-                    x=0.012, ha="left", fontsize=14, color=INK, fontweight="bold")
-    figure.tight_layout(rect=(0, 0, 1, 0.9))
-    figure.savefig(s.CHARTS / "error_by_year.png", dpi=150)
-    plt.close(figure)
+    figure.tight_layout(rect=(0, 0.06, 1, 0.93))
+    finish(figure, "Average miss, 2022-2024: the simple formula has the shortest bar",
+           "Brass = simple methods. Green = machine learning. Shorter is better.",
+           "average_miss.png")
 
 
-def chart_shap(table, importance, best):
-    """The most important features of the best model, with each year shown."""
-    figure, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+def chart_real_vs_random(table, best):
+    """Three bars per sector: no economic data, real data, random numbers."""
+    figure, axes = plt.subplots(1, 3, figsize=(14, 3.2))
     for axis, (target, name) in zip(axes, s.TARGETS.items()):
-        mean = importance[(importance["target"] == target) & (importance["model"] == best)]
-        mean = mean.nlargest(8, "importance").set_index("feature")["importance"][::-1]
-        position = np.arange(len(mean))
-        axis.barh(position, mean, color=BLUE, height=0.6, label="Average of 15 runs")
-        rows = table[(table["target"] == target) & (table["model"] == best)]
-        for year, shape in zip(s.TEST_YEARS, "osD"):
-            # Average over the seeds. Not selected in a run counts as zero.
-            per_year = (rows[rows["test_year"] == year].groupby("feature")["importance"].sum()
-                        / len(s.SEEDS)).reindex(mean.index).fillna(0)
-            axis.scatter(per_year, position, color="white", edgecolor=INK, marker=shape,
-                         s=32, linewidth=1.2, zorder=3, label=f"Test year {year}")
-        axis.set_yticks(position, [label(f) for f in mean.index])
+        row = table[(table["target"] == target) & (table["model"] == best)].iloc[0]
+        values = [row["without"], row["real"], row["random"]]
+        draw_bars(axis, ["No economic data", "Real economic data", "Random numbers"], values,
+                  [LIGHT_GREY, PINE, RED], [f"{value:,.0f} MKWh" for value in values])
         tidy(axis, name)
-        axis.grid(axis="x", color=GRID, linewidth=0.8)
-        axis.set_xlabel("Average effect on the forecast (MKWh)", color=GREY, fontsize=9)
-    handles, names = axes[0].get_legend_handles_labels()
-    figure.legend(handles, names, loc="upper left", bbox_to_anchor=(0.005, 0.935),
-                  ncols=4, frameon=False, fontsize=10)
-    figure.suptitle(f"What drives the {best} forecasts (SHAP importance)",
-                    x=0.009, ha="left", fontsize=14, color=INK, fontweight="bold")
-    figure.tight_layout(rect=(0, 0, 1, 0.9))
-    figure.savefig(s.CHARTS / "shap_best_model.png", dpi=150)
-    plt.close(figure)
+    figure.tight_layout(rect=(0, 0.08, 1, 0.9))
+    finish(figure, "Random numbers helped about as much as real economic data",
+           f"Average miss of the {best} when it forecasts the yearly change. Shorter is better.",
+           "real_vs_random.png")
 
 
-def chart_indicators(real, fake):
-    """Real indicators against the random placebo series, for both designs."""
-    figure, axes = plt.subplots(2, 3, figsize=(12, 8.4), sharey=True)
-    names = list(s.INDICATORS)[::-1]                           # bottom to top
-    titles = {"level": "forecasting the level", "change": "forecasting the yearly change"}
-    for row, (design, words) in zip(axes, titles.items()):     # one row per design
-        for axis, model in zip(row, MODELS):                   # one column per model
-            for offset, target, colour, shape in zip(
-                    [0.22, 0, -0.22], s.TARGETS, [BLUE, ORANGE, AQUA], "osD"):
-                rows = real[(real["design"] == design) & (real["model"] == model)
-                            & (real["target"] == target)].set_index("added")
-                axis.scatter(rows.loc[names, "change_mean"],
-                             np.arange(len(names)) + offset, color=colour, marker=shape,
-                             s=48, zorder=3, edgecolor="white", linewidth=1,
-                             label=s.TARGETS[target])
-            # The shaded band holds the middle 90% of the fake series.
-            band = fake[(fake["design"] == design) & (fake["model"] == model)]
-            low, high = np.percentile(band["change_mean"], [5, 95])
-            axis.axvspan(low, high, color="#eeeeee", zorder=0,
-                         label="Where 90% of fake series fall")
-            axis.axvline(0, color=GREY, linewidth=1)           # no change
-            axis.set_yticks(np.arange(len(names)), [s.INDICATORS[n] for n in names])
-            tidy(axis, f"{model}\n{words}")
-            axis.set_xlabel("Change in error (%), left of 0 = helped", color=GREY, fontsize=9)
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    figure.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.005, 0.965),
-                  ncols=4, frameon=False, fontsize=10)
-    figure.suptitle("Does adding one economic indicator reduce the error?",
-                    x=0.01, ha="left", fontsize=14, color=INK, fontweight="bold")
-    figure.tight_layout(rect=(0, 0, 1, 0.94))
-    figure.savefig(s.CHARTS / "indicator_tests.png", dpi=150)
-    plt.close(figure)
+def chart_shap(shares, best):
+    """What the best model paid attention to, as shares that add up to 100%."""
+    figure, axes = plt.subplots(1, 3, figsize=(14, 4.2))
+    for axis, (target, name) in zip(axes, s.TARGETS.items()):
+        rows = shares[shares["target"] == target].sort_values("average", ascending=False)
+        draw_bars(axis, rows["input"].tolist(), rows["average"].tolist(), GREEN,
+                  [f"{value:.0f}%" for value in rows["average"]])
+        tidy(axis, name)
+    figure.tight_layout(rect=(0, 0.06, 1, 0.93))
+    finish(figure, f"What the {best} relied on (share of SHAP importance)",
+           "Average of three test years and five seeds. It shows what the model used, not what "
+           "causes electricity use.", "shap_best_model.png")
 
 
-# -------------------------------------------------------------------- 6. RUN
+# -------------------------------------------------------------------- 7. RUN
 def main():
     """Run step 6 from start to finish."""
     errors = load_errors()                                     # every miss
@@ -441,10 +463,15 @@ def main():
     real.round(3).to_csv(s.TABLES / "indicator_verdicts.csv", index=False)
     stability.round(3).to_csv(s.TABLES / "shap_stability.csv", index=False)
 
+    shares = make_shap_shares(shap_table, best)                # numbers for the charts
+    shares.round(3).to_csv(s.TABLES / "shap_shares.csv", index=False)
+    versus = make_real_vs_random(errors)
+    versus.round(3).to_csv(s.TABLES / "real_vs_random.csv", index=False)
+
     chart_forecasts(errors, best)                              # draw the charts
-    chart_accuracy(summary)
-    chart_shap(shap_table, importance, best)
-    chart_indicators(real, fake)
+    chart_average_miss(summary)
+    chart_real_vs_random(versus, best)
+    chart_shap(shares, best)
 
     print(summary.round(2).to_string(index=False))             # show the result
     print(f"\nBest ML model on average: {best}")

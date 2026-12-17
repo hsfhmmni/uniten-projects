@@ -26,7 +26,10 @@ step in plain language.
 4. **The results were unstable from year to year**, and so were the reasons the
    models gave for their forecasts.
 
-![Forecast error of each method in each test year](output/charts/error_by_year.png)
+![Average miss of each method, 2022 to 2024](output/charts/average_miss.png)
+
+*Same month last year* is the seasonal naive baseline, *Straight-line trend* is
+Trend + month, and *Last year + latest growth* is Naive + latest growth.
 
 ## Main results
 
@@ -119,7 +122,7 @@ CPI is the clearest warning. It is often a top feature, yet adding it made the
 2022 error for the commercial sector 69-106% worse, depending on the model. CPI and consumption
 both rise over time, so CPI mostly tells a model "it is later now".
 
-![Effect of adding each indicator, against random series](output/charts/indicator_tests.png)
+![Miss with no economic data, real data and random numbers](output/charts/real_vs_random.png)
 
 ### How stable were the results?
 
@@ -139,9 +142,8 @@ both rise over time, so CPI mostly tells a model "it is later now".
 
 ![SHAP importance for the Random Forest](output/charts/shap_best_model.png)
 
-Bars are averages. The white markers show each test year, so markers far apart
-mean the model's reasons changed. SHAP (SHapley Additive exPlanations) shows what
-the *model* used, not what causes electricity use.
+Each bar adds up all versions of an input, and the bars add up to 100%. SHAP
+(SHapley Additive exPlanations) shows what the *model* used, not what causes electricity use.
 
 ### Features that survived selection
 
@@ -206,7 +208,8 @@ computer may differ in the last decimals.
 
 Other tables in `output/tables`: `variants.csv` (all seven designs),
 `economics_value.csv` (with and without economic data), `indicator_verdicts.csv`
-(one indicator at a time), `shap_stability.csv`, and `forecasts.csv` (every single
+(one indicator at a time), `real_vs_random.csv`, `shap_shares.csv`,
+`shap_stability.csv`, and `forecasts.csv` (every single
 forecast).
 
 ## Data

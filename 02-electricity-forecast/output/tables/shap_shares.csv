@@ -1,0 +1,21 @@
+target,input,2022,2023,2024,average
+commercial,Consumer prices,45.264,5.373,60.822,44.305
+commercial,Exports,7.492,15.458,1.384,6.19
+commercial,Imports,0.0,3.866,0.0,0.844
+commercial,Manufacturing output,12.731,17.36,4.419,9.603
+commercial,Past electricity use,23.358,27.993,27.757,26.559
+commercial,Time of year,1.297,3.375,0.0,1.105
+commercial,Unemployment rate,9.859,26.574,5.618,11.395
+domestic,Consumer prices,24.733,9.715,16.86,17.579
+domestic,Exports,0.07,0.965,0.0,0.284
+domestic,Imports,0.0,1.946,1.058,0.942
+domestic,Manufacturing output,4.426,0.0,0.0,1.491
+domestic,Past electricity use,67.642,78.671,76.19,73.982
+domestic,Time of year,0.0,4.433,4.235,2.863
+domestic,Unemployment rate,3.128,4.27,1.657,2.859
+total,Consumer prices,35.822,29.708,63.377,49.072
+total,Exports,9.49,32.324,6.703,13.236
+total,Imports,0.0,8.535,1.905,2.966
+total,Manufacturing output,16.681,10.765,2.319,7.691
+total,Past electricity use,29.457,15.325,23.709,23.166
+total,Unemployment rate,8.549,3.345,1.988,3.869

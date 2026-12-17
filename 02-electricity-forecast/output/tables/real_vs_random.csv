@@ -1,0 +1,10 @@
+target,model,without,real,random,tries_as_good
+total,Linear Regression,592.552,662.885,614.11,13
+total,Random Forest,598.843,434.784,450.739,8
+total,AdaBoost,814.243,538.747,511.547,11
+commercial,Linear Regression,480.37,594.221,645.467,5
+commercial,Random Forest,603.746,439.312,410.605,13
+commercial,AdaBoost,634.622,379.677,392.377,6
+domestic,Linear Regression,118.472,137.199,166.453,2
+domestic,Random Forest,197.211,197.003,196.114,11
+domestic,AdaBoost,194.289,210.793,191.646,18
