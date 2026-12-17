@@ -40,7 +40,7 @@ points for the random parts of a model).
 | | AdaBoost | 902 | 6.5% | 9.2 | 6.9 | 3.5 | 5.7 | 0.31 | No |
 | Commercial and industrial | Seasonal naive | 623 | 6.0% | 6.7 | 6.7 | 4.5 | 2.3 | 0 | (reference) |
 | | Trend + month | 916 | 8.7% | 9.0 | 9.9 | 7.2 | 2.7 | 0 | No |
-| | *Naive + latest growth* | **313** | **3.1%** | 4.4 | 3.0 | 1.8 | 2.7 | 0 | **Yes** |
+| | *Naive + latest growth* | **313** | **3.0%** | 4.4 | 3.0 | 1.8 | 2.7 | 0 | **Yes** |
 | | Linear Regression | 828 | 7.9% | 6.1 | 14.9 | 2.6 | 12.3 | 0.66 | No |
 | | Random Forest | 543 | 5.2% | 6.1 | 6.5 | 2.9 | 3.6 | 0.16 | No |
 | | AdaBoost | 614 | 5.9% | 6.9 | 7.8 | 3.0 | 4.8 | 0.24 | No |
