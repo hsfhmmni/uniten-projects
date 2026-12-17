@@ -1,0 +1,973 @@
+variant,target,method,seed,year,mae,mape
+baseline,commercial,Naive + latest growth,0,2022,436.348,4.426
+baseline,commercial,Naive + latest growth,0,2023,308.224,2.957
+baseline,commercial,Naive + latest growth,0,2024,193.063,1.758
+baseline,commercial,Seasonal naive,0,2022,667.9,6.73
+baseline,commercial,Seasonal naive,0,2023,709.386,6.697
+baseline,commercial,Seasonal naive,0,2024,492.17,4.467
+baseline,commercial,Trend + month,0,2022,890.957,9.024
+baseline,commercial,Trend + month,0,2023,1053.538,9.945
+baseline,commercial,Trend + month,0,2024,802.161,7.254
+baseline,domestic,Naive + latest growth,0,2022,104.496,3.247
+baseline,domestic,Naive + latest growth,0,2023,86.249,2.561
+baseline,domestic,Naive + latest growth,0,2024,132.754,3.601
+baseline,domestic,Seasonal naive,0,2022,89.47,2.774
+baseline,domestic,Seasonal naive,0,2023,221.81,6.441
+baseline,domestic,Seasonal naive,0,2024,267.774,7.236
+baseline,domestic,Trend + month,0,2022,203.659,6.419
+baseline,domestic,Trend + month,0,2023,71.802,2.255
+baseline,domestic,Trend + month,0,2024,121.069,3.241
+baseline,total,Naive + latest growth,0,2022,407.153,3.13
+baseline,total,Naive + latest growth,0,2023,315.128,2.275
+baseline,total,Naive + latest growth,0,2024,255.389,1.736
+baseline,total,Seasonal naive,0,2022,669.642,5.088
+baseline,total,Seasonal naive,0,2023,911.53,6.491
+baseline,total,Seasonal naive,0,2024,743.073,5.05
+baseline,total,Trend + month,0,2022,687.298,5.235
+baseline,total,Trend + month,0,2023,1020.154,7.245
+baseline,total,Trend + month,0,2024,904.743,6.129
+main,commercial,AdaBoost,0,2022,716.01,7.243
+main,commercial,AdaBoost,0,2023,828.104,7.743
+main,commercial,AdaBoost,0,2024,302.877,2.714
+main,commercial,AdaBoost,1,2022,670.221,6.787
+main,commercial,AdaBoost,1,2023,844.665,7.901
+main,commercial,AdaBoost,1,2024,319.139,2.856
+main,commercial,AdaBoost,2,2022,738.003,7.45
+main,commercial,AdaBoost,2,2023,810.158,7.569
+main,commercial,AdaBoost,2,2024,365.592,3.271
+main,commercial,AdaBoost,3,2022,566.328,5.769
+main,commercial,AdaBoost,3,2023,817.798,7.652
+main,commercial,AdaBoost,3,2024,338.963,3.034
+main,commercial,AdaBoost,4,2022,715.639,7.259
+main,commercial,AdaBoost,4,2023,845.526,7.902
+main,commercial,AdaBoost,4,2024,334.625,2.995
+main,commercial,Linear Regression,0,2022,607.636,6.137
+main,commercial,Linear Regression,0,2023,1594.784,14.927
+main,commercial,Linear Regression,0,2024,296.32,2.714
+main,commercial,Linear Regression,1,2022,607.636,6.137
+main,commercial,Linear Regression,1,2023,1798.875,16.862
+main,commercial,Linear Regression,1,2024,289.421,2.643
+main,commercial,Linear Regression,2,2022,607.636,6.137
+main,commercial,Linear Regression,2,2023,1227.245,11.542
+main,commercial,Linear Regression,2,2024,289.421,2.643
+main,commercial,Linear Regression,3,2022,607.636,6.137
+main,commercial,Linear Regression,3,2023,1657.317,15.587
+main,commercial,Linear Regression,3,2024,275.261,2.516
+main,commercial,Linear Regression,4,2022,607.636,6.137
+main,commercial,Linear Regression,4,2023,1657.317,15.587
+main,commercial,Linear Regression,4,2024,289.421,2.643
+main,commercial,Random Forest,0,2022,658.923,6.69
+main,commercial,Random Forest,0,2023,709.448,6.633
+main,commercial,Random Forest,0,2024,322.475,2.889
+main,commercial,Random Forest,1,2022,548.385,5.591
+main,commercial,Random Forest,1,2023,712.153,6.659
+main,commercial,Random Forest,1,2024,319.039,2.857
+main,commercial,Random Forest,2,2022,585.318,5.956
+main,commercial,Random Forest,2,2023,674.09,6.284
+main,commercial,Random Forest,2,2024,315.059,2.825
+main,commercial,Random Forest,3,2022,597.136,6.07
+main,commercial,Random Forest,3,2023,700.691,6.537
+main,commercial,Random Forest,3,2024,352.362,3.153
+main,commercial,Random Forest,4,2022,631.998,6.423
+main,commercial,Random Forest,4,2023,690.57,6.439
+main,commercial,Random Forest,4,2024,321.9,2.883
+main,domestic,AdaBoost,0,2022,86.511,2.749
+main,domestic,AdaBoost,0,2023,242.834,7.018
+main,domestic,AdaBoost,0,2024,292.389,7.831
+main,domestic,AdaBoost,1,2022,95.687,3.08
+main,domestic,AdaBoost,1,2023,228.322,6.59
+main,domestic,AdaBoost,1,2024,315.271,8.458
+main,domestic,AdaBoost,2,2022,114.528,3.684
+main,domestic,AdaBoost,2,2023,209.215,6.062
+main,domestic,AdaBoost,2,2024,296.273,7.924
+main,domestic,AdaBoost,3,2022,94.776,2.958
+main,domestic,AdaBoost,3,2023,232.145,6.719
+main,domestic,AdaBoost,3,2024,339.027,9.098
+main,domestic,AdaBoost,4,2022,111.315,3.567
+main,domestic,AdaBoost,4,2023,225.223,6.503
+main,domestic,AdaBoost,4,2024,312.14,8.37
+main,domestic,Linear Regression,0,2022,134.24,4.258
+main,domestic,Linear Regression,0,2023,118.599,3.55
+main,domestic,Linear Regression,0,2024,184.589,4.989
+main,domestic,Linear Regression,1,2022,116.067,3.679
+main,domestic,Linear Regression,1,2023,105.075,3.197
+main,domestic,Linear Regression,1,2024,176.425,4.75
+main,domestic,Linear Regression,2,2022,116.067,3.679
+main,domestic,Linear Regression,2,2023,118.599,3.55
+main,domestic,Linear Regression,2,2024,176.425,4.75
+main,domestic,Linear Regression,3,2022,116.067,3.679
+main,domestic,Linear Regression,3,2023,118.599,3.55
+main,domestic,Linear Regression,3,2024,176.425,4.75
+main,domestic,Linear Regression,4,2022,116.067,3.679
+main,domestic,Linear Regression,4,2023,108.317,3.282
+main,domestic,Linear Regression,4,2024,176.425,4.75
+main,domestic,Random Forest,0,2022,98.789,3.173
+main,domestic,Random Forest,0,2023,183.343,5.292
+main,domestic,Random Forest,0,2024,241.362,6.459
+main,domestic,Random Forest,1,2022,91.685,2.936
+main,domestic,Random Forest,1,2023,180.702,5.214
+main,domestic,Random Forest,1,2024,218.154,5.839
+main,domestic,Random Forest,2,2022,94.883,3.051
+main,domestic,Random Forest,2,2023,175.613,5.08
+main,domestic,Random Forest,2,2024,214.604,5.744
+main,domestic,Random Forest,3,2022,90.848,2.902
+main,domestic,Random Forest,3,2023,181.499,5.241
+main,domestic,Random Forest,3,2024,216.991,5.808
+main,domestic,Random Forest,4,2022,89.155,2.854
+main,domestic,Random Forest,4,2023,188.604,5.447
+main,domestic,Random Forest,4,2024,218.555,5.849
+main,total,AdaBoost,0,2022,1045.656,8.004
+main,total,AdaBoost,0,2023,973.435,6.886
+main,total,AdaBoost,0,2024,515.333,3.452
+main,total,AdaBoost,1,2022,1281.224,9.797
+main,total,AdaBoost,1,2023,984.558,6.966
+main,total,AdaBoost,1,2024,520.399,3.486
+main,total,AdaBoost,2,2022,1248.174,9.544
+main,total,AdaBoost,2,2023,985.444,6.971
+main,total,AdaBoost,2,2024,546.281,3.66
+main,total,AdaBoost,3,2022,1325.989,10.134
+main,total,AdaBoost,3,2023,962.682,6.809
+main,total,AdaBoost,3,2024,533.207,3.567
+main,total,AdaBoost,4,2022,1132.643,8.676
+main,total,AdaBoost,4,2023,975.798,6.905
+main,total,AdaBoost,4,2024,503.723,3.373
+main,total,Linear Regression,0,2022,475.857,3.66
+main,total,Linear Regression,0,2023,1327.864,9.376
+main,total,Linear Regression,0,2024,480.944,3.23
+main,total,Linear Regression,1,2022,475.857,3.66
+main,total,Linear Regression,1,2023,1176.296,8.306
+main,total,Linear Regression,1,2024,313.278,2.14
+main,total,Linear Regression,2,2022,475.857,3.66
+main,total,Linear Regression,2,2023,1834.728,12.99
+main,total,Linear Regression,2,2024,428.977,2.883
+main,total,Linear Regression,3,2022,475.857,3.66
+main,total,Linear Regression,3,2023,1834.728,12.99
+main,total,Linear Regression,3,2024,313.278,2.14
+main,total,Linear Regression,4,2022,475.857,3.66
+main,total,Linear Regression,4,2023,2260.843,16.021
+main,total,Linear Regression,4,2024,428.163,2.887
+main,total,Random Forest,0,2022,813.169,6.216
+main,total,Random Forest,0,2023,943.053,6.663
+main,total,Random Forest,0,2024,554.035,3.71
+main,total,Random Forest,1,2022,771.493,5.906
+main,total,Random Forest,1,2023,927.829,6.561
+main,total,Random Forest,1,2024,537.781,3.601
+main,total,Random Forest,2,2022,679.14,5.207
+main,total,Random Forest,2,2023,944.998,6.685
+main,total,Random Forest,2,2024,543.929,3.643
+main,total,Random Forest,3,2022,740.832,5.673
+main,total,Random Forest,3,2023,929.95,6.578
+main,total,Random Forest,3,2024,553.151,3.702
+main,total,Random Forest,4,2022,743.198,5.69
+main,total,Random Forest,4,2023,940.665,6.65
+main,total,Random Forest,4,2024,539.728,3.615
+mutual_information,commercial,AdaBoost,0,2022,1248.897,12.603
+mutual_information,commercial,AdaBoost,0,2023,795.578,7.429
+mutual_information,commercial,AdaBoost,0,2024,321.944,2.882
+mutual_information,commercial,AdaBoost,1,2022,1430.506,14.424
+mutual_information,commercial,AdaBoost,1,2023,754.919,7.059
+mutual_information,commercial,AdaBoost,1,2024,342.912,3.067
+mutual_information,commercial,AdaBoost,2,2022,1500.407,15.136
+mutual_information,commercial,AdaBoost,2,2023,783.952,7.318
+mutual_information,commercial,AdaBoost,2,2024,352.977,3.154
+mutual_information,commercial,AdaBoost,3,2022,1068.954,10.767
+mutual_information,commercial,AdaBoost,3,2023,764.867,7.144
+mutual_information,commercial,AdaBoost,3,2024,330.202,2.951
+mutual_information,commercial,AdaBoost,4,2022,984.139,9.937
+mutual_information,commercial,AdaBoost,4,2023,808.274,7.535
+mutual_information,commercial,AdaBoost,4,2024,341.618,3.056
+mutual_information,commercial,Linear Regression,0,2022,564.4,5.738
+mutual_information,commercial,Linear Regression,0,2023,1190.13,11.163
+mutual_information,commercial,Linear Regression,0,2024,296.32,2.714
+mutual_information,commercial,Linear Regression,1,2022,720.958,7.292
+mutual_information,commercial,Linear Regression,1,2023,1569.084,14.69
+mutual_information,commercial,Linear Regression,1,2024,289.421,2.643
+mutual_information,commercial,Linear Regression,2,2022,453.064,4.563
+mutual_information,commercial,Linear Regression,2,2023,1058.286,9.93
+mutual_information,commercial,Linear Regression,2,2024,296.32,2.714
+mutual_information,commercial,Linear Regression,3,2022,778.788,7.879
+mutual_information,commercial,Linear Regression,3,2023,1954.258,18.327
+mutual_information,commercial,Linear Regression,3,2024,275.261,2.516
+mutual_information,commercial,Linear Regression,4,2022,599.869,6.097
+mutual_information,commercial,Linear Regression,4,2023,1425.654,13.406
+mutual_information,commercial,Linear Regression,4,2024,289.421,2.643
+mutual_information,commercial,Random Forest,0,2022,749.669,7.569
+mutual_information,commercial,Random Forest,0,2023,679.267,6.331
+mutual_information,commercial,Random Forest,0,2024,326.24,2.922
+mutual_information,commercial,Random Forest,1,2022,707.11,7.164
+mutual_information,commercial,Random Forest,1,2023,714.225,6.675
+mutual_information,commercial,Random Forest,1,2024,323.89,2.901
+mutual_information,commercial,Random Forest,2,2022,710.941,7.197
+mutual_information,commercial,Random Forest,2,2023,670.302,6.237
+mutual_information,commercial,Random Forest,2,2024,325.436,2.918
+mutual_information,commercial,Random Forest,3,2022,684.629,6.922
+mutual_information,commercial,Random Forest,3,2023,727.647,6.792
+mutual_information,commercial,Random Forest,3,2024,354.306,3.17
+mutual_information,commercial,Random Forest,4,2022,705.721,7.154
+mutual_information,commercial,Random Forest,4,2023,694.38,6.47
+mutual_information,commercial,Random Forest,4,2024,322.469,2.889
+mutual_information,domestic,AdaBoost,0,2022,94.748,3.012
+mutual_information,domestic,AdaBoost,0,2023,230.729,6.664
+mutual_information,domestic,AdaBoost,0,2024,228.469,6.095
+mutual_information,domestic,AdaBoost,1,2022,102.131,3.268
+mutual_information,domestic,AdaBoost,1,2023,209.299,6.047
+mutual_information,domestic,AdaBoost,1,2024,227.498,6.079
+mutual_information,domestic,AdaBoost,2,2022,88.034,2.791
+mutual_information,domestic,AdaBoost,2,2023,246.148,7.116
+mutual_information,domestic,AdaBoost,2,2024,227.062,6.078
+mutual_information,domestic,AdaBoost,3,2022,97.122,3.098
+mutual_information,domestic,AdaBoost,3,2023,235.486,6.81
+mutual_information,domestic,AdaBoost,3,2024,249.487,6.659
+mutual_information,domestic,AdaBoost,4,2022,107.927,3.456
+mutual_information,domestic,AdaBoost,4,2023,171.647,4.93
+mutual_information,domestic,AdaBoost,4,2024,200.274,5.353
+mutual_information,domestic,Linear Regression,0,2022,137.167,4.383
+mutual_information,domestic,Linear Regression,0,2023,168.91,4.953
+mutual_information,domestic,Linear Regression,0,2024,168.263,4.541
+mutual_information,domestic,Linear Regression,1,2022,134.45,4.285
+mutual_information,domestic,Linear Regression,1,2023,142.226,4.226
+mutual_information,domestic,Linear Regression,1,2024,161.847,4.352
+mutual_information,domestic,Linear Regression,2,2022,134.45,4.285
+mutual_information,domestic,Linear Regression,2,2023,168.91,4.953
+mutual_information,domestic,Linear Regression,2,2024,161.847,4.352
+mutual_information,domestic,Linear Regression,3,2022,137.167,4.383
+mutual_information,domestic,Linear Regression,3,2023,168.91,4.953
+mutual_information,domestic,Linear Regression,3,2024,161.847,4.352
+mutual_information,domestic,Linear Regression,4,2022,137.167,4.383
+mutual_information,domestic,Linear Regression,4,2023,168.91,4.953
+mutual_information,domestic,Linear Regression,4,2024,174.896,4.698
+mutual_information,domestic,Random Forest,0,2022,93.3,2.995
+mutual_information,domestic,Random Forest,0,2023,195.383,5.626
+mutual_information,domestic,Random Forest,0,2024,242.255,6.468
+mutual_information,domestic,Random Forest,1,2022,88.807,2.833
+mutual_information,domestic,Random Forest,1,2023,188.839,5.434
+mutual_information,domestic,Random Forest,1,2024,230.996,6.171
+mutual_information,domestic,Random Forest,2,2022,93.566,2.992
+mutual_information,domestic,Random Forest,2,2023,191.966,5.536
+mutual_information,domestic,Random Forest,2,2024,231.197,6.175
+mutual_information,domestic,Random Forest,3,2022,90.684,2.886
+mutual_information,domestic,Random Forest,3,2023,193.134,5.564
+mutual_information,domestic,Random Forest,3,2024,223.252,5.963
+mutual_information,domestic,Random Forest,4,2022,89.096,2.842
+mutual_information,domestic,Random Forest,4,2023,190.41,5.486
+mutual_information,domestic,Random Forest,4,2024,229.26,6.123
+mutual_information,total,AdaBoost,0,2022,1109.107,8.498
+mutual_information,total,AdaBoost,0,2023,993.145,7.025
+mutual_information,total,AdaBoost,0,2024,493.898,3.308
+mutual_information,total,AdaBoost,1,2022,1038.631,7.97
+mutual_information,total,AdaBoost,1,2023,999.52,7.074
+mutual_information,total,AdaBoost,1,2024,507.891,3.398
+mutual_information,total,AdaBoost,2,2022,1044.762,7.979
+mutual_information,total,AdaBoost,2,2023,1027.645,7.266
+mutual_information,total,AdaBoost,2,2024,471.07,3.151
+mutual_information,total,AdaBoost,3,2022,1037.274,7.961
+mutual_information,total,AdaBoost,3,2023,885.161,6.273
+mutual_information,total,AdaBoost,3,2024,515.693,3.454
+mutual_information,total,AdaBoost,4,2022,858.774,6.56
+mutual_information,total,AdaBoost,4,2023,1020.811,7.217
+mutual_information,total,AdaBoost,4,2024,487.92,3.267
+mutual_information,total,Linear Regression,0,2022,740.433,5.658
+mutual_information,total,Linear Regression,0,2023,1327.864,9.376
+mutual_information,total,Linear Regression,0,2024,480.944,3.23
+mutual_information,total,Linear Regression,1,2022,582.671,4.472
+mutual_information,total,Linear Regression,1,2023,1176.296,8.306
+mutual_information,total,Linear Regression,1,2024,313.278,2.14
+mutual_information,total,Linear Regression,2,2022,740.433,5.658
+mutual_information,total,Linear Regression,2,2023,1834.728,12.99
+mutual_information,total,Linear Regression,2,2024,311.609,2.141
+mutual_information,total,Linear Regression,3,2022,582.671,4.472
+mutual_information,total,Linear Regression,3,2023,1834.728,12.99
+mutual_information,total,Linear Regression,3,2024,428.977,2.883
+mutual_information,total,Linear Regression,4,2022,740.433,5.658
+mutual_information,total,Linear Regression,4,2023,2260.843,16.021
+mutual_information,total,Linear Regression,4,2024,317.112,2.17
+mutual_information,total,Random Forest,0,2022,604.807,4.641
+mutual_information,total,Random Forest,0,2023,944.816,6.675
+mutual_information,total,Random Forest,0,2024,550.776,3.688
+mutual_information,total,Random Forest,1,2022,601.256,4.625
+mutual_information,total,Random Forest,1,2023,924.392,6.536
+mutual_information,total,Random Forest,1,2024,537.174,3.596
+mutual_information,total,Random Forest,2,2022,563.596,4.333
+mutual_information,total,Random Forest,2,2023,940.848,6.656
+mutual_information,total,Random Forest,2,2024,513.357,3.435
+mutual_information,total,Random Forest,3,2022,594.006,4.565
+mutual_information,total,Random Forest,3,2023,932.057,6.593
+mutual_information,total,Random Forest,3,2024,565.896,3.789
+mutual_information,total,Random Forest,4,2022,625.067,4.8
+mutual_information,total,Random Forest,4,2023,939.984,6.645
+mutual_information,total,Random Forest,4,2024,531.653,3.559
+no_economics,commercial,AdaBoost,0,2022,406.148,4.164
+no_economics,commercial,AdaBoost,0,2023,1121.285,10.456
+no_economics,commercial,AdaBoost,0,2024,400.186,3.576
+no_economics,commercial,AdaBoost,1,2022,421.741,4.316
+no_economics,commercial,AdaBoost,1,2023,1074.317,10.01
+no_economics,commercial,AdaBoost,1,2024,335.31,2.997
+no_economics,commercial,AdaBoost,2,2022,438.038,4.485
+no_economics,commercial,AdaBoost,2,2023,845.067,7.894
+no_economics,commercial,AdaBoost,2,2024,358.721,3.207
+no_economics,commercial,AdaBoost,3,2022,432.322,4.431
+no_economics,commercial,AdaBoost,3,2023,1159.072,10.812
+no_economics,commercial,AdaBoost,3,2024,397.122,3.55
+no_economics,commercial,AdaBoost,4,2022,379.809,3.905
+no_economics,commercial,AdaBoost,4,2023,944.615,8.816
+no_economics,commercial,AdaBoost,4,2024,377.428,3.374
+no_economics,commercial,Linear Regression,0,2022,302.278,3.061
+no_economics,commercial,Linear Regression,0,2023,522.734,4.915
+no_economics,commercial,Linear Regression,0,2024,321.947,2.904
+no_economics,commercial,Linear Regression,1,2022,331.939,3.356
+no_economics,commercial,Linear Regression,1,2023,522.734,4.915
+no_economics,commercial,Linear Regression,1,2024,321.947,2.904
+no_economics,commercial,Linear Regression,2,2022,302.278,3.061
+no_economics,commercial,Linear Regression,2,2023,534.186,5.021
+no_economics,commercial,Linear Regression,2,2024,321.947,2.904
+no_economics,commercial,Linear Regression,3,2022,332.496,3.363
+no_economics,commercial,Linear Regression,3,2023,522.734,4.915
+no_economics,commercial,Linear Regression,3,2024,321.947,2.904
+no_economics,commercial,Linear Regression,4,2022,343.738,3.477
+no_economics,commercial,Linear Regression,4,2023,522.734,4.915
+no_economics,commercial,Linear Regression,4,2024,321.947,2.904
+no_economics,commercial,Random Forest,0,2022,410.805,4.212
+no_economics,commercial,Random Forest,0,2023,861.199,8.021
+no_economics,commercial,Random Forest,0,2024,326.37,2.925
+no_economics,commercial,Random Forest,1,2022,454.468,4.657
+no_economics,commercial,Random Forest,1,2023,943.523,8.789
+no_economics,commercial,Random Forest,1,2024,338.508,3.03
+no_economics,commercial,Random Forest,2,2022,411.94,4.226
+no_economics,commercial,Random Forest,2,2023,878.032,8.182
+no_economics,commercial,Random Forest,2,2024,328.617,2.946
+no_economics,commercial,Random Forest,3,2022,434.908,4.452
+no_economics,commercial,Random Forest,3,2023,875.723,8.162
+no_economics,commercial,Random Forest,3,2024,349.191,3.126
+no_economics,commercial,Random Forest,4,2022,408.277,4.19
+no_economics,commercial,Random Forest,4,2023,909.609,8.472
+no_economics,commercial,Random Forest,4,2024,338.378,3.031
+no_economics,domestic,AdaBoost,0,2022,101.325,3.194
+no_economics,domestic,AdaBoost,0,2023,211.405,6.097
+no_economics,domestic,AdaBoost,0,2024,326.714,8.775
+no_economics,domestic,AdaBoost,1,2022,88.82,2.825
+no_economics,domestic,AdaBoost,1,2023,237.211,6.871
+no_economics,domestic,AdaBoost,1,2024,342.26,9.202
+no_economics,domestic,AdaBoost,2,2022,81.268,2.567
+no_economics,domestic,AdaBoost,2,2023,235.773,6.831
+no_economics,domestic,AdaBoost,2,2024,338.31,9.098
+no_economics,domestic,AdaBoost,3,2022,95.475,3.032
+no_economics,domestic,AdaBoost,3,2023,185.792,5.387
+no_economics,domestic,AdaBoost,3,2024,328.373,8.821
+no_economics,domestic,AdaBoost,4,2022,95.775,3.028
+no_economics,domestic,AdaBoost,4,2023,229.163,6.644
+no_economics,domestic,AdaBoost,4,2024,349.041,9.377
+no_economics,domestic,Linear Regression,0,2022,92.556,2.925
+no_economics,domestic,Linear Regression,0,2023,117.282,3.4
+no_economics,domestic,Linear Regression,0,2024,143.89,3.889
+no_economics,domestic,Linear Regression,1,2022,88.244,2.726
+no_economics,domestic,Linear Regression,1,2023,117.282,3.4
+no_economics,domestic,Linear Regression,1,2024,158.908,4.292
+no_economics,domestic,Linear Regression,2,2022,88.244,2.726
+no_economics,domestic,Linear Regression,2,2023,117.282,3.4
+no_economics,domestic,Linear Regression,2,2024,147.668,3.968
+no_economics,domestic,Linear Regression,3,2022,92.556,2.925
+no_economics,domestic,Linear Regression,3,2023,117.282,3.4
+no_economics,domestic,Linear Regression,3,2024,143.026,3.871
+no_economics,domestic,Linear Regression,4,2022,92.556,2.925
+no_economics,domestic,Linear Regression,4,2023,117.282,3.4
+no_economics,domestic,Linear Regression,4,2024,143.026,3.871
+no_economics,domestic,Random Forest,0,2022,103.723,3.318
+no_economics,domestic,Random Forest,0,2023,161.708,4.675
+no_economics,domestic,Random Forest,0,2024,221.234,5.932
+no_economics,domestic,Random Forest,1,2022,101.852,3.255
+no_economics,domestic,Random Forest,1,2023,164.343,4.757
+no_economics,domestic,Random Forest,1,2024,225.068,6.033
+no_economics,domestic,Random Forest,2,2022,100.601,3.219
+no_economics,domestic,Random Forest,2,2023,164.761,4.765
+no_economics,domestic,Random Forest,2,2024,226.425,6.073
+no_economics,domestic,Random Forest,3,2022,97.301,3.102
+no_economics,domestic,Random Forest,3,2023,167.875,4.861
+no_economics,domestic,Random Forest,3,2024,223.471,5.991
+no_economics,domestic,Random Forest,4,2022,99.982,3.196
+no_economics,domestic,Random Forest,4,2023,164.689,4.768
+no_economics,domestic,Random Forest,4,2024,223.284,5.983
+no_economics,total,AdaBoost,0,2022,1310.903,10.022
+no_economics,total,AdaBoost,0,2023,1029.043,7.281
+no_economics,total,AdaBoost,0,2024,564.846,3.805
+no_economics,total,AdaBoost,1,2022,1011.889,7.742
+no_economics,total,AdaBoost,1,2023,962.724,6.801
+no_economics,total,AdaBoost,1,2024,567.541,3.821
+no_economics,total,AdaBoost,2,2022,1089.059,8.34
+no_economics,total,AdaBoost,2,2023,1073.327,7.595
+no_economics,total,AdaBoost,2,2024,526.193,3.524
+no_economics,total,AdaBoost,3,2022,1230.598,9.408
+no_economics,total,AdaBoost,3,2023,990.518,6.994
+no_economics,total,AdaBoost,3,2024,588.664,3.965
+no_economics,total,AdaBoost,4,2022,1184.074,9.056
+no_economics,total,AdaBoost,4,2023,999.41,7.065
+no_economics,total,AdaBoost,4,2024,517.644,3.464
+no_economics,total,Linear Regression,0,2022,644.841,4.911
+no_economics,total,Linear Regression,0,2023,764.67,5.442
+no_economics,total,Linear Regression,0,2024,364.544,2.49
+no_economics,total,Linear Regression,1,2022,644.841,4.911
+no_economics,total,Linear Regression,1,2023,764.67,5.442
+no_economics,total,Linear Regression,1,2024,364.544,2.49
+no_economics,total,Linear Regression,2,2022,651.487,4.959
+no_economics,total,Linear Regression,2,2023,749.466,5.331
+no_economics,total,Linear Regression,2,2024,397.828,2.719
+no_economics,total,Linear Regression,3,2022,644.841,4.911
+no_economics,total,Linear Regression,3,2023,764.67,5.442
+no_economics,total,Linear Regression,3,2024,364.544,2.49
+no_economics,total,Linear Regression,4,2022,644.841,4.911
+no_economics,total,Linear Regression,4,2023,764.67,5.442
+no_economics,total,Linear Regression,4,2024,357.825,2.455
+no_economics,total,Random Forest,0,2022,737.277,5.634
+no_economics,total,Random Forest,0,2023,955.432,6.758
+no_economics,total,Random Forest,0,2024,507.638,3.399
+no_economics,total,Random Forest,1,2022,806.061,6.159
+no_economics,total,Random Forest,1,2023,956.364,6.76
+no_economics,total,Random Forest,1,2024,518.03,3.471
+no_economics,total,Random Forest,2,2022,728.503,5.571
+no_economics,total,Random Forest,2,2023,923.656,6.528
+no_economics,total,Random Forest,2,2024,501.381,3.357
+no_economics,total,Random Forest,3,2022,769.848,5.883
+no_economics,total,Random Forest,3,2023,946.101,6.691
+no_economics,total,Random Forest,3,2024,531.013,3.559
+no_economics,total,Random Forest,4,2022,762.499,5.829
+no_economics,total,Random Forest,4,2023,967.46,6.838
+no_economics,total,Random Forest,4,2024,501.804,3.361
+no_selection,commercial,AdaBoost,0,2022,1103.921,11.107
+no_selection,commercial,AdaBoost,0,2023,877.357,8.193
+no_selection,commercial,AdaBoost,0,2024,319.487,2.86
+no_selection,commercial,AdaBoost,1,2022,900.536,9.086
+no_selection,commercial,AdaBoost,1,2023,850.473,7.939
+no_selection,commercial,AdaBoost,1,2024,331.474,2.964
+no_selection,commercial,AdaBoost,2,2022,935.036,9.435
+no_selection,commercial,AdaBoost,2,2023,878.375,8.196
+no_selection,commercial,AdaBoost,2,2024,342.245,3.063
+no_selection,commercial,AdaBoost,3,2022,1009.595,10.167
+no_selection,commercial,AdaBoost,3,2023,1104.072,10.308
+no_selection,commercial,AdaBoost,3,2024,346.176,3.097
+no_selection,commercial,AdaBoost,4,2022,853.979,8.604
+no_selection,commercial,AdaBoost,4,2023,898.27,8.386
+no_selection,commercial,AdaBoost,4,2024,328.465,2.929
+no_selection,commercial,Linear Regression,0,2022,1167.384,11.829
+no_selection,commercial,Linear Regression,0,2023,1907.804,17.937
+no_selection,commercial,Linear Regression,0,2024,433.193,3.906
+no_selection,commercial,Linear Regression,1,2022,1167.384,11.829
+no_selection,commercial,Linear Regression,1,2023,1907.804,17.937
+no_selection,commercial,Linear Regression,1,2024,433.193,3.906
+no_selection,commercial,Linear Regression,2,2022,1167.384,11.829
+no_selection,commercial,Linear Regression,2,2023,1907.804,17.937
+no_selection,commercial,Linear Regression,2,2024,433.193,3.906
+no_selection,commercial,Linear Regression,3,2022,1167.384,11.829
+no_selection,commercial,Linear Regression,3,2023,1907.804,17.937
+no_selection,commercial,Linear Regression,3,2024,433.193,3.906
+no_selection,commercial,Linear Regression,4,2022,1167.384,11.829
+no_selection,commercial,Linear Regression,4,2023,1907.804,17.937
+no_selection,commercial,Linear Regression,4,2024,433.193,3.906
+no_selection,commercial,Random Forest,0,2022,704.469,7.122
+no_selection,commercial,Random Forest,0,2023,821.836,7.661
+no_selection,commercial,Random Forest,0,2024,347.677,3.113
+no_selection,commercial,Random Forest,1,2022,680.675,6.884
+no_selection,commercial,Random Forest,1,2023,851.168,7.929
+no_selection,commercial,Random Forest,1,2024,336.744,3.015
+no_selection,commercial,Random Forest,2,2022,642.614,6.503
+no_selection,commercial,Random Forest,2,2023,818.472,7.618
+no_selection,commercial,Random Forest,2,2024,333.89,2.991
+no_selection,commercial,Random Forest,3,2022,622.315,6.299
+no_selection,commercial,Random Forest,3,2023,810.354,7.556
+no_selection,commercial,Random Forest,3,2024,377.77,3.382
+no_selection,commercial,Random Forest,4,2022,687.797,6.96
+no_selection,commercial,Random Forest,4,2023,839.47,7.817
+no_selection,commercial,Random Forest,4,2024,342.392,3.067
+no_selection,domestic,AdaBoost,0,2022,99.783,3.179
+no_selection,domestic,AdaBoost,0,2023,204.669,5.91
+no_selection,domestic,AdaBoost,0,2024,288.173,7.706
+no_selection,domestic,AdaBoost,1,2022,95.824,3.061
+no_selection,domestic,AdaBoost,1,2023,208.562,6.021
+no_selection,domestic,AdaBoost,1,2024,321.997,8.644
+no_selection,domestic,AdaBoost,2,2022,76.563,2.44
+no_selection,domestic,AdaBoost,2,2023,246.262,7.122
+no_selection,domestic,AdaBoost,2,2024,250.683,6.71
+no_selection,domestic,AdaBoost,3,2022,88.43,2.791
+no_selection,domestic,AdaBoost,3,2023,235.603,6.784
+no_selection,domestic,AdaBoost,3,2024,302.074,8.097
+no_selection,domestic,AdaBoost,4,2022,108.585,3.484
+no_selection,domestic,AdaBoost,4,2023,259.313,7.494
+no_selection,domestic,AdaBoost,4,2024,266.697,7.128
+no_selection,domestic,Linear Regression,0,2022,229.305,7.329
+no_selection,domestic,Linear Regression,0,2023,201.131,5.899
+no_selection,domestic,Linear Regression,0,2024,246.656,6.688
+no_selection,domestic,Linear Regression,1,2022,229.305,7.329
+no_selection,domestic,Linear Regression,1,2023,201.131,5.899
+no_selection,domestic,Linear Regression,1,2024,246.656,6.688
+no_selection,domestic,Linear Regression,2,2022,229.305,7.329
+no_selection,domestic,Linear Regression,2,2023,201.131,5.899
+no_selection,domestic,Linear Regression,2,2024,246.656,6.688
+no_selection,domestic,Linear Regression,3,2022,229.305,7.329
+no_selection,domestic,Linear Regression,3,2023,201.131,5.899
+no_selection,domestic,Linear Regression,3,2024,246.656,6.688
+no_selection,domestic,Linear Regression,4,2022,229.305,7.329
+no_selection,domestic,Linear Regression,4,2023,201.131,5.899
+no_selection,domestic,Linear Regression,4,2024,246.656,6.688
+no_selection,domestic,Random Forest,0,2022,95.249,3.06
+no_selection,domestic,Random Forest,0,2023,190.098,5.484
+no_selection,domestic,Random Forest,0,2024,244.171,6.532
+no_selection,domestic,Random Forest,1,2022,91.79,2.927
+no_selection,domestic,Random Forest,1,2023,179.396,5.176
+no_selection,domestic,Random Forest,1,2024,228.847,6.119
+no_selection,domestic,Random Forest,2,2022,99.563,3.202
+no_selection,domestic,Random Forest,2,2023,183.833,5.311
+no_selection,domestic,Random Forest,2,2024,226.921,6.065
+no_selection,domestic,Random Forest,3,2022,95.251,3.041
+no_selection,domestic,Random Forest,3,2023,188.651,5.442
+no_selection,domestic,Random Forest,3,2024,222.237,5.944
+no_selection,domestic,Random Forest,4,2022,92.64,2.955
+no_selection,domestic,Random Forest,4,2023,186.918,5.39
+no_selection,domestic,Random Forest,4,2024,230.836,6.172
+no_selection,total,AdaBoost,0,2022,1108.365,8.483
+no_selection,total,AdaBoost,0,2023,990.186,7.003
+no_selection,total,AdaBoost,0,2024,489.588,3.276
+no_selection,total,AdaBoost,1,2022,1351.457,10.302
+no_selection,total,AdaBoost,1,2023,1072.676,7.582
+no_selection,total,AdaBoost,1,2024,555.868,3.72
+no_selection,total,AdaBoost,2,2022,1252.745,9.558
+no_selection,total,AdaBoost,2,2023,1061.058,7.507
+no_selection,total,AdaBoost,2,2024,515.135,3.448
+no_selection,total,AdaBoost,3,2022,1247.42,9.533
+no_selection,total,AdaBoost,3,2023,1036.945,7.329
+no_selection,total,AdaBoost,3,2024,535.244,3.584
+no_selection,total,AdaBoost,4,2022,1104.508,8.408
+no_selection,total,AdaBoost,4,2023,1047.347,7.407
+no_selection,total,AdaBoost,4,2024,504.963,3.379
+no_selection,total,Linear Regression,0,2022,727.049,5.571
+no_selection,total,Linear Regression,0,2023,2129.838,15.141
+no_selection,total,Linear Regression,0,2024,461.778,3.136
+no_selection,total,Linear Regression,1,2022,727.049,5.571
+no_selection,total,Linear Regression,1,2023,2129.838,15.141
+no_selection,total,Linear Regression,1,2024,461.778,3.136
+no_selection,total,Linear Regression,2,2022,727.049,5.571
+no_selection,total,Linear Regression,2,2023,2129.838,15.141
+no_selection,total,Linear Regression,2,2024,461.778,3.136
+no_selection,total,Linear Regression,3,2022,727.049,5.571
+no_selection,total,Linear Regression,3,2023,2129.838,15.141
+no_selection,total,Linear Regression,3,2024,461.778,3.136
+no_selection,total,Linear Regression,4,2022,727.049,5.571
+no_selection,total,Linear Regression,4,2023,2129.838,15.141
+no_selection,total,Linear Regression,4,2024,461.778,3.136
+no_selection,total,Random Forest,0,2022,788.374,6.03
+no_selection,total,Random Forest,0,2023,961.831,6.799
+no_selection,total,Random Forest,0,2024,553.118,3.707
+no_selection,total,Random Forest,1,2022,771.969,5.908
+no_selection,total,Random Forest,1,2023,955.547,6.758
+no_selection,total,Random Forest,1,2024,550.828,3.69
+no_selection,total,Random Forest,2,2022,667.228,5.112
+no_selection,total,Random Forest,2,2023,946.71,6.693
+no_selection,total,Random Forest,2,2024,547.662,3.669
+no_selection,total,Random Forest,3,2022,775.243,5.927
+no_selection,total,Random Forest,3,2023,944.342,6.676
+no_selection,total,Random Forest,3,2024,578.848,3.877
+no_selection,total,Random Forest,4,2022,784.839,6.004
+no_selection,total,Random Forest,4,2023,949.419,6.714
+no_selection,total,Random Forest,4,2024,560.426,3.755
+predict_change,commercial,AdaBoost,0,2022,566.113,5.695
+predict_change,commercial,AdaBoost,0,2023,307.277,2.898
+predict_change,commercial,AdaBoost,0,2024,303.018,2.784
+predict_change,commercial,AdaBoost,1,2022,559.613,5.649
+predict_change,commercial,AdaBoost,1,2023,237.441,2.264
+predict_change,commercial,AdaBoost,1,2024,299.883,2.757
+predict_change,commercial,AdaBoost,2,2022,571.537,5.761
+predict_change,commercial,AdaBoost,2,2023,293.081,2.78
+predict_change,commercial,AdaBoost,2,2024,315.456,2.89
+predict_change,commercial,AdaBoost,3,2022,573.593,5.764
+predict_change,commercial,AdaBoost,3,2023,227.551,2.159
+predict_change,commercial,AdaBoost,3,2024,304.353,2.796
+predict_change,commercial,AdaBoost,4,2022,586.908,5.907
+predict_change,commercial,AdaBoost,4,2023,248.504,2.358
+predict_change,commercial,AdaBoost,4,2024,300.834,2.765
+predict_change,commercial,Linear Regression,0,2022,575.242,5.833
+predict_change,commercial,Linear Regression,0,2023,645.457,6.058
+predict_change,commercial,Linear Regression,0,2024,296.32,2.714
+predict_change,commercial,Linear Regression,1,2022,575.242,5.833
+predict_change,commercial,Linear Regression,1,2023,1108.162,10.417
+predict_change,commercial,Linear Regression,1,2024,289.421,2.643
+predict_change,commercial,Linear Regression,2,2022,575.242,5.833
+predict_change,commercial,Linear Regression,2,2023,577.694,5.465
+predict_change,commercial,Linear Regression,2,2024,289.421,2.643
+predict_change,commercial,Linear Regression,3,2022,575.242,5.833
+predict_change,commercial,Linear Regression,3,2023,1132.973,10.649
+predict_change,commercial,Linear Regression,3,2024,275.261,2.516
+predict_change,commercial,Linear Regression,4,2022,575.242,5.833
+predict_change,commercial,Linear Regression,4,2023,1132.973,10.649
+predict_change,commercial,Linear Regression,4,2024,289.421,2.643
+predict_change,commercial,Random Forest,0,2022,604.268,6.141
+predict_change,commercial,Random Forest,0,2023,354.74,3.346
+predict_change,commercial,Random Forest,0,2024,386.522,3.546
+predict_change,commercial,Random Forest,1,2022,569.047,5.773
+predict_change,commercial,Random Forest,1,2023,401.319,3.779
+predict_change,commercial,Random Forest,1,2024,327.482,3.014
+predict_change,commercial,Random Forest,2,2022,561.396,5.686
+predict_change,commercial,Random Forest,2,2023,419.925,3.957
+predict_change,commercial,Random Forest,2,2024,367.985,3.38
+predict_change,commercial,Random Forest,3,2022,614.284,6.253
+predict_change,commercial,Random Forest,3,2023,387.861,3.658
+predict_change,commercial,Random Forest,3,2024,302.863,2.786
+predict_change,commercial,Random Forest,4,2022,582.04,5.913
+predict_change,commercial,Random Forest,4,2023,374.24,3.524
+predict_change,commercial,Random Forest,4,2024,335.707,3.088
+predict_change,domestic,AdaBoost,0,2022,241.757,7.585
+predict_change,domestic,AdaBoost,0,2023,204.094,5.916
+predict_change,domestic,AdaBoost,0,2024,267.259,7.15
+predict_change,domestic,AdaBoost,1,2022,198.552,6.261
+predict_change,domestic,AdaBoost,1,2023,222.207,6.453
+predict_change,domestic,AdaBoost,1,2024,179.785,4.851
+predict_change,domestic,AdaBoost,2,2022,199.16,6.271
+predict_change,domestic,AdaBoost,2,2023,214.911,6.215
+predict_change,domestic,AdaBoost,2,2024,182.41,4.912
+predict_change,domestic,AdaBoost,3,2022,197.255,6.223
+predict_change,domestic,AdaBoost,3,2023,217.588,6.283
+predict_change,domestic,AdaBoost,3,2024,212.622,5.707
+predict_change,domestic,AdaBoost,4,2022,199.351,6.275
+predict_change,domestic,AdaBoost,4,2023,216.9,6.279
+predict_change,domestic,AdaBoost,4,2024,208.039,5.608
+predict_change,domestic,Linear Regression,0,2022,134.24,4.258
+predict_change,domestic,Linear Regression,0,2023,118.599,3.55
+predict_change,domestic,Linear Regression,0,2024,184.589,4.989
+predict_change,domestic,Linear Regression,1,2022,116.067,3.679
+predict_change,domestic,Linear Regression,1,2023,105.075,3.197
+predict_change,domestic,Linear Regression,1,2024,176.425,4.75
+predict_change,domestic,Linear Regression,2,2022,116.067,3.679
+predict_change,domestic,Linear Regression,2,2023,118.599,3.55
+predict_change,domestic,Linear Regression,2,2024,176.425,4.75
+predict_change,domestic,Linear Regression,3,2022,116.067,3.679
+predict_change,domestic,Linear Regression,3,2023,118.599,3.55
+predict_change,domestic,Linear Regression,3,2024,176.425,4.75
+predict_change,domestic,Linear Regression,4,2022,116.067,3.679
+predict_change,domestic,Linear Regression,4,2023,108.317,3.282
+predict_change,domestic,Linear Regression,4,2024,176.425,4.75
+predict_change,domestic,Random Forest,0,2022,165.622,5.176
+predict_change,domestic,Random Forest,0,2023,234.406,6.74
+predict_change,domestic,Random Forest,0,2024,242.454,6.543
+predict_change,domestic,Random Forest,1,2022,177.446,5.532
+predict_change,domestic,Random Forest,1,2023,248.169,7.149
+predict_change,domestic,Random Forest,1,2024,174.815,4.739
+predict_change,domestic,Random Forest,2,2022,178.838,5.584
+predict_change,domestic,Random Forest,2,2023,235.701,6.784
+predict_change,domestic,Random Forest,2,2024,170.151,4.625
+predict_change,domestic,Random Forest,3,2022,157.813,4.92
+predict_change,domestic,Random Forest,3,2023,232.964,6.697
+predict_change,domestic,Random Forest,3,2024,176.361,4.783
+predict_change,domestic,Random Forest,4,2022,169.678,5.301
+predict_change,domestic,Random Forest,4,2023,227.803,6.547
+predict_change,domestic,Random Forest,4,2024,162.822,4.427
+predict_change,total,AdaBoost,0,2022,1164.921,8.919
+predict_change,total,AdaBoost,0,2023,285.912,2.066
+predict_change,total,AdaBoost,0,2024,465.356,3.228
+predict_change,total,AdaBoost,1,2022,1081.684,8.289
+predict_change,total,AdaBoost,1,2023,261.138,1.885
+predict_change,total,AdaBoost,1,2024,441.727,3.06
+predict_change,total,AdaBoost,2,2022,605.629,4.647
+predict_change,total,AdaBoost,2,2023,324.387,2.323
+predict_change,total,AdaBoost,2,2024,468.577,3.25
+predict_change,total,AdaBoost,3,2022,967.26,7.401
+predict_change,total,AdaBoost,3,2023,298.44,2.153
+predict_change,total,AdaBoost,3,2024,441.727,3.054
+predict_change,total,AdaBoost,4,2022,565.691,4.364
+predict_change,total,AdaBoost,4,2023,263.31,1.895
+predict_change,total,AdaBoost,4,2024,445.447,3.09
+predict_change,total,Linear Regression,0,2022,475.857,3.66
+predict_change,total,Linear Regression,0,2023,850.388,6.048
+predict_change,total,Linear Regression,0,2024,634.484,4.347
+predict_change,total,Linear Regression,1,2022,475.857,3.66
+predict_change,total,Linear Regression,1,2023,738.379,5.248
+predict_change,total,Linear Regression,1,2024,313.278,2.14
+predict_change,total,Linear Regression,2,2022,475.857,3.66
+predict_change,total,Linear Regression,2,2023,1041.125,7.414
+predict_change,total,Linear Regression,2,2024,668.476,4.578
+predict_change,total,Linear Regression,3,2022,475.857,3.66
+predict_change,total,Linear Regression,3,2023,1041.125,7.414
+predict_change,total,Linear Regression,3,2024,313.278,2.14
+predict_change,total,Linear Regression,4,2022,475.857,3.66
+predict_change,total,Linear Regression,4,2023,1348.309,9.593
+predict_change,total,Linear Regression,4,2024,615.153,4.216
+predict_change,total,Random Forest,0,2022,517.004,3.973
+predict_change,total,Random Forest,0,2023,304.646,2.195
+predict_change,total,Random Forest,0,2024,520.282,3.599
+predict_change,total,Random Forest,1,2022,560.269,4.304
+predict_change,total,Random Forest,1,2023,305.482,2.199
+predict_change,total,Random Forest,1,2024,445.641,3.09
+predict_change,total,Random Forest,2,2022,489.092,3.765
+predict_change,total,Random Forest,2,2023,313.845,2.253
+predict_change,total,Random Forest,2,2024,446.504,3.096
+predict_change,total,Random Forest,3,2022,479.353,3.694
+predict_change,total,Random Forest,3,2023,341.886,2.451
+predict_change,total,Random Forest,3,2024,445.973,3.093
+predict_change,total,Random Forest,4,2022,516.847,3.973
+predict_change,total,Random Forest,4,2023,330.058,2.361
+predict_change,total,Random Forest,4,2024,504.879,3.497
+predict_change_no_economics,commercial,AdaBoost,0,2022,583.565,5.864
+predict_change_no_economics,commercial,AdaBoost,0,2023,917.996,8.534
+predict_change_no_economics,commercial,AdaBoost,0,2024,307.49,2.829
+predict_change_no_economics,commercial,AdaBoost,1,2022,701.01,7.035
+predict_change_no_economics,commercial,AdaBoost,1,2023,1003.16,9.351
+predict_change_no_economics,commercial,AdaBoost,1,2024,307.261,2.821
+predict_change_no_economics,commercial,AdaBoost,2,2022,557.593,5.598
+predict_change_no_economics,commercial,AdaBoost,2,2023,1037.28,9.673
+predict_change_no_economics,commercial,AdaBoost,2,2024,307.632,2.834
+predict_change_no_economics,commercial,AdaBoost,3,2022,578.55,5.8
+predict_change_no_economics,commercial,AdaBoost,3,2023,982.636,9.152
+predict_change_no_economics,commercial,AdaBoost,3,2024,310.029,2.855
+predict_change_no_economics,commercial,AdaBoost,4,2022,666.643,6.702
+predict_change_no_economics,commercial,AdaBoost,4,2023,956.802,8.912
+predict_change_no_economics,commercial,AdaBoost,4,2024,301.677,2.773
+predict_change_no_economics,commercial,Linear Regression,0,2022,576.069,5.813
+predict_change_no_economics,commercial,Linear Regression,0,2023,522.734,4.915
+predict_change_no_economics,commercial,Linear Regression,0,2024,321.947,2.904
+predict_change_no_economics,commercial,Linear Regression,1,2022,629.712,6.348
+predict_change_no_economics,commercial,Linear Regression,1,2023,522.734,4.915
+predict_change_no_economics,commercial,Linear Regression,1,2024,321.947,2.904
+predict_change_no_economics,commercial,Linear Regression,2,2022,576.069,5.813
+predict_change_no_economics,commercial,Linear Regression,2,2023,534.186,5.021
+predict_change_no_economics,commercial,Linear Regression,2,2024,321.947,2.904
+predict_change_no_economics,commercial,Linear Regression,3,2022,567.447,5.727
+predict_change_no_economics,commercial,Linear Regression,3,2023,522.734,4.915
+predict_change_no_economics,commercial,Linear Regression,3,2024,321.947,2.904
+predict_change_no_economics,commercial,Linear Regression,4,2022,621.394,6.273
+predict_change_no_economics,commercial,Linear Regression,4,2023,522.734,4.915
+predict_change_no_economics,commercial,Linear Regression,4,2024,321.947,2.904
+predict_change_no_economics,commercial,Random Forest,0,2022,612.76,6.153
+predict_change_no_economics,commercial,Random Forest,0,2023,794.797,7.405
+predict_change_no_economics,commercial,Random Forest,0,2024,378.425,3.475
+predict_change_no_economics,commercial,Random Forest,1,2022,600.573,6.027
+predict_change_no_economics,commercial,Random Forest,1,2023,886.439,8.255
+predict_change_no_economics,commercial,Random Forest,1,2024,349.446,3.214
+predict_change_no_economics,commercial,Random Forest,2,2022,598.603,6.008
+predict_change_no_economics,commercial,Random Forest,2,2023,826.535,7.701
+predict_change_no_economics,commercial,Random Forest,2,2024,391.0,3.59
+predict_change_no_economics,commercial,Random Forest,3,2022,621.028,6.237
+predict_change_no_economics,commercial,Random Forest,3,2023,839.725,7.832
+predict_change_no_economics,commercial,Random Forest,3,2024,327.432,3.013
+predict_change_no_economics,commercial,Random Forest,4,2022,608.99,6.113
+predict_change_no_economics,commercial,Random Forest,4,2023,892.793,8.317
+predict_change_no_economics,commercial,Random Forest,4,2024,327.643,3.017
+predict_change_no_economics,domestic,AdaBoost,0,2022,197.38,6.189
+predict_change_no_economics,domestic,AdaBoost,0,2023,206.962,5.992
+predict_change_no_economics,domestic,AdaBoost,0,2024,180.28,4.853
+predict_change_no_economics,domestic,AdaBoost,1,2022,199.47,6.25
+predict_change_no_economics,domestic,AdaBoost,1,2023,165.296,4.844
+predict_change_no_economics,domestic,AdaBoost,1,2024,191.102,5.148
+predict_change_no_economics,domestic,AdaBoost,2,2022,204.754,6.401
+predict_change_no_economics,domestic,AdaBoost,2,2023,185.02,5.367
+predict_change_no_economics,domestic,AdaBoost,2,2024,192.762,5.177
+predict_change_no_economics,domestic,AdaBoost,3,2022,204.486,6.42
+predict_change_no_economics,domestic,AdaBoost,3,2023,199.452,5.775
+predict_change_no_economics,domestic,AdaBoost,3,2024,210.148,5.619
+predict_change_no_economics,domestic,AdaBoost,4,2022,201.476,6.325
+predict_change_no_economics,domestic,AdaBoost,4,2023,195.235,5.643
+predict_change_no_economics,domestic,AdaBoost,4,2024,180.511,4.869
+predict_change_no_economics,domestic,Linear Regression,0,2022,92.556,2.925
+predict_change_no_economics,domestic,Linear Regression,0,2023,117.282,3.4
+predict_change_no_economics,domestic,Linear Regression,0,2024,143.89,3.889
+predict_change_no_economics,domestic,Linear Regression,1,2022,88.244,2.726
+predict_change_no_economics,domestic,Linear Regression,1,2023,117.282,3.4
+predict_change_no_economics,domestic,Linear Regression,1,2024,158.908,4.292
+predict_change_no_economics,domestic,Linear Regression,2,2022,88.244,2.726
+predict_change_no_economics,domestic,Linear Regression,2,2023,117.282,3.4
+predict_change_no_economics,domestic,Linear Regression,2,2024,147.668,3.968
+predict_change_no_economics,domestic,Linear Regression,3,2022,92.556,2.925
+predict_change_no_economics,domestic,Linear Regression,3,2023,117.282,3.4
+predict_change_no_economics,domestic,Linear Regression,3,2024,143.026,3.871
+predict_change_no_economics,domestic,Linear Regression,4,2022,92.556,2.925
+predict_change_no_economics,domestic,Linear Regression,4,2023,117.282,3.4
+predict_change_no_economics,domestic,Linear Regression,4,2024,143.026,3.871
+predict_change_no_economics,domestic,Random Forest,0,2022,201.14,6.247
+predict_change_no_economics,domestic,Random Forest,0,2023,216.781,6.219
+predict_change_no_economics,domestic,Random Forest,0,2024,163.765,4.436
+predict_change_no_economics,domestic,Random Forest,1,2022,221.127,6.866
+predict_change_no_economics,domestic,Random Forest,1,2023,226.411,6.508
+predict_change_no_economics,domestic,Random Forest,1,2024,174.24,4.71
+predict_change_no_economics,domestic,Random Forest,2,2022,212.482,6.598
+predict_change_no_economics,domestic,Random Forest,2,2023,217.699,6.256
+predict_change_no_economics,domestic,Random Forest,2,2024,161.677,4.382
+predict_change_no_economics,domestic,Random Forest,3,2022,196.296,6.103
+predict_change_no_economics,domestic,Random Forest,3,2023,220.255,6.335
+predict_change_no_economics,domestic,Random Forest,3,2024,176.527,4.777
+predict_change_no_economics,domestic,Random Forest,4,2022,193.015,5.992
+predict_change_no_economics,domestic,Random Forest,4,2023,214.358,6.155
+predict_change_no_economics,domestic,Random Forest,4,2024,162.389,4.404
+predict_change_no_economics,total,AdaBoost,0,2022,1144.5,8.752
+predict_change_no_economics,total,AdaBoost,0,2023,851.133,6.01
+predict_change_no_economics,total,AdaBoost,0,2024,441.727,3.056
+predict_change_no_economics,total,AdaBoost,1,2022,1143.084,8.736
+predict_change_no_economics,total,AdaBoost,1,2023,903.903,6.388
+predict_change_no_economics,total,AdaBoost,1,2024,441.007,3.05
+predict_change_no_economics,total,AdaBoost,2,2022,1146.438,8.765
+predict_change_no_economics,total,AdaBoost,2,2023,939.508,6.676
+predict_change_no_economics,total,AdaBoost,2,2024,442.385,3.06
+predict_change_no_economics,total,AdaBoost,3,2022,1174.078,8.992
+predict_change_no_economics,total,AdaBoost,3,2023,849.377,6.012
+predict_change_no_economics,total,AdaBoost,3,2024,438.605,3.037
+predict_change_no_economics,total,AdaBoost,4,2022,1140.117,8.709
+predict_change_no_economics,total,AdaBoost,4,2023,709.726,5.011
+predict_change_no_economics,total,AdaBoost,4,2024,448.055,3.095
+predict_change_no_economics,total,Linear Regression,0,2022,644.841,4.911
+predict_change_no_economics,total,Linear Regression,0,2023,764.67,5.442
+predict_change_no_economics,total,Linear Regression,0,2024,364.544,2.49
+predict_change_no_economics,total,Linear Regression,1,2022,644.841,4.911
+predict_change_no_economics,total,Linear Regression,1,2023,764.67,5.442
+predict_change_no_economics,total,Linear Regression,1,2024,364.544,2.49
+predict_change_no_economics,total,Linear Regression,2,2022,651.487,4.959
+predict_change_no_economics,total,Linear Regression,2,2023,749.466,5.331
+predict_change_no_economics,total,Linear Regression,2,2024,397.828,2.719
+predict_change_no_economics,total,Linear Regression,3,2022,644.841,4.911
+predict_change_no_economics,total,Linear Regression,3,2023,764.67,5.442
+predict_change_no_economics,total,Linear Regression,3,2024,364.544,2.49
+predict_change_no_economics,total,Linear Regression,4,2022,644.841,4.911
+predict_change_no_economics,total,Linear Regression,4,2023,764.67,5.442
+predict_change_no_economics,total,Linear Regression,4,2024,357.825,2.455
+predict_change_no_economics,total,Random Forest,0,2022,595.83,4.569
+predict_change_no_economics,total,Random Forest,0,2023,648.197,4.569
+predict_change_no_economics,total,Random Forest,0,2024,462.297,3.207
+predict_change_no_economics,total,Random Forest,1,2022,676.139,5.183
+predict_change_no_economics,total,Random Forest,1,2023,791.863,5.589
+predict_change_no_economics,total,Random Forest,1,2024,469.167,3.253
+predict_change_no_economics,total,Random Forest,2,2022,599.788,4.599
+predict_change_no_economics,total,Random Forest,2,2023,728.242,5.142
+predict_change_no_economics,total,Random Forest,2,2024,483.461,3.351
+predict_change_no_economics,total,Random Forest,3,2022,570.978,4.384
+predict_change_no_economics,total,Random Forest,3,2023,718.542,5.075
+predict_change_no_economics,total,Random Forest,3,2024,470.63,3.264
+predict_change_no_economics,total,Random Forest,4,2022,590.119,4.529
+predict_change_no_economics,total,Random Forest,4,2023,694.35,4.894
+predict_change_no_economics,total,Random Forest,4,2024,483.035,3.348
+publication_delay,commercial,AdaBoost,0,2022,819.47,8.289
+publication_delay,commercial,AdaBoost,0,2023,899.564,8.41
+publication_delay,commercial,AdaBoost,0,2024,317.99,2.844
+publication_delay,commercial,AdaBoost,1,2022,1027.06,10.36
+publication_delay,commercial,AdaBoost,1,2023,896.452,8.377
+publication_delay,commercial,AdaBoost,1,2024,353.972,3.148
+publication_delay,commercial,AdaBoost,2,2022,1028.838,10.369
+publication_delay,commercial,AdaBoost,2,2023,928.006,8.67
+publication_delay,commercial,AdaBoost,2,2024,374.255,3.346
+publication_delay,commercial,AdaBoost,3,2022,970.914,9.794
+publication_delay,commercial,AdaBoost,3,2023,934.09,8.732
+publication_delay,commercial,AdaBoost,3,2024,367.456,3.283
+publication_delay,commercial,AdaBoost,4,2022,966.951,9.758
+publication_delay,commercial,AdaBoost,4,2023,829.655,7.748
+publication_delay,commercial,AdaBoost,4,2024,331.092,2.958
+publication_delay,commercial,Linear Regression,0,2022,757.894,7.626
+publication_delay,commercial,Linear Regression,0,2023,1902.657,17.9
+publication_delay,commercial,Linear Regression,0,2024,539.227,4.863
+publication_delay,commercial,Linear Regression,1,2022,881.514,8.897
+publication_delay,commercial,Linear Regression,1,2023,1661.172,15.629
+publication_delay,commercial,Linear Regression,1,2024,539.227,4.863
+publication_delay,commercial,Linear Regression,2,2022,926.415,9.345
+publication_delay,commercial,Linear Regression,2,2023,1678.247,15.798
+publication_delay,commercial,Linear Regression,2,2024,539.227,4.863
+publication_delay,commercial,Linear Regression,3,2022,731.701,7.361
+publication_delay,commercial,Linear Regression,3,2023,1678.247,15.798
+publication_delay,commercial,Linear Regression,3,2024,539.227,4.863
+publication_delay,commercial,Linear Regression,4,2022,677.804,6.824
+publication_delay,commercial,Linear Regression,4,2023,1678.247,15.798
+publication_delay,commercial,Linear Regression,4,2024,370.955,3.347
+publication_delay,commercial,Random Forest,0,2022,967.323,9.757
+publication_delay,commercial,Random Forest,0,2023,698.102,6.522
+publication_delay,commercial,Random Forest,0,2024,346.447,3.102
+publication_delay,commercial,Random Forest,1,2022,876.288,8.85
+publication_delay,commercial,Random Forest,1,2023,694.26,6.49
+publication_delay,commercial,Random Forest,1,2024,392.812,3.517
+publication_delay,commercial,Random Forest,2,2022,856.556,8.652
+publication_delay,commercial,Random Forest,2,2023,678.005,6.33
+publication_delay,commercial,Random Forest,2,2024,355.608,3.185
+publication_delay,commercial,Random Forest,3,2022,895.329,9.04
+publication_delay,commercial,Random Forest,3,2023,698.525,6.528
+publication_delay,commercial,Random Forest,3,2024,382.179,3.422
+publication_delay,commercial,Random Forest,4,2022,905.359,9.14
+publication_delay,commercial,Random Forest,4,2023,706.57,6.607
+publication_delay,commercial,Random Forest,4,2024,422.284,3.786
+publication_delay,domestic,AdaBoost,0,2022,117.993,3.767
+publication_delay,domestic,AdaBoost,0,2023,238.169,6.899
+publication_delay,domestic,AdaBoost,0,2024,333.324,8.96
+publication_delay,domestic,AdaBoost,1,2022,114.692,3.708
+publication_delay,domestic,AdaBoost,1,2023,225.427,6.528
+publication_delay,domestic,AdaBoost,1,2024,369.306,9.94
+publication_delay,domestic,AdaBoost,2,2022,112.353,3.587
+publication_delay,domestic,AdaBoost,2,2023,228.858,6.635
+publication_delay,domestic,AdaBoost,2,2024,321.538,8.628
+publication_delay,domestic,AdaBoost,3,2022,113.816,3.636
+publication_delay,domestic,AdaBoost,3,2023,226.582,6.571
+publication_delay,domestic,AdaBoost,3,2024,319.318,8.57
+publication_delay,domestic,AdaBoost,4,2022,103.303,3.324
+publication_delay,domestic,AdaBoost,4,2023,245.453,7.109
+publication_delay,domestic,AdaBoost,4,2024,226.056,6.056
+publication_delay,domestic,Linear Regression,0,2022,131.243,4.193
+publication_delay,domestic,Linear Regression,0,2023,73.861,2.265
+publication_delay,domestic,Linear Regression,0,2024,215.793,5.809
+publication_delay,domestic,Linear Regression,1,2022,259.34,8.264
+publication_delay,domestic,Linear Regression,1,2023,73.861,2.265
+publication_delay,domestic,Linear Regression,1,2024,234.193,6.293
+publication_delay,domestic,Linear Regression,2,2022,131.243,4.193
+publication_delay,domestic,Linear Regression,2,2023,73.861,2.265
+publication_delay,domestic,Linear Regression,2,2024,234.193,6.293
+publication_delay,domestic,Linear Regression,3,2022,131.243,4.193
+publication_delay,domestic,Linear Regression,3,2023,73.861,2.265
+publication_delay,domestic,Linear Regression,3,2024,234.193,6.293
+publication_delay,domestic,Linear Regression,4,2022,259.34,8.264
+publication_delay,domestic,Linear Regression,4,2023,73.861,2.265
+publication_delay,domestic,Linear Regression,4,2024,268.979,7.266
+publication_delay,domestic,Random Forest,0,2022,119.034,3.834
+publication_delay,domestic,Random Forest,0,2023,241.908,7.0
+publication_delay,domestic,Random Forest,0,2024,276.081,7.384
+publication_delay,domestic,Random Forest,1,2022,115.611,3.721
+publication_delay,domestic,Random Forest,1,2023,237.988,6.895
+publication_delay,domestic,Random Forest,1,2024,270.996,7.25
+publication_delay,domestic,Random Forest,2,2022,118.371,3.812
+publication_delay,domestic,Random Forest,2,2023,240.45,6.963
+publication_delay,domestic,Random Forest,2,2024,256.793,6.864
+publication_delay,domestic,Random Forest,3,2022,113.337,3.64
+publication_delay,domestic,Random Forest,3,2023,238.354,6.896
+publication_delay,domestic,Random Forest,3,2024,257.371,6.878
+publication_delay,domestic,Random Forest,4,2022,114.551,3.685
+publication_delay,domestic,Random Forest,4,2023,234.68,6.799
+publication_delay,domestic,Random Forest,4,2024,258.542,6.909
+publication_delay,total,AdaBoost,0,2022,1302.879,9.933
+publication_delay,total,AdaBoost,0,2023,1045.753,7.399
+publication_delay,total,AdaBoost,0,2024,546.594,3.659
+publication_delay,total,AdaBoost,1,2022,1144.534,8.724
+publication_delay,total,AdaBoost,1,2023,1065.802,7.534
+publication_delay,total,AdaBoost,1,2024,639.975,4.292
+publication_delay,total,AdaBoost,2,2022,1224.114,9.323
+publication_delay,total,AdaBoost,2,2023,1015.179,7.175
+publication_delay,total,AdaBoost,2,2024,513.795,3.436
+publication_delay,total,AdaBoost,3,2022,940.298,7.154
+publication_delay,total,AdaBoost,3,2023,996.038,7.047
+publication_delay,total,AdaBoost,3,2024,553.856,3.707
+publication_delay,total,AdaBoost,4,2022,1658.623,12.65
+publication_delay,total,AdaBoost,4,2023,985.509,6.976
+publication_delay,total,AdaBoost,4,2024,468.442,3.134
+publication_delay,total,Linear Regression,0,2022,1044.928,7.977
+publication_delay,total,Linear Regression,0,2023,1381.656,9.795
+publication_delay,total,Linear Regression,0,2024,900.21,6.099
+publication_delay,total,Linear Regression,1,2022,1044.928,7.977
+publication_delay,total,Linear Regression,1,2023,1381.656,9.795
+publication_delay,total,Linear Regression,1,2024,900.21,6.099
+publication_delay,total,Linear Regression,2,2022,1044.928,7.977
+publication_delay,total,Linear Regression,2,2023,1398.415,9.914
+publication_delay,total,Linear Regression,2,2024,900.21,6.099
+publication_delay,total,Linear Regression,3,2022,938.261,7.155
+publication_delay,total,Linear Regression,3,2023,1381.656,9.795
+publication_delay,total,Linear Regression,3,2024,900.21,6.099
+publication_delay,total,Linear Regression,4,2022,1008.142,7.694
+publication_delay,total,Linear Regression,4,2023,1398.415,9.914
+publication_delay,total,Linear Regression,4,2024,900.21,6.099
+publication_delay,total,Random Forest,0,2022,1021.789,7.802
+publication_delay,total,Random Forest,0,2023,929.809,6.583
+publication_delay,total,Random Forest,0,2024,552.698,3.705
+publication_delay,total,Random Forest,1,2022,1000.315,7.642
+publication_delay,total,Random Forest,1,2023,916.771,6.49
+publication_delay,total,Random Forest,1,2024,555.249,3.722
+publication_delay,total,Random Forest,2,2022,960.361,7.337
+publication_delay,total,Random Forest,2,2023,911.249,6.448
+publication_delay,total,Random Forest,2,2024,538.113,3.605
+publication_delay,total,Random Forest,3,2022,934.368,7.143
+publication_delay,total,Random Forest,3,2023,939.076,6.648
+publication_delay,total,Random Forest,3,2024,556.497,3.73
+publication_delay,total,Random Forest,4,2022,981.551,7.5
+publication_delay,total,Random Forest,4,2023,916.335,6.486
+publication_delay,total,Random Forest,4,2024,542.906,3.638

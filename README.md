@@ -12,7 +12,7 @@ are student projects, not official UNITEN publications.
 | # | Project | Status |
 |---|---|---|
 | 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | Finished |
-| 2 | To be announced | Not started |
+| 2 | [Can machine learning forecast Malaysia's electricity use?](02-electricity-forecast/) | Finished |
 | 3 | To be announced | Not started |
 
 ## 1. Malaysia's electricity, 2018-2024
@@ -30,6 +30,20 @@ button (Download raw file), then double-click the file.
 **To see how it was made:** read the
 [project README](01-energy-dashboard/README.md), which covers the data sources,
 the checks, the limitations and how to run the code.
+
+## 2. Can machine learning forecast Malaysia's electricity use?
+
+Three machine learning models against simple methods, tested on 2022, 2023 and
+2024, with five economic indicators from the Department of Statistics Malaysia.
+
+**Short answer:** not meaningfully. "Same month last year, times the latest
+yearly growth" beat every model, and no economic indicator helped more than
+random numbers did.
+
+[![Forecast error of each method in 2022, 2023 and 2024. Opens the project.](02-electricity-forecast/output/charts/error_by_year.png)](02-electricity-forecast/)
+
+Read the [results and limitations](02-electricity-forecast/README.md), or the
+[step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md).
 
 ## Data credits
 

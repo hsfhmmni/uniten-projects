@@ -1,0 +1,91 @@
+design,target,model,added,change_2022,change_2023,change_2024,change_mean,years_helped,placebos_as_good_pct,genuine_help
+change,commercial,AdaBoost,cpi,29.713,-9.039,-3.133,5.847,2,85.0,False
+change,commercial,AdaBoost,exports,11.425,3.739,1.037,5.4,0,85.0,False
+change,commercial,AdaBoost,imports,14.484,4.183,0.47,6.379,0,85.0,False
+change,commercial,AdaBoost,ipi_manufacturing,6.251,-16.696,-3.261,-4.569,2,5.0,False
+change,commercial,AdaBoost,unemployment,20.339,-19.163,0.3,0.492,1,35.0,False
+change,commercial,Linear Regression,cpi,69.738,6.311,-15.296,20.251,1,50.0,False
+change,commercial,Linear Regression,exports,103.739,-9.041,-0.634,31.355,2,65.0,False
+change,commercial,Linear Regression,imports,139.449,-6.338,-7.872,41.746,2,80.0,False
+change,commercial,Linear Regression,ipi_manufacturing,52.757,-10.714,0.037,14.027,1,45.0,False
+change,commercial,Linear Regression,unemployment,14.398,21.775,0.379,12.184,0,40.0,False
+change,commercial,Random Forest,cpi,0.112,-2.707,-1.008,-1.201,2,50.0,False
+change,commercial,Random Forest,exports,-11.933,-2.567,-0.983,-5.161,3,25.0,False
+change,commercial,Random Forest,imports,-8.904,-2.343,1.857,-3.13,2,40.0,False
+change,commercial,Random Forest,ipi_manufacturing,-4.737,-4.161,0.215,-2.894,2,40.0,False
+change,commercial,Random Forest,unemployment,-5.281,-0.133,-1.918,-2.444,3,40.0,False
+change,domestic,AdaBoost,cpi,-4.827,4.732,5.65,1.852,1,80.0,False
+change,domestic,AdaBoost,exports,-6.079,0.957,9.334,1.404,1,70.0,False
+change,domestic,AdaBoost,imports,-0.281,-0.27,16.631,5.36,2,90.0,False
+change,domestic,AdaBoost,ipi_manufacturing,-12.609,4.005,12.221,1.206,1,65.0,False
+change,domestic,AdaBoost,unemployment,-10.702,7.093,-2.334,-1.981,2,25.0,False
+change,domestic,Linear Regression,cpi,80.19,-6.416,7.671,27.148,1,50.0,False
+change,domestic,Linear Regression,exports,181.998,12.695,5.7,66.798,0,85.0,False
+change,domestic,Linear Regression,imports,286.546,0.955,-2.126,95.125,1,95.0,False
+change,domestic,Linear Regression,ipi_manufacturing,41.278,41.045,12.794,31.706,0,50.0,False
+change,domestic,Linear Regression,unemployment,21.132,75.035,10.432,35.533,0,60.0,False
+change,domestic,Random Forest,cpi,-12.165,3.525,2.388,-2.084,1,20.0,False
+change,domestic,Random Forest,exports,-22.893,1.146,4.785,-5.654,1,15.0,False
+change,domestic,Random Forest,imports,-18.237,1.976,54.548,12.763,1,100.0,False
+change,domestic,Random Forest,ipi_manufacturing,-18.253,1.344,6.637,-3.424,1,15.0,False
+change,domestic,Random Forest,unemployment,-17.8,5.53,-1.546,-4.605,2,15.0,False
+change,total,AdaBoost,cpi,6.761,-3.682,-0.759,0.773,2,45.0,False
+change,total,AdaBoost,exports,4.163,-9.252,-0.833,-1.974,2,45.0,False
+change,total,AdaBoost,imports,5.575,-4.664,-2.158,-0.416,2,45.0,False
+change,total,AdaBoost,ipi_manufacturing,4.503,-9.324,-0.629,-1.817,2,45.0,False
+change,total,AdaBoost,unemployment,-8.91,-4.975,-3.968,-5.951,3,40.0,False
+change,total,Linear Regression,cpi,20.036,23.539,5.816,16.464,0,75.0,False
+change,total,Linear Regression,exports,-0.821,32.159,7.574,12.97,1,65.0,False
+change,total,Linear Regression,imports,11.287,38.38,-0.137,16.51,1,75.0,False
+change,total,Linear Regression,ipi_manufacturing,-5.504,29.731,5.433,9.887,1,45.0,False
+change,total,Linear Regression,unemployment,14.255,15.281,-1.634,9.301,1,45.0,False
+change,total,Random Forest,cpi,4.153,-1.044,0.609,1.24,1,65.0,False
+change,total,Random Forest,exports,-7.214,-4.432,-2.669,-4.772,3,25.0,False
+change,total,Random Forest,imports,-3.901,-2.994,-1.848,-2.914,3,45.0,False
+change,total,Random Forest,ipi_manufacturing,-9.323,-7.014,2.372,-4.655,2,25.0,False
+change,total,Random Forest,unemployment,-4.819,4.667,-0.217,-0.123,2,50.0,False
+level,commercial,AdaBoost,cpi,106.251,-2.76,-8.112,31.793,2,100.0,False
+level,commercial,AdaBoost,exports,9.759,-3.559,1.737,2.646,1,70.0,False
+level,commercial,AdaBoost,imports,3.607,-0.73,-0.628,0.75,2,55.0,False
+level,commercial,AdaBoost,ipi_manufacturing,6.542,-7.274,-1.069,-0.6,2,50.0,False
+level,commercial,AdaBoost,unemployment,0.478,-7.514,2.007,-1.676,1,30.0,False
+level,commercial,Linear Regression,cpi,69.738,6.311,-15.296,20.251,1,50.0,False
+level,commercial,Linear Regression,exports,103.739,-9.041,-0.634,31.355,2,65.0,False
+level,commercial,Linear Regression,imports,139.449,-6.338,-7.872,41.746,2,80.0,False
+level,commercial,Linear Regression,ipi_manufacturing,52.757,-10.714,0.037,14.027,1,45.0,False
+level,commercial,Linear Regression,unemployment,14.398,21.775,0.379,12.184,0,40.0,False
+level,commercial,Random Forest,cpi,68.623,-3.394,-3.294,20.645,2,90.0,False
+level,commercial,Random Forest,exports,7.441,-0.019,11.469,6.297,1,45.0,False
+level,commercial,Random Forest,imports,3.125,-2.458,17.499,6.055,1,45.0,False
+level,commercial,Random Forest,ipi_manufacturing,7.895,-7.312,0.449,0.344,1,25.0,False
+level,commercial,Random Forest,unemployment,-6.204,-0.587,-0.175,-2.322,3,15.0,False
+level,domestic,AdaBoost,cpi,25.939,7.642,-4.6,9.66,1,95.0,False
+level,domestic,AdaBoost,exports,1.391,6.377,-2.26,1.836,1,50.0,False
+level,domestic,AdaBoost,imports,2.597,5.227,-3.372,1.484,1,45.0,False
+level,domestic,AdaBoost,ipi_manufacturing,1.806,7.96,0.07,3.279,0,65.0,False
+level,domestic,AdaBoost,unemployment,-3.007,7.064,-15.285,-3.743,2,5.0,False
+level,domestic,Linear Regression,cpi,80.19,-6.416,7.671,27.148,1,50.0,False
+level,domestic,Linear Regression,exports,181.998,12.695,5.7,66.798,0,85.0,False
+level,domestic,Linear Regression,imports,286.546,0.955,-2.126,95.125,1,95.0,False
+level,domestic,Linear Regression,ipi_manufacturing,41.278,41.045,12.794,31.706,0,50.0,False
+level,domestic,Linear Regression,unemployment,21.132,75.035,10.432,35.533,0,60.0,False
+level,domestic,Random Forest,cpi,14.726,7.255,-2.413,6.523,1,70.0,False
+level,domestic,Random Forest,exports,-2.229,3.09,1.9,0.92,1,25.0,False
+level,domestic,Random Forest,imports,-1.32,4.183,9.357,4.073,1,50.0,False
+level,domestic,Random Forest,ipi_manufacturing,-12.265,7.732,0.4,-1.378,1,10.0,False
+level,domestic,Random Forest,unemployment,-1.654,8.355,-9.013,-0.771,2,15.0,False
+level,total,AdaBoost,cpi,30.246,-3.356,-5.698,7.064,2,65.0,False
+level,total,AdaBoost,exports,12.103,1.134,-4.57,2.889,1,40.0,False
+level,total,AdaBoost,imports,-7.138,-1.628,4.126,-1.546,2,20.0,False
+level,total,AdaBoost,ipi_manufacturing,-7.677,-2.86,3.356,-2.394,2,10.0,False
+level,total,AdaBoost,unemployment,20.262,7.171,6.235,11.223,0,75.0,False
+level,total,Linear Regression,cpi,20.036,23.539,5.816,16.464,0,75.0,False
+level,total,Linear Regression,exports,-0.821,32.159,7.574,12.97,1,65.0,False
+level,total,Linear Regression,imports,11.287,38.38,-0.137,16.51,1,75.0,False
+level,total,Linear Regression,ipi_manufacturing,-5.504,29.731,5.433,9.887,1,45.0,False
+level,total,Linear Regression,unemployment,14.255,15.281,-1.634,9.301,1,45.0,False
+level,total,Random Forest,cpi,13.527,0.203,-1.358,4.124,1,55.0,False
+level,total,Random Forest,exports,-6.835,2.147,8.295,1.202,1,25.0,False
+level,total,Random Forest,imports,-1.433,-2.522,11.158,2.401,2,40.0,False
+level,total,Random Forest,ipi_manufacturing,-9.736,0.235,2.668,-2.278,1,5.0,False
+level,total,Random Forest,unemployment,-2.954,3.056,0.79,0.297,1,25.0,False

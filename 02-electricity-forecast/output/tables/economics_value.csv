@@ -1,0 +1,19 @@
+design,target,model,saving_from_economics_pct,saving_low_mkwh,saving_high_mkwh,years_better,meaningful,fake_groups_as_good_pct
+level,total,Linear Regression,-43.767,-693.359,91.419,1,False,
+level,total,Random Forest,-0.449,-28.484,25.288,2,False,
+level,total,AdaBoost,0.82,-27.11,42.535,2,False,
+level,commercial,Linear Regression,-112.285,-816.68,-105.286,1,False,
+level,commercial,Random Forest,1.572,-118.669,136.993,2,False,
+level,commercial,AdaBoost,-1.347,-159.001,144.852,2,False,
+level,domestic,Linear Regression,-15.807,-56.344,12.342,1,False,
+level,domestic,Random Forest,-1.573,-13.711,9.033,2,False,
+level,domestic,AdaBoost,1.572,-11.657,17.431,1,False,
+change,total,Linear Regression,-11.87,-274.159,119.919,1,False,65.0
+change,total,Random Forest,27.396,39.093,329.617,3,True,40.0
+change,total,AdaBoost,33.835,64.676,503.31,2,False,55.0
+change,commercial,Linear Regression,-23.701,-330.218,105.189,2,False,25.0
+change,commercial,Random Forest,27.236,-4.977,377.882,3,False,65.0
+change,commercial,AdaBoost,40.173,25.055,573.382,3,True,30.0
+change,domestic,Linear Regression,-15.807,-56.344,12.342,1,False,10.0
+change,domestic,Random Forest,0.105,-24.797,28.198,1,False,55.0
+change,domestic,AdaBoost,-8.494,-29.278,-2.592,0,False,90.0
