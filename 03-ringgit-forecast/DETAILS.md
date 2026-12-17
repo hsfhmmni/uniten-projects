@@ -1,0 +1,388 @@
+# Details: every table, limitation and reference
+
+By Hasif Hammani Mohd Alizam. For the short version, read the [README](README.md). For a
+beginner's walk-through, read [EXPLAINED.md](EXPLAINED.md).
+
+**Words used here.** USD/MYR is the price of one US dollar (USD) in ringgit (MYR). BNM is Bank
+Negara Malaysia. OPR is the Overnight Policy Rate, the interest rate BNM sets. FX is foreign
+exchange. ML is machine learning.
+
+## 1. Main results
+
+| Method | Balanced accuracy | F1 | AUC | Year range | Seed spread | Gain over momentum (95% range) | Years better | Meaningfully beats? |
+|---|---|---|---|---|---|---|---|---|
+| Momentum | 53.1 | 56.5 | 53.1 | 11.5 | 0.00 | (reference) | - | - |
+| Random Forest | 51.4 | 47.3 | 50.6 | 17.1 | 0.51 | -1.7 (-5.6 to +3.3) | 1 of 6 | No |
+| Most common class | 50.0 | 69.6 | 50.0 | 0.0 | 0.00 | - | - | - |
+| Random guess | 49.6 | 52.6 | 49.3 | 3.5 | 0.66 | - | - | - |
+| Logistic Regression | 49.1 | 40.6 | 54.7 | 4.4 | 0.10 | -4.0 (-8.1 to +1.0) | 2 of 6 | No |
+| AdaBoost | 47.3 | 50.6 | 48.8 | 5.4 | 0.66 | -5.8 (-10.6 to +0.1) | 2 of 6 | No |
+| Mean reversion | 46.9 | 45.9 | 46.9 | 11.5 | 0.00 | - | - | - |
+
+- **Balanced accuracy:** the average of the share of "up" days and the share of "not up" days
+  answered correctly. A coin flip scores 50%.
+- **F1:** one score that punishes both false "up" calls and missed "up" days. Always answering
+  "up" gives a high F1 here without any skill, so it should not be read alone.
+- **AUC** (area under the ROC, or receiver operating characteristic, curve): the chance that a
+  random "up" day gets a higher score than a random "not up" day. 50% means no skill.
+- **Year range:** best year minus worst year, in percentage points. **Seed spread:** the
+  standard deviation across five random seeds (fixed starting points for randomness).
+
+**The rule, fixed before any result.** A model must have higher balanced accuracy than the best
+baseline in at least 5 of 6 years, and the 95% block-bootstrap range for the gain must stay
+above zero. "Best baseline" means the simple method with the highest six-year average, which
+was momentum. No model passed.
+
+### Every score in every year
+
+Averages over five seeds, in %.
+
+| Method | Score | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|
+| Momentum | Balanced accuracy | 52.8 | 48.3 | 57.5 | 46.0 | 56.8 | 57.1 |
+|  | F1 | 54.2 | 41.7 | 60.6 | 61.1 | 61.8 | 59.6 |
+|  | AUC | 52.8 | 48.3 | 57.5 | 46.0 | 56.8 | 57.1 |
+| Random Forest | Balanced accuracy | 50.3 | 61.5 | 49.9 | 44.5 | 50.6 | 51.8 |
+|  | F1 | 60.2 | 63.6 | 0.0 | 34.8 | 69.4 | 55.5 |
+|  | AUC | 53.0 | 61.0 | 42.3 | 41.9 | 52.9 | 52.2 |
+| Most common class | Balanced accuracy | 50.0 | 50.0 | 50.0 | 50.0 | 50.0 | 50.0 |
+|  | F1 | 68.1 | 60.7 | 70.2 | 77.6 | 72.3 | 68.7 |
+|  | AUC | 50.0 | 50.0 | 50.0 | 50.0 | 50.0 | 50.0 |
+| Random guess | Balanced accuracy | 49.3 | 50.5 | 49.9 | 50.9 | 49.5 | 47.4 |
+|  | F1 | 51.6 | 48.2 | 53.3 | 58.3 | 54.3 | 50.1 |
+|  | AUC | 48.7 | 49.5 | 49.5 | 51.3 | 50.1 | 46.6 |
+| Logistic Regression | Balanced accuracy | 47.5 | 50.2 | 50.0 | 48.9 | 46.9 | 51.2 |
+|  | F1 | 58.0 | 1.1 | 0.0 | 61.1 | 66.7 | 56.5 |
+|  | AUC | 48.5 | 66.6 | 56.1 | 45.3 | 53.2 | 58.5 |
+| AdaBoost | Balanced accuracy | 45.0 | 49.6 | 45.3 | 47.8 | 50.3 | 45.7 |
+|  | F1 | 53.3 | 59.2 | 19.4 | 62.4 | 69.3 | 39.7 |
+|  | AUC | 46.0 | 57.0 | 44.1 | 47.1 | 52.8 | 45.7 |
+| Mean reversion | Balanced accuracy | 47.2 | 51.7 | 42.5 | 54.0 | 43.2 | 42.9 |
+|  | F1 | 47.3 | 50.8 | 42.7 | 49.2 | 43.5 | 42.0 |
+|  | AUC | 47.2 | 51.7 | 42.5 | 54.0 | 43.2 | 42.9 |
+
+Logistic Regression has the highest AUC, mainly because of 2020. In that year it ranked the
+days fairly well, but almost never answered "up", so its balanced accuracy stayed near 50%. We did not
+test whether this AUC could be luck.
+
+### Every model against every simple method
+
+Gain in balanced accuracy, in percentage points.
+
+| Model | Against | Gain | 95% range | Years better | Passes the rule? |
+|---|---|---|---|---|---|
+| Logistic Regression | Random guess | -0.5 | -3.6 to +2.4 | 2 of 6 | No |
+| Logistic Regression | Most common class | -0.9 | -4.1 to +2.1 | 2 of 6 | No |
+| Logistic Regression | Momentum | -4.0 | -8.1 to +1.0 | 2 of 6 | No |
+| Logistic Regression | Mean reversion | +2.2 | -3.7 to +6.7 | 4 of 6 | No |
+| Random Forest | Random guess | +1.8 | -1.1 to +4.5 | 4 of 6 | No |
+| Random Forest | Most common class | +1.4 | -1.4 to +4.0 | 4 of 6 | No |
+| Random Forest | Momentum | -1.7 | -5.6 to +3.3 | 1 of 6 | No |
+| Random Forest | Mean reversion | +4.5 | -1.1 to +8.6 | 5 of 6 | No |
+| AdaBoost | Random guess | -2.3 | -5.4 to +0.9 | 1 of 6 | No |
+| AdaBoost | Most common class | -2.7 | -5.7 to +0.4 | 1 of 6 | No |
+| AdaBoost | Momentum | -5.8 | -10.6 to +0.1 | 2 of 6 | No |
+| AdaBoost | Mean reversion | +0.4 | -4.5 to +4.1 | 3 of 6 | No |
+
+## 2. When the models broke down
+
+How often each method answered "up", in % of days:
+
+| Method | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|
+| Random guess | 52.9 | 52.8 | 52.8 | 52.8 | 52.9 | 52.9 |
+| Most common class | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| Momentum | 51.2 | 43.5 | 53.3 | 64.6 | 54.9 | 53.5 |
+| Mean reversion | 48.8 | 56.5 | 46.7 | 35.4 | 45.1 | 46.5 |
+| Logistic Regression | 72.0 | 0.3 | 0.0 | 60.7 | 88.0 | 59.0 |
+| Random Forest | 71.6 | 69.8 | 0.1 | 29.6 | 88.8 | 55.6 |
+| AdaBoost | 65.2 | 94.0 | 17.1 | 64.6 | 91.1 | 38.8 |
+
+A model that gives the same answer almost every day cannot do better than about 50%. The
+reasons below are **possible explanations, not proven causes**.
+
+| Year | What happened | Possible explanation |
+|---|---|---|
+| 2020 | Logistic Regression almost never answered "up". Random Forest had its best year | BNM cut the OPR four times. The models had hardly seen such low rates. One good year for one model can also be luck |
+| 2021 | Random Forest and Logistic Regression almost never answered "up", but the rate rose on 54.1% of days | The overnight rate stayed between 1.71% and 1.76%, far below most of the training years |
+| 2022 | Random Forest had its worst year, and so did momentum | BNM linked the strong dollar to aggressive interest rate policy in the US [8]. US rates are not among the inputs |
+| 2019 | AdaBoost had its worst year | The shortest training period: 587 days |
+
+## 3. The BNM indicators
+
+### All indicators together, real against random
+
+The fakes are random series with a similar amount of movement, put through the same steps.
+"Random sets as good" counts how many of the 100 fake sets scored at least as well.
+
+| Model | No indicators | Real indicators | Random, middle result | Random, 95% range | Random sets as good |
+|---|---|---|---|---|---|
+| Logistic Regression | 50.4 | 49.1 | 50.5 | 47.3 to 54.2 | 76 of 100 |
+| Random Forest | 48.6 | 51.4 | 49.4 | 46.0 to 54.1 | 15 of 100 |
+| AdaBoost | 49.8 | 47.3 | 49.4 | 46.4 to 53.4 | 87 of 100 |
+
+Selection kept 4.0 real indicator features out of 6 on average, and
+4.4 fake ones when only fakes were offered. **Being chosen is not proof of being
+useful.**
+
+![Real indicators against random numbers](output/charts/real_vs_placebo.png)
+
+### Each indicator alone
+
+Change in balanced accuracy, in points, when one indicator is added to past USD/MYR moves and
+the day of the week. To pass, it had to help in at least 5 of 6 years, and at most 5 of its 100
+fake versions could do as well.
+
+| Indicator | Model | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | Average | Score with it | Fakes as good | Pass? |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Interbank rate | Logistic Regression | +2.0 | -2.0 | +9.2 | -7.4 | -1.9 | -0.8 | -0.2 | 50.5 | 62 | No |
+| Interbank rate | Random Forest | +4.4 | +1.2 | +4.7 | +2.0 | +3.2 | +1.8 | +2.9 | 51.2 | 15 | No |
+| Interbank rate | AdaBoost | +1.5 | +0.9 | +6.9 | +1.3 | +0.8 | +1.1 | +2.1 | 51.8 | 8 | No |
+| Islamic interbank rate | Logistic Regression | +2.0 | -2.0 | +9.2 | -6.9 | -2.7 | -0.2 | -0.1 | 50.5 | 43 | No |
+| Islamic interbank rate | Random Forest | +3.3 | +4.4 | +3.3 | -1.6 | +3.1 | +5.0 | +2.9 | 51.2 | 7 | No |
+| Islamic interbank rate | AdaBoost | -3.1 | +5.8 | +6.9 | +1.3 | +1.0 | +0.8 | +2.1 | 51.9 | 3 | **Yes** |
+| FX turnover | Logistic Regression | +0.0 | +0.9 | +2.7 | -2.2 | -0.1 | +0.9 | +0.4 | 51.0 | 18 | No |
+| FX turnover | Random Forest | -0.3 | +0.8 | +1.3 | +1.5 | +1.1 | +1.4 | +1.0 | 49.3 | 11 | No |
+| FX turnover | AdaBoost | -1.6 | +1.5 | -1.5 | -1.9 | +0.0 | +0.0 | -0.6 | 49.2 | 71 | No |
+| Swap volume | Logistic Regression | +0.4 | -0.3 | +0.0 | -3.2 | +0.0 | +0.0 | -0.5 | 50.1 | 72 | No |
+| Swap volume | Random Forest | -0.2 | +0.7 | -1.2 | -0.9 | +0.8 | +2.0 | +0.2 | 48.5 | 83 | No |
+| Swap volume | AdaBoost | +0.0 | +0.0 | -1.7 | -2.2 | +0.0 | +0.0 | -0.7 | 49.1 | 79 | No |
+| Gold price (Kijang Emas) | Logistic Regression | +4.7 | -1.1 | +5.8 | +1.4 | +4.0 | -5.0 | +1.6 | 52.3 | 4 | No |
+| Gold price (Kijang Emas) | Random Forest | -0.6 | -4.1 | +0.1 | +1.9 | +5.5 | +0.2 | +0.5 | 48.8 | 69 | No |
+| Gold price (Kijang Emas) | AdaBoost | -0.4 | -0.7 | -1.1 | +0.1 | +4.2 | -0.4 | +0.3 | 50.1 | 13 | No |
+| Policy rate (OPR) decisions | Logistic Regression | -8.4 | -3.0 | +11.1 | -6.4 | -4.1 | +2.3 | -1.4 | 49.2 | 83 | No |
+| Policy rate (OPR) decisions | Random Forest | -4.0 | -1.0 | +3.2 | -0.5 | +1.1 | +2.5 | +0.2 | 48.6 | 70 | No |
+| Policy rate (OPR) decisions | AdaBoost | -8.2 | -5.8 | +4.6 | -0.9 | +1.0 | +2.0 | -1.2 | 48.6 | 67 | No |
+
+**One test of 18 passed:** the Islamic interbank rate with AdaBoost. We do not treat it as a real
+signal, for three reasons. The model scored exactly 50.0% in four of the six years, because it
+gave one answer almost every day. Part of the "gain" is only that the starting model fell below
+50% in some years. And fakes
+pass the same rule 3.1% of the time, so about 0.6 lucky passes are expected in 18
+tests.
+
+### Features that survived selection
+
+Number of runs, out of 5 per year (one per seed) and 30 in total.
+
+| Feature | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | All 30 | Passed the filter |
+|---|---|---|---|---|---|---|---|---|
+| `islamic_level` | 5 | 5 | 5 | 5 | 5 | 5 | 30 | 30 |
+| `opr_days_since_change` | 5 | 5 | 5 | 5 | 5 | 5 | 30 | 30 |
+| `usd_volatility` | 5 | 5 | 5 | 5 | 5 | 5 | 30 | 30 |
+| `overnight_level` | 5 | 5 | 5 | 4 | 4 | 4 | 27 | 27 |
+| `usd_return_20` | 0 | 0 | 5 | 5 | 5 | 5 | 20 | 20 |
+| `gold_return_1` | 5 | 0 | 0 | 5 | 0 | 0 | 10 | 10 |
+| `usd_return_5` | 0 | 0 | 0 | 0 | 5 | 5 | 10 | 10 |
+| `overnight_change` | 3 | 2 | 1 | 1 | 1 | 1 | 9 | 24 |
+| `overnight_minus_opr` | 2 | 4 | 0 | 0 | 0 | 0 | 6 | 20 |
+| `turnover_ratio` | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 5 |
+| `islamic_change` | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 18 |
+| `usd_return_1` | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
+| `gold_return_5` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `opr_last_move` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+| `swaps_ratio` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `weekday_friday` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| `weekday_monday` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 |
+| `weekday_thursday` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
+| `weekday_tuesday` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| `weekday_wednesday` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+
+## 4. What the models used (SHAP)
+
+SHAP (SHapley Additive exPlanations) shares each prediction out between the features. It shows
+what the model used, not what moves the ringgit. Shares in %.
+
+| Model | Input | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | Average |
+|---|---|---|---|---|---|---|---|---|
+| Logistic Regression | Past USD/MYR moves | 1 | 2 | 2 | 5 | 20 | 19 | 8 |
+| Logistic Regression | Day of the week | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Logistic Regression | Interbank rate | 44 | 69 | 63 | 39 | 38 | 35 | 48 |
+| Logistic Regression | Islamic interbank rate | 25 | 23 | 18 | 30 | 34 | 33 | 27 |
+| Logistic Regression | FX turnover | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Logistic Regression | Swap volume | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Logistic Regression | Gold price (Kijang Emas) | 6 | 0 | 0 | 5 | 0 | 0 | 2 |
+| Logistic Regression | Policy rate (OPR) decisions | 23 | 6 | 15 | 21 | 8 | 14 | 14 |
+| Random Forest | Past USD/MYR moves | 7 | 24 | 26 | 21 | 45 | 34 | 26 |
+| Random Forest | Day of the week | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Random Forest | Interbank rate | 30 | 29 | 28 | 9 | 16 | 19 | 22 |
+| Random Forest | Islamic interbank rate | 17 | 18 | 28 | 10 | 22 | 15 | 18 |
+| Random Forest | FX turnover | 0 | 0 | 4 | 0 | 0 | 0 | 1 |
+| Random Forest | Swap volume | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Random Forest | Gold price (Kijang Emas) | 8 | 0 | 0 | 6 | 0 | 0 | 2 |
+| Random Forest | Policy rate (OPR) decisions | 38 | 29 | 15 | 54 | 17 | 31 | 31 |
+| AdaBoost | Past USD/MYR moves | 0 | 0 | 33 | 0 | 57 | 0 | 15 |
+| AdaBoost | Day of the week | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdaBoost | Interbank rate | 0 | 0 | 17 | 0 | 1 | 43 | 10 |
+| AdaBoost | Islamic interbank rate | 30 | 38 | 28 | 11 | 17 | 7 | 22 |
+| AdaBoost | FX turnover | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdaBoost | Swap volume | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdaBoost | Gold price (Kijang Emas) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdaBoost | Policy rate (OPR) decisions | 70 | 62 | 22 | 89 | 25 | 50 | 53 |
+
+![SHAP importance for the Random Forest](output/charts/shap_best_model.png)
+
+How many of the top 3 features are the same, on average (0 to 3):
+
+| Model | Any two test years | One year and the next | Two seeds, same year |
+|---|---|---|---|
+| Logistic Regression | 2.5 | 2.6 | 2.7 |
+| Random Forest | 1.8 | 1.8 | 2.6 |
+| AdaBoost | 1.9 | 2.2 | 2.9 |
+
+Logistic Regression used nearly the same features every year and still scored below 50%. A
+stable explanation is not the same as a correct one.
+
+## 5. The data
+
+| Series | Trading days | Missing | Filled from earlier days | Longest run | Lowest | Highest |
+|---|---|---|---|---|---|---|
+| USD/MYR reference rate | 2,083 | 0 | 0 | 0 | 3.8595 | 4.7976 |
+| Interbank rate | 2,083 | 2 | 2 | 1 | 1.71 | 3.29 |
+| Islamic interbank rate | 2,083 | 5 | 5 | 1 | 1.56 | 3.25 |
+| FX turnover | 2,083 | 4 | 4 | 1 | 4.39 | 57.7 |
+| Swap volume | 2,083 | 5 | 5 | 1 | 438.73 | 9,499 |
+| Kijang Emas, selling price | 2,083 | 20 | 20 | 2 | 5,103 | 12,901 |
+| Interbank volume (not a feature) | 2,083 | 2 | 2 | 1 | 308.24 | 12,298 |
+
+Units: USD/MYR in ringgit per dollar; rates in % a year; FX turnover in USD billion; swaps in
+USD million; gold in ringgit per one-ounce coin; interbank volume in RM million. Every missing
+date is listed in [data_check.csv](output/tables/data_check.csv).
+
+**How often was the rate higher 5 trading days later?**
+
+| Year | Days | Up days | Share |
+|---|---|---|---|
+| 2016 | 131 | 81 | 61.8% |
+| 2017 | 239 | 88 | 36.8% |
+| 2018 | 242 | 148 | 61.2% |
+| 2019 | 244 | 126 | 51.6% |
+| 2020 | 248 | 108 | 43.5% |
+| 2021 | 246 | 133 | 54.1% |
+| 2022 | 243 | 154 | 63.4% |
+| 2023 | 244 | 138 | 56.6% |
+| 2024 | 241 | 126 | 52.3% |
+| all | 2,078 | 1,102 | 53.0% |
+
+2016 starts on 20 June. The last 5 trading days of 2024 have no answer yet.
+
+**Publication timing.** A prediction is made when the reference rate comes out, at 15:30.
+
+| Series | What we found | Extra wait |
+|---|---|---|
+| USD/MYR reference rate | Confirmed: published at 15:30 the same day | none |
+| Interbank rate | After 15:30: at 15:22 on 17 Dec 2026 the newest value was for 16 Dec | 1 trading day |
+| Interbank volumes | Not confirmed. Saved and checked, but not used as a feature | 1 trading day |
+| Islamic interbank rate | After 15:30: at 15:22 on 17 Dec 2026 the newest value was for 16 Dec | 1 trading day |
+| FX turnover | After 15:30: scheduled for the evening, and sometimes later | 1 trading day |
+| Swap volume | After 15:30: scheduled for the evening, and sometimes later | 1 trading day |
+| Kijang Emas | Morning in Dec 2026, but not confirmed for 2016-2024, so we wait a day | 1 trading day |
+| OPR decisions | Date confirmed, time of day not confirmed, so we wait a day | 1 trading day |
+| Traded range | Only used to check the reference rate, never as a feature | 1 trading day |
+
+**How the addresses were checked.** BNM's API (Application Programming Interface) documentation
+site, apikijangportal.bnm.gov.my, returned error 520 on 17 December 2026, so its pages could not
+be read. Instead, the API answers were compared with the official files on data.bnm.gov.my. The
+reference rate, both overnight rates, swaps, gold and the OPR were identical on every day. FX
+turnover differed on one day, 23 November 2016, by less than USD 0.004 billion. Interbank volumes
+and the traded range were not compared.
+
+## 6. Decisions and changes
+
+**Made because of the data, before any model was run**
+
+1. **Start date.** The plan was January 2015. BNM publishes the reference rate from 20 June
+   2016, so the study starts there. For earlier months the API answers with an empty list. After the
+   20-day history is used up, the first usable day is 21 July 2016.
+2. **Two days left out.** 2 February 2024: the published rate, 4.4607, is outside BNM's own
+   traded range that day, 4.7155 to 4.7320. 15 October 2017: a Sunday. No value was replaced. All
+   the other rates that could be checked (2,030 of 2,083) are inside their traded range.
+3. **Extra lag.** Every series except the reference rate waits one more trading day.
+4. **Overnight rates only.** Longer interbank rates have many blank days: on the trading days
+   first loaded, the 1-week rate was missing on 299 and the 1-month rate on 977.
+5. **Interbank volumes** were saved and checked, but the planned list of features does not use them.
+
+**Made after seeing the first results**
+
+1. Two checks were added, saved in [later_checks.csv](output/tables/later_checks.csv): whether
+   momentum beats 50%, and how many indicator tests pass by luck.
+2. The table of how often each method answered "up" was added, to explain the breakdowns.
+
+The models, features, settings and the rule did not change after the first results.
+
+**Is momentum real?** Its gain over 50% is +3.1 points, with a 95% range from -1.3 to
++6.3. The range includes zero, so it could be luck.
+
+## 7. Limitations
+
+1. **A shorter history than planned.** The 2019 test learned from 587 days.
+2. **Only Malaysian data.** US interest rates, oil prices, world news and trading by foreign investors
+   are missing, and may matter more.
+3. **Only six test years.** Other years could give other answers.
+4. **Overlapping answers.** Two neighbouring days share four of their five days ahead, so there
+   is less independent evidence than 1,466 test days suggests. The bootstrap re-draws days in runs
+   of 20 to allow for this, but it is an approximation.
+5. **Late publication.** BNM marks the turnover and swap pages "Update delayed" at times. A
+   one-day wait may not always be enough, which would flatter the models.
+6. **Today's figures.** Data may have been corrected since it was first published.
+7. **A suspicious value was kept.** FX turnover on 20 July 2023 is USD 57.7 billion, about three
+   times normal. It is unusual but not impossible, so it was not removed.
+8. **53 reference rates could not be checked** against a traded range, because BNM has none for those days.
+9. **Direction only.** A tiny rise and a big rise count the same. Trading costs are ignored.
+   This is not financial advice.
+10. **Settings were not tuned.** Others might do better, but tuning on little data is risky.
+11. **Many comparisons.** With 18 indicator tests, some can pass by luck.
+12. **Best was judged afterwards.** The best baseline and best model were picked on the test
+    years, so both scores are slightly flattering.
+13. **The fakes are simple.** They copy the size of the real movements, but not every pattern in
+    them, such as busy weeks.
+14. **SHAP shares credit between similar inputs.** The conventional and Islamic rates move almost
+    together, so their separate shares should not be over-read.
+
+## 8. Files
+
+| Step | File | What it does |
+|---|---|---|
+| - | `src/settings.py` | Every choice, in one place |
+| 1 | `src/download.py` | Saves BNM's raw answers, unedited |
+| 2 | `src/load_clean.py` | Checks the data and lines it up by trading day |
+| 3 | `src/features.py` | Builds the features, the target and the gap |
+| 4 | `src/models.py` | Baselines, feature selection and ML models |
+| - | `tests/test_leakage.py` | Checks that no prediction sees the future |
+| 5 | `src/walk_forward.py` | Trains and tests every method, real and fake |
+| 6 | `src/explain.py` | Calculates SHAP |
+| 7 | `src/report.py` | Makes the tables and charts |
+| 8 | `src/build_page.py` | Makes the web page, from the files in `src/page` |
+
+The page font is Fira Sans, under the SIL Open Font License. The charts use the Plotly library.
+
+## 9. References
+
+Data, all from Bank Negara Malaysia (2026), opened on 17 December 2026:
+
+1. *Daily USDMYR Reference Rate (1530)*. <https://data.bnm.gov.my/data-catalogue/usd_reference_rate_daily>
+2. *Daily Interbank Money Market Rates*. <https://data.bnm.gov.my/data-catalogue/interbank_rates_daily>
+3. *Daily Foreign Exchange Market Turnover*. <https://data.bnm.gov.my/data-catalogue/fx_turnover_daily>
+4. *Daily Interbank Swap Volume*. <https://data.bnm.gov.my/data-catalogue/interbank_swap_daily>
+5. *Daily Kijang Emas Prices*. <https://data.bnm.gov.my/data-catalogue/kijang_emas_daily>
+6. *Overnight Policy Rate (OPR) Decisions*. <https://data.bnm.gov.my/data-catalogue/opr_decisions>
+7. *Daily USDMYR Interbank Intraday Rate*. <https://data.bnm.gov.my/data-catalogue/usd_interbank_intraday_daily>
+
+Reading:
+
+8. Bank Negara Malaysia (2022). *Press Release on Ringgit*, 23 September 2022.
+   <https://www.bnm.gov.my/-/bnm-ringgit-en>
+9. E. F. Fama (1970). *Efficient Capital Markets: A Review of Theory and Empirical Work*. The
+   Journal of Finance, 25(2), 383. <https://doi.org/10.2307/2325486>
+10. R. A. Meese and K. Rogoff (1983). *Empirical exchange rate models of the seventies*. Journal
+    of International Economics, 14(1-2), 3-24. <https://doi.org/10.1016/0022-1996(83)90017-X>
+11. B. Rossi (2013). *Exchange Rate Predictability*. Journal of Economic Literature, 51(4),
+    1063-1119. Only the abstract was read. <https://doi.org/10.1257/jel.51.4.1063>
+12. I. Guyon, J. Weston, S. Barnhill and V. Vapnik (2002). *Gene Selection for Cancer
+    Classification using Support Vector Machines*. Machine Learning, 46, 389-422. The source of
+    recursive feature elimination. <https://doi.org/10.1023/A:1012487302797>
+13. S. M. Lundberg and S.-I. Lee (2017). *A Unified Approach to Interpreting Model Predictions*.
+    The source of SHAP. <https://arxiv.org/abs/1705.07874>
+
+References 9, 10, 12 and 13 are cited for well-known ideas. Their details were checked in the
+Crossref and arXiv catalogues, but the full papers were not read for this project.

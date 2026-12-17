@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This line makes the page fit phone screens. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can machine learning predict the ringgit?</title>
+<meta name="author" content="Hasif Hammani Mohd Alizam">
+<style>
+@@FONTS@@
+@@STYLE@@
+</style>
+<!-- The whole Plotly library is pasted here so the page works offline. -->
+<script>@@PLOTLY@@</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <h1>Can machine learning predict the ringgit?</h1>
+  <p class="byline">By Hasif Hammani Mohd Alizam</p>
+  <p>No, not with this data. Three machine learning (ML) models tried to predict whether one US
+  dollar (USD) would cost more ringgit (MYR) five trading days later. None beat the best simple
+  rule from 2019 to 2024.</p>
+  <div class="stats">@@HEADLINES@@</div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#findings">Findings</a>
+    <a href="#charts">Charts</a>
+    <a href="#results">Results table</a>
+    <a href="#method">How it was tested</a>
+    <a href="#earlier">Why it is hard</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#references">References</a>
+  </nav>
+</header>
+<main id="main">
+<section class="answers">
+  <h2 id="findings">Findings</h2>
+  <ol class="findings">@@FINDINGS@@</ol>
+</section>
+<div class="page">
+  <h2 id="charts">Charts</h2>
+  <!-- Reset sits here, above the charts, because it changes all of them -->
+  <div class="top-row">
+    <p>Click or tap any point or bar to pin its values. Click it again to remove them.</p>
+    <button type="button" id="reset">Reset all charts</button>
+  </div>
+
+  <section class="card">
+    <h3>Was it better than a coin flip?</h3>
+    <p class="say" id="say-years" role="status"></p>
+    <div class="controls">
+      <label>Method <select id="method" autocomplete="off">
+        <optgroup label="Machine learning">
+          <option>Random Forest</option><option>Logistic Regression</option>
+          <option>AdaBoost</option></optgroup>
+        <optgroup label="Simple methods">
+          <option>Momentum</option><option>Mean reversion</option>
+          <option>Random guess</option><option>Most common class</option></optgroup></select></label></div>
+    <div class="chart" id="chart-years" role="img" aria-label="Line chart of one method's balanced accuracy in each year, against a coin flip. The numbers are in the results table."></div>
+    <div class="notes">
+      <p>The vertical axis starts at 40%, not at zero. A useful model would stay above the dashed
+      line in every year.</p>
+      <p class="small">Source: this project's calculations from Bank Negara Malaysia (BNM) data
+      <a href="#ref-1">[1]</a> to <a href="#ref-6">[6]</a>. Balanced accuracy is the average of two
+      shares: the up days answered correctly, and the other days answered correctly.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Which method was right most often?</h3>
+    <p class="say" id="say-rank" role="status"></p>
+    <div class="controls">
+      <label>Year <select id="year-rank" autocomplete="off">
+        <option value="average">2019-2024</option><option>2019</option><option>2020</option>
+        <option>2021</option><option>2022</option><option>2023</option>
+        <option>2024</option></select></label></div>
+    <div class="chart" id="chart-rank" role="img" aria-label="Dot chart of the balanced accuracy of all seven methods. The numbers are in the results table."></div>
+    <div class="notes">
+      <p>Try changing the year. The order keeps moving, so one good year does not prove that a
+      method works. The horizontal axis starts at 40%, not at zero.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. All the numbers are in the <a href="#results">results table</a>.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Did BNM's indicators help more than random numbers?</h3>
+    <p class="say" id="say-placebo" role="status"></p>
+    <div class="controls">
+      <label>Model <select id="model-placebo" autocomplete="off">
+        <option>Random Forest</option><option>Logistic Regression</option>
+        <option>AdaBoost</option></select></label></div>
+    <div class="chart" id="chart-placebo" role="img" aria-label="Bar chart of how 100 sets of random numbers scored, with a line for the real indicators. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>Random numbers know nothing about the ringgit. If many of them score as well as the real
+      indicators, the real score could easily be luck. The horizontal axis does not start at zero.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. Each random set replaces all six indicators with made-up series that
+      move by a similar amount. Scores are averages over 2019-2024.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@PLACEBO_TABLE@@</details>
+    <h3 class="second">Each indicator on its own</h3>
+    <p>Each one was added alone to the past moves of the rate. To pass, it had to raise the score in at
+    least 5 of 6 years and beat at least 95 of its 100 random versions. <strong>@@PASSES@@</strong></p>
+    @@INDICATOR_SUMMARY@@
+    <details><summary>View all @@TESTS@@ tests</summary>@@INDICATOR_TABLE@@</details>
+  </section>
+
+  <section class="card">
+    <h3>What did the models rely on?</h3>
+    <p class="say" id="say-shap" role="status"></p>
+    <div class="controls">
+      <label>Model <select id="model-shap" autocomplete="off">
+        <option>Random Forest</option><option>Logistic Regression</option>
+        <option>AdaBoost</option></select></label>
+      <label>Year <select id="year-shap" autocomplete="off">
+        <option value="average">2019-2024</option><option>2019</option><option>2020</option>
+        <option>2021</option><option>2022</option><option>2023</option>
+        <option>2024</option></select></label></div>
+    <div class="chart" id="chart-shap" role="img" aria-label="Bar chart of how much each input mattered. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>The bars add up to 100%. They show what the model used, not what moves the ringgit. A model
+      can rely heavily on an input and still be wrong.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>, using SHAP (SHapley Additive exPlanations) <a href="#ref-13">[13]</a>, a
+      method that shares each prediction out between the inputs.</p>
+    </div>
+    <details><summary>View the numbers for the Random Forest</summary>@@SHAP_TABLE@@</details>
+  </section>
+
+  <h2 id="results">Results table</h2>
+  <section class="card">
+    <h3>Every method, on performance and stability</h3>
+    @@RESULT_TABLE@@
+    <div class="notes">
+      <p>Clearly beats means a higher score than momentum, the best simple method, in at least 5 of the 6
+      years, and a 95% range for the gain that stays above zero. This rule was fixed before any result
+      was seen.</p>
+      <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
+      <a href="#ref-6">[6]</a>. The years show balanced accuracy. F1 is one score that punishes both
+      false up calls and missed up days. AUC (area under the curve) is the chance that a random up day
+      gets a higher score than a random other day; 50% means no skill. Seed spread is how much the score
+      varies (standard deviation, in percentage points) when only the random starting point
+      changes.</p>
+    </div>
+  </section>
+
+  <h2 id="method">How it was tested</h2>
+  <ul class="method">
+    <li><strong>The past always predicts the future.</strong> To predict 2019, a model learned only
+      from July 2016 to December 2018. Each later year added one more year to learn from. The days were
+      never shuffled.</li>
+    <li><strong>A five-day gap.</strong> The answer for each day looks five trading days ahead. So the
+      last five days before each test year were left out of the learning.</li>
+    <li><strong>The inputs.</strong> Past moves of the rate, interbank interest rates (what banks charge
+      each other), foreign exchange (FX) turnover, swap volumes, gold prices, decisions on the Overnight
+      Policy Rate (OPR, set by BNM), and the day of the week. A two-stage selection kept 6 of the 20.</li>
+    <li><strong>The simple methods.</strong> Random guess flips a coin. Most common class always gives the
+      answer seen most often before. Momentum says the last five-day direction continues. Mean
+      reversion says the opposite.</li>
+    <li><strong>No peeking.</strong> A test replaced all later data with nonsense and ran everything
+      again. The earlier predictions did not change.</li>
+    <li><strong>Late data waits.</strong> Only the exchange rate itself is used on the same day. Every
+      other series waits one more trading day, because it is published later or its timing could not be
+      confirmed.</li>
+  </ul>
+  <p>For every step in plain language, read the
+    <a href="https://github.com/hsfhmmni/uniten-projects/blob/main/03-ringgit-forecast/EXPLAINED.md">beginner's
+    guide</a>. The code is in the
+    <a href="https://github.com/hsfhmmni/uniten-projects/tree/main/03-ringgit-forecast">project
+    folder</a>.</p>
+
+  <h2 id="earlier">Why exchange rates are hard to predict</h2>
+  <div class="text">
+    <p>The idea of efficient markets, reviewed by Fama <a href="#ref-9">[9]</a>, says that prices already
+    contain what is publicly known. If BNM's figures showed clearly that the dollar would rise next week,
+    traders could buy it today, and the rise would happen now.</p>
+    <p>Meese and Rogoff <a href="#ref-10">[10]</a> found in 1983 that well-known economic models did no
+    better than assuming the rate stays where it is. A survey by Rossi <a href="#ref-11">[11]</a> calls
+    exchange rates very difficult to predict, and says the answer depends on the inputs, the period, the
+    model and the way it is tested.</p>
+    <p>The ringgit also depends on news from outside Malaysia. In September 2022, BNM linked the
+    strong dollar to aggressive interest rate policy in the US <a href="#ref-8">[8]</a>. US rates are not
+    among this project's inputs.</p>
+  </div>
+
+  <h2 id="limitations">Limitations</h2>
+  <ul class="limits">
+    <li><strong>A shorter history than planned.</strong> The plan was 2015 to 2024, but BNM's reference
+        rate starts on 20 June 2016. The 2019 test learned from only about two and a half years.
+        <a href="#ref-1">[1]</a></li>
+    <li><strong>Only Malaysian data.</strong> US interest rates, oil prices and world news are missing,
+        and they may matter more.</li>
+    <li><strong>Only six test years.</strong> Other years could give other answers.</li>
+    <li><strong>Two days were left out.</strong> BNM's rate for 2 February 2024 (4.4607) is outside the
+        range traded that day <a href="#ref-7">[7]</a>, and 15 October 2017 is a Sunday. No value was
+        replaced.</li>
+    <li><strong>Overlapping answers.</strong> Two neighbouring days share four of their five days
+        ahead, so there is less independent evidence than the number of days suggests. The 95% ranges
+        re-draw days in runs of 20 to allow for this.</li>
+    <li><strong>Publication timing.</strong> BNM's turnover and swap data sometimes arrive more than one
+        day late. The models may then have seen a figure slightly early, which would flatter them.</li>
+    <li><strong>Today's figures.</strong> The data may have been corrected since it was first
+        published.</li>
+    <li><strong>Direction only.</strong> A tiny rise and a big rise count the same. Trading costs are
+        ignored, and this is not financial advice.</li>
+    <li><strong>Settings were not tuned.</strong> Model sizes and the number of inputs kept are fixed,
+        sensible choices. Others might do better.</li>
+    <li><strong>Many comparisons.</strong> With @@TESTS@@ indicator tests, some can pass by luck. That is
+        why random series are included.</li>
+    <li><strong>Best was judged afterwards.</strong> The best simple method and the best model were both
+        picked on the test years, so their scores are slightly flattering.</li>
+    <li><strong>Checks added later.</strong> Two checks were added after the first results: whether
+        momentum beats 50%, and how many indicator tests pass by luck.</li>
+  </ul>
+
+  <h2 id="references">References</h2>
+  <p class="small">Source of all data: Bank Negara Malaysia. Data and information are subject to
+  <a href="https://data.bnm.gov.my/terms-of-use">Terms of Use for BNM Datasets</a>. Downloaded on 17
+  December 2026. This is a student project, not endorsed by BNM. Opening a link needs internet.</p>
+  <ol class="refs">@@REFERENCES@@</ol>
+</div>
+</main>
+<script>const DATA = @@DATA@@;</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

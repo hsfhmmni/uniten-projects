@@ -1,0 +1,4 @@
+model,without_indicators,real,fake_median,fake_low,fake_high,fakes_as_good_pct,real_chosen,fakes_chosen
+Logistic Regression,50.4261,49.11129,50.52885,47.33119,54.20998,76.0,3.96667,4.42533
+Random Forest,48.61139,51.42626,49.43403,45.99387,54.10798,15.0,3.96667,4.42533
+AdaBoost,49.78143,47.2994,49.3947,46.4402,53.4414,87.0,3.96667,4.42533

@@ -1,0 +1,4 @@
+method,top3_shared_across_years,top3_shared_next_year,top3_shared_across_seeds
+Logistic Regression,2.48,2.56,2.66667
+Random Forest,1.8,1.76,2.56667
+AdaBoost,1.90667,2.2,2.86667

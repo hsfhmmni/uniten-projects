@@ -1,0 +1,13 @@
+method,baseline,gain_points,gain_low,gain_high,years_better,meaningful
+Logistic Regression,Random guess,-0.48387,-3.60526,2.44685,2,False
+Logistic Regression,Most common class,-0.88871,-4.0548,2.0837,2,False
+Logistic Regression,Momentum,-3.99731,-8.06611,1.04189,2,False
+Logistic Regression,Mean reversion,2.21988,-3.6958,6.67355,4,False
+Random Forest,Random guess,1.8311,-1.07638,4.49298,4,False
+Random Forest,Most common class,1.42626,-1.39988,3.97247,4,False
+Random Forest,Momentum,-1.68233,-5.61373,3.25422,1,False
+Random Forest,Mean reversion,4.53486,-1.13421,8.64931,5,False
+AdaBoost,Random guess,-2.29577,-5.4415,0.92988,1,False
+AdaBoost,Most common class,-2.7006,-5.6968,0.3783,1,False
+AdaBoost,Momentum,-5.8092,-10.56873,0.08675,2,False
+AdaBoost,Mean reversion,0.40799,-4.49542,4.14488,3,False

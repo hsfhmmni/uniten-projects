@@ -1,0 +1,25 @@
+model,input,average,2019,2020,2021,2022,2023,2024
+Logistic Regression,Past USD/MYR moves,8.26017,1.23921,2.02346,2.37368,4.80899,20.39773,18.71794
+Logistic Regression,Day of the week,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Logistic Regression,Interbank rate,47.98332,44.45267,68.92179,63.20478,38.80781,37.76381,34.74907
+Logistic Regression,Islamic interbank rate,27.29674,25.25935,23.3797,17.76014,30.3893,34.29088,32.7011
+Logistic Regression,FX turnover,0.22205,0.0,0.0,1.33233,0.0,0.0,0.0
+Logistic Regression,Swap volume,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Logistic Regression,Gold price (Kijang Emas),1.81043,6.04425,0.0,0.0,4.81833,0.0,0.0
+Logistic Regression,Policy rate (OPR) decisions,14.42728,23.00451,5.67505,15.32908,21.17556,7.54757,13.83189
+Random Forest,Past USD/MYR moves,26.09973,7.08761,23.62819,25.57284,21.2901,44.7124,34.30726
+Random Forest,Day of the week,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Random Forest,Interbank rate,21.94117,29.8601,29.19939,27.53163,9.3472,16.36049,19.34821
+Random Forest,Islamic interbank rate,18.27469,16.95836,18.20377,27.67874,10.06214,21.62319,15.12192
+Random Forest,FX turnover,0.7253,0.0,0.0,4.35178,0.0,0.0,0.0
+Random Forest,Swap volume,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Random Forest,Gold price (Kijang Emas),2.30435,8.26149,0.0,0.0,5.56463,0.0,0.0
+Random Forest,Policy rate (OPR) decisions,30.65476,37.83244,28.96865,14.86501,53.73593,17.30391,31.22261
+AdaBoost,Past USD/MYR moves,14.8998,0.0,0.0,32.87405,0.0,56.52472,0.0
+AdaBoost,Day of the week,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AdaBoost,Interbank rate,10.18488,0.0,0.0,16.69189,0.0,1.08632,43.33107
+AdaBoost,Islamic interbank rate,21.91596,30.40908,37.55894,28.23097,11.24805,17.25467,6.79405
+AdaBoost,FX turnover,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AdaBoost,Swap volume,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AdaBoost,Gold price (Kijang Emas),0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AdaBoost,Policy rate (OPR) decisions,52.99936,69.59092,62.44106,22.20308,88.75195,25.13429,49.87488

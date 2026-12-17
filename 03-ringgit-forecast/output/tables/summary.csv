@@ -1,0 +1,8 @@
+method,balanced_accuracy,f1,auc,ba_2019,ba_2020,ba_2021,ba_2022,ba_2023,ba_2024,sd_seeds,range_years,gain_vs_best_baseline,gain_low,gain_high,years_better,years_better_than_all_baselines,meaningfully_beats,top3_features,top3_shared_across_years,top3_shared_next_year,top3_shared_across_seeds
+Random guess,49.59516,52.63639,49.28063,49.33145,50.45238,49.9308,50.91055,49.53377,47.41201,0.65828,3.49854,,,,,,,,,,
+Most common class,50.0,69.5775,50.0,50.0,50.0,50.0,50.0,50.0,50.0,0.0,0.0,,,,,,,,,,
+Momentum,53.10859,56.48697,53.10859,52.83158,48.33333,57.50882,46.0127,56.84988,57.11525,0.0,11.49612,,,,,,,,,,
+Mean reversion,46.89141,45.93786,46.89141,47.16842,51.66667,42.49118,53.9873,43.15012,42.88475,0.0,11.49612,,,,,,,,,,
+Logistic Regression,49.11129,40.5654,54.71398,47.47377,50.20635,50.0,48.92383,46.85398,51.2098,0.10419,4.35582,-3.99731,-8.06611,1.04189,2.0,0.0,False,"overnight_level, islamic_level, opr_days_since_change",2.48,2.56,2.66667
+Random Forest,51.42626,47.2665,50.56337,50.27441,61.53175,49.9115,44.4776,50.58108,51.78123,0.50521,17.05414,-1.68233,-5.61373,3.25422,1.0,1.0,False,"opr_days_since_change, overnight_level, islamic_level",1.8,1.76,2.56667
+AdaBoost,47.2994,50.56073,48.79253,44.98924,49.6164,45.32903,47.78564,50.34728,45.72878,0.66079,5.35804,-5.8092,-10.56873,0.08675,2.0,0.0,False,"opr_days_since_change, islamic_level, overnight_level",1.90667,2.2,2.86667

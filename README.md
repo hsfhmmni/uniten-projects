@@ -6,6 +6,8 @@ By Hasif Hammani Mohd Alizam
 
 ## ▶ [Open project 2: the electricity forecast](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
 
+## ▶ [Open project 3: the ringgit forecast](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
+
 They open in your browser, on a phone or a computer. Nothing to download.
 
 A set of data projects. These are student projects, not official UNITEN publications.
@@ -14,7 +16,7 @@ A set of data projects. These are student projects, not official UNITEN publicat
 |---|---|---|
 | 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | Finished |
 | 2 | [Can machine learning forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Finished |
-| 3 | To be announced | Not started |
+| 3 | [Can machine learning predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Finished |
 
 ## 1. Malaysia's electricity, 2018-2024
 
@@ -49,8 +51,27 @@ random numbers did.
 Read the [results and limitations](02-electricity-forecast/README.md), or the
 [step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md).
 
+## 3. Can machine learning predict the ringgit?
+
+Three machine learning models against four simple methods. Each one answers the
+same question for every trading day from 2019 to 2024: will one US dollar cost
+more ringgit in 5 trading days? The data comes from Bank Negara Malaysia (BNM).
+
+**Short answer:** no. The best model scored 51.4%, where a coin flip scores 50%,
+and a simple rule scored 53.1%. BNM's market indicators did not clearly beat
+random numbers.
+
+[![Top of the page, showing the headline numbers. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
+
+**To use it without internet:** download
+[forecast.html](03-ringgit-forecast/output/forecast.html), then double-click it.
+
+Read the [short results](03-ringgit-forecast/README.md), the
+[step-by-step explanation for beginners](03-ringgit-forecast/EXPLAINED.md), or
+[every table and limitation](03-ringgit-forecast/DETAILS.md).
+
 ## Data credits
 
 The data belongs to the Department of Statistics Malaysia (DOSM), the Energy
-Commission (Suruhanjaya Tenaga) and Tenaga Nasional Berhad (TNB). Every source
-is linked in the project README.
+Commission (Suruhanjaya Tenaga), Tenaga Nasional Berhad (TNB) and Bank Negara
+Malaysia (BNM). Every source is linked in the project folders.

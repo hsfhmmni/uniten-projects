@@ -1,0 +1,8 @@
+check,value
+momentum_gain_over_50,3.10859
+momentum_gain_low,-1.33486
+momentum_gain_high,6.30709
+momentum_years_above_50,4.0
+fake_pass_rate_pct,3.11111
+lucky_passes_expected,0.56
+real_passes,1.0
