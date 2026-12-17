@@ -2,6 +2,8 @@
 
 By Hasif Hammani Mohd Alizam
 
+**[Open the live dashboard](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)** on a phone or a computer.
+
 One web page, `output/dashboard.html`, showing Malaysia's electricity demand,
 supply and regional capacity. Double-click it to open it in any browser. It
 works without internet.
