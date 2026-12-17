@@ -6,3 +6,4 @@
 
 # The finished page is generated, so leave it out of language statistics
 01-energy-dashboard/output/*.html linguist-generated
+02-electricity-forecast/output/*.html linguist-generated

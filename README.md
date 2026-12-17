@@ -2,9 +2,11 @@
 
 By Hasif Hammani Mohd Alizam
 
-## ▶ [Open the electricity dashboard](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
+## ▶ [Open project 1: the electricity dashboard](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
-Opens in your browser, on a phone or a computer. Nothing to download.
+## ▶ [Open project 2: the electricity forecast](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
+
+They open in your browser, on a phone or a computer. Nothing to download.
 
 A set of data projects prepared for Universiti Tenaga Nasional (UNITEN). These
 are student projects, not official UNITEN publications.
@@ -12,7 +14,7 @@ are student projects, not official UNITEN publications.
 | # | Project | Status |
 |---|---|---|
 | 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | Finished |
-| 2 | [Can machine learning forecast Malaysia's electricity use?](02-electricity-forecast/) | Finished |
+| 2 | [Can machine learning forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Finished |
 | 3 | To be announced | Not started |
 
 ## 1. Malaysia's electricity, 2018-2024
@@ -40,7 +42,10 @@ Three machine learning models against simple methods, tested on 2022, 2023 and
 yearly growth" beat every model, and no economic indicator helped more than
 random numbers did.
 
-[![Forecast error of each method in 2022, 2023 and 2024. Opens the project.](02-electricity-forecast/output/charts/error_by_year.png)](02-electricity-forecast/)
+[![Top of the page, showing the headline numbers. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
+
+**To use it without internet:** download
+[forecast.html](02-electricity-forecast/output/forecast.html), then double-click it.
 
 Read the [results and limitations](02-electricity-forecast/README.md), or the
 [step-by-step explanation for beginners](02-electricity-forecast/EXPLAINED.md).

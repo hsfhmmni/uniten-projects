@@ -2,6 +2,11 @@
 
 By Hasif Hammani Mohd Alizam
 
+**[Open the live page](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)** on a phone or a computer.
+
+Or download [forecast.html](output/forecast.html) and double-click it. It works
+without internet.
+
 This project forecasts Malaysia's monthly electricity consumption for 2022, 2023
 and 2024. It compares machine learning (ML, programs that learn patterns from
 past examples) with very simple methods, and checks whether economic data helps.
@@ -32,14 +37,14 @@ points for the random parts of a model).
 
 | Target | Method | MAE (MKWh) | MAPE | 2022 | 2023 | 2024 | Year range | Seed spread | Meaningfully beats seasonal naive? |
 |---|---|---|---|---|---|---|---|---|---|
-| Total | Seasonal naive | 775 | 5.5% | 5.1 | 6.5 | 5.1 | 1.4 | 0 | (reference) |
+| Total | Seasonal naive | 775 | 5.5% | 5.1 | 6.5 | 5.0 | 1.4 | 0 | (reference) |
 | | Trend + month | 871 | 6.2% | 5.2 | 7.2 | 6.1 | 2.0 | 0 | No |
 | | *Naive + latest growth* | **326** | **2.4%** | 3.1 | 2.3 | 1.7 | 1.4 | 0 | **Yes** |
 | | Linear Regression | 852 | 6.1% | 3.7 | 11.9 | 2.7 | 9.3 | 1.08 | No |
 | | Random Forest | 744 | 5.3% | 5.7 | 6.6 | 3.7 | 3.0 | 0.13 | No |
 | | AdaBoost | 902 | 6.5% | 9.2 | 6.9 | 3.5 | 5.7 | 0.31 | No |
 | Commercial and industrial | Seasonal naive | 623 | 6.0% | 6.7 | 6.7 | 4.5 | 2.3 | 0 | (reference) |
-| | Trend + month | 916 | 8.7% | 9.0 | 9.9 | 7.2 | 2.7 | 0 | No |
+| | Trend + month | 916 | 8.7% | 9.0 | 9.9 | 7.3 | 2.7 | 0 | No |
 | | *Naive + latest growth* | **313** | **3.0%** | 4.4 | 3.0 | 1.8 | 2.7 | 0 | **Yes** |
 | | Linear Regression | 828 | 7.9% | 6.1 | 14.9 | 2.6 | 12.3 | 0.66 | No |
 | | Random Forest | 543 | 5.2% | 6.1 | 6.5 | 2.9 | 3.6 | 0.16 | No |
@@ -197,6 +202,7 @@ computer may differ in the last decimals.
 | 4 | `src/walk_forward.py` | Trains and tests every method |
 | 5 | `src/explain.py` | Calculates SHAP |
 | 6 | `src/report.py` | Makes the tables and charts |
+| 7 | `src/build_page.py` | Makes the web page, using the three files in `src/page` |
 
 Other tables in `output/tables`: `variants.csv` (all seven designs),
 `economics_value.csv` (with and without economic data), `indicator_verdicts.csv`
@@ -230,6 +236,13 @@ Choices made:
   generation, which is nearly the thing being forecast.
 - **GDP is left out.** It is quarterly. Filling in the months between would invent
   values, and could leak future information.
+
+## The web page
+
+`output/forecast.html` shows the same results with interactive charts. It follows
+the same design as project 1. Every result on it is read from the saved tables. The
+font is Fira Sans, stored in `assets/fonts` under the SIL Open Font License, and the
+charts use the Plotly library. Both are stored inside the page, so it works offline.
 
 ## Limitations
 

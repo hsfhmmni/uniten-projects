@@ -430,7 +430,8 @@ def main():
     best = ranking.idxmin()
 
     # Save every table, rounded so that it is easy to read.
-    summary.round(3).to_csv(s.TABLES / "summary.csv", index=False)
+    # The main table keeps 5 decimals, so that it is only rounded once for reading.
+    summary.round(5).to_csv(s.TABLES / "summary.csv", index=False)
     per_year.round(3).to_csv(s.TABLES / "by_year.csv", index=False)
     variants = make_variants(errors, per_year)
     variants.round(3).to_csv(s.TABLES / "variants.csv", index=False)

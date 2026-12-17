@@ -16,6 +16,7 @@ STEPS = [
     "src/walk_forward.py",         # step 4: train and test every method
     "src/explain.py",              # step 5: SHAP explanations
     "src/report.py",               # step 6: tables and charts
+    "src/build_page.py",           # step 7: the web page
 ]
 
 for step in STEPS:                             # one after another

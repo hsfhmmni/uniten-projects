@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This line makes the page fit phone screens. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can machine learning forecast Malaysia's electricity use?</title>
+<meta name="author" content="Hasif Hammani Mohd Alizam">
+<style>
+@@FONTS@@
+@@STYLE@@
+</style>
+<!-- The whole Plotly library is pasted here so the page works offline. -->
+<script>@@PLOTLY@@</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <h1>Can machine learning forecast Malaysia's electricity use?</h1>
+  <p class="byline">By Hasif Hammani Mohd Alizam</p>
+  <p>Not meaningfully better than a simple rule, on this data. Three machine
+  learning (ML) models were tested against simple methods on every month of
+  2022, 2023 and 2024, with and without economic data.</p>
+  <div class="stats">@@HEADLINES@@</div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#findings">Findings</a>
+    <a href="#charts">Charts</a>
+    <a href="#results">Results table</a>
+    <a href="#method">How it was tested</a>
+    <a href="#earlier">Earlier studies</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#references">References</a>
+  </nav>
+</header>
+<main id="main">
+<section class="answers">
+  <h2 id="findings">Findings</h2>
+  <ol class="findings">@@FINDINGS@@</ol>
+</section>
+<div class="page">
+  <h2 id="charts">Charts</h2>
+  <!-- Reset sits here, above the charts, because it changes all of them -->
+  <div class="top-row">
+    <p>Click or tap any point or bar to pin its values. Click it again to remove them.</p>
+    <button type="button" id="reset">Reset all charts</button>
+  </div>
+
+  <section class="card">
+    <h3>Actual and forecast electricity consumption</h3>
+    <div class="controls">@@MENU_FORECAST@@
+      <label>Year <select id="year" autocomplete="off">
+        <option value="all">2022-2024</option><option>2022</option>
+        <option>2023</option><option>2024</option></select></label></div>
+    <p id="zoom" class="small"></p>
+    <div class="chart" id="chart-forecast" role="img" aria-label="Line chart of actual and forecast consumption. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>Click a name above the chart to switch its line on or off. The Random Forest line for
+      total consumption is almost flat in 2024, because the model cannot forecast higher than the
+      months it learned from.</p>
+      <p class="small">Source: Department of Statistics Malaysia (DOSM) <a href="#ref-4">[4]</a>, and
+      this project's forecasts, made from DOSM data <a href="#ref-4">[4]</a> to <a href="#ref-8">[8]</a>. MKWh means millions of kilowatt-hours. ML lines are the average of
+      five runs. DOSM counts industry and mining as commercial, and public lighting as domestic.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@FORECAST_TABLES@@</details>
+  </section>
+
+  <section class="card">
+    <h3>Size of the miss in each test year</h3>
+    <div class="controls">@@MENU_ERRORS@@</div>
+    <div class="chart" id="chart-errors" role="img" aria-label="Dot chart of the average miss of each method in each year. The numbers are in the results table."></div>
+    <div class="notes">
+      <p>Further left is better. Marks far apart mean the method was good in one year and poor in
+      another, so it is hard to rely on.</p>
+      <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
+      <a href="#ref-8">[8]</a>. MAPE
+      (mean absolute percentage error) is the average miss as a percentage of the true value. The
+      numbers are in the <a href="#results">results table</a>.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Does adding one economic indicator reduce the error?</h3>
+    <div class="controls">@@MENU_INDICATORS@@
+      <label>Forecasting <select id="design" autocomplete="off">
+        <option value="level">the amount used</option>
+        <option value="change">the change since last year</option></select></label></div>
+    <div class="chart" id="chart-indicators" role="img" aria-label="Dot chart of the change in error from adding each indicator. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>Marks to the left of the upright line helped. The bottom row shows 20 made-up series of
+      random numbers. Where they do just as well as a real indicator, its help may only be luck.</p>
+      <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
+      <a href="#ref-8">[8]</a>. To pass our rule, an indicator had to reduce the error in all three years
+      and beat at least 95% of the random series. None of the @@TESTS@@ tests passed. The random
+      series are used only for this check.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@INDICATOR_TABLES@@</details>
+  </section>
+
+  <section class="card">
+    <h3>What the Random Forest relied on</h3>
+    <div class="controls">@@MENU_SHAP@@</div>
+    <div class="chart" id="chart-shap" role="img" aria-label="Bar chart of the importance of each input. The numbers are in the table below."></div>
+    <div class="notes">
+      <p>Longer bars mattered more to the model. Marks far apart mean the model's reasons changed
+      from year to year. This shows what the model used, not what causes electricity use.</p>
+      <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
+      <a href="#ref-8">[8]</a>, using SHAP (SHapley Additive exPlanations), a method that shares each forecast
+      out between the inputs. Average covers 15 runs: three years and five random starts.</p>
+    </div>
+    <details><summary>View the numbers</summary>@@SHAP_TABLES@@</details>
+  </section>
+
+  <h2 id="results">Results table</h2>
+  <section class="card">
+    <h3>Every method, on accuracy and stability</h3>
+    <div class="controls">@@MENU_RESULTS@@</div>
+    @@RESULT_TABLES@@
+    <div class="notes">
+      <p>Clearly beats means a smaller miss in all three years, and a 95% range for the saving that
+      stays above zero. This rule was fixed before any result was seen.</p>
+      <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
+      <a href="#ref-8">[8]</a>. MAE (mean absolute error) is the average miss in MKWh. Seed spread is how much
+      MAPE varies (standard deviation, in percentage points) when only the random starting point
+      of the model changes.</p>
+    </div>
+  </section>
+
+  <h2 id="method">How it was tested</h2>
+  <ul class="method">
+    <li><strong>The past always predicts the future.</strong> To forecast 2022, a model learned
+      only from 2019-2021. For 2023 it learned from 2019-2022, and for 2024 from 2019-2023. The
+      months were never shuffled.</li>
+    <li><strong>The inputs.</strong> Consumption 1, 2, 3 and 12 months earlier, the calendar
+      month, and five economic indicators 1 and 3 months earlier: manufacturing output, consumer
+      prices, exports, imports and unemployment. A two-stage selection kept the 8 most useful
+      inputs out of 26.</li>
+    <li><strong>The simple methods.</strong> Seasonal naive repeats the same month last year.
+      Trend + month draws a straight line plus a fixed amount for each month. Naive + latest
+      growth multiplies the same month last year by the latest yearly growth.</li>
+    <li><strong>No peeking.</strong> A test replaced all later months with nonsense and ran
+      everything again. The earlier forecasts did not change.</li>
+  </ul>
+  <p>For every step in plain language, read the
+    <a href="https://github.com/hsfhmmni/uniten-projects/blob/main/02-electricity-forecast/EXPLAINED.md">beginner's
+    guide</a>. The code is in the
+    <a href="https://github.com/hsfhmmni/uniten-projects/tree/main/02-electricity-forecast">project
+    folder</a>.</p>
+
+  <h2 id="earlier">Earlier Malaysian studies</h2>
+  <div class="text">
+    <p>Earlier studies link the economy with energy use over decades. Noor et al.
+    <a href="#ref-1">[1]</a> name Gross Domestic Product (GDP), manufacturing output and urban population
+    as the most significant predictors of yearly energy demand. Husaini and Lean
+    <a href="#ref-2">[2]</a> find that manufacturing output drives electricity use in the long run.
+    Chandran et al. <a href="#ref-3">[3]</a> find that electricity use, GDP and price move together in
+    the long run.</p>
+    <p>Manufacturing output also moved closely with consumption here, but it did not improve the
+    forecasts. Both can be true. Those studies ask what moves together over many years. This one
+    asks what improves next month's forecast when recent consumption is already known.</p>
+    <p><strong>This is a comparison, not proof of cause.</strong></p>
+  </div>
+
+  <h2 id="limitations">Limitations</h2>
+  <ul class="limits">
+    <li><strong>Little data.</strong> There are 84 months, 36 to 60 of them to learn from, and only
+        three test years. Other years could give other answers.</li>
+    <li><strong>The pandemic.</strong> COVID-19 (coronavirus disease 2019) lockdowns affect much of the
+        data the models learned from, above all for the 2022 test.</li>
+    <li><strong>Optimistic timing.</strong> On 17 December 2026, DOSM's electricity file ended in June
+        2026 and the indicators in October, so a real forecaster would not have last month's
+        numbers. This flatters the ML models and Naive + latest growth. With much older inputs, no
+        ML model clearly beat the seasonal baseline.</li>
+    <li><strong>One month ahead only.</strong> Longer forecasts would be harder.</li>
+    <li><strong>Only two sectors.</strong> Factories cannot be separated from shops and offices.
+        <a href="#ref-4">[4]</a></li>
+    <li><strong>A possible recording change in January 2023.</strong> Recorded losses fell as private
+        generation jumped, which may explain part of that year's growth. <a href="#ref-4">[4]</a>
+        <a href="#ref-9">[9]</a></li>
+    <li><strong>Missing influences.</strong> Temperature, festive dates, working days and electricity
+        prices are not included. Trade is in ringgit, so it also moves with prices and the
+        exchange rate.</li>
+    <li><strong>GDP is left out.</strong> It is quarterly, and filling in the months between would
+        invent values. <a href="#ref-10">[10]</a></li>
+    <li><strong>Revised data.</strong> The figures are today's corrected versions, not the first ones
+        published. DOSM marks the latest months of some files as provisional. Those are in 2026, so
+        they are not used here, but any year can still be revised.</li>
+    <li><strong>Settings were not tuned.</strong> Model sizes and the number of inputs kept are fixed,
+        sensible choices. Others might do better.</li>
+    <li><strong>Many comparisons.</strong> With this many tests, some look good by luck. That is why
+        the random series are included.</li>
+    <li><strong>Checks added later.</strong> Naive + latest growth was not in the original brief. Testing
+        indicators on the yearly change, and the groups of random series, were added after the
+        first results.</li>
+    <li><strong>The best model was chosen on the test years,</strong> so its score is slightly
+        flattering.</li>
+    <li><strong>SHAP shares credit between similar inputs.</strong> Consumer prices 1 and 3 months ago are
+        almost the same, so do not read too much into their separate bars.</li>
+  </ul>
+
+  <h2 id="references">References</h2>
+  <p class="small">The DOSM files are shared under the Creative Commons Attribution 4.0 licence.
+  Files 4 to 8 were downloaded on 17 December 2026. Opening a link needs internet.</p>
+  <ol class="refs">@@REFERENCES@@</ol>
+</div>
+</main>
+<script>const DATA = @@DATA@@;</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
