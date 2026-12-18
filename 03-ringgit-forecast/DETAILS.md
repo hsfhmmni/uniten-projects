@@ -87,7 +87,7 @@ Gain in balanced accuracy, in percentage points.
 
 ## 2. When the models broke down
 
-How often each method answered up, in % of days:
+This is how often each method answered up, in % of days.
 
 | Method | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 |---|---|---|---|---|---|---|
@@ -156,7 +156,7 @@ fake versions could do as well.
 | Policy rate (OPR) decisions | AdaBoost | -8.2 | -5.8 | +4.6 | -0.9 | +1.0 | +2.0 | -1.2 | 48.6 | 67 | No |
 
 **One test of 18 passed:** the Islamic interbank rate with AdaBoost. We do not treat it as a real
-signal, for three reasons:
+signal, for three reasons.
 
 - It scored exactly 50.0% in four of the six years, because it gave the same answer every day.
 - Part of the gain is only that the starting model fell below 50% in some years.
@@ -223,7 +223,7 @@ what the model used, not what moves the ringgit. Shares in %.
 
 ![SHAP importance for the Random Forest](output/charts/shap_best_model.png)
 
-How many of the top 3 features are the same, on average (0 to 3):
+This is how many of the top 3 features are the same, on average (0 to 3).
 
 | Model | Any two test years | One year and the next | Two seeds, same year |
 |---|---|---|---|
@@ -246,7 +246,7 @@ stable explanation is not the same as a correct one.
 | Kijang Emas, selling price | 2,083 | 20 | 20 | 2 | 5,103 | 12,901 |
 | Interbank volume (not a feature) | 2,083 | 2 | 2 | 1 | 308.24 | 12,298 |
 
-Units: USD/MYR in ringgit per dollar; rates in % a year; FX turnover in USD billion; swaps in
+The units are USD/MYR in ringgit per dollar; rates in % a year; FX turnover in USD billion; swaps in
 USD million; gold in ringgit per one-ounce coin; interbank volume in RM million. Every missing
 date is listed in [data_check.csv](output/tables/data_check.csv).
 
@@ -284,7 +284,7 @@ date is listed in [data_check.csv](output/tables/data_check.csv).
 **How the addresses were checked.** BNM's API (Application Programming Interface) documentation
 site, apikijangportal.bnm.gov.my, returned error 520 on 17 December 2026, so its pages could not
 be read. Instead, `tests/compare_official.py` compares the API answers with the official files on
-data.bnm.gov.my, for 2015 to 2024:
+data.bnm.gov.my, for 2015 to 2024.
 
 | Series | Days compared | Days different | Largest difference |
 |---|---|---|---|
@@ -320,23 +320,23 @@ Both places have exactly the same days for every series. The one different day i
 1. **Start date.** The plan was January 2015. BNM publishes the reference rate from 20 June
    2016, so the study starts there. For earlier months the API answers with an empty list. After the
    20-day history is used up, the first usable day is 21 July 2016.
-2. **Two days left out.** 2 February 2024: the published rate, 4.4607, is outside BNM's own
-   traded range that day, 4.7155 to 4.7320. 15 October 2017: a Sunday. No value was replaced. All
+2. **Two days left out.** On 2 February 2024, the published rate, 4.4607, is outside BNM's own
+   traded range that day, 4.7155 to 4.7320. 15 October 2017 is a Sunday. No value was replaced. All
    the other rates that could be checked (2,030 of 2,083) are inside their traded range
    ([source_check.csv](output/tables/source_check.csv)).
 3. **Extra lag.** Every series except the reference rate waits one more trading day.
-4. **Overnight rates only.** Longer interbank rates have many blank days: of the 2,083 trading
+4. **Overnight rates only.** Longer interbank rates have many blank days. Of the 2,083 trading
    days, the 1-week rate is missing on 299 and the 1-month rate on 977.
 5. **Interbank volumes** were saved and checked, but the planned list of features does not use them.
 
 **Made after seeing the first results**
 
-1. Two checks were added, saved in [later_checks.csv](output/tables/later_checks.csv): whether
+1. Two checks were added, saved in [later_checks.csv](output/tables/later_checks.csv). They show whether
    momentum beats 50%, and how many indicator tests pass by luck.
-2. Two tables were added to explain the results: how often each method answered up, and how
+2. Two tables were added to explain the results. They show how often each method answered up, and how
    many days each model learned from.
 3. **Predictions are saved with 6 decimals instead of 4.** A score of 0.50003 used to be rounded
-   to 0.5000, which changed the answer from up to not up. Four balanced accuracy scores moved:
+   to 0.5000, which changed the answer from up to not up. Four balanced accuracy scores moved. They were
    Logistic Regression in 2023 (+0.29 points) and on average (+0.05), and Random Forest in 2024
    (+0.08) and on average (+0.01). Their F1, AUC and ranges moved slightly too. No conclusion changed.
 4. **A later check of the whole project** (17 December 2026) added the comparison with BNM's official
@@ -360,7 +360,7 @@ not fully blind, because this project's accuracy and stability results were alre
 **Why accuracy is measured differently from project 2.** Project 2 measures the size of a miss, where
 zero error is perfect and is the natural starting point. This project gives a yes or no prediction, and
 a coin flip already gets half of them right. The meaningful zero point is therefore a coin flip, not
-zero error. We use the edge over chance: balanced accuracy minus 50. The distance from the ideal is
+zero error. We use the edge over chance, which is balanced accuracy minus 50. The distance from the ideal is
 (best edge - edge) / best edge, so a method at or below chance is 100% or more away from the best.
 
 **Seed and year stability** are divided by 50, the score of a coin flip, so that every method is divided
@@ -375,7 +375,7 @@ skill. Both are shown as reference lines.
 ### Results of the fuzzy ranking
 
 Each cell shows the rank, the score in brackets (0 to 2, higher is better) and the range of ranks over all
-settings: 18 for the five methods and 24 for the ML models. An equals sign (=) marks a tie.
+settings, which is 18 for the five methods and 24 for the ML models. An equals sign (=) marks a tie.
 
 **Five methods, three criteria**
 
@@ -450,10 +450,10 @@ features picked at random. The test shows whether features are useful, not wheth
 ## 7. Robustness to data errors
 
 This section adds the robustness stage of the validation framework of Shayea, Zabil et al. (2025) [14] to this case
-study. The question: **how much do the models, their verdicts and their SHAP explanations change when the reference
+study. The question is **how much do the models, their verdicts and their SHAP explanations change when the reference
 rate contains errors, and do the validation checks protect against this?**
 
-**In short: random data errors changed the explanations more than the accuracy, while the white-box stress test did the
+**In short, random data errors changed the explanations more than the accuracy, while the white-box stress test did the
 opposite.** It reduced accuracy but barely changed the top features.
 
 ### 7.1 How it was done
@@ -476,13 +476,13 @@ anything was run.
   lies outside BNM's traded range for that day.
 - **Step 4, a white-box stress test:** an exhaustive sign-perturbation search within an FGSM-style budget. FGSM is the
   Fast Gradient Sign Method of Goodfellow, Shlens and Szegedy (2015) [15], which nudges each input by a fixed small amount.
-  We borrow its budget: each numeric feature of each test day may move by at most 0.5% or 1% of its standard deviation
+  We borrow its budget, so each numeric feature of each test day may move by at most 0.5% or 1% of its standard deviation
   (measured on the training days). FGSM needs a gradient, which tree models do not have. So every combination of down,
   up and no change is tried for every feature, and the one that gives the true answer the lowest probability is
   kept. For Logistic Regression this gives the same move as FGSM, and a test checks it. The attacker knows the model and
   the true answers. This is a stress test, not a realistic market scenario.
 - **Step 5, a separate robustness ranking** of the three ML models (section 7.7). The committed ranking of section 6
-  did not change: a test checks that its files are byte-for-byte the same.
+  did not change, and a test checks that its files are byte-for-byte the same.
 
 SHAP was run on every test day, as in the main results. SHAP splits each prediction (the probability of up) into
 parts. Those parts must add up to the prediction. Rounding inside the SHAP library can leave a tiny gap, so we allowed
@@ -502,7 +502,7 @@ at most 0.01 percentage points. The largest gap in the whole experiment was 0.00
 | AdaBoost | 47.30 | 48.32 | +1.02 | -2.70 → -1.68 | No → No | 2.47 |
 | Mean reversion | 46.89 | 46.89 | +0.00 | -3.11 → -3.11 | - → - | - |
 
-The changes are within the range of the simulated runs. For Logistic Regression it is near the top of that range:
+The changes are within the range of the simulated runs. For Logistic Regression it is near the top of that range.
 
 | Model | Change from the real errors | Range over every simulated repeat | Small-error repeats with a change at least as large | Top-3 overlap, real | Small-error repeats with overlap at least as low |
 |---|---|---|---|---|---|
@@ -525,13 +525,13 @@ the results, as context.
 | 2017-10-15 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_change=3`, `islamic_change=2`, `turnover_ratio=19`, `swaps_ratio=19`, `gold_return_1=1`, `gold_return_5=5`, `opr_days_since_change=69` |
 | 2024-02-02 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_level=1`, `overnight_change=5`, `islamic_level=1`, `islamic_change=5`, `overnight_minus_opr=1`, `turnover_ratio=20`, `swaps_ratio=20`, `gold_return_1=2`, `gold_return_5=6`, `opr_days_since_change=225` |
 
-Most features change for at most 20 rows, the longest window. The long tail comes from days since the last OPR change:
-an extra row adds 1 to that count until the next OPR decision, which was in January 2018 for the first day and after the
+Most features change for at most 20 rows, the longest window. The long tail comes from days since the last OPR change.
+An extra row adds 1 to that count until the next OPR decision, which was in January 2018 for the first day and after the
 end of the data for the second.
 
 ### 7.3 Step 2: simulated errors (checks off)
 
-Change in balanced accuracy, in percentage points: average ± standard deviation over 20 repeats.
+This is the change in balanced accuracy, in percentage points, as the average ± standard deviation over 20 repeats.
 
 | Error | Size | Random Forest | Logistic Regression | AdaBoost | Momentum |
 |---|---|---|---|---|---|
@@ -544,7 +544,7 @@ Change in balanced accuracy, in percentage points: average ± standard deviation
 | Noise | 0.1% | -1.14 ± 1.01 | +0.21 ± 0.93 | +2.40 ± 1.12 | -0.06 ± 0.82 |
 | Noise | 0.5% | -3.14 ± 0.96 | +0.14 ± 0.67 | +1.46 ± 0.94 | -1.96 ± 1.18 |
 
-Top-3 SHAP features still the same as in the clean model (of 3), average ± standard deviation:
+This is the number of top-3 SHAP features still the same as in the clean model (of 3), as the average ± standard deviation.
 
 | Error | Size | Random Forest | Logistic Regression | AdaBoost |
 |---|---|---|---|---|
@@ -559,13 +559,13 @@ Top-3 SHAP features still the same as in the clean model (of 3), average ± stan
 
 - **Random errors pull models toward 50%, a coin flip.** Models above chance tend to fall (Random Forest; momentum under
   0.5% noise) and models below chance tend to rise (AdaBoost in every setting; Logistic Regression moved by less than half
-  a point either way on average). This is not a gain in skill: errors make the answers more random, and a random answer
+  a point either way on average). This is not a gain in skill, because errors make the answers more random, and a random answer
   scores 50%.
 - **No verdict changed** in any repeat (0% of repeats). No model beat momentum, with or without errors.
 - Mean reversion moves exactly opposite to momentum. Most common class and random guess do not change.
 
 **The noise in context** (added after the results, as context; it changes no result). A typical day's move of the
-reference rate, 2016 to 2024, is 0.223% on average and 0.155% in the middle (median):
+reference rate, 2016 to 2024, is 0.223% on average and 0.155% in the middle (median).
 
 | Noise (standard deviation) | As a multiple of the average daily move | As a multiple of the median daily move | Days the checks would flag |
 |---|---|---|---|
@@ -589,7 +589,7 @@ the same. This is a possible explanation, not a tested one.
 
 Every missed day was a day for which BNM publishes no traded range, so it could not be checked.
 
-**How much change the checks prevented.** Average size of the change, checks off → on (share prevented):
+**How much change the checks prevented.** Average size of the change, checks off → on (share prevented).
 
 | Error | Size | Method | Change in balanced accuracy | Top-3 features lost (of 3) |
 |---|---|---|---|---|
@@ -674,24 +674,24 @@ in `output/tables/robustness_ranking*.csv`.
 
 ### 7.8 Changes and fixes
 
-**Before any result existed** (all committed and pushed before the full run):
+**Before any result existed** (all committed and pushed before the full run).
 
-1. `8ab0692`: a coding error in how the two excluded dates were read, caught by the new tests.
-2. `b7546ed`: SHAP values are rounded as in the published tables, so that a tie for third place is broken the same way.
+1. `8ab0692` fixed a coding error in how the two excluded dates were read, caught by the new tests.
+2. With `b7546ed`, SHAP values are rounded as in the published tables, so that a tie for third place is broken the same way.
    Found by the smoke run.
-3. `61e73a4`: the run is started through the module's own name, because the helper processes could not find its
+3. With `61e73a4`, the run is started through the module's own name, because the helper processes could not find its
    functions. The first start crashed in seconds and produced nothing.
-4. `58459dd`: SHAP's rounding gap is allowed up to 0.01 percentage points and recorded, and each finished run is saved as
+4. With `58459dd`, SHAP's rounding gap is allowed up to 0.01 percentage points and recorded, and each finished run is saved as
    a checkpoint. The second start stopped after 75 minutes on a gap of 0.003 percentage points and produced nothing.
 5. An earlier plan (17 December 2026) also rejected a whole dataset if more than 5% of its days were flagged. That rule was
    removed because the final brief of 18 December replaced it. This was decided before any robustness result existed.
 
 **After the results:**
 
-1. `0c57028`: the contamination table first compared features exactly, and counted differences of about 0.000000000000001
+1. `0c57028` fixed the contamination table, which first compared features exactly, and counted differences of about 0.000000000000001
    from rounding as changes (1,755 rows for 2017-10-15 instead of 69). Only differences above 0.000000001 now count
    (`CHANGE_TOLERANCE` in `settings.py`). No other result was affected.
-2. Two context tables were added: the noise compared with a typical day's move
+2. Two context tables were added, showing the noise compared with a typical day's move
    ([robustness_noise_context.csv](output/tables/robustness_noise_context.csv)), and the real errors compared with the
    simulated ones ([robustness_real_in_context.csv](output/tables/robustness_real_in_context.csv)). The chart
    `output/charts/robustness.png` was also added. None of these changes any result.
@@ -774,7 +774,7 @@ The page font is Fira Sans, under the SIL Open Font License. The charts use the 
 
 ## 10. References
 
-Data, all from Bank Negara Malaysia (2026), opened on 17 December 2026:
+Data, all from Bank Negara Malaysia (2026), opened on 17 December 2026.
 
 1. *Daily USDMYR Reference Rate (1530)*. <https://data.bnm.gov.my/data-catalogue/usd_reference_rate_daily>
 2. *Daily Interbank Money Market Rates*. <https://data.bnm.gov.my/data-catalogue/interbank_rates_daily>
@@ -784,7 +784,7 @@ Data, all from Bank Negara Malaysia (2026), opened on 17 December 2026:
 6. *Overnight Policy Rate (OPR) Decisions*. <https://data.bnm.gov.my/data-catalogue/opr_decisions>
 7. *Daily USDMYR Interbank Intraday Rate*. <https://data.bnm.gov.my/data-catalogue/usd_interbank_intraday_daily>
 
-Reading:
+Further reading.
 
 8. Bank Negara Malaysia (2022). *Press Release on Ringgit*, 23 September 2022.
    <https://www.bnm.gov.my/-/bnm-ringgit-en>

@@ -3889,7 +3889,7 @@ return Plotly;
       <p>Try changing the year. The order moves around, so one good year does not prove that a
       method is reliable.</p>
       <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
-      <a href="#ref-8">[8]</a>. The miss is the MAPE (mean absolute percentage error): the average
+      <a href="#ref-8">[8]</a>. The miss is the MAPE (mean absolute percentage error), which is the average
       distance from the true value, as a percentage. All the numbers are in the
       <a href="#results">results table</a>.</p>
     </div>
@@ -4014,8 +4014,8 @@ return Plotly;
       <p>If the top features were useful, the middle bar would be clearly the longest. This shows
       whether features are useful, not whether SHAP described the model correctly.</p>
       <p class="small">Source: this project's calculations from DOSM data <a href="#ref-4">[4]</a> to
-      <a href="#ref-8">[8]</a> and temperature data <a href="#ref-17">[17]</a> <a href="#ref-18">[18]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-14">[14]</a>: take features away,
-      train again and measure the miss. The bars average the removal of 1, 2 and 3 features, and random
+      <a href="#ref-8">[8]</a> and temperature data <a href="#ref-17">[17]</a> <a href="#ref-18">[18]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-14">[14]</a>. It takes features away,
+      trains again and measures the miss. The bars average the removal of 1, 2 and 3 features, and random
       means every possible choice.</p>
     </div>
     <details><summary>View the numbers</summary><div data-sector="total"><div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Model</th><th scope="col">All 8 features</th><th scope="col">Without its top features</th><th scope="col">Without random features</th></tr></thead><tbody><tr><th scope="row">Linear Regression</th><td>6.18%</td><td>5.24%</td><td>5.56%</td></tr><tr><th scope="row">Random Forest</th><td>5.36%</td><td>5.10%</td><td>5.31%</td></tr><tr><th scope="row">AdaBoost</th><td>6.62%</td><td>5.36%</td><td>6.18%</td></tr></tbody></table></div></div><div data-sector="commercial"><div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Model</th><th scope="col">All 8 features</th><th scope="col">Without its top features</th><th scope="col">Without random features</th></tr></thead><tbody><tr><th scope="row">Linear Regression</th><td>6.82%</td><td>5.00%</td><td>6.05%</td></tr><tr><th scope="row">Random Forest</th><td>5.34%</td><td>5.10%</td><td>5.30%</td></tr><tr><th scope="row">AdaBoost</th><td>6.42%</td><td>5.47%</td><td>6.26%</td></tr></tbody></table></div></div><div data-sector="domestic"><div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Model</th><th scope="col">All 8 features</th><th scope="col">Without its top features</th><th scope="col">Without random features</th></tr></thead><tbody><tr><th scope="row">Linear Regression</th><td>4.40%</td><td>4.71%</td><td>4.71%</td></tr><tr><th scope="row">Random Forest</th><td>4.59%</td><td>6.39%</td><td>4.89%</td></tr><tr><th scope="row">AdaBoost</th><td>5.90%</td><td>6.14%</td><td>5.87%</td></tr></tbody></table></div></div></details>
@@ -4327,7 +4327,7 @@ function drawShap() {
   const top = ["2022", "2023", "2024"].map((year) =>
     DATA.shap[sectorOf("shap")].reduce((a, b) => (b[year] > a[year] ? b : a)));
   const same = top.every((row) => row.input === top[0].input);   /* same every year? */
-  say("shap", same ? `${top[0].input} mattered most in all three years.` : "What mattered most changed: " + top.map((row, i) =>
+  say("shap", same ? `${top[0].input} mattered most in all three years.` : "What mattered most changed, with " + top.map((row, i) =>
     `${row.input.toLowerCase()} in ${2022 + i} (${row[2022 + i].toFixed(0)}%)`).join(", ") + ".");
   const whole = (value) => value.toFixed(0) + "%";
   draw("shap", [bars("", colourOf("Random Forest"), rows.map((row) => wrap(row.input)),

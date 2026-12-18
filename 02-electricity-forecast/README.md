@@ -28,7 +28,7 @@ monthly electricity use for 2022 to 2024, using past use, the economy, temperatu
 
 ## Results
 
-MAPE (mean absolute percentage error) is the average miss in %. The rank uses three criteria:
+MAPE (mean absolute percentage error) is the average miss in %. The rank uses three criteria, which are
 accuracy, stability across random starts and stability across years. An equals sign (=) marks a tie.
 
 | Method | Total: MAPE, rank | Commercial: MAPE, rank | Domestic: MAPE, rank |
@@ -59,7 +59,7 @@ author. They are not expert opinions.
 ## How to run it
 
 With Python from python.org, run these in this folder (about 20 minutes on a 16-core computer). Keep
-the whole repository together, because it uses the `framework` folder and project 1's data:
+the whole repository together, because it uses the `framework` folder and project 1's data.
 
 ```
 python -m pip install -r requirements.txt

@@ -295,8 +295,8 @@ function drawRobust() {
   const worst = MODELS.reduce((a, b) => (isDelta ? Math.abs(last(b)) > Math.abs(last(a))
                                                  : last(b) < last(a)) ? b : a);
   say("robust", isDelta
-    ? `At the largest size, ${worst} changed most: ${last(worst) > 0 ? "+" : ""}${last(worst).toFixed(2)} points.`
-    : `At the largest size, ${worst} kept the fewest of its top 3 features: ${last(worst).toFixed(2)} of 3.`);
+    ? `At the largest size, ${worst} changed most, by ${last(worst) > 0 ? "+" : ""}${last(worst).toFixed(2)} points.`
+    : `At the largest size, ${worst} kept the fewest of its top 3 features (${last(worst).toFixed(2)} of 3).`);
   draw("robust", traces, 380, {
     shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: isDelta ? 0 : 3, y1: isDelta ? 0 : 3,
                line: { color: INK, width: 1.5 } }],

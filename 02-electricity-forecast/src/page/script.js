@@ -196,7 +196,7 @@ function drawShap() {
   const top = ["2022", "2023", "2024"].map((year) =>
     DATA.shap[sectorOf("shap")].reduce((a, b) => (b[year] > a[year] ? b : a)));
   const same = top.every((row) => row.input === top[0].input);   /* same every year? */
-  say("shap", same ? `${top[0].input} mattered most in all three years.` : "What mattered most changed: " + top.map((row, i) =>
+  say("shap", same ? `${top[0].input} mattered most in all three years.` : "What mattered most changed, with " + top.map((row, i) =>
     `${row.input.toLowerCase()} in ${2022 + i} (${row[2022 + i].toFixed(0)}%)`).join(", ") + ".");
   const whole = (value) => value.toFixed(0) + "%";
   draw("shap", [bars("", colourOf("Random Forest"), rows.map((row) => wrap(row.input)),

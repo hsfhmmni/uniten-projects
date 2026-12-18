@@ -297,13 +297,13 @@ def region_finding():
     """Answer question 5, but only if reserve margins have been typed in."""
     main = margin_ranking(regional)            # the main source
     if main is None:
-        return ("Not answered yet: no single year has reserve margins for two "
+        return ("Not answered yet, because no single year has reserve margins for two "
                 "or more regions in data/raw/st_regional.csv.")
     year, row = main                           # separate the two results
     # Write the list as "Sarawak 26%, Sabah 27% and ...". ".0f" = no decimals.
     listed = join(f"{r} {v:.0f}%" for r, v in row.items())
     text = (f"On the Energy Commission's dashboard figures, {row.index[0]} was "
-            f"thinnest in {year}: {listed}.")
+            f"thinnest in {year}, with {listed}.")
     second = margin_ranking(reports)               # the annual reports
     if second is not None:
         year2, row2 = second                   # latest year in the annual reports
@@ -339,13 +339,13 @@ FINDINGS = [                                       # (question, answer, sources)
     ("How big was the 2020 Movement Control Order (MCO) drop, and which sector "
      "fell most?",
      f"In April 2020, the only full month under the strict MCO, consumption "
-     f"{change(mco['local'])} compared with April 2019: {lower_name(worst)} "
+     f"{change(mco['local'])} compared with April 2019. {lower_name(worst).capitalize()} "
      f"{change(mco[worst])} while {lower_name(other)} {change(mco[other])}. "
      f"Over the whole of 2020, consumption {change(year_drop)}.",
      ["use", "mco"]),
     ("Which months have the highest electricity use?",
      f"On average {top_months(month_avg)} have the highest consumption, but "
-     f"the pattern is weak: {peak_months} different months were the highest "
+     f"the pattern is weak, as {peak_months} different months were the highest "
      f"across the {len(YEARS)} years. Without the 2020 and 2021 lockdown "
      f"years the top three are {top_months(normal_avg)}. Adjusting for month "
      f"length across all years puts {top_months(day_avg)} first. These figures measure "
@@ -691,7 +691,7 @@ CARDS = "".join([
                               "losses": "Losses (MKWh)"})),
     card("fuel", "Annual final energy use by fuel",
          "Final energy is all energy delivered to users, not only electricity. "
-         "Unit: ktoe, kilotonnes of oil equivalent. Petroleum products "
+         "The unit is ktoe, kilotonnes of oil equivalent. Petroleum products "
          "combine petrol, diesel, jet fuel, liquefied petroleum gas (LPG), "
          "fuel oil, kerosene, refinery gas and non-energy products.",
          f"{DOSM}, Annual Final Energy Consumption by Commodity."
@@ -816,7 +816,7 @@ def disagreements_panel():
     first = disagreement(
         "Sabah's reserve margin",
         "Two series from the same Commission. They differ most in "
-        f"{int(widest['year'])}: {widest['annual_report_pct']:g}% in the Annual Report "
+        f"{int(widest['year'])}, with {widest['annual_report_pct']:g}% in the Annual Report "
         f"against {widest['main_pct']:g}% on the dashboard.",
         compare_table(["Year", "Annual Reports", "Energy Balance, then dashboard",
                        "Gap (points)"], rows),
@@ -1259,7 +1259,7 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
     <li>Regional figures were typed in by hand from published reports and
         archived web pages. The source changes between 2022 and 2023.</li>
     <li>Official sources disagree on reserve margin, most of all for Sabah in
-        2023: 31% on the dashboard but 10% in the annual report. Both are
+        2023, with 31% on the dashboard but 10% in the annual report. Both are
         shown above.@@CITE_SABAH@@</li>
   </ul>
 <h2 id="references">References</h2>

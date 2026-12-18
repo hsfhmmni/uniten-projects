@@ -3830,7 +3830,7 @@ return Plotly;
   <p>No, not with this data. Three machine learning (ML) models used market data from Bank Negara
   Malaysia (BNM), the central bank, to predict whether one US dollar (USD) would cost more ringgit
   (MYR) five trading days later. None beat the best simple rule from 2019 to 2024.</p>
-  <p class="small">Scores are balanced accuracy: the average of the share of up days and the share of
+  <p class="small">Scores are balanced accuracy, which is the average of the share of up days and the share of
   other days answered correctly. A coin flip scores 50%.</p>
   <div class="stats"><div class='stat'><p>Best ML model: balanced accuracy</p><strong>51.4%</strong><span>Random Forest, the best of three models</span></div><div class='stat'><p>Best simple rule: balanced accuracy</p><strong>53.1%</strong><span>momentum: the last five-day direction continues</span></div><div class='stat'><p>Models that clearly beat the simple rule</p><strong>0 of 3</strong><span>by a test fixed before any result was seen</span></div></div>
   <nav class="jump" aria-label="Sections">
@@ -3846,7 +3846,7 @@ return Plotly;
 <main id="main">
 <section class="answers">
   <h2 id="findings">Findings</h2>
-  <ol class="findings"><li><h3>Did ML beat the best simple rule?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Does judging on more criteria change that?</h3><p>No. Ranking on skill and stability together, momentum came first in 17 of 18 settings. But steadier is not better: two models that cannot beat a coin flip still ranked above Random Forest.</p></li><li><h3>Is there a best ML model?</h3><p>Not one to rely on. With BNM&#x27;s indicators, Random Forest came first in 18 of 24 settings. Without them, Logistic Regression came first in all 24, and Random Forest fell below a coin flip.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests: the Islamic interbank rate (what banks charge each other overnight in the Islamic market) with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason: interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
+  <ol class="findings"><li><h3>Did ML beat the best simple rule?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Does judging on more criteria change that?</h3><p>No. Ranking on skill and stability together, momentum came first in 17 of 18 settings. But steadier is not better, because two models that cannot beat a coin flip still ranked above Random Forest.</p></li><li><h3>Is there a best ML model?</h3><p>Not one to rely on. With BNM&#x27;s indicators, Random Forest came first in 18 of 24 settings. Without them, Logistic Regression came first in all 24, and Random Forest fell below a coin flip.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests passed, the Islamic interbank rate (what banks charge each other overnight in the Islamic market) with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason is that interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
 </section>
 <div class="page">
   <h2 id="charts">Charts</h2>
@@ -3873,7 +3873,7 @@ return Plotly;
       line in every year.</p>
       <p class="small">Source: this project's calculations from BNM data
       <a href="#ref-1">[1]</a> to <a href="#ref-6">[6]</a>. Balanced accuracy is the average of two
-      shares: the up days answered correctly, and the other days answered correctly.</p>
+      shares, the up days answered correctly, and the other days answered correctly.</p>
     </div>
   </section>
 
@@ -3933,7 +3933,7 @@ return Plotly;
     <div class="chart" id="chart-steady" role="img" aria-label="Chart of the range of ranks of each method. The numbers are in the table below."></div>
     <div class="notes">
       <p>The dot is the main rank. The grey bar shows how far it moves. A dot without a bar never changes.
-      Try the ML models with and without BNM's indicators: the best one changes.</p>
+      Try the ML models with and without BNM's indicators, and the best one changes.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>. The weights were equal, accuracy-heavy and stability-heavy, and then each criterion was doubled in
       turn <a href="#ref-15">[15]</a>. The bands decide how far from the best counts as a large gap. They were tried
@@ -4004,8 +4004,8 @@ return Plotly;
       <p>If the top features were useful, the middle bar would be clearly the shortest. No model passed our
       rule. This shows whether features are useful, not whether SHAP described the model correctly.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
-      <a href="#ref-6">[6]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-16">[16]</a>: take features away, train
-      again and measure the score. The bars average the removal of 1, 2 and 3 features, and random means every
+      <a href="#ref-6">[6]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-16">[16]</a>. It takes features away, trains
+      again and measures the score. The bars average the removal of 1, 2 and 3 features, and random means every
       possible choice.</p>
     </div>
     <details><summary>View the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Model</th><th scope="col" class=words>Design</th><th scope="col">All 6 features</th><th scope="col">Without its top features</th><th scope="col">Without random features</th></tr></thead><tbody><tr><th scope="row">Logistic Regression</th><td class="words">With BNM&#x27;s indicators</td><td>49.1%</td><td>49.9%</td><td>49.6%</td></tr><tr><th scope="row">Random Forest</th><td class="words">With BNM&#x27;s indicators</td><td>51.4%</td><td>50.4%</td><td>50.0%</td></tr><tr><th scope="row">AdaBoost</th><td class="words">With BNM&#x27;s indicators</td><td>47.3%</td><td>51.6%</td><td>49.3%</td></tr><tr><th scope="row">Logistic Regression</th><td class="words">Without them</td><td>50.4%</td><td>49.8%</td><td>50.4%</td></tr><tr><th scope="row">Random Forest</th><td class="words">Without them</td><td>48.6%</td><td>50.2%</td><td>49.1%</td></tr><tr><th scope="row">AdaBoost</th><td class="words">Without them</td><td>49.8%</td><td>50.3%</td><td>49.7%</td></tr></tbody></table></div></details>
@@ -4025,8 +4025,8 @@ return Plotly;
         <option value="delta">Accuracy change</option></select></label></div>
     <div class="chart" id="chart-robust" role="img" aria-label="Line chart of how much each model changed as the error grew. The numbers are in the tables below."></div>
     <div class="notes">
-      <p>Random data errors changed the explanations more than the accuracy. The stress test did the opposite:
-      it lowered accuracy but barely changed the top features. Errors also pull every model towards 50%, a coin
+      <p>Random data errors changed the explanations more than the accuracy. The stress test did the opposite.
+      It lowered accuracy but barely changed the top features. Errors also pull every model towards 50%, a coin
       flip, so a model below 50% can rise without gaining skill. For the change in accuracy, the vertical axis runs from -4 to +3 points, not from zero.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>, following the robustness stage of <a href="#ref-15">[15]</a>. The errors were made
@@ -4136,7 +4136,7 @@ return Plotly;
         stress test, not real attacks. With accuracy near a coin flip, small accuracy changes may be noise.</li>
     <li><strong>Rows, not dates.</strong> Averages and the answer five days later count rows, so removing a bad day shifts
         everything after it. That is why the checks made a single bad day slightly worse.</li>
-    <li><strong>Checks added later.</strong> Two checks were added after the first results: whether
+    <li><strong>Checks added later.</strong> Two checks were added after the first results. They show whether
         momentum beats 50%, and how many indicator tests pass by luck.</li>
   </ul>
 
@@ -4448,8 +4448,8 @@ function drawRobust() {
   const worst = MODELS.reduce((a, b) => (isDelta ? Math.abs(last(b)) > Math.abs(last(a))
                                                  : last(b) < last(a)) ? b : a);
   say("robust", isDelta
-    ? `At the largest size, ${worst} changed most: ${last(worst) > 0 ? "+" : ""}${last(worst).toFixed(2)} points.`
-    : `At the largest size, ${worst} kept the fewest of its top 3 features: ${last(worst).toFixed(2)} of 3.`);
+    ? `At the largest size, ${worst} changed most, by ${last(worst) > 0 ? "+" : ""}${last(worst).toFixed(2)} points.`
+    : `At the largest size, ${worst} kept the fewest of its top 3 features (${last(worst).toFixed(2)} of 3).`);
   draw("robust", traces, 380, {
     shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: isDelta ? 0 : 3, y1: isDelta ? 0 : 3,
                line: { color: INK, width: 1.5 } }],

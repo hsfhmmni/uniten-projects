@@ -66,7 +66,7 @@ expert.
 ### What the ranking adds, and what it does not
 
 **The ranking confirms the accuracy result. It does not overturn it.** The most accurate method
-is also ranked first. Its added value is elsewhere: it compares the three ML models with each
+is also ranked first. Its added value is elsewhere, because it compares the three ML models with each
 other, and it brings stability and explanations into one picture.
 
 ### All six methods, three criteria
@@ -330,7 +330,7 @@ low number means the help is less likely to be luck. Passes uses the same rule a
 | Domestic | Random Forest | 4.73 to 4.59 | 2 to 8 | 0 of 20 | Yes | 5.70 to 6.17 | -35 to 0 | 20 of 20 | No |
 | Domestic | AdaBoost | 6.04 to 5.90 | -3 to 13 | 1 of 20 | No | 6.13 to 6.05 | -9 to 11 | 4 of 20 | No |
 
-Only Random Forest for domestic, in the main design, passed: 1 of 9 tests there, and none of 9 in
+Only Random Forest for domestic, in the main design, passed, which is 1 of 9 tests there, and none of 9 in
 the yearly-change design.
 
 **Why the two Linear Regression rows for domestic are identical.** They are not a copy error. The
@@ -347,7 +347,7 @@ designs differ.
 | Working days | 18 | 1 | 0 |
 | Ramadan | 18 | 0 | 0 |
 
-The three tests that temperature passed:
+These are the three tests that temperature passed.
 
 | Design | Sector | Model | 2022 | 2023 | 2024 | Average change in error | Shuffled as good |
 |---|---|---|---|---|---|---|---|
@@ -358,7 +358,7 @@ The three tests that temperature passed:
 **The temperature result is consistent with physical expectation (household cooling demand) but is
 weak evidence.** Temperature passed 3 of 18 single-driver tests, all with Random Forest. Two were
 for domestic and one was for commercial. The one combined test that passed (1 of 9, Random Forest
-for domestic) cannot be credited to temperature: feature selection never chose temperature for
+for domestic) cannot be credited to temperature, because feature selection never chose temperature for
 domestic. It chose Ramadan in 14 of 15 runs and working days in 7.
 
 ### Upper bound: perfect weather (NOT a realistic forecast)
@@ -472,7 +472,7 @@ every possible choice of 1, 2 or 3 features. Below 0 means the forecasts got **b
 years; removing them improved accuracy, which suggests overfitting.**
 
 **Domestic is the exception.** Removing the top features made all three models worse on average.
-For Random Forest the top features were clearly useful: removing them hurt more than random
+For Random Forest the top features were clearly useful, because removing them hurt more than random
 removal for 1, 2 and 3 features, and in all three years.
 
 **What this test cannot show.** It shows whether features are useful, not whether SHAP describes
@@ -559,12 +559,12 @@ the day before Aidilfitri.
 
 **Consumption.** The electricity figures are read from
 [project 1's cleaned file](../01-energy-dashboard/data/clean/electricity_consumption.csv), so both projects use one copy. Its
-source, checks and known problems are in project 1's [data card](../01-energy-dashboard/DATA_CARD.md). Total is DOSM's `local` row: electricity used inside Malaysia. DOSM's own
+source, checks and known problems are in project 1's [data card](../01-energy-dashboard/DATA_CARD.md). Total is DOSM's `local` row, which is electricity used inside Malaysia. DOSM's own
 `total` row adds exports and losses. Commercial includes industry and mining, and domestic
 includes public lighting.
 
 **Manufacturing output** is used instead of the headline Industrial Production Index, because the
-headline includes electricity generation. **GDP** (Gross Domestic Product) is left out: it is
+headline includes electricity generation. **GDP** (Gross Domestic Product) is left out, because it is
 quarterly, and filling in the months between would invent values.
 
 ## 10. Decisions and later changes
@@ -611,7 +611,7 @@ the only reason. So SHAP was explaining models that were close to, but not exact
 made the forecasts.
 
 **What changed.** Only the SHAP results for Random Forest and AdaBoost. This is the average number
-of top-three features that two test years share, out of 3:
+of top-three features that two test years share, out of 3.
 
 | Sector | Model | Before | After |
 |---|---|---|---|
@@ -711,7 +711,7 @@ after the first results. Naive + latest growth was not in the original brief.
 
 **How this compares with earlier Malaysian studies.** References 8 to 10 link GDP, manufacturing
 output and energy use over decades. Manufacturing output also survived our selection for total and
-commercial, but it did not improve the forecasts. Both can be true: those studies ask what moves
+commercial, but it did not improve the forecasts. Both can be true, because those studies ask what moves
 together over many years, and this one asks what improves next month's forecast when recent
 consumption is already known. This is a comparison, not proof of cause.
 

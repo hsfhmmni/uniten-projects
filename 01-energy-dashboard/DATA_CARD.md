@@ -1,11 +1,11 @@
 # Data card
 
-A data card is a fact sheet for data: where it came from, what it covers, what was checked and what is
+A data card is a fact sheet for data. It says where it came from, what it covers, what was checked and what is
 wrong with it. This one covers every cleaned dataset in the three projects.
 
 **Words used here:** DOSM is the Department of Statistics Malaysia. TNB is Tenaga Nasional Berhad. CSV means
 comma-separated values, a plain-text table. MKWh is millions of kilowatt-hours, ktoe is kilotonnes of oil
-equivalent, and MW is megawatts. CC BY 4.0 is the Creative Commons Attribution 4.0 licence: free to use and
+equivalent, and MW is megawatts. CC BY 4.0 is the Creative Commons Attribution 4.0 licence, which means the data is free to use and
 share if the source is credited.
 
 ## At a glance
@@ -65,9 +65,9 @@ of the Energy Commission (Suruhanjaya Tenaga), and a TNB results briefing. The l
 
 **Collected:** 16 December 2026. The disagreements list was made and checked on 17 December 2026.
 
-**Licence: no open licence.** The National Energy Balance 2022 and Annual Report 2024 (both on PDF page 4) say
-all rights are reserved, that reproduction needs written consent, and that excerpts should be credited with
-the words Source: Energy Commission. No licence was found on the MyEnergyStats disclaimer page or in the TNB briefing.
+**The licence is not an open one.** The National Energy Balance 2022 and Annual Report 2024 (both on PDF page 4) say
+all rights are reserved, that reproduction needs written consent, and that excerpts should be credited
+to the Energy Commission as the source. No licence was found on the MyEnergyStats disclaimer page or in the TNB briefing.
 These files hold individual figures with their source, not copies of the reports. Anyone who wants to reuse them
 more widely should ask the Energy Commission or TNB first.
 
@@ -81,7 +81,7 @@ more widely should ask the Energy Commission or TNB first.
 **Known problems**
 
 - The figures were typed by hand, so a typing error is possible.
-- The source changes after 2022, and so does the meaning of capacity: available capacity up to 2022, installed
+- The source changes after 2022, and so does the meaning of capacity, which is available capacity up to 2022 and installed
   capacity after that.
 - The official sources disagree. See [DETAILS.md](DETAILS.md#4-where-the-official-sources-disagree).
 - The Annual Reports have no Sarawak figures, and no 2024 figure was found for Sabah.

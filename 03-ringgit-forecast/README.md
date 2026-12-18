@@ -48,7 +48,7 @@ Balanced accuracy in %. ML models are in italics. The multi-criteria ranking is 
 | 3 | *AdaBoost* | 1.284 | 0 of 24 | no skill shown |
 
 A ranking of the ML models on skill, robustness and stability, with rule-based opinions defined by the author, not
-expert opinions. Details: [DETAILS.md](DETAILS.md#7-robustness-to-data-errors).
+expert opinions. The details are in [DETAILS.md](DETAILS.md#7-robustness-to-data-errors).
 
 ## How it was tested
 
@@ -64,7 +64,7 @@ expert opinions. Details: [DETAILS.md](DETAILS.md#7-robustness-to-data-errors).
 ## How to run it
 
 With Python from python.org, in this folder (about 20 minutes; the robustness study, `python src/robustness.py`, takes
-about 4.5 hours more):
+about 4.5 hours more), run these commands.
 
 ```
 python -m pip install -r requirements.txt
@@ -73,7 +73,7 @@ python src/run_all.py
 
 ## Data
 
-Source: Bank Negara Malaysia, downloaded on 17 December 2026 and included here. Data and information are subject to
+The data comes from Bank Negara Malaysia. It was downloaded on 17 December 2026 and is included here. Data and information are subject to
 [Terms of Use for BNM Datasets](https://data.bnm.gov.my/terms-of-use).
 
 **Read more:** [EXPLAINED.md](EXPLAINED.md) for beginners, [DETAILS.md](DETAILS.md) for every table and limitation.

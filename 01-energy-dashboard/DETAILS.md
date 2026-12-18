@@ -19,7 +19,7 @@ The years and Reset are at the top of the page. Each chart that can be split
 by sector has its own Sector menu, and the Region menu is above the regional
 charts. Sector menus work separately, and Reset clears all of them.
 The findings come first, then the places where sources disagree, and links under the headline numbers jump to each
-section. To make a paper or PDF copy, use your browser's Print command: the
+section. To make a paper or PDF copy, use your browser's Print command. The
 menus are left out and the charts are resized to fit A4.
 The calendar-month chart can show average monthly totals or average daily use.
 For the latter, divide each sector's monthly consumption by that month's
@@ -62,7 +62,7 @@ none of the published values have been changed.
 Each DOSM (Department of Statistics Malaysia) file also has a fingerprint in `data/raw/downloads.csv`,
 made with SHA-256 (Secure Hash Algorithm, 256-bit). If the file is edited, the cleaner stops.
 
-`tests/test_data.py` checks that:
+`tests/test_data.py` checks that each of these is true.
 
 - the raw files have not been edited, and every clean DOSM figure equals the published one
 - the comparison tables are up to date, and their values are on the page
@@ -95,10 +95,10 @@ The Annual Reports have their own chart. For Sabah, the Annual Reports use depen
 can really deliver. The 2023 report blames unplanned power station problems and
 delayed projects for the fall to 10%, and says low reserves caused supply cuts
 (reference 19). The reported percentages do not always equal a simple calculation
-from the published dependable capacity: for 2023, 1,177 MW against a 1,090.7 MW
+from the published dependable capacity. For 2023, 1,177 MW against a 1,090.7 MW
 peak gives about 8%, not 10%. The published percentage is the one used.
 
-Both sets, for the two regions that have both:
+Both sets are shown below, for the two regions that have both.
 
 | Reserve margin | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 |---|---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ Both sets, for the two regions that have both:
 | Peninsular, main file | 32.1% | 38.3% | 33.2% | 42.5% | 43.8% | 31% | 29% |
 | Peninsular, Annual Reports | 31.6% | 38% | 32% | 42% | 40% | 33% | 29% |
 
-Sources: main file, references 6 to 12; Annual Reports, references 14 to 20.
+The main file comes from references 6 to 12, and the Annual Reports from references 14 to 20.
 
 ### The 2022 National Energy Balance against itself
 
@@ -171,7 +171,7 @@ Region names must be exactly `Peninsular Malaysia`, `Sabah` or `Sarawak`.
 ## 6. How to run it
 
 You need Python, a free programming language, from python.org. Open a terminal
-in the `01-energy-dashboard` folder and run these one at a time:
+in the `01-energy-dashboard` folder and run these commands one at a time.
 
 ```
 python -m pip install -r requirements.txt
@@ -181,7 +181,7 @@ python src/build_dashboard.py
 python tests/test_data.py
 ```
 
-1. The first installs three code libraries: pandas (tables), pyarrow (reads
+1. The first installs three code libraries, which are pandas (tables), pyarrow (reads
    Parquet files, a compressed table format) and plotly (charts). You only need
    to do this once.
 2. The second reads `data/raw`, checks the numbers and saves tidy CSV
@@ -196,7 +196,7 @@ shorter, such as `C:\uniten-projects`.
 ## 7. The monthly refresh
 
 `.github/workflows/monthly-refresh.yml` tells GitHub to start a fresh computer at 10:00 Malaysian time on
-the 15th of each month. It runs `src/refresh.py`, which:
+the 15th of each month. It runs `src/refresh.py`, which does these steps in order.
 
 1. downloads the four DOSM files into memory
 2. compares every 2018-2024 figure with the saved file, and stops if even one was revised
@@ -241,7 +241,7 @@ after 60 days without activity. If that happens, press Enable workflow in the Ac
 
 ## 9. Decisions and changes
 
-Changes made on 17 December 2026, after the dashboard was first finished:
+These changes were made on 17 December 2026, after the dashboard was first finished.
 
 - **Added** the section on sources that disagree, DATA_CARD.md, this file, EXPLAINED.md, file fingerprints,
   the tests in `tests/test_data.py` and the monthly refresh.

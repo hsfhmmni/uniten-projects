@@ -8,7 +8,7 @@ This guide assumes no background in machine learning or finance. For the results
 USD/MYR is the price of one US dollar (USD) in ringgit (MYR). If it goes from 4.40 to 4.45,
 the dollar costs more, so the ringgit has become weaker.
 
-The question is simple: will USD/MYR be **higher** in 5 trading days, yes or no? A coin flip is
+The question is simple. Will USD/MYR be **higher** in 5 trading days, yes or no? A coin flip is
 right about half the time. Machine learning (ML) means letting a program find patterns in past
 data. We ask whether it can do better than the coin, and better than very simple rules.
 
@@ -23,14 +23,14 @@ data. We ask whether it can do better than the coin, and better than very simple
    there. In September 2022, Bank Negara Malaysia (BNM, the central bank) linked the strong dollar
    to aggressive interest rate policy in the US. Our data is Malaysian, so the models cannot see this.
 
-So the expected answer is no: we cannot predict it. It is still worth testing fairly, because
+So the expected answer is that we cannot predict it. It is still worth testing fairly, because
 many people claim the opposite.
 
 ## Step 1: Download the data
 
 **File:** `src/download.py`
 
-BNM has an **API** (Application Programming Interface): a web address that answers programs with
+BNM has an **API** (Application Programming Interface), which is a web address that answers programs with
 data instead of a web page. Each kind of data has its own address, called an **endpoint**. The
 answers are saved exactly as they arrive, and never edited.
 
@@ -64,9 +64,9 @@ lowest number in it. Both days were left out, and nothing was put in their place
 
 **File:** `src/features.py`
 
-The **target** is the answer: 1 if the rate is higher 5 trading days later, 0 if not.
+The **target** is the answer, which is 1 if the rate is higher 5 trading days later, 0 if not.
 
-A **feature** is one piece of information given to the model. Each day has 20:
+A **feature** is one piece of information given to the model. Each day has the 20 below.
 
 | Features | How many | Example of what it says |
 |---|---|---|
@@ -80,9 +80,9 @@ A **feature** is one piece of information given to the model. Each day has 20:
 
 **Leakage** means using information you would not have had at the time. It is like seeing the exam
 answers first. The reference rate comes out at 15:30, but most other series come out later. So
-every other series waits one extra trading day: on Wednesday, we only use Tuesday's turnover.
+every other series waits one extra trading day. On Wednesday, for example, we only use Tuesday's turnover.
 
-`tests/test_leakage.py` checks this in six ways:
+`tests/test_leakage.py` checks this in six ways.
 
 | Test | What it proves |
 |---|---|
@@ -114,7 +114,7 @@ If a clever model cannot beat these, it has not learned anything useful.
 **File:** `src/models.py`, function `choose_features`
 
 With many features, a model easily finds patterns that are only coincidence. So we cut 20 down
-to 6 in two stages:
+to 6 in two stages.
 
 1. **Filter.** **Mutual information** measures how much knowing a feature tells us about the
    answer. Zero means nothing at all. Keep the best 12. This is quick, but looks at each feature alone.
@@ -154,9 +154,9 @@ their answers look 5 days ahead, into the test year. This is the **gap**.
 
 **File:** `src/report.py`
 
-**Balanced accuracy.** Made-up example: in a year with 60 up days and 40 others, always
+**Balanced accuracy.** Here is a made-up example. In a year with 60 up days and 40 others, always
 answering up is right 60% of the time, with no skill at all. Balanced accuracy averages the two
-groups: 100% of the up days and 0% of the others gives 50%. The lazy answer gets no reward.
+groups, so 100% of the up days and 0% of the others gives 50%. The lazy answer gets no reward.
 
 **Luck.** A small win can be luck. The **bootstrap** re-draws the test days 10,000 times and
 looks at how the gain varies. If the middle 95% of results includes zero, the win is not
@@ -191,7 +191,7 @@ Suppose a student says one textbook helped them most. Take the book away, let th
 the marks do not fall more than when you take away any other book, it was not that helpful.
 
 We remove the top 1, 2 and 3 features, train again, and compare with removing every other possible choice. This is called a
-**RemOve And Retrain (ROAR)** style test. No model passed: their favourite features were no more useful than features
+**RemOve And Retrain (ROAR)** style test. No model passed, because their favourite features were no more useful than features
 picked at random.
 
 ## Step 12: Judge on several criteria at once (fuzzy ranking)
@@ -203,7 +203,7 @@ method is called 2TLFFDOSM. Project 2 has a [worked example](../02-electricity-f
 calculator. The opinions come from fixed rules that I set. They are not from experts.
 
 **Skill is measured from a coin flip.** In project 2, zero error is perfect. Here the question is yes or no, and a coin
-flip already gets half of them right. So we use the **edge**: the score minus 50. Momentum's edge is 53.1 - 50 = 3.1 points.
+flip already gets half of them right. So we use the **edge**, which is the score minus 50. Momentum's edge is 53.1 - 50 = 3.1 points.
 Random Forest's is 1.4. It is (3.1 - 1.4) / 3.1, or about 54%, away from the best, which counts as a considerable shift.
 
 **Steady is not the same as good.** Someone who answers up every single day is perfectly steady and knows nothing. So two
@@ -217,13 +217,13 @@ get a nice result. They are not fully blind, though, because the accuracy result
 
 **File:** `src/robustness.py`
 
-**Robustness** means: does the answer stay the same when something small goes wrong? A robust model gives about the
+**Robustness** asks whether the answer stays the same when something small goes wrong. A robust model gives about the
 same answers, for about the same reasons, even if a few numbers in its data are wrong.
 
-BNM's own data had two impossible values, which we normally leave out. So we asked: what if we had not noticed them?
-And what if there were more mistakes like them? We tried four things:
+BNM's own data had two impossible values, which we normally leave out. So we asked what would happen if we had not noticed them,
+and if there were more mistakes like them. We tried four things.
 
-1. **The two real mistakes, put back in.** Nothing measurable changed: not the accuracy, and not any verdict. The
+1. **The two real mistakes, put back in.** Nothing measurable changed, neither the accuracy nor any verdict. The
    features the models relied on shifted a little.
 2. **Made-up mistakes, 20 times each:** a few days moved by 5%, a little noise added to every day, or fake weekend days
    added. Then we measured what changed.
@@ -233,11 +233,11 @@ And what if there were more mistakes like them? We tried four things:
 
 **What we found.** The mistakes changed *why* the models answered more than *how often* they were right. With the
 larger noise, only about one of each model's three most important features stayed the same. The stress test did the
-opposite: it made the models wrong more often, but they still relied on the same features.
+opposite. It made the models wrong more often, but they still relied on the same features.
 
 **Why can the reasons change when the accuracy does not?** Imagine two students who each get 50% in a test. One guessed
 from the question length, the other from the first word. Same mark, different reasons. A mistake in the training data
-can push a model towards a different shortcut without changing how often it is right. The stress test is different: it
+can push a model towards a different shortcut without changing how often it is right. The stress test is different, because it
 leaves the model alone and only nudges the questions, so the model keeps the same habits but gets some answers wrong.
 
 **Why do bad models seem to improve?** Mistakes make answers more random, and a random answer scores 50%. So a model
@@ -245,7 +245,7 @@ below 50% drifts up towards 50%, and a model above 50% drifts down. That is not 
 
 **What the checks protect against.** They caught every fake weekend day, which put the data back exactly as it was. They
 also caught every shifted day that BNM gives a trading range for. But removing a day is itself a small disturbance,
-because the program counts rows, not dates: five days later and the 20-day averages all move by one. So for a single
+because the program counts rows, not dates, so five days later and the 20-day averages all move by one. So for a single
 bad day, removing it did about as much harm as leaving it in. The checks are not designed to catch small noise. With
 noise, they flag about a quarter of all days, because BNM's trading range for a day is narrow, so they would throw away
 a lot of good data.
@@ -261,7 +261,7 @@ No. The question was tested fairly, and the answer is no. Reporting only models 
 would be misleading.
 
 **Did Random Forest not beat some of the simple rules?**
-On average, yes: its 51.4% is above a random guess, the most common class and mean reversion. But
+On average, yes. Its 51.4% is above a random guess, the most common class and mean reversion. But
 those gains could be luck, and it lost to momentum. The rule, fixed in advance, was to beat the best one.
 
 **Random Forest scored 61.5% in 2020. Is that not good?**

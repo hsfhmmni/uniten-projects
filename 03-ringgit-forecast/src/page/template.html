@@ -21,7 +21,7 @@
   <p>No, not with this data. Three machine learning (ML) models used market data from Bank Negara
   Malaysia (BNM), the central bank, to predict whether one US dollar (USD) would cost more ringgit
   (MYR) five trading days later. None beat the best simple rule from 2019 to 2024.</p>
-  <p class="small">Scores are balanced accuracy: the average of the share of up days and the share of
+  <p class="small">Scores are balanced accuracy, which is the average of the share of up days and the share of
   other days answered correctly. A coin flip scores 50%.</p>
   <div class="stats">@@HEADLINES@@</div>
   <nav class="jump" aria-label="Sections">
@@ -64,7 +64,7 @@
       line in every year.</p>
       <p class="small">Source: this project's calculations from BNM data
       <a href="#ref-1">[1]</a> to <a href="#ref-6">[6]</a>. Balanced accuracy is the average of two
-      shares: the up days answered correctly, and the other days answered correctly.</p>
+      shares, the up days answered correctly, and the other days answered correctly.</p>
     </div>
   </section>
 
@@ -124,7 +124,7 @@
     <div class="chart" id="chart-steady" role="img" aria-label="Chart of the range of ranks of each method. The numbers are in the table below."></div>
     <div class="notes">
       <p>The dot is the main rank. The grey bar shows how far it moves. A dot without a bar never changes.
-      Try the ML models with and without BNM's indicators: the best one changes.</p>
+      Try the ML models with and without BNM's indicators, and the best one changes.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>. The weights were equal, accuracy-heavy and stability-heavy, and then each criterion was doubled in
       turn <a href="#ref-15">[15]</a>. The bands decide how far from the best counts as a large gap. They were tried
@@ -195,8 +195,8 @@
       <p>If the top features were useful, the middle bar would be clearly the shortest. No model passed our
       rule. This shows whether features are useful, not whether SHAP described the model correctly.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
-      <a href="#ref-6">[6]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-16">[16]</a>: take features away, train
-      again and measure the score. The bars average the removal of 1, 2 and 3 features, and random means every
+      <a href="#ref-6">[6]</a>. This is a RemOve And Retrain (ROAR) style test <a href="#ref-16">[16]</a>. It takes features away, trains
+      again and measures the score. The bars average the removal of 1, 2 and 3 features, and random means every
       possible choice.</p>
     </div>
     <details><summary>View the numbers</summary>@@REMOVAL_TABLE@@</details>
@@ -216,8 +216,8 @@
         <option value="delta">Accuracy change</option></select></label></div>
     <div class="chart" id="chart-robust" role="img" aria-label="Line chart of how much each model changed as the error grew. The numbers are in the tables below."></div>
     <div class="notes">
-      <p>Random data errors changed the explanations more than the accuracy. The stress test did the opposite:
-      it lowered accuracy but barely changed the top features. Errors also pull every model towards 50%, a coin
+      <p>Random data errors changed the explanations more than the accuracy. The stress test did the opposite.
+      It lowered accuracy but barely changed the top features. Errors also pull every model towards 50%, a coin
       flip, so a model below 50% can rise without gaining skill. @@ROBUST_AXIS@@</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>, following the robustness stage of <a href="#ref-15">[15]</a>. The errors were made
@@ -327,7 +327,7 @@
         stress test, not real attacks. With accuracy near a coin flip, small accuracy changes may be noise.</li>
     <li><strong>Rows, not dates.</strong> Averages and the answer five days later count rows, so removing a bad day shifts
         everything after it. That is why the checks made a single bad day slightly worse.</li>
-    <li><strong>Checks added later.</strong> Two checks were added after the first results: whether
+    <li><strong>Checks added later.</strong> Two checks were added after the first results. They show whether
         momentum beats 50%, and how many indicator tests pass by luck.</li>
   </ul>
 

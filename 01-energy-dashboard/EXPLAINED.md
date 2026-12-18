@@ -15,10 +15,10 @@ them on one page. The other projects can then build on them.
 Four files come from DOSM (the Department of Statistics Malaysia). The regional figures were typed by hand from
 the Energy Commission's reports and website.
 
-**Cleaning** here means giving every table the same shape: one row per measurement. No number is changed. The
+**Cleaning** here means giving every table the same shape, which is one row per measurement. No number is changed. The
 code stops with an error if a month is missing, a value is negative, or the parts do not add up to the total.
 
-Each DOSM file also gets a **fingerprint**: a long code worked out from its contents. If one character of the
+Each DOSM file also gets a **fingerprint**, which is a long code worked out from its contents. If one character of the
 file changes, the code changes, so accidental edits are noticed.
 
 ## Step 2: Compare the sources
@@ -27,7 +27,7 @@ file changes, the code changes, so accidental edits are noticed.
 
 Official sources do not always agree. This step puts the different values side by side and saves them as tables.
 
-Example: **reserve margin** is spare generating capacity as a percentage of the highest demand. With made-up
+For example, **reserve margin** is spare generating capacity as a percentage of the highest demand. With made-up
 numbers, if the highest demand is 100 and the power stations can make 130, the margin is 30%. The 2022 National
 Energy Balance gives Sabah two margins, 29.8% in its text and 26.1% in its table. We put
 the table's own capacity and peak into the formula and got 26.1%, so we use the table.

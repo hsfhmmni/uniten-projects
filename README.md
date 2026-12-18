@@ -25,7 +25,7 @@ ML programs learn patterns from past examples. Simple methods are ones anyone co
 any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
 whether the economic data really helps.
 
-**Judging on several criteria.** The [framework](framework) folder holds tools that any project here can use:
+**Judging on several criteria.** The [framework](framework) folder holds tools that any project here can use.
 
 - [fuzzy_ranking.py](framework/fuzzy_ranking.py) ranks methods on accuracy, stability and explanations
   together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
@@ -77,7 +77,7 @@ Read the [short results](02-electricity-forecast/README.md), the
 ## 3. Case study 2: can machine learning predict the ringgit?
 
 Three machine learning models against four simple methods. Each one answers the
-same question for every trading day from 2019 to 2024: will one US dollar cost
+same question for every trading day from 2019 to 2024. Will one US dollar cost
 more ringgit in 5 trading days? The data comes from Bank Negara Malaysia (BNM).
 
 **Short answer:** no. The best model scored 51.4%, where a coin flip scores 50%,

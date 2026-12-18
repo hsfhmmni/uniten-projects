@@ -1,6 +1,6 @@
 # Malaysia electricity dashboard, 2018-2024
 
-**The data foundation of the framework: every figure is checked, documented and traced to its source.**
+**The data foundation of the framework, in which every figure is checked, documented and traced to its source.**
 
 By Hasif Hammani Mohd Alizam
 
@@ -29,7 +29,7 @@ Page numbers and every year are on the dashboard and in [DETAILS.md](DETAILS.md#
 
 ## How to run it
 
-With Python from python.org, run these in this folder:
+With Python from python.org, run these commands in this folder.
 
 ```
 python -m pip install -r requirements.txt
@@ -47,7 +47,7 @@ rebuilds the page.
 - It **never** writes to the regional figures, which were typed by hand.
 - If DOSM has revised any 2018-2024 figure, or any check fails, it **stops with an error**,
   changes nothing, and GitHub sends an email.
-- To run it by hand: the repository's Actions tab, Monthly data refresh, Run workflow.
+- To run it by hand, open the repository's Actions tab, choose Monthly data refresh, then Run workflow.
 
 **Read more:** [DATA_CARD.md](DATA_CARD.md) describes every dataset, its licence and its known
 problems. [EXPLAINED.md](EXPLAINED.md) walks through each step for beginners.

@@ -311,7 +311,7 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          "points, so it could be luck too. This check was added after the first results."),
         ("Does judging on more criteria change that?",
          f"No. Ranking on skill and stability together, {RULE.lower()} came first in "
-         f"{top_rule['times_first']} of {top_rule['settings']} settings. But steadier is not better: "
+         f"{top_rule['times_first']} of {top_rule['settings']} settings. But steadier is not better, because "
          "two models that cannot beat a coin flip still ranked above Random Forest."),
         ("Is there a best ML model?",
          f"Not one to rely on. With BNM's indicators, {BEST} came first in {forest['times_first']} of "
@@ -322,7 +322,7 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          f"well as the real indicators for {BEST}, {as_good['Logistic Regression']:.0f} for "
          f"Logistic Regression and {as_good['AdaBoost']:.0f} for AdaBoost."),
         ("Did any single indicator pass?",
-         f"One of {len(verdicts)} tests: the Islamic interbank rate (what banks charge "
+         f"One of {len(verdicts)} tests passed, the Islamic interbank rate (what banks charge "
          "each other overnight in the Islamic market) with AdaBoost. But that model scored "
          f"exactly 50% in {flat} of 6 years, no better than a coin flip. About "
          f"{checks['lucky_passes_expected']:.1f} passes would be expected from luck alone."),
@@ -331,7 +331,7 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          f"{low_year}. Between two test years, its top 3 inputs had "
          f"{stability.loc[BEST, 'top3_shared_across_years']:.1f} of 3 in common on average."),
         ("When did the models break down?",
-         f"In 2021, {BEST} and Logistic Regression almost never answered up. A possible reason: "
+         f"In 2021, {BEST} and Logistic Regression almost never answered up. A possible reason is that "
          "interest rates were far below most of what they had learned from. In 2022, "
          f"{BEST} had its worst year. A possible reason is the sharp rise in US interest rates, "
          "which the models could not see. Neither is proven."),
