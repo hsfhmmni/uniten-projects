@@ -102,4 +102,4 @@ The data belongs to the Department of Statistics Malaysia (DOSM), the Energy
 Commission (Suruhanjaya Tenaga), Tenaga Nasional Berhad (TNB) and Bank Negara
 Malaysia (BNM). Every source is linked in the project folders.
 
-Every number in these projects comes from the code in each folder or from a listed source, and I checked the results and the leakage tests myself.
+I built these projects with help from AI coding tools. Every number in these projects comes from the code in each folder or from a listed source, and I checked the results and the leakage tests myself.
