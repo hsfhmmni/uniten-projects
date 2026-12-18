@@ -1,134 +1,156 @@
-/* style.css - how the page looks. Same style as project 1:
-   strong type, thin lines and lots of space. */
+/* style.css - how the page looks. It reads like a central bank report: a deep pine
+   title band, a brass band with the answer, then charts printed on warm paper. */
 
 /* Every colour used by the page layout, in one place */
 :root {
-  --text: #1c2421;        /* main text: a soft green-black ink */
-  --muted: #55605a;       /* smaller supporting text */
-  --accent: #1f6f5f;      /* pine green: links, buttons and focus */
-  --brass: #b8821b;       /* brass: the thin lines in the header */
-  --page: #f5f6f3;        /* page background */
-  --card: #ffffff;        /* header and card background */
-  --line: #dde1db;        /* thin dividing lines */
-  --control: #7d8781;     /* borders of menus and buttons */
-  --side: max(16px, calc((100% - 1200px) / 2));  /* left and right margins */
+  --ink: #14201c;         /* main text: a green-black ink */
+  --muted: #4f5a55;       /* smaller supporting text on paper */
+  --pine-deep: #0e3a32;   /* the title band */
+  --pine: #1f6f5f;        /* links, buttons and focus on paper */
+  --brass: #d9a646;       /* the answer band */
+  --brass-light: #e8c477; /* brass text on the pine band */
+  --mist: #c9d6d1;        /* quieter text on the pine band */
+  --paper: #f6f3ec;       /* page background: warm paper */
+  --plate: #ffffff;       /* the white plate each chart and table is printed on */
+  --line: #ddd8cc;        /* thin dividing lines on paper */
+  --control: #7d8781;     /* borders of menus */
+  --side: max(20px, calc((100% - 1200px) / 2));  /* left and right margins */
 }
 
-/* Basic page look */
+/* Basic page look. Public Sans was picked for its plain, government-report voice. */
 * { box-sizing: border-box; }
 /* scroll-padding leaves a little space above whatever we jump to */
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--page); color: var(--text);
-       font-size: 16px; line-height: 1.6;
-       font-family: "Fira Sans", system-ui, "Segoe UI", Roboto, sans-serif; }
-.page { padding: 0 var(--side) 64px; }
-.answers { padding: 0 var(--side) 48px; }
-h1, h2, h3, strong, th { font-weight: 600; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-h2 { font-size: 1.75rem; margin: 64px 0 24px; padding-top: 16px;
-     border-top: 2px solid var(--text); }
+body { margin: 0; background: var(--paper); color: var(--ink);
+       font-size: 17px; line-height: 1.6;
+       font-family: "Public Sans", system-ui, "Segoe UI", Roboto, sans-serif; }
+.page { padding: 0 var(--side) 96px; }
+.answers { padding: 72px var(--side) 24px; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1, h2 { font-weight: 700; letter-spacing: -.025em; }
+h3, strong, th { font-weight: 640; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 96px 0 32px; }
 h3 { font-size: 1.125rem; margin: 0 0 12px; }
-a { color: var(--accent); }
-.text { max-width: 75ch; }
+a { color: var(--pine); text-underline-offset: 3px; }
+.text { max-width: 70ch; }
 /* A clear outline for people who use the keyboard instead of a mouse */
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
 /* Hidden link that appears on the first Tab press */
 .skip { position: absolute; left: 16px; top: -60px; z-index: 1200;
-        padding: 10px 16px; background: #fff; color: var(--text); }
+        padding: 10px 16px; background: #fff; color: var(--ink); }
 .skip:focus { top: 12px; }
 
-/* Header with the three headline numbers */
-header { background: var(--card); padding: 56px var(--side) 40px; }
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.02em;
-     margin: 0 0 16px; max-width: 20ch; }
-header > p { max-width: 62ch; margin: 0; font-size: 1.125rem; color: var(--muted); }
-header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px;
-         margin-top: 48px; }
-.stat { border-top: 3px solid var(--brass); padding-top: 16px; }
-.stat p { margin: 0; color: var(--muted); }
-.stat strong { display: block; margin: 4px 0; line-height: 1.15;
-               font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
-.stat span { color: var(--muted); font-size: .9375rem; }
-/* Links to each section, under the headline numbers */
-.jump { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 32px; }
+/* The title panel: an inset, rounded panel of pine with topographic lines. The lines
+   fade out in the middle, where the words sit (the texture is drawn by texture.js). */
+.mast { --bg: var(--pine-deep); --surface: #164a40; --ink: var(--mist); --accent: var(--brass-light);
+        margin: 12px; border-radius: 24px; overflow: hidden; text-align: center;
+        color: var(--paper); padding: 88px var(--side) 40px; }
+.mast h1 { font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.035em;
+           margin: 0 auto; max-width: 17ch;
+           hyphens: auto; overflow-wrap: break-word; }  /* long words wrap with very large text */
+.mast .byline { margin: 24px 0 0; font-weight: 600; color: var(--brass-light); }
+.mast .lede { max-width: 58ch; margin: 12px auto 0; font-size: 1.1875rem; color: var(--mist); }
+/* Links to each section, at the foot of the title panel */
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 56px; }
 .jump a { display: flex; align-items: center; min-height: 44px;
-          font-weight: 600; text-underline-offset: 4px; }
+          color: var(--paper); font-weight: 600; }
+.jump a:hover { color: var(--brass-light); }
+.mast :focus-visible { outline-color: var(--brass-light); }
 
-/* Findings: questions and answers in two columns. The first finding answers the
-   page's main question, so it runs across both columns in larger type. */
+/* The answer panel: rounded and split in two, the words on the left and the same
+   topographic texture, in light paper and pine, filling the right */
+.verdict { --bg: #ece5d4; --surface: #e3dac5; --ink: #2c4a40; --accent: #b07d1c;
+           margin: 24px var(--side) 0; border-radius: 24px; overflow: hidden; color: #14201c;
+           padding: 56px 48px 48px; }
+.verdict-text { max-width: 760px; }
+.verdict .answer { margin: 0; font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 700;
+                   line-height: 1.05; letter-spacing: -.03em; color: var(--pine-deep); }
+/* The three numbers behind the answer */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
+         margin-top: 36px; }
+.stat p { margin: 0; font-size: .9375rem; color: #3a463f; }
+.stat strong { display: block; margin: 2px 0 4px; line-height: 1;
+               font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700;
+               letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #14201c; }
+.stat span { font-size: .9375rem; color: #3a463f; }
+.verdict .small { margin: 28px 0 0; color: #3a463f; max-width: 60ch; }
+
+/* Findings: questions and answers on the paper. The first one answers the page's
+   main question, so it runs across both columns in larger type. */
+.answers h2 { margin-top: 0; }
 .findings { list-style: none; margin: 0; padding: 0;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
-.findings li:first-child { grid-column: 1 / -1; }
-.findings li:first-child h3 { font-size: 1.5rem; }
-.findings li:first-child p { max-width: 72ch; font-size: 1.1875rem; }
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.findings li:first-child { grid-column: 1 / -1; max-width: 62ch; }
+.findings li:first-child h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.findings li:first-child p { font-size: 1.25rem; }
 /* An odd one out at the end also runs across both columns */
 .findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
-.findings h3 { font-size: 1.25rem; margin: 0; }
-.findings p { margin: 4px 0 0; font-size: 1.0625rem; }
+.findings h3 { font-size: 1.3125rem; margin: 0; color: var(--pine-deep); }
+.findings p { margin: 8px 0 0; }
 
 /* The line above the charts: one instruction, and the Reset button */
 .top-row { display: flex; flex-wrap: wrap; justify-content: space-between;
-           align-items: center; gap: 8px 24px; margin-bottom: 16px; }
-.top-row p { margin: 0; }
-button { min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 600;
-         color: #fff; background: var(--accent); border: 1px solid var(--accent);
-         border-radius: 3px; cursor: pointer; }
-button:hover { background: var(--text); border-color: var(--text); }
+           align-items: center; gap: 8px 24px; margin: -16px 0 24px; }
+.top-row p { margin: 0; color: var(--muted); }
+button { min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 640;
+         color: #fff; background: var(--pine); border: 1px solid var(--pine);
+         border-radius: 4px; cursor: pointer; }
+button:hover { background: var(--pine-deep); border-color: var(--pine-deep); }
+button:active { transform: translateY(1px); }
 /* Each chart's own menus, between its title and the chart */
-.controls { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
 label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
         color: var(--muted); font-size: .9375rem; }
 /* 44px is tall enough for a finger. Text below 1rem makes iPhones zoom in. */
 select { min-height: 44px; max-width: 100%; padding: 8px 10px; font: inherit;
-         font-size: 1rem; color: var(--text); background: var(--card);
-         border: 1px solid var(--control); border-radius: 3px; cursor: pointer; }
-select:hover { border-color: var(--accent); }
+         font-size: 1rem; color: var(--ink); background: var(--plate);
+         border: 1px solid var(--control); border-radius: 4px; cursor: pointer; }
+select:hover { border-color: var(--pine); }
 
-/* Chart cards, one under another */
-.card { background: var(--card); padding: 24px; margin-bottom: 24px;
-        border: 1px solid var(--line); border-radius: 3px; min-width: 0; }
-.chart { overflow: hidden; }   /* a chart can never stick out of its card */
+/* Each chart is a section on the paper: a question, its answer, then the chart on a plate */
+.card { min-width: 0; padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.card h3 { font-size: clamp(1.4rem, 2.4vw, 1.875rem); font-weight: 700; letter-spacing: -.02em;
+           margin: 0 0 8px; max-width: 30ch; }
+.chart { overflow: hidden; background: var(--plate); padding: 16px 12px 8px; }
 .small { color: var(--muted); font-size: .875rem; max-width: 95ch; }
-/* The takeaway sentence above each chart */
-.say { margin: 0 0 16px; font-size: 1.1875rem; line-height: 1.4; max-width: 95ch; }
-.second { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+/* The takeaway sentence under each chart's question */
+.say { margin: 0 0 20px; font-size: 1.1875rem; line-height: 1.45; max-width: 70ch; }
+.second { margin-top: 32px; }
 /* Under a chart: the explanation on the left, the source on the right */
-.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 12px; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 16px; }
 .notes p { margin: 4px 0 8px; }
 
-/* Tables: they scroll sideways inside their own box on a phone */
-summary { cursor: pointer; font-size: .9375rem; color: var(--accent);
+/* Tables: they scroll sideways inside their own plate on a phone */
+summary { cursor: pointer; font-size: .9375rem; color: var(--pine); font-weight: 600;
           min-height: 44px; padding: 10px 0; }
-.scroll { overflow: auto; max-height: 420px; border: 1px solid var(--line);
-          background: var(--card); }
+.scroll { overflow: auto; max-height: 420px; background: var(--plate); }
 /* The results table is short, so show all of it */
 #results + .card .scroll { max-height: none; }
 table { border-collapse: collapse; font-size: .9375rem; width: 100%;
         font-variant-numeric: tabular-nums; }
-th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid #ebe7dd; }
 td.words { text-align: left; }
-thead th { position: sticky; top: 0; background: var(--page); vertical-align: bottom; }
+thead th { position: sticky; top: 0; background: var(--plate); vertical-align: bottom;
+           border-bottom: 2px solid var(--ink); }
 thead th.words { text-align: left; }
 /* Keep the first column in view when a wide table is swiped sideways */
 tbody th, thead th:first-child { position: sticky; left: 0; text-align: left;
-                                 background: var(--card); }
-thead th:first-child { z-index: 1; background: var(--page); }
+                                 background: var(--plate); }
+thead th:first-child { z-index: 1; }
 [hidden] { display: none !important; }
 
 /* How it was tested: two columns, to avoid a half-empty page */
 .method { list-style: none; margin: 0 0 24px; padding: 0; display: grid;
-          grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+          grid-template-columns: 1fr 1fr; gap: 24px 64px; }
 
 /* Limitations and references */
 .limits, .refs { padding-left: 24px; margin: 0; }
 .limits li, .refs li { margin-bottom: 12px; overflow-wrap: anywhere; }
 /* Two columns on a wide screen; an item is never split between them */
-.limits { columns: 2; column-gap: 48px; }
+.limits { columns: 2; column-gap: 64px; }
 .limits li { break-inside: avoid; }
-.refs li { max-width: 100ch; }
-.refs li:target { background: #f3ead3; }   /* highlight the one clicked */
+.refs li { max-width: 100ch; font-size: .9375rem; }
+.refs li:target { background: #f1e2bd; }   /* highlight the one clicked */
 
 /* Tablets held upright, and smaller */
 @media (max-width: 960px) {
@@ -137,18 +159,21 @@ thead th:first-child { z-index: 1; background: var(--page); }
 }
 /* Phones */
 @media (max-width: 640px) {
-  header { padding-top: 32px; padding-bottom: 24px; }
-  .stats { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
-  h2 { font-size: 1.5rem; margin: 48px 0 16px; }
-  .card { padding: 20px 16px; margin-bottom: 16px; }
-  .chart { margin: 0 -8px; }              /* let charts use more width */
+  body { font-size: 16px; }
+  .mast { margin: 8px; border-radius: 18px; padding-top: 48px; padding-bottom: 24px; }
+  .verdict { margin-top: 16px; border-radius: 18px; padding: 32px 20px 28px; }
+  .stats { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+  .answers { padding-top: 48px; }
+  h2 { margin: 64px 0 20px; }
+  .findings { gap: 28px; }
+  .findings li:first-child p { font-size: 1.0625rem; }
+  .card { padding: 28px 0 32px; }
+  .chart { margin: 0 -12px; padding: 12px 4px 4px; }   /* let charts use the full width */
   /* Line up the menus: label on the left, menu filling the rest */
   .controls { display: block; }
   .controls label { display: grid; grid-template-columns: 6rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .findings li:first-child h3 { font-size: 1.25rem; }
-  .findings p, .findings li:first-child p { font-size: 1rem; }
   th, td { padding: 8px; }
   tbody th { max-width: 9rem; }
 }
@@ -156,30 +181,39 @@ thead th:first-child { z-index: 1; background: var(--page); }
 /* On paper or as a PDF (Portable Document Format) */
 @page { size: A4; margin: 14mm; }
 @media print {
-  body, .card { background: #fff; }
+  body, .mast, .verdict { background: #fff !important; color: #000; }
+  .mast > canvas, .verdict > canvas, .ground > .gr-canvas { display: none; }   /* no texture on paper */
+  .mast, .verdict { margin: 0; border-radius: 0; text-align: left; }
+  .mast h1, .mast .lede { margin-left: 0; }
   body { font-size: 12.5px; line-height: 1.4; }
-  header, .answers, .page { padding: 0; }
+  .mast, .verdict, .answers, .page { padding: 0; }
   /* Keep the top short, so that all the findings fit on page one */
-  h1 { font-size: 1.75rem; max-width: none; margin-bottom: 6px; }
-  header > p { font-size: 13px; max-width: none; }
-  header > .byline { margin-bottom: 4px; }
-  h2 { margin: 18px 0 8px; padding-top: 8px; font-size: 1.35rem; break-after: avoid; }
+  .mast h1 { font-size: 1.9rem; max-width: none; }
+  .mast .byline { margin-top: 4px; color: #000; }
+  .mast .lede { font-size: 13px; max-width: none; color: #000; }
+  .verdict .answer { font-size: 1.4rem; margin-top: 10px; }
+  .verdict .small { margin-top: 6px; }
+  h2 { margin: 18px 0 8px; font-size: 1.35rem; break-after: avoid; }
   .top-row, .jump, .skip, details:not([open]) { display: none; }
   .small { font-size: 11.5px; }
-  /* Keep the chosen sector readable, but without the menu's box */
+  /* Keep the chosen option readable, but without the menu's box */
   select { border: 0; appearance: none; padding: 0; min-height: 0; font-weight: 600; }
   .notes, .method { display: block; }
   #references + p { break-after: avoid; }   /* keep the heading with its list */
   .limits { columns: 1; }
-  .stats { margin-top: 16px; grid-template-columns: repeat(3, 1fr); }
+  .stats { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
   .stat strong { font-size: 1.5rem; }
   .findings { display: block; }
   .findings li { padding: 8px 0; }
-  .findings h3 { font-size: 15px; }
-  .findings p { font-size: 12.5px; }
-  .card { padding: 12px 16px; margin-bottom: 12px; }
+  .findings h3, .findings li:first-child h3 { font-size: 15px; }
+  .findings p, .findings li:first-child p { font-size: 12.5px; }
+  .card { padding: 12px 0; }
+  .card h3 { font-size: 15px; }
   .findings li, .card, .limits li, .refs li, .method li { break-inside: avoid; }
   .scroll { max-height: none; overflow: visible; }
 }
 /* Respect people who ask their device for less movement */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  button:active { transform: none; }
+}

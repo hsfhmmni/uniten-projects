@@ -38,7 +38,7 @@ function draw(chart, traces, height, layout) {
     height: height,
     width: box.clientWidth || 700,              /* 700 if the page is not visible yet */
     margin: { l: 8, r: 16, t: 8, b: 48 },
-    font: { family: '"Fira Sans", system-ui, sans-serif', size: 14, color: "#55605a" },
+    font: { family: '"Public Sans", system-ui, sans-serif', size: 14, color: "#55605a" },
     paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff",
     /* The legend only explains the colours; clicking it does nothing */
     legend: { orientation: "h", x: 0, y: 1.02, xanchor: "left", yanchor: "bottom",
@@ -101,7 +101,7 @@ const bars = (name, colour, names, values, shortText, longText) => ({
 /* Chart 1: the real numbers against ONE forecast, with the gap shaded */
 function drawForecast() {
   const year = byId("year").value;              /* "all", 2022, 2023 or 2024 */
-  const method = byId("method").value;          /* the forecast to compare with */
+  const method = byId("method-pick").value;          /* the forecast to compare with */
   const rows = DATA.forecast[sectorOf("forecast")];
   /* Keep only the months of the chosen year */
   const keep = rows.dates.map((day) => year === "all" || day.startsWith(year));
@@ -339,7 +339,7 @@ for (const menu of SECTOR_MENUS) {              /* each menu changes its own car
     if (redraw) redraw();
   });
 }
-byId("method").addEventListener("change", drawForecast);
+byId("method-pick").addEventListener("change", drawForecast);
 byId("year").addEventListener("change", drawForecast);
 byId("year-errors").addEventListener("change", drawErrors);
 byId("model").addEventListener("change", drawEconomy);

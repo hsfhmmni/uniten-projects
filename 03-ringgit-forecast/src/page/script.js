@@ -35,7 +35,7 @@ function draw(chart, traces, height, layout) {
     height: height,
     width: box.clientWidth || 700,              /* 700 if the page is not visible yet */
     margin: { l: 8, r: 16, t: 8, b: 48 },
-    font: { family: '"Fira Sans", system-ui, sans-serif', size: 14, color: "#55605a" },
+    font: { family: '"Public Sans", system-ui, sans-serif', size: 14, color: "#55605a" },
     paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff",
     /* The legend only explains the colours; clicking it does nothing */
     legend: { orientation: "h", x: 0, y: 1.02, xanchor: "left", yanchor: "bottom",
@@ -97,7 +97,7 @@ const bars = (name, colour, names, values, shortText, longText) => ({
 
 /* Chart 1: one method in every year, against a coin flip */
 function drawYears() {
-  const method = byId("method").value;
+  const method = byId("method-pick").value;
   const row = DATA.scores.find((item) => item.method === method);
   const values = YEARS.map((year) => row[year]);
   /* How many years were above 50%? 50.05 leaves out scores that round to 50.0% */
@@ -314,7 +314,7 @@ function update() {
                         drawRemoval, drawRobust]) redraw();
 }
 /* Each menu redraws only its own chart */
-byId("method").addEventListener("change", drawYears);
+byId("method-pick").addEventListener("change", drawYears);
 byId("year-rank").addEventListener("change", drawRank);
 byId("model-placebo").addEventListener("change", drawPlacebo);
 byId("model-shap").addEventListener("change", drawShap);

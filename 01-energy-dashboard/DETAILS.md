@@ -253,9 +253,11 @@ These changes were made on 17 December 2026, after the dashboard was first finis
 
 ## 10. Design
 
-The page layout follows the Minimalism & Swiss Style guidance from the
-[UI/UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
-The font is Fira Sans, stored in `assets/fonts` under the SIL Open Font License
+The page opens with a rounded panel of topographic contour lines, a texture drawn in code by
+[Taste Skill](https://github.com/leonxlnx/taste-skill) (MIT License; the code and its licence are in
+`framework/page`), placed the way [MYResearchGuide](https://www.myresearchguide.org/) places its textured
+panels. The rest of the page is plain paper, so the charts stay easy to read.
+The font is Public Sans, stored in `assets/fonts` under the SIL Open Font License
 and copied into the page so it works offline. The palette is pine green and brass on a light
 page; neighbouring colours were tested for colour-blind readers.
 

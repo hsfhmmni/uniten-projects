@@ -25,6 +25,7 @@ import settings as s                # our own choices, from settings.py
 from models import MODELS           # the names of the three ML models
 
 PAGE = s.ROOT / "src" / "page"                  # the three page files
+TEXTURE = s.ROOT.parent / "framework" / "page"   # the shared background texture
 FONTS = s.ROOT / "assets" / "fonts"             # the page font
 BEST = "Random Forest"                          # the best ML model
 RULE = "Momentum"                               # the best simple method
@@ -393,13 +394,11 @@ def shap_table(shares):
 
 def font_css():
     """Store the font inside the page, so it works without internet."""
-    rules = []                                               # one rule per weight
-    for weight in (400, 600):                                # normal and bold
-        data = base64.b64encode((FONTS / f"fira-sans-{weight}.woff2").read_bytes()).decode()
-        rules.append("@font-face { font-family: 'Fira Sans'; font-display: swap; "
-                     f"font-weight: {weight}; "
-                     f"src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
-    return "\n".join(rules)
+    # Public Sans is one variable font file that holds every weight, from thin to black
+    data = base64.b64encode((FONTS / "public-sans.woff2").read_bytes()).decode()
+    return ("@font-face { font-family: 'Public Sans'; font-display: swap; "
+            "font-weight: 100 900; "
+            f"src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
 
 
 def main():
@@ -417,6 +416,9 @@ def main():
     parts = {                                                # placeholder -> content
         "FONTS": font_css(),
         "STYLE": (PAGE / "style.css").read_text(encoding="utf-8"),
+        # The topographic background texture, shared by all three projects
+        "TEXTURE_CSS": (TEXTURE / "texture.css").read_text(encoding="utf-8"),
+        "TEXTURE_JS": (TEXTURE / "texture.js").read_text(encoding="utf-8").replace("</", "<\\/"),
         "SCRIPT": (PAGE / "script.js").read_text(encoding="utf-8"),
         "HEADLINES": headlines(scores),
         "FINDINGS": findings(scores, versus, verdicts, stability, checks, calls),

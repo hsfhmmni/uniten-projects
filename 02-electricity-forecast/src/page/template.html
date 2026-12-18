@@ -9,19 +9,18 @@
 <style>
 @@FONTS@@
 @@STYLE@@
+@@TEXTURE_CSS@@
 </style>
 <!-- The whole Plotly library is pasted here so the page works offline. -->
 <script>@@PLOTLY@@</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
+<header class="mast ground" data-ground="topo" data-quiet="center" data-seed="7">
   <h1>Can machine learning forecast Malaysia's electricity use?</h1>
   <p class="byline">By Hasif Hammani Mohd Alizam</p>
-  <p>Not better than a one-line formula, on this data. Three machine learning (ML)
-  models were compared with simple methods on every month of 2022, 2023 and 2024,
-  for accuracy, stability and explanations.</p>
-  <div class="stats">@@HEADLINES@@</div>
+  <p class="lede">Three machine learning (ML) models were compared with simple methods on every month of
+  2022, 2023 and 2024, for accuracy, stability and explanations.</p>
   <nav class="jump" aria-label="Sections">
     <a href="#findings">Findings</a>
     <a href="#charts">Charts</a>
@@ -32,6 +31,14 @@
     <a href="#references">References</a>
   </nav>
 </header>
+<!-- The answer band: the reply to the title's question, and the three numbers behind it -->
+<section class="verdict ground" data-ground="topo" data-quiet="left" data-quiet-phone="top" data-seed="11"
+         aria-labelledby="answer">
+  <div class="verdict-text">
+  <p class="answer" id="answer">Not better than a one-line formula, on this data.</p>
+  <div class="stats">@@HEADLINES@@</div>
+  </div>
+</section>
 <main id="main">
 <section class="answers">
   <h2 id="findings">Findings</h2>
@@ -49,7 +56,7 @@
     <h3>How close were the forecasts?</h3>
     <p class="say" id="say-forecast" role="status"></p>
     <div class="controls">@@MENU_FORECAST@@
-      <label>Forecast <select id="method" autocomplete="off">
+      <label>Forecast <select id="method-pick" autocomplete="off">
         <optgroup label="Simple methods">
           <option value="Naive + latest growth">Last year + latest growth</option>
           <option value="Seasonal naive">Same month last year</option>
@@ -325,5 +332,6 @@
 </main>
 <script>const DATA = @@DATA@@;</script>
 <script>@@SCRIPT@@</script>
+<script>@@TEXTURE_JS@@</script>
 </body>
 </html>

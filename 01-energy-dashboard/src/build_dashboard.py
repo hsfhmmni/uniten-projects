@@ -35,6 +35,7 @@ from plotly.offline import get_plotlyjs  # Plotly's own JS, for offline use
 ROOT = Path(__file__).resolve().parent.parent      # 01-energy-dashboard folder
 CLEAN = ROOT / "data" / "clean"                    # input: tidy CSVs
 OUTPUT = ROOT / "output" / "dashboard.html"        # output: the page
+TEXTURE = ROOT.parent / "framework" / "page"       # the shared background texture
 FONTS = ROOT / "assets" / "fonts"                  # the two font files
 TABLES = ROOT / "output" / "tables"                # tables from steps 1 and 2
 FIRST, LAST = 2018, 2024                           # first and last year
@@ -367,7 +368,7 @@ def style(fig, y_title, axis, x_title, height=380):
     # Layout = everything except the data: size, font, legend and so on.
     fig.update_layout(
         template="plotly_white", height=height,
-        font=dict(family="Fira Sans, system-ui, sans-serif",
+        font=dict(family="Public Sans, system-ui, sans-serif",
                   size=13, color=INK),
         margin=dict(l=10, r=10, t=10, b=10),       # small outer margins
         # The legend starts at the top left corner of the chart box. The JS
@@ -769,8 +770,10 @@ def compare_table(headings, rows):
     body = "".join("<tr><th>" + row[0] + "</th>"
                    + "".join(f"<td>{cell}</td>" for cell in row[1:]) + "</tr>"
                    for row in rows)
-    return (f"<table class='compare'><thead><tr>{head}</tr></thead>"
-            f"<tbody>{body}</tbody></table>")
+    # The box lets the table scroll sideways, with the keyboard too, if a phone is too narrow
+    return (f"<div class='compare-box' tabindex='0' role='region' aria-label='Source comparison'>"
+            f"<table class='compare'><thead><tr>{head}</tr></thead>"
+            f"<tbody>{body}</tbody></table></div>")
 
 
 def disagreement(title, what, table, used, why):
@@ -924,16 +927,20 @@ PAGE = """<!DOCTYPE html>
 <style>
 /* The page font, stored inside this file so it works offline. */
 @@FONTS@@
+@@TEXTURE_CSS@@
 /* Design tokens: every colour and size used by the page layout, in one place.
-   Style: "Minimalism & Swiss" - strong type, thin lines, lots of space. */
+   Style: a central bank report. A deep pine title band, then charts printed on
+   white plates on warm paper. */
 :root {
-  --text: #1c2421;        /* main text: a soft green-black ink */
-  --muted: #55605a;       /* smaller supporting text */
+  --text: #14201c;        /* main text: a green-black ink */
+  --muted: #4f5a55;       /* smaller supporting text on paper */
   --accent: #1f6f5f;      /* pine green: links, buttons and focus */
-  --brass: #b8821b;       /* brass: one thin line in the header */
-  --page: #f5f6f3;        /* page background */
-  --card: #ffffff;        /* header and card background */
-  --line: #dde1db;        /* thin dividing lines */
+  --pine-deep: #0e3a32;   /* the title band */
+  --brass-light: #e8c477; /* brass text on the pine band */
+  --mist: #c9d6d1;        /* quieter text on the pine band */
+  --page: #f6f3ec;        /* page background: warm paper */
+  --card: #ffffff;        /* the white plate each chart and table is printed on */
+  --line: #ddd8cc;        /* thin dividing lines */
   --control: #7d8781;     /* borders of menus and buttons */
   --side: max(16px, calc((100% - 1200px) / 2));  /* left and right margins */
 }
@@ -944,15 +951,17 @@ PAGE = """<!DOCTYPE html>
 /* scroll-padding keeps whatever we jump or Tab to clear of the fixed bar */
 html { scroll-behavior: smooth; scroll-padding-top: 108px; }
 body { margin: 0; background: var(--page); color: var(--text);
-       font-size: 16px; line-height: 1.6;
-       font-family: "Fira Sans", system-ui, "Segoe UI", Roboto,
+       font-size: 17px; line-height: 1.6;
+       font-family: "Public Sans", system-ui, "Segoe UI", Roboto,
                     sans-serif; }
-.page { padding: 0 var(--side) 64px; }
-.answers { padding: 0 var(--side) 48px; }
-h1, h2, h3, strong, th { font-weight: 600; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-h2 { font-size: 1.75rem; margin: 64px 0 24px; padding-top: 16px;
-     border-top: 2px solid var(--text); }
+.page { padding: 0 var(--side) 96px; }
+.answers { padding: 72px var(--side) 24px; }
+.answers + .answers { padding-top: 0; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1, h2 { font-weight: 700; letter-spacing: -.025em; }
+h3, strong, th { font-weight: 640; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 96px 0 32px; }
+.answers > h2:first-child { margin-top: 0; }
 h3 { font-size: 1.125rem; margin: 0; }
 a { color: var(--accent); }
 /* A clear outline for people who use the keyboard instead of a mouse */
@@ -961,23 +970,35 @@ a { color: var(--accent); }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 1200;
         padding: 10px 16px; background: #fff; color: var(--text); }
 .skip:focus { top: 12px; }
-/* Header with the three headline numbers */
-header { background: var(--card); padding: 56px var(--side) 40px; }
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.02em;
-     margin: 0 0 16px; }
-header > p { max-width: 60ch; margin: 0; font-size: 1.125rem;
-             color: var(--muted); }
+/* The title panel: an inset, rounded panel of pine with topographic lines. The lines
+   fade out in the middle, where the words sit (the texture is drawn by texture.js). */
+header { --bg: var(--pine-deep); --surface: #164a40; --ink: var(--mist); --accent: var(--brass-light);
+         margin: 12px; border-radius: 24px; overflow: hidden; text-align: center;
+         color: var(--page); padding: 88px var(--side) 40px; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.035em;
+     margin: 0 auto; max-width: 16ch;
+     hyphens: auto; overflow-wrap: break-word; }  /* long words wrap with very large text */
+header > p { max-width: 58ch; margin: 0 auto; font-size: 1.125rem; color: var(--mist); }
+header > p + p { margin-top: 8px; }   /* a little space between the two intro paragraphs */
 /* The author's name, under the title */
-header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px;
-         margin-top: 48px; }
-.stat { border-top: 3px solid var(--brass); padding-top: 16px;
-        /* Share row heights, so the big numbers line up across all three */
+header > .byline { margin: 24px auto 12px; font-weight: 600; color: var(--brass-light); }
+header a { color: var(--page); }
+header :focus-visible { outline-color: var(--brass-light); }
+/* The headline numbers: a rounded panel split in two, the numbers on the left and the
+   same topographic texture, in light paper and pine, filling the right */
+.verdict { --bg: #ece5d4; --surface: #e3dac5; --ink: #2c4a40; --accent: #b07d1c;
+           margin: 24px var(--side) 0; border-radius: 24px; overflow: hidden; color: #14201c;
+           padding: 48px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
+         max-width: 1000px; }
+.stat { /* Share row heights, so the big numbers line up across all three */
         display: grid; grid-row: span 3; grid-template-rows: subgrid; }
-.stat p { margin: 0; color: var(--muted); }
-.stat strong { display: block; margin: 4px 0; line-height: 1.15;
-               font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
-.stat span { color: var(--muted); font-size: .9375rem; }
+.stat p { margin: 0; color: #3a463f; font-size: .9375rem; }
+.stat strong { display: block; margin: 2px 0 4px; line-height: 1;
+               font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700;
+               letter-spacing: -.03em; color: #14201c;
+               font-variant-numeric: tabular-nums; }
+.stat span { color: #3a463f; font-size: .9375rem; }
 /* Things marked as hidden must take up no space */
 .chart[hidden], #report-status[hidden] { display: none; }
 /* The Sector, monthly/daily, Region and Read values menus: 44px is tall enough
@@ -985,7 +1006,7 @@ header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 #basis, #region, .sector-menu, .reader select {
   max-width: 100%; min-height: 44px; padding: 8px 10px; font: inherit;
   font-size: 1rem; color: var(--text); border: 1px solid var(--control);
-  background: var(--card); border-radius: 3px;
+  background: var(--card); border-radius: 4px;
 }
 /* Menus that belong to one chart, in a row between its title and the chart */
 .controls { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 16px;
@@ -1007,13 +1028,16 @@ header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .values strong { font-variant-numeric: tabular-nums; }
 /* Break very long words so they cannot stick out of a card */
 .card, .reader, .values { overflow-wrap: anywhere; }
+/* ...but never split a number such as 13,156 inside a table cell; the table scrolls instead */
+.scroll td { overflow-wrap: normal; }
 /* Make the View the numbers line easy to tap */
 summary { min-height: 44px; }
 
 /* Links to each section, under the headline numbers */
-.jump { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 32px; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 48px; }
 .jump a { display: flex; align-items: center; min-height: 44px;
           font-weight: 600; text-underline-offset: 4px; }
+.jump a:hover { color: var(--brass-light); }
 
 /* Filter bar: stays at the top while scrolling */
 .filters { position: sticky; top: 0; z-index: 1100; background: var(--card);
@@ -1026,7 +1050,7 @@ summary { min-height: 44px; }
   display: block; min-height: 44px; padding: 8px 12px; max-width: 100%;
   font: inherit; font-size: 1rem;           /* below 1rem, iPhones zoom in */
   color: var(--text); background: var(--card);
-  border: 1px solid var(--control); border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--control); border-radius: 4px; cursor: pointer;
   transition: border-color .2s, background-color .2s; }
 .filters select:hover { border-color: var(--accent); }
 .filters select:disabled { color: var(--muted); background: var(--line);
@@ -1036,19 +1060,21 @@ summary { min-height: 44px; }
 .filters button:hover { background: var(--text);
                         border-color: var(--text); }
 .page > .uses:first-child { margin: 24px 0 0; max-width: 100ch; }
-/* Chart cards: two columns on wide screens, one on phones */
-.grid { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
-.card, .placeholder { background: var(--card); padding: 24px;
-                      border: 1px solid var(--line); border-radius: 3px; }
+/* Chart sections: two columns on wide screens, one on phones. Each is a question
+   on the paper, with its chart printed on a white plate. */
+.grid { display: grid; gap: 0 56px; grid-template-columns: 1fr 1fr; }
+.card { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.placeholder { background: var(--card); padding: 24px; border-radius: 4px; }
 .grid .card { min-width: 0; }
 /* The first card, and a last card left on its own, fill the whole row */
 .grid .card:first-child,
 .grid .card:last-child:nth-child(even) { grid-column: 1 / -1; }
-.card h3 { margin-bottom: 12px; }
+.card h3 { margin-bottom: 12px; font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 700;
+           letter-spacing: -.02em; }
 .card[hidden] { display: none; }
 .uses[hidden] { display: none; }
 .chart .nsewdrag { cursor: pointer !important; }  /* show it can be clicked */
-.chart { overflow: hidden; }   /* a chart can never stick out of its card */
+.chart { overflow: hidden; background: var(--card); padding: 12px 8px 4px; }   /* the plate; a chart can never stick out of it */
 .uses, .source { color: var(--muted); font-size: .875rem; margin: 4px 0 12px; }
 .note { margin: 16px 0 8px; max-width: 75ch; }
 .source { max-width: 85ch; }
@@ -1057,42 +1083,48 @@ summary { min-height: 44px; }
 /* Fold-out number tables */
 summary { cursor: pointer; font-size: .9375rem; color: var(--accent);
           padding: 10px 0; }
-.scroll { max-height: 320px; overflow: auto; border: 1px solid var(--line); }
+.scroll { max-height: 320px; overflow: auto; background: var(--card); }
 table { border-collapse: collapse; font-size: .875rem; width: 100%;
         font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 12px; text-align: right;
          border-bottom: 1px solid var(--line); }
-thead th { position: sticky; top: 0; background: var(--page); }
+thead th { position: sticky; top: 0; background: var(--card);
+           border-bottom: 2px solid var(--text); }
 tbody th { text-align: left; white-space: nowrap; }
 /* Keep the first column in view when a wide table is swiped sideways */
 tbody th, thead th:first-child { position: sticky; left: 0;
                                  background: var(--card); }
-thead th:first-child { z-index: 1; background: var(--page); }
+thead th:first-child { z-index: 1; }
 /* Tables that compare sources: text on the left, small print under values */
-.compare { margin: 12px 0; font-size: .9375rem; overflow-wrap: normal; }
+.compare-box { overflow-x: auto; margin: 12px 0; }
+.compare { font-size: .9375rem; overflow-wrap: normal; }
 .compare th, .compare td { position: static; vertical-align: top; padding: 8px 10px; }
-.compare th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.compare th:first-child { padding-left: 0; text-align: left; }
+/* These tables do not scroll, so their headings wrap onto two lines on narrow screens */
+.compare th { white-space: normal; }
 .compare td:last-child, .compare th:last-child { padding-right: 0; }
-.compare thead th { background: none; }
+.compare thead th { background: none; border-bottom-width: 1px; }
+.compare tbody th { background: none; }   /* these tables sit on the paper, not on a plate */
 .compare small { display: block; font-size: .8125rem; font-weight: 400;
                  color: var(--muted); }
 @media (max-width: 480px) {                /* phones: narrower gaps */
   .compare th, .compare td { padding: 8px 5px; }
 }
-/* Findings: big numbers on the left, answers on the right */
+/* Findings: questions and answers on the paper */
 .findings { list-style: none; margin: 0; padding: 0; }
-.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.findings li { padding: 0 0 36px; }
 /* Wide screens: two findings side by side. The first finding, total growth, runs
    across both columns in larger type, and so does an odd one out at the end. */
 @media (min-width: 961px) {
-  .findings { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .findings { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 64px; }
   .findings li:first-child,
   .findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
-  .findings li:first-child h3 { font-size: 1.5rem; }
-  .findings li:first-child p { font-size: 1.1875rem; }
+  .findings li:first-child { max-width: 62ch; }
+  .findings li:first-child h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .findings li:first-child p { font-size: 1.25rem; }
 }
-.findings h3 { font-size: 1.25rem; }
-.findings p { margin: 4px 0 0; max-width: 72ch; font-size: 1.0625rem; }
+.findings h3 { font-size: 1.3125rem; color: var(--pine-deep); }
+.findings p { margin: 8px 0 0; max-width: 72ch; }
 /* Limitations and references */
 .limits { padding-left: 20px; margin: 0; }
 .limits li { margin-bottom: 12px; max-width: 75ch; }
@@ -1100,7 +1132,7 @@ thead th:first-child { z-index: 1; background: var(--page); }
 .cite:hover { text-decoration: underline; }
 .refs { padding-left: 36px; font-size: .9375rem; margin: 0; }
 .refs li { margin-bottom: 12px; padding: 4px; overflow-wrap: anywhere; }
-.refs li:target { background: #f3ead3; }    /* highlight the one clicked */
+.refs li:target { background: #f1e2bd; }    /* highlight the one clicked */
 /* Tablets held upright, and smaller: one chart per row, at full width */
 @media (max-width: 960px) {
   html { scroll-padding-top: 16px; }       /* the bar is not fixed here */
@@ -1118,18 +1150,20 @@ thead th:first-child { z-index: 1; background: var(--page); }
 }
 /* Phones */
 @media (max-width: 640px) {
-  header { padding-top: 32px; padding-bottom: 24px; }
-  .stats { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
-  .stat { display: block; padding-top: 12px; }
-  h2 { font-size: 1.5rem; margin: 48px 0 16px; }
-  .grid { gap: 16px; }
-  .card { padding: 20px 16px; }
+  body { font-size: 16px; }
+  header { margin: 8px; border-radius: 18px; padding-top: 48px; padding-bottom: 24px; }
+  .verdict { margin-top: 16px; border-radius: 18px; padding: 28px 20px; }
+  .stats { grid-template-columns: 1fr; gap: 20px; }
+  .stat { display: block; }
+  .answers { padding-top: 48px; }
+  h2 { margin: 64px 0 20px; }
+  .card { padding: 28px 0 32px; }
   /* Line up the menus on a chart: label on the left, menu filling the rest */
   .controls { display: block; }
   .controls label { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .chart { margin: 0 -8px; }                /* let charts use more width */
+  .chart { margin: 0 -12px; padding: 12px 4px 4px; }   /* let charts use the full width */
   .filters label:nth-child(n+3) { grid-column: 1 / -1; }
   .filters form { grid-template-columns: repeat(2, minmax(0, 1fr));
                   gap: 12px; padding-top: 16px; padding-bottom: 16px; }
@@ -1145,7 +1179,11 @@ body.printing .grid { display: block; }
 body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
 @page { size: A4; margin: 14mm; }
 @media print {
-  body, .card { background: #fff; }
+  body, .card, header, .verdict { background: #fff !important; color: #000; }
+  .ground > .gr-canvas { display: none; }   /* no texture on paper */
+  header, .verdict { margin: 0; padding: 0; border-radius: 0; text-align: left; }
+  h1, header > p { margin-left: 0; }
+  header > p, header > .byline, .stat p, .stat span, .stat strong { color: #000; }
   body { font-size: 13px; line-height: 1.45; }
   .note, .source, .findings p, .refs, .uses { font-size: 12px; margin: 4px 0; }
   .findings li { padding: 10px 0; }
@@ -1161,7 +1199,6 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
   header > p { max-width: none; font-size: 13px; }
   header > .byline { margin-bottom: 6px; }
   .stats { margin-top: 12px; grid-template-columns: repeat(3, 1fr); }
-  .stat { padding-top: 8px; }
   .stat strong { font-size: 1.5rem; }
   .filters, .jump, .skip, .controls, .region-filter, .reader,
   .page > .uses:first-child, details:not([open]) { display: none; }
@@ -1181,15 +1218,15 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header>
+<header class="ground" data-ground="topo" data-quiet="center" data-seed="7">
   <h1>Malaysia's electricity, 2018-2024</h1>
   <p class="byline">By Hasif Hammani Mohd Alizam</p>
-  <p>Demand, supply and regional capacity in one place. MKWh means millions
+  <p>Electricity demand, supply and regional generating capacity in Malaysia, from official
+  sources. MKWh means millions
   of kilowatt-hours, the same size as a gigawatt-hour (GWh).</p>
   <p>2018-2024 covers seven full years shared by the national and regional
   datasets. The monthly electricity files extend to @@SOURCE_END@@, but the annual
   energy and regional comparisons in this study end in 2024.</p>
-  <div class="stats">@@HEADLINES@@</div>
   <!-- Links that jump to each part of this long page -->
   <nav class="jump" aria-label="Sections">
     <a href="#findings">Findings</a>
@@ -1200,6 +1237,11 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
     <a href="#references">References</a>
   </nav>
 </header>
+<!-- The three headline numbers, on a split panel: numbers on the left, texture on the right -->
+<section class="verdict ground" data-ground="topo" data-quiet="left" data-quiet-phone="top" data-seed="11"
+         aria-label="Headline numbers">
+  <div class="stats">@@HEADLINES@@</div>
+</section>
 <main id="main">
 <!-- The answers come first. They sit above the year menus because they always
      cover the whole period, whatever years are chosen. -->
@@ -1731,23 +1773,21 @@ addEventListener("afterprint", () => {
   draw();
 });
 // First drawing. Wait for the font, so Plotly measures the labels correctly.
-document.fonts.load("13px 'Fira Sans'").finally(draw);
+document.fonts.load("13px 'Public Sans'").finally(draw);
 </script>
+<script>@@TEXTURE_JS@@</script>
 </body>
 </html>
 """
 
 # ------------------------------------------------------- 9. FILL IN AND SAVE
 def font_css():
-    """CSS that loads the fonts from text stored inside the page itself."""
-    rules = []                                 # one rule for each font file
-    for weight in (400, 600):                      # normal and bold
-        file = FONTS / f"fira-sans-{weight}.woff2"
-        data = base64.b64encode(file.read_bytes()).decode()  # file as text
-        rules.append("@font-face { font-family: 'Fira Sans'; "
-                     f"font-weight: {weight}; font-display: swap; src: "
-                     f"url(data:font/woff2;base64,{data}) format('woff2'); }}")
-    return "\n".join(rules)
+    """CSS that loads the font from text stored inside the page itself."""
+    # Public Sans is one variable font file that holds every weight, from thin to black
+    data = base64.b64encode((FONTS / "public-sans.woff2").read_bytes()).decode()
+    return ("@font-face { font-family: 'Public Sans'; font-display: swap; "
+            "font-weight: 100 900; "
+            f"src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
 
 
 # Turn every chart into one long piece of JSON text for the page.
@@ -1763,6 +1803,9 @@ replacements = {                                   # placeholder -> content
                             *[(r, r) for r in entered]]),
     "@@REGION_OFF@@": "" if entered else "disabled",  # grey out if no data
     "@@FONTS@@": font_css(),
+    # The topographic background texture, shared by all three projects
+    "@@TEXTURE_CSS@@": (TEXTURE / "texture.css").read_text(encoding="utf-8"),
+    "@@TEXTURE_JS@@": (TEXTURE / "texture.js").read_text(encoding="utf-8").replace("</", "<\\/"),
     "@@CARDS@@": CARDS,
     "@@REGION_PANEL@@": region_panel(),
     "@@FINDINGS@@": FINDINGS_HTML,

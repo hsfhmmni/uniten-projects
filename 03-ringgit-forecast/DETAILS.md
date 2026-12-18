@@ -770,7 +770,7 @@ in `output/tables/robustness_ranking*.csv`.
 | - | `tests/test_robustness.py` | Checks the robustness experiment |
 | - | `../framework/fuzzy_ranking.py` | The ranking method, shared by every project |
 
-The page font is Fira Sans, under the SIL Open Font License. The charts use the Plotly library.
+The page font is Public Sans, under the SIL Open Font License. The charts use the Plotly library.
 
 ## 10. References
 
