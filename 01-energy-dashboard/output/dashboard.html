@@ -230,7 +230,7 @@ summary { min-height: 44px; }
 .card[hidden] { display: none; }
 .uses[hidden] { display: none; }
 .chart .nsewdrag { cursor: pointer !important; }  /* show it can be clicked */
-.chart { overflow: hidden; background: var(--card); padding: 12px 8px 4px; }   /* the plate; a chart can never stick out of it */
+.chart { overflow: hidden; background: var(--card); }   /* the plate; no padding, so the chart is drawn at its full size */
 .uses, .source { color: var(--muted); font-size: .875rem; margin: 4px 0 12px; }
 .note { margin: 16px 0 8px; max-width: 75ch; }
 .source { max-width: 85ch; }
@@ -319,7 +319,7 @@ thead th:first-child { z-index: 1; }
   .controls label { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .chart { margin: 0 -12px; padding: 12px 4px 4px; }   /* let charts use the full width */
+  .chart { margin: 0 -12px; }   /* let charts use the full width */
   .filters label:nth-child(n+3) { grid-column: 1 / -1; }
   .filters form { grid-template-columns: repeat(2, minmax(0, 1fr));
                   gap: 12px; padding-top: 16px; padding-bottom: 16px; }

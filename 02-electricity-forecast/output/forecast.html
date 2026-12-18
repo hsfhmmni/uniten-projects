@@ -121,7 +121,7 @@ select:hover { border-color: var(--pine); }
 .card { min-width: 0; padding: 40px 0 48px; border-top: 1px solid var(--line); }
 .card h3 { font-size: clamp(1.4rem, 2.4vw, 1.875rem); font-weight: 700; letter-spacing: -.02em;
            margin: 0 0 8px; max-width: 30ch; }
-.chart { overflow: hidden; background: var(--plate); padding: 16px 12px 8px; }
+.chart { overflow: hidden; background: var(--plate); }   /* no padding: the chart is drawn at the plate's full size */
 .small { color: var(--muted); font-size: .875rem; max-width: 95ch; }
 /* The takeaway sentence under each chart's question */
 .say { margin: 0 0 20px; font-size: 1.1875rem; line-height: 1.45; max-width: 70ch; }
@@ -178,7 +178,7 @@ thead th:first-child { z-index: 1; }
   .findings { gap: 28px; }
   .findings li:first-child p { font-size: 1.0625rem; }
   .card { padding: 28px 0 32px; }
-  .chart { margin: 0 -12px; padding: 12px 4px 4px; }   /* let charts use the full width */
+  .chart { margin: 0 -12px; }   /* let charts use the full width */
   /* Line up the menus: label on the left, menu filling the rest */
   .controls { display: block; }
   .controls label { display: grid; grid-template-columns: 6rem 1fr; gap: 0;
