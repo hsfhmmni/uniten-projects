@@ -1,0 +1,1975 @@
+step,kind,size,repeat,checks,method,balanced_accuracy,edge_over_chance,meaningful,best_baseline,days_changed,days_flagged,caught,missed,missed_without_range,rows_dropped,delta_balanced_accuracy,verdict_changed,shap_overlap
+clean,none,0.0,0,off,AdaBoost,47.2994,-2.7006,False,Momentum,0,0,0,0,0,0,0.0,False,3.0
+clean,none,0.0,0,off,Logistic Regression,49.11129,-0.88871,False,Momentum,0,0,0,0,0,0,0.0,False,3.0
+clean,none,0.0,0,off,Mean reversion,46.89141,-3.10859,,Momentum,0,0,0,0,0,0,0.0,,
+clean,none,0.0,0,off,Momentum,53.10859,3.10859,,Momentum,0,0,0,0,0,0,0.0,,
+clean,none,0.0,0,off,Most common class,50.0,0.0,,Momentum,0,0,0,0,0,0,0.0,,
+clean,none,0.0,0,off,Random Forest,51.42626,1.42626,False,Momentum,0,0,0,0,0,0,0.0,False,3.0
+clean,none,0.0,0,off,Random guess,49.59516,-0.40484,,Momentum,0,0,0,0,0,0,0.0,,
+real,real,0.0,0,off,AdaBoost,48.32027,-1.67973,False,Momentum,2,2,2,0,0,0,1.02087,False,2.46667
+real,real,0.0,0,off,Logistic Regression,50.77942,0.77942,False,Momentum,2,2,2,0,0,0,1.66813,False,2.66667
+real,real,0.0,0,off,Mean reversion,46.89141,-3.10859,,Momentum,2,2,2,0,0,0,0.0,,
+real,real,0.0,0,off,Momentum,53.10859,3.10859,,Momentum,2,2,2,0,0,0,0.0,,
+real,real,0.0,0,off,Most common class,50.0,0.0,,Momentum,2,2,2,0,0,0,0.0,,
+real,real,0.0,0,off,Random Forest,52.11079,2.11079,False,Momentum,2,2,2,0,0,0,0.68452,False,2.5
+real,real,0.0,0,off,Random guess,49.59516,-0.40484,,Momentum,2,2,2,0,0,0,0.0,,
+simulated,shift,1.0,0,off,AdaBoost,47.27984,-2.72016,False,Momentum,1,1,1,0,0,0,-0.01955,False,3.0
+simulated,shift,1.0,0,off,Logistic Regression,48.94577,-1.05423,False,Momentum,1,1,1,0,0,0,-0.16552,False,3.0
+simulated,shift,1.0,0,off,Mean reversion,46.95179,-3.04821,,Momentum,1,1,1,0,0,0,0.06039,,
+simulated,shift,1.0,0,off,Momentum,53.04821,3.04821,,Momentum,1,1,1,0,0,0,-0.06039,,
+simulated,shift,1.0,0,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,0,off,Random Forest,51.20028,1.20028,False,Momentum,1,1,1,0,0,0,-0.22598,False,3.0
+simulated,shift,1.0,0,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,1,off,AdaBoost,47.4321,-2.5679,False,Momentum,1,1,1,0,0,0,0.1327,False,2.96667
+simulated,shift,1.0,1,off,Logistic Regression,48.946,-1.054,False,Momentum,1,1,1,0,0,0,-0.16529,False,3.0
+simulated,shift,1.0,1,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,1,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,1,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,1,off,Random Forest,51.37272,1.37272,False,Momentum,1,1,1,0,0,0,-0.05354,False,3.0
+simulated,shift,1.0,1,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,2,off,AdaBoost,48.03628,-1.96372,False,Momentum,1,1,1,0,0,0,0.73689,False,2.96667
+simulated,shift,1.0,2,off,Logistic Regression,48.19601,-1.80399,False,Momentum,1,1,1,0,0,0,-0.91528,False,2.76667
+simulated,shift,1.0,2,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,2,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,2,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,2,off,Random Forest,51.13482,1.13482,False,Momentum,1,1,1,0,0,0,-0.29144,False,2.7
+simulated,shift,1.0,2,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,3,off,AdaBoost,48.33853,-1.66147,False,Momentum,1,1,1,0,0,0,1.03914,False,2.63333
+simulated,shift,1.0,3,off,Logistic Regression,48.52122,-1.47878,False,Momentum,1,1,1,0,0,0,-0.59007,False,2.73333
+simulated,shift,1.0,3,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,3,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,3,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,3,off,Random Forest,51.51037,1.51037,False,Momentum,1,1,1,0,0,0,0.08411,False,2.73333
+simulated,shift,1.0,3,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,4,off,AdaBoost,46.43727,-3.56273,False,Momentum,1,1,1,0,0,0,-0.86212,False,2.73333
+simulated,shift,1.0,4,off,Logistic Regression,48.65692,-1.34308,False,Momentum,1,1,1,0,0,0,-0.45437,False,2.8
+simulated,shift,1.0,4,off,Mean reversion,46.95754,-3.04246,,Momentum,1,1,1,0,0,0,0.06614,,
+simulated,shift,1.0,4,off,Momentum,53.04246,3.04246,,Momentum,1,1,1,0,0,0,-0.06614,,
+simulated,shift,1.0,4,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,4,off,Random Forest,50.48051,0.48051,False,Momentum,1,1,1,0,0,0,-0.94576,False,2.63333
+simulated,shift,1.0,4,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,5,off,AdaBoost,48.02001,-1.97999,False,Momentum,1,1,1,0,0,0,0.72062,False,3.0
+simulated,shift,1.0,5,off,Logistic Regression,48.73398,-1.26602,False,Momentum,1,1,1,0,0,0,-0.3773,False,2.93333
+simulated,shift,1.0,5,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,5,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,5,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,5,off,Random Forest,51.27568,1.27568,False,Momentum,1,1,1,0,0,0,-0.15058,False,2.76667
+simulated,shift,1.0,5,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,6,off,AdaBoost,47.4321,-2.5679,False,Momentum,1,1,1,0,0,0,0.1327,False,2.96667
+simulated,shift,1.0,6,off,Logistic Regression,48.52999,-1.47001,False,Momentum,1,1,1,0,0,0,-0.5813,False,3.0
+simulated,shift,1.0,6,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,6,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,6,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,6,off,Random Forest,51.33046,1.33046,False,Momentum,1,1,1,0,0,0,-0.0958,False,2.93333
+simulated,shift,1.0,6,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,7,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,2.7
+simulated,shift,1.0,7,off,Logistic Regression,48.38121,-1.61879,False,Momentum,1,1,1,0,0,0,-0.73008,False,2.96667
+simulated,shift,1.0,7,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,7,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,7,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,7,off,Random Forest,51.47641,1.47641,False,Momentum,1,1,1,0,0,0,0.05015,False,2.8
+simulated,shift,1.0,7,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,8,off,AdaBoost,47.49218,-2.50782,False,Momentum,1,1,1,0,0,0,0.19278,False,2.83333
+simulated,shift,1.0,8,off,Logistic Regression,47.92764,-2.07236,False,Momentum,1,1,1,0,0,0,-1.18365,False,2.9
+simulated,shift,1.0,8,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,8,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,8,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,8,off,Random Forest,51.12925,1.12925,False,Momentum,1,1,1,0,0,0,-0.29702,False,2.9
+simulated,shift,1.0,8,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,9,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,shift,1.0,9,off,Logistic Regression,48.62567,-1.37433,False,Momentum,1,1,1,0,0,0,-0.48561,False,3.0
+simulated,shift,1.0,9,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,9,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,9,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,9,off,Random Forest,50.72749,0.72749,False,Momentum,1,1,1,0,0,0,-0.69878,False,2.93333
+simulated,shift,1.0,9,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,10,off,AdaBoost,48.02065,-1.97935,False,Momentum,1,1,1,0,0,0,0.72125,False,2.96667
+simulated,shift,1.0,10,off,Logistic Regression,48.80449,-1.19551,False,Momentum,1,1,1,0,0,0,-0.3068,False,2.8
+simulated,shift,1.0,10,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,10,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,10,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,10,off,Random Forest,51.59967,1.59967,False,Momentum,1,1,1,0,0,0,0.17341,False,2.7
+simulated,shift,1.0,10,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,11,off,AdaBoost,48.03628,-1.96372,False,Momentum,1,1,1,0,0,0,0.73689,False,2.8
+simulated,shift,1.0,11,off,Logistic Regression,48.26127,-1.73873,False,Momentum,1,1,1,0,0,0,-0.85002,False,2.93333
+simulated,shift,1.0,11,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,11,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,11,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,11,off,Random Forest,51.40306,1.40306,False,Momentum,1,1,1,0,0,0,-0.0232,False,2.66667
+simulated,shift,1.0,11,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,12,off,AdaBoost,47.24152,-2.75848,False,Momentum,1,1,1,0,0,0,-0.05788,False,2.76667
+simulated,shift,1.0,12,off,Logistic Regression,48.68753,-1.31247,False,Momentum,1,1,1,0,0,0,-0.42376,False,2.76667
+simulated,shift,1.0,12,off,Mean reversion,46.75472,-3.24528,,Momentum,1,1,1,0,0,0,-0.13668,,
+simulated,shift,1.0,12,off,Momentum,53.24528,3.24528,,Momentum,1,1,1,0,0,0,0.13668,,
+simulated,shift,1.0,12,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,12,off,Random Forest,50.67379,0.67379,False,Momentum,1,1,1,0,0,0,-0.75248,False,2.76667
+simulated,shift,1.0,12,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,13,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,shift,1.0,13,off,Logistic Regression,49.78715,-0.21285,False,Momentum,1,1,1,0,0,0,0.67586,False,3.0
+simulated,shift,1.0,13,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,13,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,13,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,13,off,Random Forest,51.1145,1.1145,False,Momentum,1,1,1,0,0,0,-0.31177,False,2.9
+simulated,shift,1.0,13,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,14,off,AdaBoost,48.07789,-1.92211,False,Momentum,1,1,1,0,0,0,0.77849,False,2.96667
+simulated,shift,1.0,14,off,Logistic Regression,48.5928,-1.4072,False,Momentum,1,1,1,0,0,0,-0.51849,False,2.93333
+simulated,shift,1.0,14,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,14,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,14,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,14,off,Random Forest,51.34919,1.34919,False,Momentum,1,1,1,0,0,0,-0.07707,False,2.9
+simulated,shift,1.0,14,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,15,off,AdaBoost,47.49992,-2.50008,False,Momentum,1,1,1,0,0,0,0.20053,False,2.96667
+simulated,shift,1.0,15,off,Logistic Regression,48.8791,-1.1209,False,Momentum,1,1,1,0,0,0,-0.23219,False,2.96667
+simulated,shift,1.0,15,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,15,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,15,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,15,off,Random Forest,51.0017,1.0017,False,Momentum,1,1,1,0,0,0,-0.42457,False,2.8
+simulated,shift,1.0,15,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,16,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,shift,1.0,16,off,Logistic Regression,49.0187,-0.9813,False,Momentum,1,1,1,0,0,0,-0.09259,False,3.0
+simulated,shift,1.0,16,off,Mean reversion,46.95754,-3.04246,,Momentum,1,1,1,0,0,0,0.06614,,
+simulated,shift,1.0,16,off,Momentum,53.04246,3.04246,,Momentum,1,1,1,0,0,0,-0.06614,,
+simulated,shift,1.0,16,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,16,off,Random Forest,51.50942,1.50942,False,Momentum,1,1,1,0,0,0,0.08316,False,2.96667
+simulated,shift,1.0,16,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,17,off,AdaBoost,47.36952,-2.63048,False,Momentum,1,1,1,0,0,0,0.07012,False,2.96667
+simulated,shift,1.0,17,off,Logistic Regression,48.94038,-1.05962,False,Momentum,1,1,1,0,0,0,-0.17091,False,3.0
+simulated,shift,1.0,17,off,Mean reversion,46.95406,-3.04594,,Momentum,1,1,1,0,0,0,0.06266,,
+simulated,shift,1.0,17,off,Momentum,53.04594,3.04594,,Momentum,1,1,1,0,0,0,-0.06266,,
+simulated,shift,1.0,17,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,17,off,Random Forest,51.41247,1.41247,False,Momentum,1,1,1,0,0,0,-0.01379,False,2.83333
+simulated,shift,1.0,17,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,18,off,AdaBoost,48.01732,-1.98268,False,Momentum,1,1,1,0,0,0,0.71793,False,2.53333
+simulated,shift,1.0,18,off,Logistic Regression,48.7706,-1.2294,False,Momentum,1,1,1,0,0,0,-0.34069,False,2.83333
+simulated,shift,1.0,18,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,18,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,18,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,18,off,Random Forest,51.85341,1.85341,False,Momentum,1,1,1,0,0,0,0.42715,False,2.76667
+simulated,shift,1.0,18,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,19,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,2.83333
+simulated,shift,1.0,19,off,Logistic Regression,48.46151,-1.53849,False,Momentum,1,1,1,0,0,0,-0.64978,False,3.0
+simulated,shift,1.0,19,off,Mean reversion,46.95093,-3.04907,,Momentum,1,1,1,0,0,0,0.05952,,
+simulated,shift,1.0,19,off,Momentum,53.04907,3.04907,,Momentum,1,1,1,0,0,0,-0.05952,,
+simulated,shift,1.0,19,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,1.0,19,off,Random Forest,50.86353,0.86353,False,Momentum,1,1,1,0,0,0,-0.56273,False,2.83333
+simulated,shift,1.0,19,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,shift,5.0,0,off,AdaBoost,48.94844,-1.05156,False,Momentum,5,5,5,0,0,0,1.64904,False,2.7
+simulated,shift,5.0,0,off,Logistic Regression,47.96687,-2.03313,False,Momentum,5,5,5,0,0,0,-1.14442,False,2.9
+simulated,shift,5.0,0,off,Mean reversion,46.82847,-3.17153,,Momentum,5,5,5,0,0,0,-0.06294,,
+simulated,shift,5.0,0,off,Momentum,53.17153,3.17153,,Momentum,5,5,5,0,0,0,0.06294,,
+simulated,shift,5.0,0,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,0,off,Random Forest,50.66777,0.66777,False,Momentum,5,5,5,0,0,0,-0.7585,False,2.56667
+simulated,shift,5.0,0,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,1,off,AdaBoost,49.86654,-0.13346,False,Momentum,5,4,4,1,1,0,2.56715,False,2.6
+simulated,shift,5.0,1,off,Logistic Regression,49.70463,-0.29537,False,Momentum,5,4,4,1,1,0,0.59334,False,2.8
+simulated,shift,5.0,1,off,Mean reversion,47.01793,-2.98207,,Momentum,5,4,4,1,1,0,0.12652,,
+simulated,shift,5.0,1,off,Momentum,52.98207,2.98207,,Momentum,5,4,4,1,1,0,-0.12652,,
+simulated,shift,5.0,1,off,Most common class,50.0,0.0,,Momentum,5,4,4,1,1,0,0.0,,
+simulated,shift,5.0,1,off,Random Forest,51.98469,1.98469,False,Momentum,5,4,4,1,1,0,0.55843,False,2.46667
+simulated,shift,5.0,1,off,Random guess,49.59516,-0.40484,,Momentum,5,4,4,1,1,0,0.0,,
+simulated,shift,5.0,2,off,AdaBoost,48.805,-1.195,False,Momentum,5,5,5,0,0,0,1.5056,False,2.93333
+simulated,shift,5.0,2,off,Logistic Regression,49.82286,-0.17714,False,Momentum,5,5,5,0,0,0,0.71157,False,2.93333
+simulated,shift,5.0,2,off,Mean reversion,47.0202,-2.9798,,Momentum,5,5,5,0,0,0,0.12879,,
+simulated,shift,5.0,2,off,Momentum,52.9798,2.9798,,Momentum,5,5,5,0,0,0,-0.12879,,
+simulated,shift,5.0,2,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,2,off,Random Forest,50.76931,0.76931,False,Momentum,5,5,5,0,0,0,-0.65695,False,2.63333
+simulated,shift,5.0,2,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,3,off,AdaBoost,47.04443,-2.95557,False,Momentum,5,5,5,0,0,0,-0.25496,False,2.6
+simulated,shift,5.0,3,off,Logistic Regression,48.18574,-1.81426,False,Momentum,5,5,5,0,0,0,-0.92555,False,2.86667
+simulated,shift,5.0,3,off,Mean reversion,46.80142,-3.19858,,Momentum,5,5,5,0,0,0,-0.08999,,
+simulated,shift,5.0,3,off,Momentum,53.19858,3.19858,,Momentum,5,5,5,0,0,0,0.08999,,
+simulated,shift,5.0,3,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,3,off,Random Forest,50.78836,0.78836,False,Momentum,5,5,5,0,0,0,-0.6379,False,2.6
+simulated,shift,5.0,3,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,4,off,AdaBoost,48.65897,-1.34103,False,Momentum,5,5,5,0,0,0,1.35957,False,2.8
+simulated,shift,5.0,4,off,Logistic Regression,50.18702,0.18702,False,Momentum,5,5,5,0,0,0,1.07573,False,2.86667
+simulated,shift,5.0,4,off,Mean reversion,46.96515,-3.03485,,Momentum,5,5,5,0,0,0,0.07375,,
+simulated,shift,5.0,4,off,Momentum,53.03485,3.03485,,Momentum,5,5,5,0,0,0,-0.07375,,
+simulated,shift,5.0,4,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,4,off,Random Forest,52.03502,2.03502,False,Momentum,5,5,5,0,0,0,0.60875,False,2.43333
+simulated,shift,5.0,4,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,5,off,AdaBoost,48.07789,-1.92211,False,Momentum,5,5,5,0,0,0,0.77849,False,2.83333
+simulated,shift,5.0,5,off,Logistic Regression,48.46793,-1.53207,False,Momentum,5,5,5,0,0,0,-0.64336,False,2.9
+simulated,shift,5.0,5,off,Mean reversion,47.03129,-2.96871,,Momentum,5,5,5,0,0,0,0.13988,,
+simulated,shift,5.0,5,off,Momentum,52.96871,2.96871,,Momentum,5,5,5,0,0,0,-0.13988,,
+simulated,shift,5.0,5,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,5,off,Random Forest,51.25537,1.25537,False,Momentum,5,5,5,0,0,0,-0.17089,False,2.46667
+simulated,shift,5.0,5,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,6,off,AdaBoost,48.32136,-1.67864,False,Momentum,5,5,5,0,0,0,1.02197,False,2.63333
+simulated,shift,5.0,6,off,Logistic Regression,49.51845,-0.48155,False,Momentum,5,5,5,0,0,0,0.40716,False,2.93333
+simulated,shift,5.0,6,off,Mean reversion,46.94552,-3.05448,,Momentum,5,5,5,0,0,0,0.05411,,
+simulated,shift,5.0,6,off,Momentum,53.05448,3.05448,,Momentum,5,5,5,0,0,0,-0.05411,,
+simulated,shift,5.0,6,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,6,off,Random Forest,50.06145,0.06145,False,Momentum,5,5,5,0,0,0,-1.36482,False,2.6
+simulated,shift,5.0,6,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,7,off,AdaBoost,49.02454,-0.97546,False,Momentum,5,5,5,0,0,0,1.72514,False,2.53333
+simulated,shift,5.0,7,off,Logistic Regression,47.82498,-2.17502,False,Momentum,5,5,5,0,0,0,-1.2863,False,2.86667
+simulated,shift,5.0,7,off,Mean reversion,46.87024,-3.12976,,Momentum,5,5,5,0,0,0,-0.02117,,
+simulated,shift,5.0,7,off,Momentum,53.12976,3.12976,,Momentum,5,5,5,0,0,0,0.02117,,
+simulated,shift,5.0,7,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,7,off,Random Forest,51.21276,1.21276,False,Momentum,5,5,5,0,0,0,-0.2135,False,2.66667
+simulated,shift,5.0,7,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,8,off,AdaBoost,48.55347,-1.44653,False,Momentum,5,5,5,0,0,0,1.25408,False,2.13333
+simulated,shift,5.0,8,off,Logistic Regression,48.42032,-1.57968,False,Momentum,5,5,5,0,0,0,-0.69097,False,2.6
+simulated,shift,5.0,8,off,Mean reversion,46.7524,-3.2476,,Momentum,5,5,5,0,0,0,-0.139,,
+simulated,shift,5.0,8,off,Momentum,53.2476,3.2476,,Momentum,5,5,5,0,0,0,0.139,,
+simulated,shift,5.0,8,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,8,off,Random Forest,50.93317,0.93317,False,Momentum,5,5,5,0,0,0,-0.49309,False,2.6
+simulated,shift,5.0,8,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,9,off,AdaBoost,48.96991,-1.03009,False,Momentum,5,5,5,0,0,0,1.67051,False,2.63333
+simulated,shift,5.0,9,off,Logistic Regression,50.64572,0.64572,False,Momentum,5,5,5,0,0,0,1.53444,False,2.9
+simulated,shift,5.0,9,off,Mean reversion,46.83729,-3.16271,,Momentum,5,5,5,0,0,0,-0.05411,,
+simulated,shift,5.0,9,off,Momentum,53.16271,3.16271,,Momentum,5,5,5,0,0,0,0.05411,,
+simulated,shift,5.0,9,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,9,off,Random Forest,51.80088,1.80088,False,Momentum,5,5,5,0,0,0,0.37462,False,2.7
+simulated,shift,5.0,9,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,10,off,AdaBoost,50.1028,0.1028,False,Momentum,5,5,5,0,0,0,2.80341,False,2.46667
+simulated,shift,5.0,10,off,Logistic Regression,49.95365,-0.04635,False,Momentum,5,5,5,0,0,0,0.84237,False,2.63333
+simulated,shift,5.0,10,off,Mean reversion,46.81279,-3.18721,,Momentum,5,5,5,0,0,0,-0.07862,,
+simulated,shift,5.0,10,off,Momentum,53.18721,3.18721,,Momentum,5,5,5,0,0,0,0.07862,,
+simulated,shift,5.0,10,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,10,off,Random Forest,49.79365,-0.20635,False,Momentum,5,5,5,0,0,0,-1.63262,False,2.36667
+simulated,shift,5.0,10,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,11,off,AdaBoost,47.47809,-2.52191,False,Momentum,5,5,5,0,0,0,0.1787,False,2.56667
+simulated,shift,5.0,11,off,Logistic Regression,48.62172,-1.37828,False,Momentum,5,5,5,0,0,0,-0.48957,False,2.96667
+simulated,shift,5.0,11,off,Mean reversion,46.67603,-3.32397,,Momentum,5,5,5,0,0,0,-0.21538,,
+simulated,shift,5.0,11,off,Momentum,53.32397,3.32397,,Momentum,5,5,5,0,0,0,0.21538,,
+simulated,shift,5.0,11,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,11,off,Random Forest,50.78082,0.78082,False,Momentum,5,5,5,0,0,0,-0.64544,False,2.73333
+simulated,shift,5.0,11,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,12,off,AdaBoost,46.48151,-3.51849,False,Momentum,5,5,5,0,0,0,-0.81788,False,2.8
+simulated,shift,5.0,12,off,Logistic Regression,48.8486,-1.1514,False,Momentum,5,5,5,0,0,0,-0.26269,False,2.8
+simulated,shift,5.0,12,off,Mean reversion,47.12997,-2.87003,,Momentum,5,5,5,0,0,0,0.23856,,
+simulated,shift,5.0,12,off,Momentum,52.87003,2.87003,,Momentum,5,5,5,0,0,0,-0.23856,,
+simulated,shift,5.0,12,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,12,off,Random Forest,50.36791,0.36791,False,Momentum,5,5,5,0,0,0,-1.05835,False,2.66667
+simulated,shift,5.0,12,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,13,off,AdaBoost,45.53999,-4.46001,False,Momentum,5,5,5,0,0,0,-1.7594,False,2.46667
+simulated,shift,5.0,13,off,Logistic Regression,48.80972,-1.19028,False,Momentum,5,5,5,0,0,0,-0.30156,False,2.66667
+simulated,shift,5.0,13,off,Mean reversion,46.81279,-3.18721,,Momentum,5,5,5,0,0,0,-0.07862,,
+simulated,shift,5.0,13,off,Momentum,53.18721,3.18721,,Momentum,5,5,5,0,0,0,0.07862,,
+simulated,shift,5.0,13,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,13,off,Random Forest,50.31978,0.31978,False,Momentum,5,5,5,0,0,0,-1.10649,False,2.5
+simulated,shift,5.0,13,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,14,off,AdaBoost,48.46652,-1.53348,False,Momentum,5,5,5,0,0,0,1.16712,False,2.76667
+simulated,shift,5.0,14,off,Logistic Regression,47.82249,-2.17751,False,Momentum,5,5,5,0,0,0,-1.28879,False,2.8
+simulated,shift,5.0,14,off,Mean reversion,46.9616,-3.0384,,Momentum,5,5,5,0,0,0,0.07019,,
+simulated,shift,5.0,14,off,Momentum,53.0384,3.0384,,Momentum,5,5,5,0,0,0,-0.07019,,
+simulated,shift,5.0,14,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,14,off,Random Forest,50.44623,0.44623,False,Momentum,5,5,5,0,0,0,-0.98004,False,2.63333
+simulated,shift,5.0,14,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,15,off,AdaBoost,49.78766,-0.21234,False,Momentum,5,5,5,0,0,0,2.48826,False,2.73333
+simulated,shift,5.0,15,off,Logistic Regression,49.60721,-0.39279,False,Momentum,5,5,5,0,0,0,0.49592,False,2.86667
+simulated,shift,5.0,15,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,15,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,15,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,15,off,Random Forest,50.76056,0.76056,False,Momentum,5,5,5,0,0,0,-0.6657,False,2.4
+simulated,shift,5.0,15,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,16,off,AdaBoost,47.41034,-2.58966,False,Momentum,5,5,5,0,0,0,0.11095,False,2.8
+simulated,shift,5.0,16,off,Logistic Regression,48.339,-1.661,False,Momentum,5,5,5,0,0,0,-0.77229,False,2.7
+simulated,shift,5.0,16,off,Mean reversion,46.87777,-3.12223,,Momentum,5,5,5,0,0,0,-0.01364,,
+simulated,shift,5.0,16,off,Momentum,53.12223,3.12223,,Momentum,5,5,5,0,0,0,0.01364,,
+simulated,shift,5.0,16,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,16,off,Random Forest,51.21062,1.21062,False,Momentum,5,5,5,0,0,0,-0.21564,False,2.5
+simulated,shift,5.0,16,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,17,off,AdaBoost,47.69552,-2.30448,False,Momentum,5,5,5,0,0,0,0.39612,False,2.4
+simulated,shift,5.0,17,off,Logistic Regression,48.85342,-1.14658,False,Momentum,5,5,5,0,0,0,-0.25787,False,2.93333
+simulated,shift,5.0,17,off,Mean reversion,46.53852,-3.46148,,Momentum,5,5,5,0,0,0,-0.35289,,
+simulated,shift,5.0,17,off,Momentum,53.46148,3.46148,,Momentum,5,5,5,0,0,0,0.35289,,
+simulated,shift,5.0,17,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,17,off,Random Forest,51.8876,1.8876,False,Momentum,5,5,5,0,0,0,0.46134,False,2.63333
+simulated,shift,5.0,17,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,18,off,AdaBoost,49.9248,-0.0752,False,Momentum,5,5,5,0,0,0,2.62541,False,2.13333
+simulated,shift,5.0,18,off,Logistic Regression,49.44399,-0.55601,False,Momentum,5,5,5,0,0,0,0.3327,False,2.86667
+simulated,shift,5.0,18,off,Mean reversion,46.88916,-3.11084,,Momentum,5,5,5,0,0,0,-0.00224,,
+simulated,shift,5.0,18,off,Momentum,53.11084,3.11084,,Momentum,5,5,5,0,0,0,0.00224,,
+simulated,shift,5.0,18,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,18,off,Random Forest,51.44842,1.44842,False,Momentum,5,5,5,0,0,0,0.02216,False,2.46667
+simulated,shift,5.0,18,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,19,off,AdaBoost,48.18916,-1.81084,False,Momentum,5,5,5,0,0,0,0.88976,False,2.7
+simulated,shift,5.0,19,off,Logistic Regression,49.43781,-0.56219,False,Momentum,5,5,5,0,0,0,0.32652,False,2.93333
+simulated,shift,5.0,19,off,Mean reversion,46.8749,-3.1251,,Momentum,5,5,5,0,0,0,-0.01651,,
+simulated,shift,5.0,19,off,Momentum,53.1251,3.1251,,Momentum,5,5,5,0,0,0,0.01651,,
+simulated,shift,5.0,19,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,5.0,19,off,Random Forest,52.19444,2.19444,False,Momentum,5,5,5,0,0,0,0.76818,False,2.73333
+simulated,shift,5.0,19,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,shift,20.0,0,off,AdaBoost,48.2699,-1.7301,False,Momentum,20,19,19,1,1,0,0.9705,False,2.6
+simulated,shift,20.0,0,off,Logistic Regression,49.27489,-0.72511,False,Momentum,20,19,19,1,1,0,0.1636,False,2.53333
+simulated,shift,20.0,0,off,Mean reversion,47.30053,-2.69947,,Momentum,20,19,19,1,1,0,0.40912,,
+simulated,shift,20.0,0,off,Momentum,52.69947,2.69947,,Momentum,20,19,19,1,1,0,-0.40912,,
+simulated,shift,20.0,0,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,0,off,Random Forest,49.50323,-0.49677,False,Momentum,20,19,19,1,1,0,-1.92304,False,2.46667
+simulated,shift,20.0,0,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,1,off,AdaBoost,49.02454,-0.97546,False,Momentum,20,20,20,0,0,0,1.72514,False,2.63333
+simulated,shift,20.0,1,off,Logistic Regression,48.76477,-1.23523,False,Momentum,20,20,20,0,0,0,-0.34651,False,2.7
+simulated,shift,20.0,1,off,Mean reversion,46.34936,-3.65064,,Momentum,20,20,20,0,0,0,-0.54204,,
+simulated,shift,20.0,1,off,Momentum,53.65064,3.65064,,Momentum,20,20,20,0,0,0,0.54204,,
+simulated,shift,20.0,1,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,1,off,Random Forest,49.58667,-0.41333,False,Momentum,20,20,20,0,0,0,-1.83959,False,2.26667
+simulated,shift,20.0,1,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,2,off,AdaBoost,48.95778,-1.04222,False,Momentum,20,20,20,0,0,0,1.65839,False,2.5
+simulated,shift,20.0,2,off,Logistic Regression,48.59944,-1.40056,False,Momentum,20,20,20,0,0,0,-0.51185,False,2.73333
+simulated,shift,20.0,2,off,Mean reversion,47.03125,-2.96875,,Momentum,20,20,20,0,0,0,0.13984,,
+simulated,shift,20.0,2,off,Momentum,52.96875,2.96875,,Momentum,20,20,20,0,0,0,-0.13984,,
+simulated,shift,20.0,2,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,2,off,Random Forest,50.83629,0.83629,False,Momentum,20,20,20,0,0,0,-0.58997,False,2.63333
+simulated,shift,20.0,2,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,3,off,AdaBoost,48.47726,-1.52274,False,Momentum,20,20,20,0,0,0,1.17786,False,2.66667
+simulated,shift,20.0,3,off,Logistic Regression,49.0681,-0.9319,False,Momentum,20,20,20,0,0,0,-0.04319,False,2.7
+simulated,shift,20.0,3,off,Mean reversion,46.82512,-3.17488,,Momentum,20,20,20,0,0,0,-0.06629,,
+simulated,shift,20.0,3,off,Momentum,53.17488,3.17488,,Momentum,20,20,20,0,0,0,0.06629,,
+simulated,shift,20.0,3,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,3,off,Random Forest,49.48064,-0.51936,False,Momentum,20,20,20,0,0,0,-1.94562,False,2.43333
+simulated,shift,20.0,3,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,4,off,AdaBoost,48.89061,-1.10939,False,Momentum,20,19,19,1,1,0,1.59121,False,2.53333
+simulated,shift,20.0,4,off,Logistic Regression,49.23014,-0.76986,False,Momentum,20,19,19,1,1,0,0.11885,False,2.93333
+simulated,shift,20.0,4,off,Mean reversion,46.89278,-3.10722,,Momentum,20,19,19,1,1,0,0.00137,,
+simulated,shift,20.0,4,off,Momentum,53.10722,3.10722,,Momentum,20,19,19,1,1,0,-0.00137,,
+simulated,shift,20.0,4,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,4,off,Random Forest,50.76669,0.76669,False,Momentum,20,19,19,1,1,0,-0.65957,False,2.5
+simulated,shift,20.0,4,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,5,off,AdaBoost,49.82385,-0.17615,False,Momentum,20,20,20,0,0,0,2.52446,False,2.6
+simulated,shift,20.0,5,off,Logistic Regression,49.47816,-0.52184,False,Momentum,20,20,20,0,0,0,0.36687,False,2.53333
+simulated,shift,20.0,5,off,Mean reversion,46.87341,-3.12659,,Momentum,20,20,20,0,0,0,-0.01799,,
+simulated,shift,20.0,5,off,Momentum,53.12659,3.12659,,Momentum,20,20,20,0,0,0,0.01799,,
+simulated,shift,20.0,5,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,5,off,Random Forest,49.30442,-0.69558,False,Momentum,20,20,20,0,0,0,-2.12184,False,2.26667
+simulated,shift,20.0,5,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,6,off,AdaBoost,49.23888,-0.76112,False,Momentum,20,19,19,1,1,0,1.93949,False,2.56667
+simulated,shift,20.0,6,off,Logistic Regression,48.20082,-1.79918,False,Momentum,20,19,19,1,1,0,-0.91047,False,2.7
+simulated,shift,20.0,6,off,Mean reversion,47.07314,-2.92686,,Momentum,20,19,19,1,1,0,0.18174,,
+simulated,shift,20.0,6,off,Momentum,52.92686,2.92686,,Momentum,20,19,19,1,1,0,-0.18174,,
+simulated,shift,20.0,6,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,6,off,Random Forest,50.19489,0.19489,False,Momentum,20,19,19,1,1,0,-1.23137,False,2.3
+simulated,shift,20.0,6,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,7,off,AdaBoost,49.29696,-0.70304,False,Momentum,20,18,18,2,2,0,1.99757,False,2.73333
+simulated,shift,20.0,7,off,Logistic Regression,50.03356,0.03356,False,Momentum,20,18,18,2,2,0,0.92227,False,2.6
+simulated,shift,20.0,7,off,Mean reversion,46.79755,-3.20245,,Momentum,20,18,18,2,2,0,-0.09386,,
+simulated,shift,20.0,7,off,Momentum,53.20245,3.20245,,Momentum,20,18,18,2,2,0,0.09386,,
+simulated,shift,20.0,7,off,Most common class,50.0,0.0,,Momentum,20,18,18,2,2,0,0.0,,
+simulated,shift,20.0,7,off,Random Forest,49.08932,-0.91068,False,Momentum,20,18,18,2,2,0,-2.33694,False,2.0
+simulated,shift,20.0,7,off,Random guess,49.59516,-0.40484,,Momentum,20,18,18,2,2,0,0.0,,
+simulated,shift,20.0,8,off,AdaBoost,46.99634,-3.00366,False,Momentum,20,19,19,1,1,0,-0.30306,False,2.43333
+simulated,shift,20.0,8,off,Logistic Regression,49.5091,-0.4909,False,Momentum,20,19,19,1,1,0,0.39781,False,2.6
+simulated,shift,20.0,8,off,Mean reversion,46.7364,-3.2636,,Momentum,20,19,19,1,1,0,-0.155,,
+simulated,shift,20.0,8,off,Momentum,53.2636,3.2636,,Momentum,20,19,19,1,1,0,0.155,,
+simulated,shift,20.0,8,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,8,off,Random Forest,48.81728,-1.18272,False,Momentum,20,19,19,1,1,0,-2.60899,False,2.4
+simulated,shift,20.0,8,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,9,off,AdaBoost,47.94025,-2.05975,False,Momentum,20,20,20,0,0,0,0.64086,False,2.63333
+simulated,shift,20.0,9,off,Logistic Regression,50.59758,0.59758,False,Momentum,20,20,20,0,0,0,1.4863,False,2.76667
+simulated,shift,20.0,9,off,Mean reversion,46.88802,-3.11198,,Momentum,20,20,20,0,0,0,-0.00339,,
+simulated,shift,20.0,9,off,Momentum,53.11198,3.11198,,Momentum,20,20,20,0,0,0,0.00339,,
+simulated,shift,20.0,9,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,9,off,Random Forest,50.11137,0.11137,False,Momentum,20,20,20,0,0,0,-1.31489,False,2.5
+simulated,shift,20.0,9,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,10,off,AdaBoost,49.63764,-0.36236,False,Momentum,20,19,19,1,1,0,2.33824,False,2.5
+simulated,shift,20.0,10,off,Logistic Regression,50.4753,0.4753,False,Momentum,20,19,19,1,1,0,1.36401,False,2.73333
+simulated,shift,20.0,10,off,Mean reversion,47.0155,-2.9845,,Momentum,20,19,19,1,1,0,0.1241,,
+simulated,shift,20.0,10,off,Momentum,52.9845,2.9845,,Momentum,20,19,19,1,1,0,-0.1241,,
+simulated,shift,20.0,10,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,10,off,Random Forest,49.46106,-0.53894,False,Momentum,20,19,19,1,1,0,-1.9652,False,2.33333
+simulated,shift,20.0,10,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,11,off,AdaBoost,48.52886,-1.47114,False,Momentum,20,20,20,0,0,0,1.22946,False,2.53333
+simulated,shift,20.0,11,off,Logistic Regression,49.74807,-0.25193,False,Momentum,20,20,20,0,0,0,0.63679,False,2.9
+simulated,shift,20.0,11,off,Mean reversion,46.97158,-3.02842,,Momentum,20,20,20,0,0,0,0.08018,,
+simulated,shift,20.0,11,off,Momentum,53.02842,3.02842,,Momentum,20,20,20,0,0,0,-0.08018,,
+simulated,shift,20.0,11,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,11,off,Random Forest,50.53781,0.53781,False,Momentum,20,20,20,0,0,0,-0.88845,False,2.36667
+simulated,shift,20.0,11,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,12,off,AdaBoost,49.33495,-0.66505,False,Momentum,20,19,19,1,1,0,2.03555,False,2.46667
+simulated,shift,20.0,12,off,Logistic Regression,51.10347,1.10347,False,Momentum,20,19,19,1,1,0,1.99219,False,2.66667
+simulated,shift,20.0,12,off,Mean reversion,46.79322,-3.20678,,Momentum,20,19,19,1,1,0,-0.09818,,
+simulated,shift,20.0,12,off,Momentum,53.20678,3.20678,,Momentum,20,19,19,1,1,0,0.09818,,
+simulated,shift,20.0,12,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,12,off,Random Forest,50.81526,0.81526,False,Momentum,20,19,19,1,1,0,-0.611,False,2.6
+simulated,shift,20.0,12,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,13,off,AdaBoost,48.02001,-1.97999,False,Momentum,20,19,19,1,1,0,0.72062,False,2.33333
+simulated,shift,20.0,13,off,Logistic Regression,48.54933,-1.45067,False,Momentum,20,19,19,1,1,0,-0.56196,False,2.9
+simulated,shift,20.0,13,off,Mean reversion,46.81074,-3.18926,,Momentum,20,19,19,1,1,0,-0.08067,,
+simulated,shift,20.0,13,off,Momentum,53.18926,3.18926,,Momentum,20,19,19,1,1,0,0.08067,,
+simulated,shift,20.0,13,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,13,off,Random Forest,51.54226,1.54226,False,Momentum,20,19,19,1,1,0,0.11599,False,2.56667
+simulated,shift,20.0,13,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,14,off,AdaBoost,48.81879,-1.18121,False,Momentum,20,20,20,0,0,0,1.5194,False,2.7
+simulated,shift,20.0,14,off,Logistic Regression,48.03924,-1.96076,False,Momentum,20,20,20,0,0,0,-1.07205,False,2.86667
+simulated,shift,20.0,14,off,Mean reversion,46.68933,-3.31067,,Momentum,20,20,20,0,0,0,-0.20208,,
+simulated,shift,20.0,14,off,Momentum,53.31067,3.31067,,Momentum,20,20,20,0,0,0,0.20208,,
+simulated,shift,20.0,14,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,14,off,Random Forest,48.61301,-1.38699,False,Momentum,20,20,20,0,0,0,-2.81325,False,2.43333
+simulated,shift,20.0,14,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,15,off,AdaBoost,48.44354,-1.55646,False,Momentum,20,20,20,0,0,0,1.14414,False,2.8
+simulated,shift,20.0,15,off,Logistic Regression,48.86935,-1.13065,False,Momentum,20,20,20,0,0,0,-0.24193,False,2.76667
+simulated,shift,20.0,15,off,Mean reversion,46.96241,-3.03759,,Momentum,20,20,20,0,0,0,0.07101,,
+simulated,shift,20.0,15,off,Momentum,53.03759,3.03759,,Momentum,20,20,20,0,0,0,-0.07101,,
+simulated,shift,20.0,15,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,15,off,Random Forest,48.52398,-1.47602,False,Momentum,20,20,20,0,0,0,-2.90228,False,2.6
+simulated,shift,20.0,15,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,16,off,AdaBoost,49.65587,-0.34413,False,Momentum,20,20,20,0,0,0,2.35648,False,2.3
+simulated,shift,20.0,16,off,Logistic Regression,50.49751,0.49751,False,Momentum,20,20,20,0,0,0,1.38622,False,2.6
+simulated,shift,20.0,16,off,Mean reversion,47.02705,-2.97295,,Momentum,20,20,20,0,0,0,0.13565,,
+simulated,shift,20.0,16,off,Momentum,52.97295,2.97295,,Momentum,20,20,20,0,0,0,-0.13565,,
+simulated,shift,20.0,16,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,16,off,Random Forest,49.93659,-0.06341,False,Momentum,20,20,20,0,0,0,-1.48968,False,2.16667
+simulated,shift,20.0,16,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,17,off,AdaBoost,48.55769,-1.44231,False,Momentum,20,20,20,0,0,0,1.2583,False,2.6
+simulated,shift,20.0,17,off,Logistic Regression,49.11768,-0.88232,False,Momentum,20,20,20,0,0,0,0.00639,False,2.36667
+simulated,shift,20.0,17,off,Mean reversion,46.86867,-3.13133,,Momentum,20,20,20,0,0,0,-0.02274,,
+simulated,shift,20.0,17,off,Momentum,53.13133,3.13133,,Momentum,20,20,20,0,0,0,0.02274,,
+simulated,shift,20.0,17,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,17,off,Random Forest,51.14101,1.14101,False,Momentum,20,20,20,0,0,0,-0.28526,False,2.5
+simulated,shift,20.0,17,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,18,off,AdaBoost,48.99002,-1.00998,False,Momentum,20,20,20,0,0,0,1.69063,False,2.56667
+simulated,shift,20.0,18,off,Logistic Regression,49.63527,-0.36473,False,Momentum,20,20,20,0,0,0,0.52399,False,2.6
+simulated,shift,20.0,18,off,Mean reversion,47.1157,-2.8843,,Momentum,20,20,20,0,0,0,0.22429,,
+simulated,shift,20.0,18,off,Momentum,52.8843,2.8843,,Momentum,20,20,20,0,0,0,-0.22429,,
+simulated,shift,20.0,18,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,18,off,Random Forest,50.92845,0.92845,False,Momentum,20,20,20,0,0,0,-0.49781,False,2.43333
+simulated,shift,20.0,18,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,20.0,19,off,AdaBoost,48.90794,-1.09206,False,Momentum,20,19,19,1,1,0,1.60854,False,2.3
+simulated,shift,20.0,19,off,Logistic Regression,49.47509,-0.52491,False,Momentum,20,19,19,1,1,0,0.3638,False,2.6
+simulated,shift,20.0,19,off,Mean reversion,46.45788,-3.54212,,Momentum,20,19,19,1,1,0,-0.43352,,
+simulated,shift,20.0,19,off,Momentum,53.54212,3.54212,,Momentum,20,19,19,1,1,0,0.43352,,
+simulated,shift,20.0,19,off,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,shift,20.0,19,off,Random Forest,51.29918,1.29918,False,Momentum,20,19,19,1,1,0,-0.12708,False,2.3
+simulated,shift,20.0,19,off,Random guess,49.59516,-0.40484,,Momentum,20,19,19,1,1,0,0.0,,
+simulated,noise,0.001,0,off,AdaBoost,50.65253,0.65253,False,Momentum,2083,534,534,1549,53,0,3.35313,False,2.3
+simulated,noise,0.001,0,off,Logistic Regression,49.50877,-0.49123,False,Momentum,2083,534,534,1549,53,0,0.39748,False,2.6
+simulated,noise,0.001,0,off,Mean reversion,46.69741,-3.30259,,Momentum,2083,534,534,1549,53,0,-0.19399,,
+simulated,noise,0.001,0,off,Momentum,53.30259,3.30259,,Momentum,2083,534,534,1549,53,0,0.19399,,
+simulated,noise,0.001,0,off,Most common class,50.0,0.0,,Momentum,2083,534,534,1549,53,0,0.0,,
+simulated,noise,0.001,0,off,Random Forest,50.35907,0.35907,False,Momentum,2083,534,534,1549,53,0,-1.0672,False,2.1
+simulated,noise,0.001,0,off,Random guess,49.59516,-0.40484,,Momentum,2083,534,534,1549,53,0,0.0,,
+simulated,noise,0.001,1,off,AdaBoost,51.14212,1.14212,False,Momentum,2083,528,528,1555,53,0,3.84273,False,2.66667
+simulated,noise,0.001,1,off,Logistic Regression,50.20952,0.20952,False,Momentum,2083,528,528,1555,53,0,1.09823,False,2.73333
+simulated,noise,0.001,1,off,Mean reversion,46.9115,-3.0885,,Momentum,2083,528,528,1555,53,0,0.02009,,
+simulated,noise,0.001,1,off,Momentum,53.0885,3.0885,,Momentum,2083,528,528,1555,53,0,-0.02009,,
+simulated,noise,0.001,1,off,Most common class,50.0,0.0,,Momentum,2083,528,528,1555,53,0,0.0,,
+simulated,noise,0.001,1,off,Random Forest,50.68961,0.68961,False,Momentum,2083,528,528,1555,53,0,-0.73665,False,2.13333
+simulated,noise,0.001,1,off,Random guess,49.59516,-0.40484,,Momentum,2083,528,528,1555,53,0,0.0,,
+simulated,noise,0.001,2,off,AdaBoost,50.09191,0.09191,False,Momentum,2083,542,542,1541,53,0,2.79251,False,2.5
+simulated,noise,0.001,2,off,Logistic Regression,46.9926,-3.0074,False,Momentum,2083,542,542,1541,53,0,-2.11869,False,2.63333
+simulated,noise,0.001,2,off,Mean reversion,46.61457,-3.38543,,Momentum,2083,542,542,1541,53,0,-0.27684,,
+simulated,noise,0.001,2,off,Momentum,53.38543,3.38543,,Momentum,2083,542,542,1541,53,0,0.27684,,
+simulated,noise,0.001,2,off,Most common class,50.0,0.0,,Momentum,2083,542,542,1541,53,0,0.0,,
+simulated,noise,0.001,2,off,Random Forest,50.2842,0.2842,False,Momentum,2083,542,542,1541,53,0,-1.14206,False,2.33333
+simulated,noise,0.001,2,off,Random guess,49.59516,-0.40484,,Momentum,2083,542,542,1541,53,0,0.0,,
+simulated,noise,0.001,3,off,AdaBoost,51.33737,1.33737,False,Momentum,2083,531,531,1552,53,0,4.03798,False,2.36667
+simulated,noise,0.001,3,off,Logistic Regression,48.79372,-1.20628,False,Momentum,2083,531,531,1552,53,0,-0.31757,False,2.56667
+simulated,noise,0.001,3,off,Mean reversion,47.80315,-2.19685,,Momentum,2083,531,531,1552,53,0,0.91174,,
+simulated,noise,0.001,3,off,Momentum,52.19685,2.19685,,Momentum,2083,531,531,1552,53,0,-0.91174,,
+simulated,noise,0.001,3,off,Most common class,50.0,0.0,,Momentum,2083,531,531,1552,53,0,0.0,,
+simulated,noise,0.001,3,off,Random Forest,50.4584,0.4584,False,Momentum,2083,531,531,1552,53,0,-0.96787,False,2.06667
+simulated,noise,0.001,3,off,Random guess,49.59516,-0.40484,,Momentum,2083,531,531,1552,53,0,0.0,,
+simulated,noise,0.001,4,off,AdaBoost,50.31893,0.31893,False,Momentum,2083,507,507,1576,53,0,3.01953,False,2.63333
+simulated,noise,0.001,4,off,Logistic Regression,49.20387,-0.79613,False,Momentum,2083,507,507,1576,53,0,0.09259,False,2.73333
+simulated,noise,0.001,4,off,Mean reversion,46.81865,-3.18135,,Momentum,2083,507,507,1576,53,0,-0.07276,,
+simulated,noise,0.001,4,off,Momentum,53.18135,3.18135,,Momentum,2083,507,507,1576,53,0,0.07276,,
+simulated,noise,0.001,4,off,Most common class,50.0,0.0,,Momentum,2083,507,507,1576,53,0,0.0,,
+simulated,noise,0.001,4,off,Random Forest,50.41761,0.41761,False,Momentum,2083,507,507,1576,53,0,-1.00865,False,2.46667
+simulated,noise,0.001,4,off,Random guess,49.59516,-0.40484,,Momentum,2083,507,507,1576,53,0,0.0,,
+simulated,noise,0.001,5,off,AdaBoost,49.12985,-0.87015,False,Momentum,2083,517,517,1566,53,0,1.83045,False,2.7
+simulated,noise,0.001,5,off,Logistic Regression,48.94442,-1.05558,False,Momentum,2083,517,517,1566,53,0,-0.16687,False,2.93333
+simulated,noise,0.001,5,off,Mean reversion,47.10343,-2.89657,,Momentum,2083,517,517,1566,53,0,0.21202,,
+simulated,noise,0.001,5,off,Momentum,52.89657,2.89657,,Momentum,2083,517,517,1566,53,0,-0.21202,,
+simulated,noise,0.001,5,off,Most common class,50.0,0.0,,Momentum,2083,517,517,1566,53,0,0.0,,
+simulated,noise,0.001,5,off,Random Forest,50.30561,0.30561,False,Momentum,2083,517,517,1566,53,0,-1.12065,False,2.36667
+simulated,noise,0.001,5,off,Random guess,49.59516,-0.40484,,Momentum,2083,517,517,1566,53,0,0.0,,
+simulated,noise,0.001,6,off,AdaBoost,48.95039,-1.04961,False,Momentum,2083,530,530,1553,53,0,1.65099,False,2.43333
+simulated,noise,0.001,6,off,Logistic Regression,50.52121,0.52121,False,Momentum,2083,530,530,1553,53,0,1.40993,False,2.6
+simulated,noise,0.001,6,off,Mean reversion,48.07998,-1.92002,,Momentum,2083,530,530,1553,53,0,1.18858,,
+simulated,noise,0.001,6,off,Momentum,51.92002,1.92002,,Momentum,2083,530,530,1553,53,0,-1.18858,,
+simulated,noise,0.001,6,off,Most common class,50.0,0.0,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,6,off,Random Forest,49.36486,-0.63514,False,Momentum,2083,530,530,1553,53,0,-2.0614,False,2.23333
+simulated,noise,0.001,6,off,Random guess,49.59516,-0.40484,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,7,off,AdaBoost,49.32067,-0.67933,False,Momentum,2083,513,513,1570,53,0,2.02128,False,1.96667
+simulated,noise,0.001,7,off,Logistic Regression,49.73393,-0.26607,False,Momentum,2083,513,513,1570,53,0,0.62264,False,2.7
+simulated,noise,0.001,7,off,Mean reversion,45.14213,-4.85787,,Momentum,2083,513,513,1570,53,0,-1.74928,,
+simulated,noise,0.001,7,off,Momentum,54.85787,4.85787,,Momentum,2083,513,513,1570,53,0,1.74928,,
+simulated,noise,0.001,7,off,Most common class,50.0,0.0,,Momentum,2083,513,513,1570,53,0,0.0,,
+simulated,noise,0.001,7,off,Random Forest,52.15562,2.15562,False,Momentum,2083,513,513,1570,53,0,0.72935,False,2.53333
+simulated,noise,0.001,7,off,Random guess,49.59516,-0.40484,,Momentum,2083,513,513,1570,53,0,0.0,,
+simulated,noise,0.001,8,off,AdaBoost,49.23001,-0.76999,False,Momentum,2083,495,495,1588,53,0,1.93062,False,2.43333
+simulated,noise,0.001,8,off,Logistic Regression,48.04297,-1.95703,False,Momentum,2083,495,495,1588,53,0,-1.06832,False,2.86667
+simulated,noise,0.001,8,off,Mean reversion,46.6634,-3.3366,,Momentum,2083,495,495,1588,53,0,-0.22801,,
+simulated,noise,0.001,8,off,Momentum,53.3366,3.3366,,Momentum,2083,495,495,1588,53,0,0.22801,,
+simulated,noise,0.001,8,off,Most common class,50.0,0.0,,Momentum,2083,495,495,1588,53,0,0.0,,
+simulated,noise,0.001,8,off,Random Forest,50.41008,0.41008,False,Momentum,2083,495,495,1588,53,0,-1.01618,False,2.56667
+simulated,noise,0.001,8,off,Random guess,49.59516,-0.40484,,Momentum,2083,495,495,1588,53,0,0.0,,
+simulated,noise,0.001,9,off,AdaBoost,47.06312,-2.93688,False,Momentum,2083,521,521,1562,53,0,-0.23627,False,1.8
+simulated,noise,0.001,9,off,Logistic Regression,49.02232,-0.97768,False,Momentum,2083,521,521,1562,53,0,-0.08897,False,2.83333
+simulated,noise,0.001,9,off,Mean reversion,47.227,-2.773,,Momentum,2083,521,521,1562,53,0,0.3356,,
+simulated,noise,0.001,9,off,Momentum,52.773,2.773,,Momentum,2083,521,521,1562,53,0,-0.3356,,
+simulated,noise,0.001,9,off,Most common class,50.0,0.0,,Momentum,2083,521,521,1562,53,0,0.0,,
+simulated,noise,0.001,9,off,Random Forest,48.48836,-1.51164,False,Momentum,2083,521,521,1562,53,0,-2.9379,False,2.23333
+simulated,noise,0.001,9,off,Random guess,49.59516,-0.40484,,Momentum,2083,521,521,1562,53,0,0.0,,
+simulated,noise,0.001,10,off,AdaBoost,49.43707,-0.56293,False,Momentum,2083,549,549,1534,53,0,2.13767,False,2.33333
+simulated,noise,0.001,10,off,Logistic Regression,49.79154,-0.20846,False,Momentum,2083,549,549,1534,53,0,0.68025,False,2.53333
+simulated,noise,0.001,10,off,Mean reversion,47.36916,-2.63084,,Momentum,2083,549,549,1534,53,0,0.47775,,
+simulated,noise,0.001,10,off,Momentum,52.63084,2.63084,,Momentum,2083,549,549,1534,53,0,-0.47775,,
+simulated,noise,0.001,10,off,Most common class,50.0,0.0,,Momentum,2083,549,549,1534,53,0,0.0,,
+simulated,noise,0.001,10,off,Random Forest,51.6905,1.6905,False,Momentum,2083,549,549,1534,53,0,0.26424,False,2.16667
+simulated,noise,0.001,10,off,Random guess,49.59516,-0.40484,,Momentum,2083,549,549,1534,53,0,0.0,,
+simulated,noise,0.001,11,off,AdaBoost,49.33218,-0.66782,False,Momentum,2083,548,548,1535,53,0,2.03279,False,2.3
+simulated,noise,0.001,11,off,Logistic Regression,49.36979,-0.63021,False,Momentum,2083,548,548,1535,53,0,0.25851,False,2.63333
+simulated,noise,0.001,11,off,Mean reversion,46.59496,-3.40504,,Momentum,2083,548,548,1535,53,0,-0.29644,,
+simulated,noise,0.001,11,off,Momentum,53.40504,3.40504,,Momentum,2083,548,548,1535,53,0,0.29644,,
+simulated,noise,0.001,11,off,Most common class,50.0,0.0,,Momentum,2083,548,548,1535,53,0,0.0,,
+simulated,noise,0.001,11,off,Random Forest,51.93677,1.93677,False,Momentum,2083,548,548,1535,53,0,0.51051,False,2.6
+simulated,noise,0.001,11,off,Random guess,49.59516,-0.40484,,Momentum,2083,548,548,1535,53,0,0.0,,
+simulated,noise,0.001,12,off,AdaBoost,52.00591,2.00591,False,Momentum,2083,522,522,1561,53,0,4.70652,False,2.5
+simulated,noise,0.001,12,off,Logistic Regression,49.453,-0.547,False,Momentum,2083,522,522,1561,53,0,0.34171,False,2.56667
+simulated,noise,0.001,12,off,Mean reversion,47.21915,-2.78085,,Momentum,2083,522,522,1561,53,0,0.32774,,
+simulated,noise,0.001,12,off,Momentum,52.78085,2.78085,,Momentum,2083,522,522,1561,53,0,-0.32774,,
+simulated,noise,0.001,12,off,Most common class,50.0,0.0,,Momentum,2083,522,522,1561,53,0,0.0,,
+simulated,noise,0.001,12,off,Random Forest,51.71301,1.71301,False,Momentum,2083,522,522,1561,53,0,0.28674,False,2.43333
+simulated,noise,0.001,12,off,Random guess,49.59516,-0.40484,,Momentum,2083,522,522,1561,53,0,0.0,,
+simulated,noise,0.001,13,off,AdaBoost,50.49814,0.49814,False,Momentum,2083,545,545,1538,53,0,3.19874,False,2.46667
+simulated,noise,0.001,13,off,Logistic Regression,48.94047,-1.05953,False,Momentum,2083,545,545,1538,53,0,-0.17081,False,2.26667
+simulated,noise,0.001,13,off,Mean reversion,45.20575,-4.79425,,Momentum,2083,545,545,1538,53,0,-1.68566,,
+simulated,noise,0.001,13,off,Momentum,54.79425,4.79425,,Momentum,2083,545,545,1538,53,0,1.68566,,
+simulated,noise,0.001,13,off,Most common class,50.0,0.0,,Momentum,2083,545,545,1538,53,0,0.0,,
+simulated,noise,0.001,13,off,Random Forest,50.0868,0.0868,False,Momentum,2083,545,545,1538,53,0,-1.33946,False,1.86667
+simulated,noise,0.001,13,off,Random guess,49.59516,-0.40484,,Momentum,2083,545,545,1538,53,0,0.0,,
+simulated,noise,0.001,14,off,AdaBoost,48.78834,-1.21166,False,Momentum,2083,530,530,1553,53,0,1.48894,False,2.03333
+simulated,noise,0.001,14,off,Logistic Regression,49.45955,-0.54045,False,Momentum,2083,530,530,1553,53,0,0.34826,False,2.56667
+simulated,noise,0.001,14,off,Mean reversion,46.55895,-3.44105,,Momentum,2083,530,530,1553,53,0,-0.33246,,
+simulated,noise,0.001,14,off,Momentum,53.44105,3.44105,,Momentum,2083,530,530,1553,53,0,0.33246,,
+simulated,noise,0.001,14,off,Most common class,50.0,0.0,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,14,off,Random Forest,48.773,-1.227,False,Momentum,2083,530,530,1553,53,0,-2.65326,False,2.33333
+simulated,noise,0.001,14,off,Random guess,49.59516,-0.40484,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,15,off,AdaBoost,49.01264,-0.98736,False,Momentum,2083,524,524,1559,53,0,1.71324,False,2.0
+simulated,noise,0.001,15,off,Logistic Regression,49.97619,-0.02381,False,Momentum,2083,524,524,1559,53,0,0.8649,False,2.2
+simulated,noise,0.001,15,off,Mean reversion,47.86845,-2.13155,,Momentum,2083,524,524,1559,53,0,0.97704,,
+simulated,noise,0.001,15,off,Momentum,52.13155,2.13155,,Momentum,2083,524,524,1559,53,0,-0.97704,,
+simulated,noise,0.001,15,off,Most common class,50.0,0.0,,Momentum,2083,524,524,1559,53,0,0.0,,
+simulated,noise,0.001,15,off,Random Forest,50.15094,0.15094,False,Momentum,2083,524,524,1559,53,0,-1.27532,False,2.33333
+simulated,noise,0.001,15,off,Random guess,49.59516,-0.40484,,Momentum,2083,524,524,1559,53,0,0.0,,
+simulated,noise,0.001,16,off,AdaBoost,49.14899,-0.85101,False,Momentum,2083,516,516,1567,53,0,1.84959,False,2.6
+simulated,noise,0.001,16,off,Logistic Regression,47.68021,-2.31979,False,Momentum,2083,516,516,1567,53,0,-1.43108,False,2.66667
+simulated,noise,0.001,16,off,Mean reversion,47.59236,-2.40764,,Momentum,2083,516,516,1567,53,0,0.70095,,
+simulated,noise,0.001,16,off,Momentum,52.40764,2.40764,,Momentum,2083,516,516,1567,53,0,-0.70095,,
+simulated,noise,0.001,16,off,Most common class,50.0,0.0,,Momentum,2083,516,516,1567,53,0,0.0,,
+simulated,noise,0.001,16,off,Random Forest,49.09078,-0.90922,False,Momentum,2083,516,516,1567,53,0,-2.33548,False,2.26667
+simulated,noise,0.001,16,off,Random guess,49.59516,-0.40484,,Momentum,2083,516,516,1567,53,0,0.0,,
+simulated,noise,0.001,17,off,AdaBoost,49.54551,-0.45449,False,Momentum,2083,530,530,1553,53,0,2.24611,False,1.96667
+simulated,noise,0.001,17,off,Logistic Regression,50.65463,0.65463,False,Momentum,2083,530,530,1553,53,0,1.54335,False,2.3
+simulated,noise,0.001,17,off,Mean reversion,48.3263,-1.6737,,Momentum,2083,530,530,1553,53,0,1.43489,,
+simulated,noise,0.001,17,off,Momentum,51.6737,1.6737,,Momentum,2083,530,530,1553,53,0,-1.43489,,
+simulated,noise,0.001,17,off,Most common class,50.0,0.0,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,17,off,Random Forest,50.21843,0.21843,False,Momentum,2083,530,530,1553,53,0,-1.20783,False,2.0
+simulated,noise,0.001,17,off,Random guess,49.59516,-0.40484,,Momentum,2083,530,530,1553,53,0,0.0,,
+simulated,noise,0.001,18,off,AdaBoost,48.60327,-1.39673,False,Momentum,2083,513,513,1570,53,0,1.30387,False,2.26667
+simulated,noise,0.001,18,off,Logistic Regression,50.04556,0.04556,False,Momentum,2083,513,513,1570,53,0,0.93427,False,2.76667
+simulated,noise,0.001,18,off,Mean reversion,46.73794,-3.26206,,Momentum,2083,513,513,1570,53,0,-0.15347,,
+simulated,noise,0.001,18,off,Momentum,53.26206,3.26206,,Momentum,2083,513,513,1570,53,0,0.15347,,
+simulated,noise,0.001,18,off,Most common class,50.0,0.0,,Momentum,2083,513,513,1570,53,0,0.0,,
+simulated,noise,0.001,18,off,Random Forest,49.43176,-0.56824,False,Momentum,2083,513,513,1570,53,0,-1.9945,False,2.6
+simulated,noise,0.001,18,off,Random guess,49.59516,-0.40484,,Momentum,2083,513,513,1570,53,0,0.0,,
+simulated,noise,0.001,19,off,AdaBoost,50.40669,0.40669,False,Momentum,2083,540,540,1543,53,0,3.10729,False,2.26667
+simulated,noise,0.001,19,off,Logistic Regression,50.11208,0.11208,False,Momentum,2083,540,540,1543,53,0,1.00079,False,2.43333
+simulated,noise,0.001,19,off,Mean reversion,46.45688,-3.54312,,Momentum,2083,540,540,1543,53,0,-0.43453,,
+simulated,noise,0.001,19,off,Momentum,53.54312,3.54312,,Momentum,2083,540,540,1543,53,0,0.43453,,
+simulated,noise,0.001,19,off,Most common class,50.0,0.0,,Momentum,2083,540,540,1543,53,0,0.0,,
+simulated,noise,0.001,19,off,Random Forest,49.6439,-0.3561,False,Momentum,2083,540,540,1543,53,0,-1.78237,False,2.13333
+simulated,noise,0.001,19,off,Random guess,49.59516,-0.40484,,Momentum,2083,540,540,1543,53,0,0.0,,
+simulated,noise,0.005,0,off,AdaBoost,48.622,-1.378,False,Momentum,2083,1516,1516,567,53,0,1.3226,False,1.2
+simulated,noise,0.005,0,off,Logistic Regression,49.71547,-0.28453,False,Momentum,2083,1516,1516,567,53,0,0.60418,False,1.4
+simulated,noise,0.005,0,off,Mean reversion,47.35159,-2.64841,,Momentum,2083,1516,1516,567,53,0,0.46018,,
+simulated,noise,0.005,0,off,Momentum,52.64841,2.64841,,Momentum,2083,1516,1516,567,53,0,-0.46018,,
+simulated,noise,0.005,0,off,Most common class,50.0,0.0,,Momentum,2083,1516,1516,567,53,0,0.0,,
+simulated,noise,0.005,0,off,Random Forest,48.73329,-1.26671,False,Momentum,2083,1516,1516,567,53,0,-2.69298,False,0.93333
+simulated,noise,0.005,0,off,Random guess,49.59516,-0.40484,,Momentum,2083,1516,1516,567,53,0,0.0,,
+simulated,noise,0.005,1,off,AdaBoost,50.27207,0.27207,False,Mean reversion,2083,1557,1557,526,53,0,2.97267,False,1.26667
+simulated,noise,0.005,1,off,Logistic Regression,49.81892,-0.18108,False,Mean reversion,2083,1557,1557,526,53,0,0.70763,False,1.53333
+simulated,noise,0.005,1,off,Mean reversion,51.42487,1.42487,,Mean reversion,2083,1557,1557,526,53,0,4.53347,,
+simulated,noise,0.005,1,off,Momentum,48.57513,-1.42487,,Mean reversion,2083,1557,1557,526,53,0,-4.53347,,
+simulated,noise,0.005,1,off,Most common class,50.0,0.0,,Mean reversion,2083,1557,1557,526,53,0,0.0,,
+simulated,noise,0.005,1,off,Random Forest,49.16513,-0.83487,False,Mean reversion,2083,1557,1557,526,53,0,-2.26113,False,0.9
+simulated,noise,0.005,1,off,Random guess,49.59516,-0.40484,,Mean reversion,2083,1557,1557,526,53,0,0.0,,
+simulated,noise,0.005,2,off,AdaBoost,49.69965,-0.30035,False,Momentum,2083,1529,1529,554,53,0,2.40025,False,1.0
+simulated,noise,0.005,2,off,Logistic Regression,49.31102,-0.68898,False,Momentum,2083,1529,1529,554,53,0,0.19974,False,1.16667
+simulated,noise,0.005,2,off,Mean reversion,48.47775,-1.52225,,Momentum,2083,1529,1529,554,53,0,1.58634,,
+simulated,noise,0.005,2,off,Momentum,51.52225,1.52225,,Momentum,2083,1529,1529,554,53,0,-1.58634,,
+simulated,noise,0.005,2,off,Most common class,50.0,0.0,,Momentum,2083,1529,1529,554,53,0,0.0,,
+simulated,noise,0.005,2,off,Random Forest,47.58765,-2.41235,False,Momentum,2083,1529,1529,554,53,0,-3.83862,False,0.83333
+simulated,noise,0.005,2,off,Random guess,49.59516,-0.40484,,Momentum,2083,1529,1529,554,53,0,0.0,,
+simulated,noise,0.005,3,off,AdaBoost,49.34533,-0.65467,False,Momentum,2083,1543,1543,540,53,0,2.04594,False,1.2
+simulated,noise,0.005,3,off,Logistic Regression,49.23365,-0.76635,False,Momentum,2083,1543,1543,540,53,0,0.12237,False,1.26667
+simulated,noise,0.005,3,off,Mean reversion,49.48669,-0.51331,,Momentum,2083,1543,1543,540,53,0,2.59528,,
+simulated,noise,0.005,3,off,Momentum,50.51331,0.51331,,Momentum,2083,1543,1543,540,53,0,-2.59528,,
+simulated,noise,0.005,3,off,Most common class,50.0,0.0,,Momentum,2083,1543,1543,540,53,0,0.0,,
+simulated,noise,0.005,3,off,Random Forest,49.51829,-0.48171,False,Momentum,2083,1543,1543,540,53,0,-1.90798,False,1.03333
+simulated,noise,0.005,3,off,Random guess,49.59516,-0.40484,,Momentum,2083,1543,1543,540,53,0,0.0,,
+simulated,noise,0.005,4,off,AdaBoost,48.53715,-1.46285,False,Momentum,2083,1506,1506,577,53,0,1.23776,False,1.33333
+simulated,noise,0.005,4,off,Logistic Regression,49.76349,-0.23651,False,Momentum,2083,1506,1506,577,53,0,0.65221,False,1.5
+simulated,noise,0.005,4,off,Mean reversion,48.80316,-1.19684,,Momentum,2083,1506,1506,577,53,0,1.91175,,
+simulated,noise,0.005,4,off,Momentum,51.19684,1.19684,,Momentum,2083,1506,1506,577,53,0,-1.91175,,
+simulated,noise,0.005,4,off,Most common class,50.0,0.0,,Momentum,2083,1506,1506,577,53,0,0.0,,
+simulated,noise,0.005,4,off,Random Forest,48.71515,-1.28485,False,Momentum,2083,1506,1506,577,53,0,-2.71111,False,1.03333
+simulated,noise,0.005,4,off,Random guess,49.59516,-0.40484,,Momentum,2083,1506,1506,577,53,0,0.0,,
+simulated,noise,0.005,5,off,AdaBoost,48.28278,-1.71722,False,Momentum,2083,1531,1531,552,53,0,0.98339,False,1.36667
+simulated,noise,0.005,5,off,Logistic Regression,49.33499,-0.66501,False,Momentum,2083,1531,1531,552,53,0,0.2237,False,1.66667
+simulated,noise,0.005,5,off,Mean reversion,49.56549,-0.43451,,Momentum,2083,1531,1531,552,53,0,2.67409,,
+simulated,noise,0.005,5,off,Momentum,50.43451,0.43451,,Momentum,2083,1531,1531,552,53,0,-2.67409,,
+simulated,noise,0.005,5,off,Most common class,50.0,0.0,,Momentum,2083,1531,1531,552,53,0,0.0,,
+simulated,noise,0.005,5,off,Random Forest,49.17496,-0.82504,False,Momentum,2083,1531,1531,552,53,0,-2.25131,False,1.03333
+simulated,noise,0.005,5,off,Random guess,49.59516,-0.40484,,Momentum,2083,1531,1531,552,53,0,0.0,,
+simulated,noise,0.005,6,off,AdaBoost,49.82022,-0.17978,False,Momentum,2083,1542,1542,541,53,0,2.52083,False,1.36667
+simulated,noise,0.005,6,off,Logistic Regression,49.2402,-0.7598,False,Momentum,2083,1542,1542,541,53,0,0.12891,False,1.36667
+simulated,noise,0.005,6,off,Mean reversion,48.95968,-1.04032,,Momentum,2083,1542,1542,541,53,0,2.06828,,
+simulated,noise,0.005,6,off,Momentum,51.04032,1.04032,,Momentum,2083,1542,1542,541,53,0,-2.06828,,
+simulated,noise,0.005,6,off,Most common class,50.0,0.0,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,6,off,Random Forest,49.86673,-0.13327,False,Momentum,2083,1542,1542,541,53,0,-1.55953,False,1.36667
+simulated,noise,0.005,6,off,Random guess,49.59516,-0.40484,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,7,off,AdaBoost,49.42838,-0.57162,False,Momentum,2083,1557,1557,526,53,0,2.12899,False,1.2
+simulated,noise,0.005,7,off,Logistic Regression,48.5216,-1.4784,False,Momentum,2083,1557,1557,526,53,0,-0.58969,False,1.53333
+simulated,noise,0.005,7,off,Mean reversion,49.54723,-0.45277,,Momentum,2083,1557,1557,526,53,0,2.65583,,
+simulated,noise,0.005,7,off,Momentum,50.45277,0.45277,,Momentum,2083,1557,1557,526,53,0,-2.65583,,
+simulated,noise,0.005,7,off,Most common class,50.0,0.0,,Momentum,2083,1557,1557,526,53,0,0.0,,
+simulated,noise,0.005,7,off,Random Forest,47.76024,-2.23976,False,Momentum,2083,1557,1557,526,53,0,-3.66602,False,0.96667
+simulated,noise,0.005,7,off,Random guess,49.59516,-0.40484,,Momentum,2083,1557,1557,526,53,0,0.0,,
+simulated,noise,0.005,8,off,AdaBoost,48.31321,-1.68679,False,Momentum,2083,1515,1515,568,53,0,1.01382,False,1.2
+simulated,noise,0.005,8,off,Logistic Regression,49.59653,-0.40347,False,Momentum,2083,1515,1515,568,53,0,0.48525,False,1.2
+simulated,noise,0.005,8,off,Mean reversion,47.05267,-2.94733,,Momentum,2083,1515,1515,568,53,0,0.16126,,
+simulated,noise,0.005,8,off,Momentum,52.94733,2.94733,,Momentum,2083,1515,1515,568,53,0,-0.16126,,
+simulated,noise,0.005,8,off,Most common class,50.0,0.0,,Momentum,2083,1515,1515,568,53,0,0.0,,
+simulated,noise,0.005,8,off,Random Forest,48.43349,-1.56651,False,Momentum,2083,1515,1515,568,53,0,-2.99277,False,0.83333
+simulated,noise,0.005,8,off,Random guess,49.59516,-0.40484,,Momentum,2083,1515,1515,568,53,0,0.0,,
+simulated,noise,0.005,9,off,AdaBoost,47.56241,-2.43759,False,Momentum,2083,1539,1539,544,53,0,0.26301,False,1.2
+simulated,noise,0.005,9,off,Logistic Regression,48.20204,-1.79796,False,Momentum,2083,1539,1539,544,53,0,-0.90925,False,1.0
+simulated,noise,0.005,9,off,Mean reversion,49.17409,-0.82591,,Momentum,2083,1539,1539,544,53,0,2.28269,,
+simulated,noise,0.005,9,off,Momentum,50.82591,0.82591,,Momentum,2083,1539,1539,544,53,0,-2.28269,,
+simulated,noise,0.005,9,off,Most common class,50.0,0.0,,Momentum,2083,1539,1539,544,53,0,0.0,,
+simulated,noise,0.005,9,off,Random Forest,47.09254,-2.90746,False,Momentum,2083,1539,1539,544,53,0,-4.33372,False,0.9
+simulated,noise,0.005,9,off,Random guess,49.59516,-0.40484,,Momentum,2083,1539,1539,544,53,0,0.0,,
+simulated,noise,0.005,10,off,AdaBoost,47.34395,-2.65605,False,Momentum,2083,1542,1542,541,53,0,0.04456,False,0.86667
+simulated,noise,0.005,10,off,Logistic Regression,48.67341,-1.32659,False,Momentum,2083,1542,1542,541,53,0,-0.43788,False,1.23333
+simulated,noise,0.005,10,off,Mean reversion,48.05378,-1.94622,,Momentum,2083,1542,1542,541,53,0,1.16237,,
+simulated,noise,0.005,10,off,Momentum,51.94622,1.94622,,Momentum,2083,1542,1542,541,53,0,-1.16237,,
+simulated,noise,0.005,10,off,Most common class,50.0,0.0,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,10,off,Random Forest,47.86281,-2.13719,False,Momentum,2083,1542,1542,541,53,0,-3.56345,False,0.7
+simulated,noise,0.005,10,off,Random guess,49.59516,-0.40484,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,11,off,AdaBoost,48.16249,-1.83751,False,Momentum,2083,1553,1553,530,53,0,0.8631,False,1.33333
+simulated,noise,0.005,11,off,Logistic Regression,49.27995,-0.72005,False,Momentum,2083,1553,1553,530,53,0,0.16866,False,1.3
+simulated,noise,0.005,11,off,Mean reversion,48.94316,-1.05684,,Momentum,2083,1553,1553,530,53,0,2.05175,,
+simulated,noise,0.005,11,off,Momentum,51.05684,1.05684,,Momentum,2083,1553,1553,530,53,0,-2.05175,,
+simulated,noise,0.005,11,off,Most common class,50.0,0.0,,Momentum,2083,1553,1553,530,53,0,0.0,,
+simulated,noise,0.005,11,off,Random Forest,48.50357,-1.49643,False,Momentum,2083,1553,1553,530,53,0,-2.92269,False,1.06667
+simulated,noise,0.005,11,off,Random guess,49.59516,-0.40484,,Momentum,2083,1553,1553,530,53,0,0.0,,
+simulated,noise,0.005,12,off,AdaBoost,47.51596,-2.48404,False,Momentum,2083,1546,1546,537,53,0,0.21657,False,1.4
+simulated,noise,0.005,12,off,Logistic Regression,48.49847,-1.50153,False,Momentum,2083,1546,1546,537,53,0,-0.61282,False,1.8
+simulated,noise,0.005,12,off,Mean reversion,46.28044,-3.71956,,Momentum,2083,1546,1546,537,53,0,-0.61096,,
+simulated,noise,0.005,12,off,Momentum,53.71956,3.71956,,Momentum,2083,1546,1546,537,53,0,0.61096,,
+simulated,noise,0.005,12,off,Most common class,50.0,0.0,,Momentum,2083,1546,1546,537,53,0,0.0,,
+simulated,noise,0.005,12,off,Random Forest,45.86211,-4.13789,False,Momentum,2083,1546,1546,537,53,0,-5.56415,False,1.16667
+simulated,noise,0.005,12,off,Random guess,49.59516,-0.40484,,Momentum,2083,1546,1546,537,53,0,0.0,,
+simulated,noise,0.005,13,off,AdaBoost,49.53681,-0.46319,False,Momentum,2083,1510,1510,573,53,0,2.23742,False,1.33333
+simulated,noise,0.005,13,off,Logistic Regression,50.0947,0.0947,False,Momentum,2083,1510,1510,573,53,0,0.98342,False,1.23333
+simulated,noise,0.005,13,off,Mean reversion,49.11824,-0.88176,,Momentum,2083,1510,1510,573,53,0,2.22683,,
+simulated,noise,0.005,13,off,Momentum,50.88176,0.88176,,Momentum,2083,1510,1510,573,53,0,-2.22683,,
+simulated,noise,0.005,13,off,Most common class,50.0,0.0,,Momentum,2083,1510,1510,573,53,0,0.0,,
+simulated,noise,0.005,13,off,Random Forest,49.04036,-0.95964,False,Momentum,2083,1510,1510,573,53,0,-2.3859,False,1.0
+simulated,noise,0.005,13,off,Random guess,49.59516,-0.40484,,Momentum,2083,1510,1510,573,53,0,0.0,,
+simulated,noise,0.005,14,off,AdaBoost,48.09267,-1.90733,False,Momentum,2083,1520,1520,563,53,0,0.79328,False,1.36667
+simulated,noise,0.005,14,off,Logistic Regression,49.11672,-0.88328,False,Momentum,2083,1520,1520,563,53,0,0.00543,False,1.03333
+simulated,noise,0.005,14,off,Mean reversion,47.69721,-2.30279,,Momentum,2083,1520,1520,563,53,0,0.80581,,
+simulated,noise,0.005,14,off,Momentum,52.30279,2.30279,,Momentum,2083,1520,1520,563,53,0,-0.80581,,
+simulated,noise,0.005,14,off,Most common class,50.0,0.0,,Momentum,2083,1520,1520,563,53,0,0.0,,
+simulated,noise,0.005,14,off,Random Forest,47.17339,-2.82661,False,Momentum,2083,1520,1520,563,53,0,-4.25288,False,0.7
+simulated,noise,0.005,14,off,Random guess,49.59516,-0.40484,,Momentum,2083,1520,1520,563,53,0,0.0,,
+simulated,noise,0.005,15,off,AdaBoost,49.06285,-0.93715,False,Momentum,2083,1542,1542,541,53,0,1.76346,False,1.33333
+simulated,noise,0.005,15,off,Logistic Regression,49.04904,-0.95096,False,Momentum,2083,1542,1542,541,53,0,-0.06224,False,1.46667
+simulated,noise,0.005,15,off,Mean reversion,49.91855,-0.08145,,Momentum,2083,1542,1542,541,53,0,3.02715,,
+simulated,noise,0.005,15,off,Momentum,50.08145,0.08145,,Momentum,2083,1542,1542,541,53,0,-3.02715,,
+simulated,noise,0.005,15,off,Most common class,50.0,0.0,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,15,off,Random Forest,47.77611,-2.22389,False,Momentum,2083,1542,1542,541,53,0,-3.65015,False,1.2
+simulated,noise,0.005,15,off,Random guess,49.59516,-0.40484,,Momentum,2083,1542,1542,541,53,0,0.0,,
+simulated,noise,0.005,16,off,AdaBoost,49.24089,-0.75911,False,Momentum,2083,1498,1498,585,53,0,1.94149,False,1.33333
+simulated,noise,0.005,16,off,Logistic Regression,50.41886,0.41886,False,Momentum,2083,1498,1498,585,53,0,1.30757,False,1.16667
+simulated,noise,0.005,16,off,Mean reversion,49.17979,-0.82021,,Momentum,2083,1498,1498,585,53,0,2.28838,,
+simulated,noise,0.005,16,off,Momentum,50.82021,0.82021,,Momentum,2083,1498,1498,585,53,0,-2.28838,,
+simulated,noise,0.005,16,off,Most common class,50.0,0.0,,Momentum,2083,1498,1498,585,53,0,0.0,,
+simulated,noise,0.005,16,off,Random Forest,49.17709,-0.82291,False,Momentum,2083,1498,1498,585,53,0,-2.24917,False,1.03333
+simulated,noise,0.005,16,off,Random guess,49.59516,-0.40484,,Momentum,2083,1498,1498,585,53,0,0.0,,
+simulated,noise,0.005,17,off,AdaBoost,47.03595,-2.96405,False,Momentum,2083,1543,1543,540,53,0,-0.26345,False,1.03333
+simulated,noise,0.005,17,off,Logistic Regression,48.82289,-1.17711,False,Momentum,2083,1543,1543,540,53,0,-0.28839,False,1.06667
+simulated,noise,0.005,17,off,Mean reversion,48.36528,-1.63472,,Momentum,2083,1543,1543,540,53,0,1.47387,,
+simulated,noise,0.005,17,off,Momentum,51.63472,1.63472,,Momentum,2083,1543,1543,540,53,0,-1.47387,,
+simulated,noise,0.005,17,off,Most common class,50.0,0.0,,Momentum,2083,1543,1543,540,53,0,0.0,,
+simulated,noise,0.005,17,off,Random Forest,47.82359,-2.17641,False,Momentum,2083,1543,1543,540,53,0,-3.60267,False,0.83333
+simulated,noise,0.005,17,off,Random guess,49.59516,-0.40484,,Momentum,2083,1543,1543,540,53,0,0.0,,
+simulated,noise,0.005,18,off,AdaBoost,49.83764,-0.16236,False,Mean reversion,2083,1536,1536,547,53,0,2.53825,False,1.2
+simulated,noise,0.005,18,off,Logistic Regression,47.96742,-2.03258,False,Mean reversion,2083,1536,1536,547,53,0,-1.14387,False,0.96667
+simulated,noise,0.005,18,off,Mean reversion,50.35409,0.35409,,Mean reversion,2083,1536,1536,547,53,0,3.46268,,
+simulated,noise,0.005,18,off,Momentum,49.64591,-0.35409,,Mean reversion,2083,1536,1536,547,53,0,-3.46268,,
+simulated,noise,0.005,18,off,Most common class,50.0,0.0,,Mean reversion,2083,1536,1536,547,53,0,0.0,,
+simulated,noise,0.005,18,off,Random Forest,48.52874,-1.47126,False,Mean reversion,2083,1536,1536,547,53,0,-2.89752,False,0.66667
+simulated,noise,0.005,18,off,Random guess,49.59516,-0.40484,,Mean reversion,2083,1536,1536,547,53,0,0.0,,
+simulated,noise,0.005,19,off,AdaBoost,49.48858,-0.51142,False,Momentum,2083,1561,1561,522,53,0,2.18918,False,0.83333
+simulated,noise,0.005,19,off,Logistic Regression,50.30825,0.30825,False,Momentum,2083,1561,1561,522,53,0,1.19697,False,1.16667
+simulated,noise,0.005,19,off,Mean reversion,49.30067,-0.69933,,Momentum,2083,1561,1561,522,53,0,2.40927,,
+simulated,noise,0.005,19,off,Momentum,50.69933,0.69933,,Momentum,2083,1561,1561,522,53,0,-2.40927,,
+simulated,noise,0.005,19,off,Most common class,50.0,0.0,,Momentum,2083,1561,1561,522,53,0,0.0,,
+simulated,noise,0.005,19,off,Random Forest,47.86006,-2.13994,False,Momentum,2083,1561,1561,522,53,0,-3.5662,False,0.73333
+simulated,noise,0.005,19,off,Random guess,49.59516,-0.40484,,Momentum,2083,1561,1561,522,53,0,0.0,,
+simulated,weekend,1.0,0,off,AdaBoost,48.13577,-1.86423,False,Momentum,1,1,1,0,0,0,0.83637,False,2.63333
+simulated,weekend,1.0,0,off,Logistic Regression,48.81136,-1.18864,False,Momentum,1,1,1,0,0,0,-0.29992,False,2.46667
+simulated,weekend,1.0,0,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,0,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,0,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,0,off,Random Forest,51.72183,1.72183,False,Momentum,1,1,1,0,0,0,0.29557,False,2.56667
+simulated,weekend,1.0,0,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,1,off,AdaBoost,47.50767,-2.49233,False,Momentum,1,1,1,0,0,0,0.20828,False,2.4
+simulated,weekend,1.0,1,off,Logistic Regression,49.36606,-0.63394,False,Momentum,1,1,1,0,0,0,0.25477,False,2.56667
+simulated,weekend,1.0,1,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,1,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,1,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,1,off,Random Forest,52.18299,2.18299,False,Momentum,1,1,1,0,0,0,0.75673,False,2.53333
+simulated,weekend,1.0,1,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,2,off,AdaBoost,47.58476,-2.41524,False,Momentum,1,1,1,0,0,0,0.28536,False,2.73333
+simulated,weekend,1.0,2,off,Logistic Regression,49.05147,-0.94853,False,Momentum,1,1,1,0,0,0,-0.05982,False,2.63333
+simulated,weekend,1.0,2,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,2,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,2,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,2,off,Random Forest,51.23405,1.23405,False,Momentum,1,1,1,0,0,0,-0.19221,False,2.46667
+simulated,weekend,1.0,2,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,3,off,AdaBoost,47.00388,-2.99612,False,Momentum,1,1,1,0,0,0,-0.29552,False,2.96667
+simulated,weekend,1.0,3,off,Logistic Regression,49.23804,-0.76196,False,Momentum,1,1,1,0,0,0,0.12675,False,2.86667
+simulated,weekend,1.0,3,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,3,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,3,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,3,off,Random Forest,50.9515,0.9515,False,Momentum,1,1,1,0,0,0,-0.47476,False,2.86667
+simulated,weekend,1.0,3,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,4,off,AdaBoost,47.35976,-2.64024,False,Momentum,1,1,1,0,0,0,0.06036,False,2.5
+simulated,weekend,1.0,4,off,Logistic Regression,48.87826,-1.12174,False,Momentum,1,1,1,0,0,0,-0.23303,False,2.76667
+simulated,weekend,1.0,4,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,4,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,4,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,4,off,Random Forest,51.22438,1.22438,False,Momentum,1,1,1,0,0,0,-0.20188,False,2.56667
+simulated,weekend,1.0,4,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,5,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,weekend,1.0,5,off,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,weekend,1.0,5,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,5,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,5,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,5,off,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,weekend,1.0,5,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,6,off,AdaBoost,47.95853,-2.04147,False,Momentum,1,1,1,0,0,0,0.65913,False,2.9
+simulated,weekend,1.0,6,off,Logistic Regression,48.9147,-1.0853,False,Momentum,1,1,1,0,0,0,-0.19659,False,2.9
+simulated,weekend,1.0,6,off,Mean reversion,46.755,-3.245,,Momentum,1,1,1,0,0,0,-0.1364,,
+simulated,weekend,1.0,6,off,Momentum,53.245,3.245,,Momentum,1,1,1,0,0,0,0.1364,,
+simulated,weekend,1.0,6,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,6,off,Random Forest,51.69402,1.69402,False,Momentum,1,1,1,0,0,0,0.26776,False,2.7
+simulated,weekend,1.0,6,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,7,off,AdaBoost,48.19658,-1.80342,False,Momentum,1,1,1,0,0,0,0.89719,False,2.63333
+simulated,weekend,1.0,7,off,Logistic Regression,49.68851,-0.31149,False,Momentum,1,1,1,0,0,0,0.57723,False,2.7
+simulated,weekend,1.0,7,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,7,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,7,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,7,off,Random Forest,51.54402,1.54402,False,Momentum,1,1,1,0,0,0,0.11776,False,2.63333
+simulated,weekend,1.0,7,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,8,off,AdaBoost,48.02001,-1.97999,False,Momentum,1,1,1,0,0,0,0.72062,False,2.76667
+simulated,weekend,1.0,8,off,Logistic Regression,49.34899,-0.65101,False,Momentum,1,1,1,0,0,0,0.2377,False,2.76667
+simulated,weekend,1.0,8,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,8,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,8,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,8,off,Random Forest,51.3159,1.3159,False,Momentum,1,1,1,0,0,0,-0.11036,False,2.56667
+simulated,weekend,1.0,8,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,9,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,2.5
+simulated,weekend,1.0,9,off,Logistic Regression,49.25831,-0.74169,False,Momentum,1,1,1,0,0,0,0.14702,False,2.66667
+simulated,weekend,1.0,9,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,9,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,9,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,9,off,Random Forest,52.28686,2.28686,False,Momentum,1,1,1,0,0,0,0.8606,False,2.6
+simulated,weekend,1.0,9,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,10,off,AdaBoost,47.32635,-2.67365,False,Momentum,1,1,1,0,0,0,0.02696,False,2.66667
+simulated,weekend,1.0,10,off,Logistic Regression,49.15297,-0.84703,False,Momentum,1,1,1,0,0,0,0.04168,False,2.73333
+simulated,weekend,1.0,10,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,10,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,10,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,10,off,Random Forest,51.02956,1.02956,False,Momentum,1,1,1,0,0,0,-0.3967,False,2.63333
+simulated,weekend,1.0,10,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,11,off,AdaBoost,47.60915,-2.39085,False,Momentum,1,1,1,0,0,0,0.30976,False,2.9
+simulated,weekend,1.0,11,off,Logistic Regression,49.03677,-0.96323,False,Momentum,1,1,1,0,0,0,-0.07452,False,2.8
+simulated,weekend,1.0,11,off,Mean reversion,46.78318,-3.21682,,Momentum,1,1,1,0,0,0,-0.10823,,
+simulated,weekend,1.0,11,off,Momentum,53.21682,3.21682,,Momentum,1,1,1,0,0,0,0.10823,,
+simulated,weekend,1.0,11,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,11,off,Random Forest,51.16456,1.16456,False,Momentum,1,1,1,0,0,0,-0.2617,False,2.8
+simulated,weekend,1.0,11,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,12,off,AdaBoost,48.39144,-1.60856,False,Momentum,1,1,1,0,0,0,1.09205,False,2.76667
+simulated,weekend,1.0,12,off,Logistic Regression,49.7187,-0.2813,False,Momentum,1,1,1,0,0,0,0.60741,False,2.73333
+simulated,weekend,1.0,12,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,12,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,12,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,12,off,Random Forest,51.14227,1.14227,False,Momentum,1,1,1,0,0,0,-0.284,False,2.56667
+simulated,weekend,1.0,12,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,13,off,AdaBoost,47.00388,-2.99612,False,Momentum,1,1,1,0,0,0,-0.29552,False,2.96667
+simulated,weekend,1.0,13,off,Logistic Regression,48.7848,-1.2152,False,Momentum,1,1,1,0,0,0,-0.32649,False,2.86667
+simulated,weekend,1.0,13,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,13,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,13,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,13,off,Random Forest,51.10047,1.10047,False,Momentum,1,1,1,0,0,0,-0.3258,False,2.8
+simulated,weekend,1.0,13,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,14,off,AdaBoost,47.31147,-2.68853,False,Momentum,1,1,1,0,0,0,0.01208,False,2.96667
+simulated,weekend,1.0,14,off,Logistic Regression,48.79279,-1.20721,False,Momentum,1,1,1,0,0,0,-0.3185,False,2.96667
+simulated,weekend,1.0,14,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,14,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,14,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,14,off,Random Forest,51.03642,1.03642,False,Momentum,1,1,1,0,0,0,-0.38984,False,2.9
+simulated,weekend,1.0,14,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,15,off,AdaBoost,47.35727,-2.64273,False,Momentum,1,1,1,0,0,0,0.05788,False,2.4
+simulated,weekend,1.0,15,off,Logistic Regression,48.99982,-1.00018,False,Momentum,1,1,1,0,0,0,-0.11147,False,2.56667
+simulated,weekend,1.0,15,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,15,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,15,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,15,off,Random Forest,51.29965,1.29965,False,Momentum,1,1,1,0,0,0,-0.12661,False,2.56667
+simulated,weekend,1.0,15,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,16,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,2.6
+simulated,weekend,1.0,16,off,Logistic Regression,48.84988,-1.15012,False,Momentum,1,1,1,0,0,0,-0.26141,False,2.7
+simulated,weekend,1.0,16,off,Mean reversion,46.75465,-3.24535,,Momentum,1,1,1,0,0,0,-0.13676,,
+simulated,weekend,1.0,16,off,Momentum,53.24535,3.24535,,Momentum,1,1,1,0,0,0,0.13676,,
+simulated,weekend,1.0,16,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,16,off,Random Forest,51.20171,1.20171,False,Momentum,1,1,1,0,0,0,-0.22455,False,2.5
+simulated,weekend,1.0,16,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,17,off,AdaBoost,48.86998,-1.13002,False,Momentum,1,1,1,0,0,0,1.57058,False,2.5
+simulated,weekend,1.0,17,off,Logistic Regression,51.57863,1.57863,False,Momentum,1,1,1,0,0,0,2.46734,False,2.46667
+simulated,weekend,1.0,17,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,17,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,17,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,17,off,Random Forest,52.22007,2.22007,False,Momentum,1,1,1,0,0,0,0.79381,False,2.43333
+simulated,weekend,1.0,17,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,18,off,AdaBoost,48.13478,-1.86522,False,Momentum,1,1,1,0,0,0,0.83538,False,2.5
+simulated,weekend,1.0,18,off,Logistic Regression,48.72069,-1.27931,False,Momentum,1,1,1,0,0,0,-0.3906,False,2.46667
+simulated,weekend,1.0,18,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,18,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,18,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,18,off,Random Forest,50.85924,0.85924,False,Momentum,1,1,1,0,0,0,-0.56702,False,2.5
+simulated,weekend,1.0,18,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,19,off,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,0,0.0,False,3.0
+simulated,weekend,1.0,19,off,Logistic Regression,49.16926,-0.83074,False,Momentum,1,1,1,0,0,0,0.05797,False,3.0
+simulated,weekend,1.0,19,off,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,19,off,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,19,off,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,1.0,19,off,Random Forest,51.41303,1.41303,False,Momentum,1,1,1,0,0,0,-0.01323,False,3.0
+simulated,weekend,1.0,19,off,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,0,0.0,,
+simulated,weekend,5.0,0,off,AdaBoost,48.50548,-1.49452,False,Momentum,5,5,5,0,0,0,1.20609,False,2.66667
+simulated,weekend,5.0,0,off,Logistic Regression,49.55509,-0.44491,False,Momentum,5,5,5,0,0,0,0.4438,False,2.6
+simulated,weekend,5.0,0,off,Mean reversion,46.81766,-3.18234,,Momentum,5,5,5,0,0,0,-0.07375,,
+simulated,weekend,5.0,0,off,Momentum,53.18234,3.18234,,Momentum,5,5,5,0,0,0,0.07375,,
+simulated,weekend,5.0,0,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,0,off,Random Forest,50.66603,0.66603,False,Momentum,5,5,5,0,0,0,-0.76023,False,2.36667
+simulated,weekend,5.0,0,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,1,off,AdaBoost,48.36137,-1.63863,False,Momentum,5,5,5,0,0,0,1.06198,False,2.73333
+simulated,weekend,5.0,1,off,Logistic Regression,49.43,-0.57,False,Momentum,5,5,5,0,0,0,0.31871,False,2.43333
+simulated,weekend,5.0,1,off,Mean reversion,46.9821,-3.0179,,Momentum,5,5,5,0,0,0,0.09069,,
+simulated,weekend,5.0,1,off,Momentum,53.0179,3.0179,,Momentum,5,5,5,0,0,0,-0.09069,,
+simulated,weekend,5.0,1,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,1,off,Random Forest,50.65642,0.65642,False,Momentum,5,5,5,0,0,0,-0.76984,False,2.56667
+simulated,weekend,5.0,1,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,2,off,AdaBoost,48.71096,-1.28904,False,Momentum,5,5,5,0,0,0,1.41156,False,2.53333
+simulated,weekend,5.0,2,off,Logistic Regression,51.01435,1.01435,False,Momentum,5,5,5,0,0,0,1.90307,False,2.6
+simulated,weekend,5.0,2,off,Mean reversion,46.81894,-3.18106,,Momentum,5,5,5,0,0,0,-0.07246,,
+simulated,weekend,5.0,2,off,Momentum,53.18106,3.18106,,Momentum,5,5,5,0,0,0,0.07246,,
+simulated,weekend,5.0,2,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,2,off,Random Forest,52.13382,2.13382,False,Momentum,5,5,5,0,0,0,0.70756,False,2.5
+simulated,weekend,5.0,2,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,3,off,AdaBoost,48.82136,-1.17864,False,Momentum,5,5,5,0,0,0,1.52196,False,2.4
+simulated,weekend,5.0,3,off,Logistic Regression,49.06943,-0.93057,False,Momentum,5,5,5,0,0,0,-0.04185,False,2.56667
+simulated,weekend,5.0,3,off,Mean reversion,47.04718,-2.95282,,Momentum,5,5,5,0,0,0,0.15578,,
+simulated,weekend,5.0,3,off,Momentum,52.95282,2.95282,,Momentum,5,5,5,0,0,0,-0.15578,,
+simulated,weekend,5.0,3,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,3,off,Random Forest,52.29898,2.29898,False,Momentum,5,5,5,0,0,0,0.87272,False,2.5
+simulated,weekend,5.0,3,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,4,off,AdaBoost,46.51774,-3.48226,False,Momentum,5,5,5,0,0,0,-0.78165,False,2.23333
+simulated,weekend,5.0,4,off,Logistic Regression,50.38737,0.38737,False,Momentum,5,5,5,0,0,0,1.27608,False,2.76667
+simulated,weekend,5.0,4,off,Mean reversion,47.01359,-2.98641,,Momentum,5,5,5,0,0,0,0.12218,,
+simulated,weekend,5.0,4,off,Momentum,52.98641,2.98641,,Momentum,5,5,5,0,0,0,-0.12218,,
+simulated,weekend,5.0,4,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,4,off,Random Forest,51.7697,1.7697,False,Momentum,5,5,5,0,0,0,0.34344,False,2.43333
+simulated,weekend,5.0,4,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,5,off,AdaBoost,48.13216,-1.86784,False,Momentum,5,5,5,0,0,0,0.83277,False,2.63333
+simulated,weekend,5.0,5,off,Logistic Regression,48.9965,-1.0035,False,Momentum,5,5,5,0,0,0,-0.11478,False,2.8
+simulated,weekend,5.0,5,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,5,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,5,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,5,off,Random Forest,51.86827,1.86827,False,Momentum,5,5,5,0,0,0,0.44201,False,2.56667
+simulated,weekend,5.0,5,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,6,off,AdaBoost,48.36891,-1.63109,False,Momentum,5,5,5,0,0,0,1.06952,False,2.43333
+simulated,weekend,5.0,6,off,Logistic Regression,49.60068,-0.39932,False,Momentum,5,5,5,0,0,0,0.48939,False,2.76667
+simulated,weekend,5.0,6,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,6,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,6,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,6,off,Random Forest,51.22053,1.22053,False,Momentum,5,5,5,0,0,0,-0.20574,False,2.5
+simulated,weekend,5.0,6,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,7,off,AdaBoost,47.23621,-2.76379,False,Momentum,5,5,5,0,0,0,-0.06319,False,2.6
+simulated,weekend,5.0,7,off,Logistic Regression,48.85625,-1.14375,False,Momentum,5,5,5,0,0,0,-0.25504,False,2.76667
+simulated,weekend,5.0,7,off,Mean reversion,47.03268,-2.96732,,Momentum,5,5,5,0,0,0,0.14127,,
+simulated,weekend,5.0,7,off,Momentum,52.96732,2.96732,,Momentum,5,5,5,0,0,0,-0.14127,,
+simulated,weekend,5.0,7,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,7,off,Random Forest,51.2497,1.2497,False,Momentum,5,5,5,0,0,0,-0.17656,False,2.56667
+simulated,weekend,5.0,7,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,8,off,AdaBoost,48.85166,-1.14834,False,Momentum,5,5,5,0,0,0,1.55226,False,2.33333
+simulated,weekend,5.0,8,off,Logistic Regression,48.87581,-1.12419,False,Momentum,5,5,5,0,0,0,-0.23548,False,2.5
+simulated,weekend,5.0,8,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,8,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,8,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,8,off,Random Forest,49.76869,-0.23131,False,Momentum,5,5,5,0,0,0,-1.65758,False,2.4
+simulated,weekend,5.0,8,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,9,off,AdaBoost,47.34159,-2.65841,False,Momentum,5,5,5,0,0,0,0.04219,False,2.46667
+simulated,weekend,5.0,9,off,Logistic Regression,49.15508,-0.84492,False,Momentum,5,5,5,0,0,0,0.0438,False,2.86667
+simulated,weekend,5.0,9,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,9,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,9,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,9,off,Random Forest,51.67077,1.67077,False,Momentum,5,5,5,0,0,0,0.24451,False,2.66667
+simulated,weekend,5.0,9,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,10,off,AdaBoost,48.2134,-1.7866,False,Momentum,5,5,5,0,0,0,0.91401,False,2.43333
+simulated,weekend,5.0,10,off,Logistic Regression,49.425,-0.575,False,Momentum,5,5,5,0,0,0,0.31371,False,2.76667
+simulated,weekend,5.0,10,off,Mean reversion,46.89454,-3.10546,,Momentum,5,5,5,0,0,0,0.00313,,
+simulated,weekend,5.0,10,off,Momentum,53.10546,3.10546,,Momentum,5,5,5,0,0,0,-0.00313,,
+simulated,weekend,5.0,10,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,10,off,Random Forest,52.16456,2.16456,False,Momentum,5,5,5,0,0,0,0.7383,False,2.4
+simulated,weekend,5.0,10,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,11,off,AdaBoost,48.29705,-1.70295,False,Momentum,5,5,5,0,0,0,0.99765,False,2.4
+simulated,weekend,5.0,11,off,Logistic Regression,49.20101,-0.79899,False,Momentum,5,5,5,0,0,0,0.08972,False,2.83333
+simulated,weekend,5.0,11,off,Mean reversion,46.61633,-3.38367,,Momentum,5,5,5,0,0,0,-0.27507,,
+simulated,weekend,5.0,11,off,Momentum,53.38367,3.38367,,Momentum,5,5,5,0,0,0,0.27507,,
+simulated,weekend,5.0,11,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,11,off,Random Forest,50.7547,0.7547,False,Momentum,5,5,5,0,0,0,-0.67156,False,2.63333
+simulated,weekend,5.0,11,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,12,off,AdaBoost,48.99998,-1.00002,False,Momentum,5,5,5,0,0,0,1.70059,False,2.53333
+simulated,weekend,5.0,12,off,Logistic Regression,48.93806,-1.06194,False,Momentum,5,5,5,0,0,0,-0.17323,False,2.73333
+simulated,weekend,5.0,12,off,Mean reversion,46.76951,-3.23049,,Momentum,5,5,5,0,0,0,-0.1219,,
+simulated,weekend,5.0,12,off,Momentum,53.23049,3.23049,,Momentum,5,5,5,0,0,0,0.1219,,
+simulated,weekend,5.0,12,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,12,off,Random Forest,51.86571,1.86571,False,Momentum,5,5,5,0,0,0,0.43945,False,2.5
+simulated,weekend,5.0,12,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,13,off,AdaBoost,47.73491,-2.26509,False,Momentum,5,5,5,0,0,0,0.43552,False,2.4
+simulated,weekend,5.0,13,off,Logistic Regression,48.82182,-1.17818,False,Momentum,5,5,5,0,0,0,-0.28947,False,2.73333
+simulated,weekend,5.0,13,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,13,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,13,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,13,off,Random Forest,50.73193,0.73193,False,Momentum,5,5,5,0,0,0,-0.69433,False,2.3
+simulated,weekend,5.0,13,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,14,off,AdaBoost,49.01973,-0.98027,False,Momentum,5,5,5,0,0,0,1.72034,False,2.43333
+simulated,weekend,5.0,14,off,Logistic Regression,49.91758,-0.08242,False,Momentum,5,5,5,0,0,0,0.80629,False,2.76667
+simulated,weekend,5.0,14,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,14,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,14,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,14,off,Random Forest,52.72323,2.72323,False,Momentum,5,5,5,0,0,0,1.29697,False,2.53333
+simulated,weekend,5.0,14,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,15,off,AdaBoost,47.78237,-2.21763,False,Momentum,5,5,5,0,0,0,0.48298,False,2.33333
+simulated,weekend,5.0,15,off,Logistic Regression,48.70045,-1.29955,False,Momentum,5,5,5,0,0,0,-0.41083,False,2.56667
+simulated,weekend,5.0,15,off,Mean reversion,46.96857,-3.03143,,Momentum,5,5,5,0,0,0,0.07716,,
+simulated,weekend,5.0,15,off,Momentum,53.03143,3.03143,,Momentum,5,5,5,0,0,0,-0.07716,,
+simulated,weekend,5.0,15,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,15,off,Random Forest,50.79141,0.79141,False,Momentum,5,5,5,0,0,0,-0.63485,False,2.36667
+simulated,weekend,5.0,15,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,16,off,AdaBoost,48.27058,-1.72942,False,Momentum,5,5,5,0,0,0,0.97118,False,2.56667
+simulated,weekend,5.0,16,off,Logistic Regression,49.85079,-0.14921,False,Momentum,5,5,5,0,0,0,0.7395,False,2.83333
+simulated,weekend,5.0,16,off,Mean reversion,46.77063,-3.22937,,Momentum,5,5,5,0,0,0,-0.12077,,
+simulated,weekend,5.0,16,off,Momentum,53.22937,3.22937,,Momentum,5,5,5,0,0,0,0.12077,,
+simulated,weekend,5.0,16,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,16,off,Random Forest,51.3431,1.3431,False,Momentum,5,5,5,0,0,0,-0.08316,False,2.53333
+simulated,weekend,5.0,16,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,17,off,AdaBoost,48.14032,-1.85968,False,Momentum,5,5,5,0,0,0,0.84093,False,2.6
+simulated,weekend,5.0,17,off,Logistic Regression,48.45398,-1.54602,False,Momentum,5,5,5,0,0,0,-0.6573,False,2.7
+simulated,weekend,5.0,17,off,Mean reversion,46.74366,-3.25634,,Momentum,5,5,5,0,0,0,-0.14775,,
+simulated,weekend,5.0,17,off,Momentum,53.25634,3.25634,,Momentum,5,5,5,0,0,0,0.14775,,
+simulated,weekend,5.0,17,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,17,off,Random Forest,51.33309,1.33309,False,Momentum,5,5,5,0,0,0,-0.09317,False,2.46667
+simulated,weekend,5.0,17,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,18,off,AdaBoost,48.44711,-1.55289,False,Momentum,5,5,5,0,0,0,1.14772,False,2.43333
+simulated,weekend,5.0,18,off,Logistic Regression,49.31758,-0.68242,False,Momentum,5,5,5,0,0,0,0.20629,False,2.33333
+simulated,weekend,5.0,18,off,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,18,off,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,18,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,18,off,Random Forest,50.5155,0.5155,False,Momentum,5,5,5,0,0,0,-0.91077,False,2.23333
+simulated,weekend,5.0,18,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,19,off,AdaBoost,47.52304,-2.47696,False,Momentum,5,5,5,0,0,0,0.22364,False,2.33333
+simulated,weekend,5.0,19,off,Logistic Regression,49.23253,-0.76747,False,Momentum,5,5,5,0,0,0,0.12124,False,2.83333
+simulated,weekend,5.0,19,off,Mean reversion,46.88344,-3.11656,,Momentum,5,5,5,0,0,0,-0.00796,,
+simulated,weekend,5.0,19,off,Momentum,53.11656,3.11656,,Momentum,5,5,5,0,0,0,0.00796,,
+simulated,weekend,5.0,19,off,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,5.0,19,off,Random Forest,52.36309,2.36309,False,Momentum,5,5,5,0,0,0,0.93683,False,2.53333
+simulated,weekend,5.0,19,off,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,0,0.0,,
+simulated,weekend,20.0,0,off,AdaBoost,48.63098,-1.36902,False,Momentum,20,20,20,0,0,0,1.33159,False,2.5
+simulated,weekend,20.0,0,off,Logistic Regression,49.41259,-0.58741,False,Momentum,20,20,20,0,0,0,0.3013,False,2.5
+simulated,weekend,20.0,0,off,Mean reversion,46.41381,-3.58619,,Momentum,20,20,20,0,0,0,-0.47759,,
+simulated,weekend,20.0,0,off,Momentum,53.58619,3.58619,,Momentum,20,20,20,0,0,0,0.47759,,
+simulated,weekend,20.0,0,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,0,off,Random Forest,50.99391,0.99391,False,Momentum,20,20,20,0,0,0,-0.43235,False,2.46667
+simulated,weekend,20.0,0,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,1,off,AdaBoost,47.37113,-2.62887,False,Momentum,20,20,20,0,0,0,0.07174,False,2.06667
+simulated,weekend,20.0,1,off,Logistic Regression,49.43068,-0.56932,False,Momentum,20,20,20,0,0,0,0.31939,False,2.4
+simulated,weekend,20.0,1,off,Mean reversion,47.08947,-2.91053,,Momentum,20,20,20,0,0,0,0.19806,,
+simulated,weekend,20.0,1,off,Momentum,52.91053,2.91053,,Momentum,20,20,20,0,0,0,-0.19806,,
+simulated,weekend,20.0,1,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,1,off,Random Forest,50.98361,0.98361,False,Momentum,20,20,20,0,0,0,-0.44266,False,2.36667
+simulated,weekend,20.0,1,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,2,off,AdaBoost,47.70949,-2.29051,False,Momentum,20,20,20,0,0,0,0.4101,False,2.46667
+simulated,weekend,20.0,2,off,Logistic Regression,49.13344,-0.86656,False,Momentum,20,20,20,0,0,0,0.02215,False,2.83333
+simulated,weekend,20.0,2,off,Mean reversion,47.03101,-2.96899,,Momentum,20,20,20,0,0,0,0.1396,,
+simulated,weekend,20.0,2,off,Momentum,52.96899,2.96899,,Momentum,20,20,20,0,0,0,-0.1396,,
+simulated,weekend,20.0,2,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,2,off,Random Forest,51.39062,1.39062,False,Momentum,20,20,20,0,0,0,-0.03564,False,2.46667
+simulated,weekend,20.0,2,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,3,off,AdaBoost,48.46899,-1.53101,False,Momentum,20,20,20,0,0,0,1.16959,False,2.36667
+simulated,weekend,20.0,3,off,Logistic Regression,49.08814,-0.91186,False,Momentum,20,20,20,0,0,0,-0.02314,False,2.56667
+simulated,weekend,20.0,3,off,Mean reversion,46.76744,-3.23256,,Momentum,20,20,20,0,0,0,-0.12397,,
+simulated,weekend,20.0,3,off,Momentum,53.23256,3.23256,,Momentum,20,20,20,0,0,0,0.12397,,
+simulated,weekend,20.0,3,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,3,off,Random Forest,51.89315,1.89315,False,Momentum,20,20,20,0,0,0,0.46688,False,2.56667
+simulated,weekend,20.0,3,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,4,off,AdaBoost,49.163,-0.837,False,Momentum,20,20,20,0,0,0,1.8636,False,2.2
+simulated,weekend,20.0,4,off,Logistic Regression,50.51697,0.51697,False,Momentum,20,20,20,0,0,0,1.40568,False,2.46667
+simulated,weekend,20.0,4,off,Mean reversion,47.16717,-2.83283,,Momentum,20,20,20,0,0,0,0.27576,,
+simulated,weekend,20.0,4,off,Momentum,52.83283,2.83283,,Momentum,20,20,20,0,0,0,-0.27576,,
+simulated,weekend,20.0,4,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,4,off,Random Forest,51.35332,1.35332,False,Momentum,20,20,20,0,0,0,-0.07294,False,2.16667
+simulated,weekend,20.0,4,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,5,off,AdaBoost,48.60943,-1.39057,False,Momentum,20,20,20,0,0,0,1.31004,False,2.1
+simulated,weekend,20.0,5,off,Logistic Regression,47.912,-2.088,False,Momentum,20,20,20,0,0,0,-1.19929,False,2.76667
+simulated,weekend,20.0,5,off,Mean reversion,46.81108,-3.18892,,Momentum,20,20,20,0,0,0,-0.08033,,
+simulated,weekend,20.0,5,off,Momentum,53.18892,3.18892,,Momentum,20,20,20,0,0,0,0.08033,,
+simulated,weekend,20.0,5,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,5,off,Random Forest,51.5109,1.5109,False,Momentum,20,20,20,0,0,0,0.08464,False,2.5
+simulated,weekend,20.0,5,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,6,off,AdaBoost,49.64843,-0.35157,False,Momentum,20,20,20,0,0,0,2.34904,False,2.6
+simulated,weekend,20.0,6,off,Logistic Regression,48.65449,-1.34551,False,Momentum,20,20,20,0,0,0,-0.4568,False,2.76667
+simulated,weekend,20.0,6,off,Mean reversion,46.82969,-3.17031,,Momentum,20,20,20,0,0,0,-0.06172,,
+simulated,weekend,20.0,6,off,Momentum,53.17031,3.17031,,Momentum,20,20,20,0,0,0,0.06172,,
+simulated,weekend,20.0,6,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,6,off,Random Forest,51.678,1.678,False,Momentum,20,20,20,0,0,0,0.25173,False,2.5
+simulated,weekend,20.0,6,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,7,off,AdaBoost,48.80192,-1.19808,False,Momentum,20,20,20,0,0,0,1.50253,False,2.46667
+simulated,weekend,20.0,7,off,Logistic Regression,48.92095,-1.07905,False,Momentum,20,20,20,0,0,0,-0.19034,False,2.83333
+simulated,weekend,20.0,7,off,Mean reversion,46.72271,-3.27729,,Momentum,20,20,20,0,0,0,-0.1687,,
+simulated,weekend,20.0,7,off,Momentum,53.27729,3.27729,,Momentum,20,20,20,0,0,0,0.1687,,
+simulated,weekend,20.0,7,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,7,off,Random Forest,51.59258,1.59258,False,Momentum,20,20,20,0,0,0,0.16632,False,2.43333
+simulated,weekend,20.0,7,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,8,off,AdaBoost,48.92878,-1.07122,False,Momentum,20,20,20,0,0,0,1.62938,False,2.36667
+simulated,weekend,20.0,8,off,Logistic Regression,50.06112,0.06112,False,Momentum,20,20,20,0,0,0,0.94983,False,2.36667
+simulated,weekend,20.0,8,off,Mean reversion,46.75952,-3.24048,,Momentum,20,20,20,0,0,0,-0.13188,,
+simulated,weekend,20.0,8,off,Momentum,53.24048,3.24048,,Momentum,20,20,20,0,0,0,0.13188,,
+simulated,weekend,20.0,8,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,8,off,Random Forest,51.32953,1.32953,False,Momentum,20,20,20,0,0,0,-0.09674,False,2.26667
+simulated,weekend,20.0,8,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,9,off,AdaBoost,49.07691,-0.92309,False,Momentum,20,20,20,0,0,0,1.77752,False,2.3
+simulated,weekend,20.0,9,off,Logistic Regression,51.0687,1.0687,False,Momentum,20,20,20,0,0,0,1.95741,False,2.53333
+simulated,weekend,20.0,9,off,Mean reversion,46.75954,-3.24046,,Momentum,20,20,20,0,0,0,-0.13186,,
+simulated,weekend,20.0,9,off,Momentum,53.24046,3.24046,,Momentum,20,20,20,0,0,0,0.13186,,
+simulated,weekend,20.0,9,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,9,off,Random Forest,50.77078,0.77078,False,Momentum,20,20,20,0,0,0,-0.65548,False,2.1
+simulated,weekend,20.0,9,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,10,off,AdaBoost,49.02906,-0.97094,False,Momentum,20,20,20,0,0,0,1.72966,False,2.2
+simulated,weekend,20.0,10,off,Logistic Regression,47.79251,-2.20749,False,Momentum,20,20,20,0,0,0,-1.31878,False,2.6
+simulated,weekend,20.0,10,off,Mean reversion,46.84872,-3.15128,,Momentum,20,20,20,0,0,0,-0.04269,,
+simulated,weekend,20.0,10,off,Momentum,53.15128,3.15128,,Momentum,20,20,20,0,0,0,0.04269,,
+simulated,weekend,20.0,10,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,10,off,Random Forest,50.51863,0.51863,False,Momentum,20,20,20,0,0,0,-0.90763,False,2.2
+simulated,weekend,20.0,10,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,11,off,AdaBoost,47.70431,-2.29569,False,Momentum,20,20,20,0,0,0,0.40492,False,2.46667
+simulated,weekend,20.0,11,off,Logistic Regression,49.08384,-0.91616,False,Momentum,20,20,20,0,0,0,-0.02745,False,2.56667
+simulated,weekend,20.0,11,off,Mean reversion,46.99823,-3.00177,,Momentum,20,20,20,0,0,0,0.10682,,
+simulated,weekend,20.0,11,off,Momentum,53.00177,3.00177,,Momentum,20,20,20,0,0,0,-0.10682,,
+simulated,weekend,20.0,11,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,11,off,Random Forest,51.79225,1.79225,False,Momentum,20,20,20,0,0,0,0.36599,False,2.43333
+simulated,weekend,20.0,11,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,12,off,AdaBoost,47.83069,-2.16931,False,Momentum,20,20,20,0,0,0,0.53129,False,2.33333
+simulated,weekend,20.0,12,off,Logistic Regression,49.57598,-0.42402,False,Momentum,20,20,20,0,0,0,0.46469,False,2.63333
+simulated,weekend,20.0,12,off,Mean reversion,46.89802,-3.10198,,Momentum,20,20,20,0,0,0,0.00661,,
+simulated,weekend,20.0,12,off,Momentum,53.10198,3.10198,,Momentum,20,20,20,0,0,0,-0.00661,,
+simulated,weekend,20.0,12,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,12,off,Random Forest,50.91606,0.91606,False,Momentum,20,20,20,0,0,0,-0.5102,False,2.4
+simulated,weekend,20.0,12,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,13,off,AdaBoost,48.99452,-1.00548,False,Momentum,20,20,20,0,0,0,1.69512,False,2.5
+simulated,weekend,20.0,13,off,Logistic Regression,51.23611,1.23611,False,Momentum,20,20,20,0,0,0,2.12483,False,2.46667
+simulated,weekend,20.0,13,off,Mean reversion,46.84964,-3.15036,,Momentum,20,20,20,0,0,0,-0.04177,,
+simulated,weekend,20.0,13,off,Momentum,53.15036,3.15036,,Momentum,20,20,20,0,0,0,0.04177,,
+simulated,weekend,20.0,13,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,13,off,Random Forest,50.047,0.047,False,Momentum,20,20,20,0,0,0,-1.37927,False,2.13333
+simulated,weekend,20.0,13,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,14,off,AdaBoost,47.33398,-2.66602,False,Momentum,20,20,20,0,0,0,0.03458,False,2.46667
+simulated,weekend,20.0,14,off,Logistic Regression,48.53391,-1.46609,False,Momentum,20,20,20,0,0,0,-0.57737,False,2.8
+simulated,weekend,20.0,14,off,Mean reversion,46.76162,-3.23838,,Momentum,20,20,20,0,0,0,-0.12979,,
+simulated,weekend,20.0,14,off,Momentum,53.23838,3.23838,,Momentum,20,20,20,0,0,0,0.12979,,
+simulated,weekend,20.0,14,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,14,off,Random Forest,51.92961,1.92961,False,Momentum,20,20,20,0,0,0,0.50335,False,2.46667
+simulated,weekend,20.0,14,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,15,off,AdaBoost,47.53371,-2.46629,False,Momentum,20,20,20,0,0,0,0.23432,False,2.4
+simulated,weekend,20.0,15,off,Logistic Regression,49.82841,-0.17159,False,Momentum,20,20,20,0,0,0,0.71712,False,2.9
+simulated,weekend,20.0,15,off,Mean reversion,47.18998,-2.81002,,Momentum,20,20,20,0,0,0,0.29857,,
+simulated,weekend,20.0,15,off,Momentum,52.81002,2.81002,,Momentum,20,20,20,0,0,0,-0.29857,,
+simulated,weekend,20.0,15,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,15,off,Random Forest,51.88261,1.88261,False,Momentum,20,20,20,0,0,0,0.45635,False,2.36667
+simulated,weekend,20.0,15,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,16,off,AdaBoost,49.67173,-0.32827,False,Momentum,20,20,20,0,0,0,2.37233,False,2.33333
+simulated,weekend,20.0,16,off,Logistic Regression,50.43137,0.43137,False,Momentum,20,20,20,0,0,0,1.32009,False,2.5
+simulated,weekend,20.0,16,off,Mean reversion,46.93127,-3.06873,,Momentum,20,20,20,0,0,0,0.03986,,
+simulated,weekend,20.0,16,off,Momentum,53.06873,3.06873,,Momentum,20,20,20,0,0,0,-0.03986,,
+simulated,weekend,20.0,16,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,16,off,Random Forest,51.63717,1.63717,False,Momentum,20,20,20,0,0,0,0.2109,False,2.4
+simulated,weekend,20.0,16,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,17,off,AdaBoost,47.73257,-2.26743,False,Momentum,20,20,20,0,0,0,0.43318,False,2.23333
+simulated,weekend,20.0,17,off,Logistic Regression,48.48158,-1.51842,False,Momentum,20,20,20,0,0,0,-0.62971,False,2.76667
+simulated,weekend,20.0,17,off,Mean reversion,47.14268,-2.85732,,Momentum,20,20,20,0,0,0,0.25127,,
+simulated,weekend,20.0,17,off,Momentum,52.85732,2.85732,,Momentum,20,20,20,0,0,0,-0.25127,,
+simulated,weekend,20.0,17,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,17,off,Random Forest,50.96465,0.96465,False,Momentum,20,20,20,0,0,0,-0.46161,False,2.36667
+simulated,weekend,20.0,17,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,18,off,AdaBoost,47.85966,-2.14034,False,Momentum,20,20,20,0,0,0,0.56027,False,2.56667
+simulated,weekend,20.0,18,off,Logistic Regression,49.97384,-0.02616,False,Momentum,20,20,20,0,0,0,0.86255,False,2.43333
+simulated,weekend,20.0,18,off,Mean reversion,46.97368,-3.02632,,Momentum,20,20,20,0,0,0,0.08228,,
+simulated,weekend,20.0,18,off,Momentum,53.02632,3.02632,,Momentum,20,20,20,0,0,0,-0.08228,,
+simulated,weekend,20.0,18,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,18,off,Random Forest,50.61014,0.61014,False,Momentum,20,20,20,0,0,0,-0.81612,False,2.46667
+simulated,weekend,20.0,18,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,19,off,AdaBoost,47.81137,-2.18863,False,Momentum,20,20,20,0,0,0,0.51197,False,2.43333
+simulated,weekend,20.0,19,off,Logistic Regression,49.07946,-0.92054,False,Momentum,20,20,20,0,0,0,-0.03183,False,2.66667
+simulated,weekend,20.0,19,off,Mean reversion,46.89644,-3.10356,,Momentum,20,20,20,0,0,0,0.00504,,
+simulated,weekend,20.0,19,off,Momentum,53.10356,3.10356,,Momentum,20,20,20,0,0,0,-0.00504,,
+simulated,weekend,20.0,19,off,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,weekend,20.0,19,off,Random Forest,50.60323,0.60323,False,Momentum,20,20,20,0,0,0,-0.82303,False,2.4
+simulated,weekend,20.0,19,off,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,0,0.0,,
+simulated,shift,1.0,0,on,AdaBoost,47.29419,-2.70581,False,Momentum,1,1,1,0,0,1,-0.0052,False,3.0
+simulated,shift,1.0,0,on,Logistic Regression,49.09737,-0.90263,False,Momentum,1,1,1,0,0,1,-0.01391,False,3.0
+simulated,shift,1.0,0,on,Mean reversion,46.91521,-3.08479,,Momentum,1,1,1,0,0,1,0.0238,,
+simulated,shift,1.0,0,on,Momentum,53.08479,3.08479,,Momentum,1,1,1,0,0,1,-0.0238,,
+simulated,shift,1.0,0,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,0,on,Random Forest,51.20418,1.20418,False,Momentum,1,1,1,0,0,1,-0.22209,False,2.93333
+simulated,shift,1.0,0,on,Random guess,49.67424,-0.32576,,Momentum,1,1,1,0,0,1,0.07908,,
+simulated,shift,1.0,1,on,AdaBoost,47.42371,-2.57629,False,Momentum,1,1,1,0,0,1,0.12431,False,2.96667
+simulated,shift,1.0,1,on,Logistic Regression,49.00542,-0.99458,False,Momentum,1,1,1,0,0,1,-0.10587,False,3.0
+simulated,shift,1.0,1,on,Mean reversion,46.78909,-3.21091,,Momentum,1,1,1,0,0,1,-0.10232,,
+simulated,shift,1.0,1,on,Momentum,53.21091,3.21091,,Momentum,1,1,1,0,0,1,0.10232,,
+simulated,shift,1.0,1,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,1,on,Random Forest,51.41488,1.41488,False,Momentum,1,1,1,0,0,1,-0.01138,False,2.93333
+simulated,shift,1.0,1,on,Random guess,49.62835,-0.37165,,Momentum,1,1,1,0,0,1,0.03319,,
+simulated,shift,1.0,2,on,AdaBoost,47.93872,-2.06128,False,Momentum,1,1,1,0,0,1,0.63933,False,2.96667
+simulated,shift,1.0,2,on,Logistic Regression,49.30433,-0.69567,False,Momentum,1,1,1,0,0,1,0.19304,False,2.93333
+simulated,shift,1.0,2,on,Mean reversion,46.79943,-3.20057,,Momentum,1,1,1,0,0,1,-0.09197,,
+simulated,shift,1.0,2,on,Momentum,53.20057,3.20057,,Momentum,1,1,1,0,0,1,0.09197,,
+simulated,shift,1.0,2,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,2,on,Random Forest,50.76057,0.76057,False,Momentum,1,1,1,0,0,1,-0.66569,False,2.73333
+simulated,shift,1.0,2,on,Random guess,49.55058,-0.44942,,Momentum,1,1,1,0,0,1,-0.04458,,
+simulated,shift,1.0,3,on,AdaBoost,47.82259,-2.17741,False,Momentum,1,1,1,0,0,1,0.52319,False,2.8
+simulated,shift,1.0,3,on,Logistic Regression,49.26538,-0.73462,False,Momentum,1,1,1,0,0,1,0.1541,False,2.76667
+simulated,shift,1.0,3,on,Mean reversion,46.92209,-3.07791,,Momentum,1,1,1,0,0,1,0.03069,,
+simulated,shift,1.0,3,on,Momentum,53.07791,3.07791,,Momentum,1,1,1,0,0,1,-0.03069,,
+simulated,shift,1.0,3,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,3,on,Random Forest,50.93202,0.93202,False,Momentum,1,1,1,0,0,1,-0.49425,False,2.63333
+simulated,shift,1.0,3,on,Random guess,49.91947,-0.08053,,Momentum,1,1,1,0,0,1,0.32431,,
+simulated,shift,1.0,4,on,AdaBoost,46.97743,-3.02257,False,Momentum,1,1,1,0,0,1,-0.32197,False,2.66667
+simulated,shift,1.0,4,on,Logistic Regression,49.10199,-0.89801,False,Momentum,1,1,1,0,0,1,-0.0093,False,2.83333
+simulated,shift,1.0,4,on,Mean reversion,46.92209,-3.07791,,Momentum,1,1,1,0,0,1,0.03069,,
+simulated,shift,1.0,4,on,Momentum,53.07791,3.07791,,Momentum,1,1,1,0,0,1,-0.03069,,
+simulated,shift,1.0,4,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,4,on,Random Forest,50.19879,0.19879,False,Momentum,1,1,1,0,0,1,-1.22747,False,2.63333
+simulated,shift,1.0,4,on,Random guess,49.78218,-0.21782,,Momentum,1,1,1,0,0,1,0.18702,,
+simulated,shift,1.0,5,on,AdaBoost,47.08872,-2.91128,False,Momentum,1,1,1,0,0,1,-0.21068,False,2.63333
+simulated,shift,1.0,5,on,Logistic Regression,49.63688,-0.36312,False,Momentum,1,1,1,0,0,1,0.52559,False,2.76667
+simulated,shift,1.0,5,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,5,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,5,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,5,on,Random Forest,50.8322,0.8322,False,Momentum,1,1,1,0,0,1,-0.59406,False,2.53333
+simulated,shift,1.0,5,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,6,on,AdaBoost,47.30673,-2.69327,False,Momentum,1,1,1,0,0,1,0.00734,False,3.0
+simulated,shift,1.0,6,on,Logistic Regression,48.98081,-1.01919,False,Momentum,1,1,1,0,0,1,-0.13048,False,3.0
+simulated,shift,1.0,6,on,Mean reversion,46.78909,-3.21091,,Momentum,1,1,1,0,0,1,-0.10232,,
+simulated,shift,1.0,6,on,Momentum,53.21091,3.21091,,Momentum,1,1,1,0,0,1,0.10232,,
+simulated,shift,1.0,6,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,6,on,Random Forest,51.4985,1.4985,False,Momentum,1,1,1,0,0,1,0.07224,False,2.93333
+simulated,shift,1.0,6,on,Random guess,49.57245,-0.42755,,Momentum,1,1,1,0,0,1,-0.02271,,
+simulated,shift,1.0,7,on,AdaBoost,47.91796,-2.08204,False,Momentum,1,1,1,0,0,1,0.61856,False,2.63333
+simulated,shift,1.0,7,on,Logistic Regression,48.59456,-1.40544,False,Momentum,1,1,1,0,0,1,-0.51673,False,2.76667
+simulated,shift,1.0,7,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,7,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,7,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,7,on,Random Forest,51.38136,1.38136,False,Momentum,1,1,1,0,0,1,-0.0449,False,2.6
+simulated,shift,1.0,7,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,8,on,AdaBoost,47.33025,-2.66975,False,Momentum,1,1,1,0,0,1,0.03086,False,2.93333
+simulated,shift,1.0,8,on,Logistic Regression,48.85393,-1.14607,False,Momentum,1,1,1,0,0,1,-0.25735,False,2.86667
+simulated,shift,1.0,8,on,Mean reversion,46.86268,-3.13732,,Momentum,1,1,1,0,0,1,-0.02873,,
+simulated,shift,1.0,8,on,Momentum,53.13732,3.13732,,Momentum,1,1,1,0,0,1,0.02873,,
+simulated,shift,1.0,8,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,8,on,Random Forest,51.52221,1.52221,False,Momentum,1,1,1,0,0,1,0.09595,False,2.86667
+simulated,shift,1.0,8,on,Random guess,49.56516,-0.43484,,Momentum,1,1,1,0,0,1,-0.03001,,
+simulated,shift,1.0,9,on,AdaBoost,48.28184,-1.71816,False,Momentum,1,1,1,0,0,1,0.98245,False,2.96667
+simulated,shift,1.0,9,on,Logistic Regression,48.9746,-1.0254,False,Momentum,1,1,1,0,0,1,-0.13669,False,2.96667
+simulated,shift,1.0,9,on,Mean reversion,46.85843,-3.14157,,Momentum,1,1,1,0,0,1,-0.03297,,
+simulated,shift,1.0,9,on,Momentum,53.14157,3.14157,,Momentum,1,1,1,0,0,1,0.03297,,
+simulated,shift,1.0,9,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,9,on,Random Forest,51.03654,1.03654,False,Momentum,1,1,1,0,0,1,-0.38972,False,2.8
+simulated,shift,1.0,9,on,Random guess,49.61513,-0.38487,,Momentum,1,1,1,0,0,1,0.01997,,
+simulated,shift,1.0,10,on,AdaBoost,48.04373,-1.95627,False,Momentum,1,1,1,0,0,1,0.74433,False,2.56667
+simulated,shift,1.0,10,on,Logistic Regression,49.31111,-0.68889,False,Momentum,1,1,1,0,0,1,0.19982,False,2.76667
+simulated,shift,1.0,10,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,10,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,10,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,10,on,Random Forest,51.89937,1.89937,False,Momentum,1,1,1,0,0,1,0.4731,False,2.6
+simulated,shift,1.0,10,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,11,on,AdaBoost,48.1443,-1.8557,False,Momentum,1,1,1,0,0,1,0.84491,False,2.86667
+simulated,shift,1.0,11,on,Logistic Regression,49.93626,-0.06374,False,Momentum,1,1,1,0,0,1,0.82498,False,2.76667
+simulated,shift,1.0,11,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,11,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,11,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,11,on,Random Forest,50.39261,0.39261,False,Momentum,1,1,1,0,0,1,-1.03365,False,2.56667
+simulated,shift,1.0,11,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,12,on,AdaBoost,47.84368,-2.15632,False,Momentum,1,1,1,0,0,1,0.54429,False,2.96667
+simulated,shift,1.0,12,on,Logistic Regression,48.7392,-1.2608,False,Momentum,1,1,1,0,0,1,-0.37209,False,2.93333
+simulated,shift,1.0,12,on,Mean reversion,46.91839,-3.08161,,Momentum,1,1,1,0,0,1,0.02698,,
+simulated,shift,1.0,12,on,Momentum,53.08161,3.08161,,Momentum,1,1,1,0,0,1,-0.02698,,
+simulated,shift,1.0,12,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,12,on,Random Forest,50.95945,0.95945,False,Momentum,1,1,1,0,0,1,-0.46681,False,2.8
+simulated,shift,1.0,12,on,Random guess,49.56029,-0.43971,,Momentum,1,1,1,0,0,1,-0.03487,,
+simulated,shift,1.0,13,on,AdaBoost,47.12074,-2.87926,False,Momentum,1,1,1,0,0,1,-0.17865,False,2.96667
+simulated,shift,1.0,13,on,Logistic Regression,48.98339,-1.01661,False,Momentum,1,1,1,0,0,1,-0.1279,False,2.93333
+simulated,shift,1.0,13,on,Mean reversion,46.95738,-3.04262,,Momentum,1,1,1,0,0,1,0.06597,,
+simulated,shift,1.0,13,on,Momentum,53.04262,3.04262,,Momentum,1,1,1,0,0,1,-0.06597,,
+simulated,shift,1.0,13,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,13,on,Random Forest,51.23561,1.23561,False,Momentum,1,1,1,0,0,1,-0.19066,False,2.86667
+simulated,shift,1.0,13,on,Random guess,49.65444,-0.34556,,Momentum,1,1,1,0,0,1,0.05928,,
+simulated,shift,1.0,14,on,AdaBoost,46.95378,-3.04622,False,Momentum,1,1,1,0,0,1,-0.34561,False,2.7
+simulated,shift,1.0,14,on,Logistic Regression,48.7688,-1.2312,False,Momentum,1,1,1,0,0,1,-0.34248,False,2.76667
+simulated,shift,1.0,14,on,Mean reversion,46.92581,-3.07419,,Momentum,1,1,1,0,0,1,0.03441,,
+simulated,shift,1.0,14,on,Momentum,53.07419,3.07419,,Momentum,1,1,1,0,0,1,-0.03441,,
+simulated,shift,1.0,14,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,14,on,Random Forest,50.70993,0.70993,False,Momentum,1,1,1,0,0,1,-0.71634,False,2.6
+simulated,shift,1.0,14,on,Random guess,49.87447,-0.12553,,Momentum,1,1,1,0,0,1,0.27931,,
+simulated,shift,1.0,15,on,AdaBoost,47.78237,-2.21763,False,Momentum,1,1,1,0,0,1,0.48298,False,2.73333
+simulated,shift,1.0,15,on,Logistic Regression,49.49185,-0.50815,False,Momentum,1,1,1,0,0,1,0.38057,False,2.73333
+simulated,shift,1.0,15,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,15,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,15,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,15,on,Random Forest,51.61287,1.61287,False,Momentum,1,1,1,0,0,1,0.1866,False,2.5
+simulated,shift,1.0,15,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,16,on,AdaBoost,47.38054,-2.61946,False,Momentum,1,1,1,0,0,1,0.08115,False,3.0
+simulated,shift,1.0,16,on,Logistic Regression,49.07139,-0.92861,False,Momentum,1,1,1,0,0,1,-0.03989,False,3.0
+simulated,shift,1.0,16,on,Mean reversion,46.91786,-3.08214,,Momentum,1,1,1,0,0,1,0.02646,,
+simulated,shift,1.0,16,on,Momentum,53.08214,3.08214,,Momentum,1,1,1,0,0,1,-0.02646,,
+simulated,shift,1.0,16,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,16,on,Random Forest,51.38562,1.38562,False,Momentum,1,1,1,0,0,1,-0.04064,False,3.0
+simulated,shift,1.0,16,on,Random guess,49.68562,-0.31438,,Momentum,1,1,1,0,0,1,0.09046,,
+simulated,shift,1.0,17,on,AdaBoost,48.0991,-1.9009,False,Momentum,1,1,1,0,0,1,0.7997,False,2.83333
+simulated,shift,1.0,17,on,Logistic Regression,50.71451,0.71451,False,Momentum,1,1,1,0,0,1,1.60322,False,2.93333
+simulated,shift,1.0,17,on,Mean reversion,46.85343,-3.14657,,Momentum,1,1,1,0,0,1,-0.03797,,
+simulated,shift,1.0,17,on,Momentum,53.14657,3.14657,,Momentum,1,1,1,0,0,1,0.03797,,
+simulated,shift,1.0,17,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,17,on,Random Forest,52.16205,2.16205,False,Momentum,1,1,1,0,0,1,0.73579,False,2.7
+simulated,shift,1.0,17,on,Random guess,49.50848,-0.49152,,Momentum,1,1,1,0,0,1,-0.08668,,
+simulated,shift,1.0,18,on,AdaBoost,45.9461,-4.0539,False,Momentum,1,1,1,0,0,1,-1.3533,False,2.76667
+simulated,shift,1.0,18,on,Logistic Regression,47.78197,-2.21803,False,Momentum,1,1,1,0,0,1,-1.32932,False,2.76667
+simulated,shift,1.0,18,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,18,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,18,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,18,on,Random Forest,51.22194,1.22194,False,Momentum,1,1,1,0,0,1,-0.20432,False,2.66667
+simulated,shift,1.0,18,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,19,on,AdaBoost,47.30282,-2.69718,False,Momentum,1,1,1,0,0,1,0.00343,False,2.8
+simulated,shift,1.0,19,on,Logistic Regression,48.88847,-1.11153,False,Momentum,1,1,1,0,0,1,-0.22281,False,2.96667
+simulated,shift,1.0,19,on,Mean reversion,46.91839,-3.08161,,Momentum,1,1,1,0,0,1,0.02698,,
+simulated,shift,1.0,19,on,Momentum,53.08161,3.08161,,Momentum,1,1,1,0,0,1,-0.02698,,
+simulated,shift,1.0,19,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,shift,1.0,19,on,Random Forest,50.91886,0.91886,False,Momentum,1,1,1,0,0,1,-0.5074,False,2.76667
+simulated,shift,1.0,19,on,Random guess,49.61513,-0.38487,,Momentum,1,1,1,0,0,1,0.01997,,
+simulated,shift,5.0,0,on,AdaBoost,47.5903,-2.4097,False,Momentum,5,5,5,0,0,5,0.2909,False,2.83333
+simulated,shift,5.0,0,on,Logistic Regression,49.44837,-0.55163,False,Momentum,5,5,5,0,0,5,0.33709,False,2.6
+simulated,shift,5.0,0,on,Mean reversion,46.89739,-3.10261,,Momentum,5,5,5,0,0,5,0.00598,,
+simulated,shift,5.0,0,on,Momentum,53.10261,3.10261,,Momentum,5,5,5,0,0,5,-0.00598,,
+simulated,shift,5.0,0,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,0,on,Random Forest,50.67752,0.67752,False,Momentum,5,5,5,0,0,5,-0.74874,False,2.56667
+simulated,shift,5.0,0,on,Random guess,49.75978,-0.24022,,Momentum,5,5,5,0,0,5,0.16462,,
+simulated,shift,5.0,1,on,AdaBoost,48.58544,-1.41456,False,Momentum,5,4,4,1,1,4,1.28605,False,2.6
+simulated,shift,5.0,1,on,Logistic Regression,49.18559,-0.81441,False,Momentum,5,4,4,1,1,4,0.07431,False,2.63333
+simulated,shift,5.0,1,on,Mean reversion,46.91827,-3.08173,,Momentum,5,4,4,1,1,4,0.02687,,
+simulated,shift,5.0,1,on,Momentum,53.08173,3.08173,,Momentum,5,4,4,1,1,4,-0.02687,,
+simulated,shift,5.0,1,on,Most common class,50.0,0.0,,Momentum,5,4,4,1,1,4,0.0,,
+simulated,shift,5.0,1,on,Random Forest,52.1133,2.1133,False,Momentum,5,4,4,1,1,4,0.68704,False,2.5
+simulated,shift,5.0,1,on,Random guess,49.6556,-0.3444,,Momentum,5,4,4,1,1,4,0.06044,,
+simulated,shift,5.0,2,on,AdaBoost,48.34156,-1.65844,False,Momentum,5,5,5,0,0,5,1.04216,False,2.73333
+simulated,shift,5.0,2,on,Logistic Regression,48.49427,-1.50573,False,Momentum,5,5,5,0,0,5,-0.61702,False,2.83333
+simulated,shift,5.0,2,on,Mean reversion,46.79182,-3.20818,,Momentum,5,5,5,0,0,5,-0.09958,,
+simulated,shift,5.0,2,on,Momentum,53.20818,3.20818,,Momentum,5,5,5,0,0,5,0.09958,,
+simulated,shift,5.0,2,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,2,on,Random Forest,51.38919,1.38919,False,Momentum,5,5,5,0,0,5,-0.03707,False,2.46667
+simulated,shift,5.0,2,on,Random guess,49.60552,-0.39448,,Momentum,5,5,5,0,0,5,0.01036,,
+simulated,shift,5.0,3,on,AdaBoost,46.92108,-3.07892,False,Momentum,5,5,5,0,0,5,-0.37831,False,2.46667
+simulated,shift,5.0,3,on,Logistic Regression,47.86063,-2.13937,False,Momentum,5,5,5,0,0,5,-1.25065,False,2.8
+simulated,shift,5.0,3,on,Mean reversion,46.93755,-3.06245,,Momentum,5,5,5,0,0,5,0.04614,,
+simulated,shift,5.0,3,on,Momentum,53.06245,3.06245,,Momentum,5,5,5,0,0,5,-0.04614,,
+simulated,shift,5.0,3,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,3,on,Random Forest,50.98783,0.98783,False,Momentum,5,5,5,0,0,5,-0.43843,False,2.56667
+simulated,shift,5.0,3,on,Random guess,49.66027,-0.33973,,Momentum,5,5,5,0,0,5,0.06511,,
+simulated,shift,5.0,4,on,AdaBoost,49.44116,-0.55884,False,Momentum,5,5,5,0,0,5,2.14176,False,2.63333
+simulated,shift,5.0,4,on,Logistic Regression,50.10001,0.10001,False,Momentum,5,5,5,0,0,5,0.98872,False,2.8
+simulated,shift,5.0,4,on,Mean reversion,46.92499,-3.07501,,Momentum,5,5,5,0,0,5,0.03358,,
+simulated,shift,5.0,4,on,Momentum,53.07501,3.07501,,Momentum,5,5,5,0,0,5,-0.03358,,
+simulated,shift,5.0,4,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,4,on,Random Forest,51.24296,1.24296,False,Momentum,5,5,5,0,0,5,-0.1833,False,2.56667
+simulated,shift,5.0,4,on,Random guess,49.5456,-0.4544,,Momentum,5,5,5,0,0,5,-0.04956,,
+simulated,shift,5.0,5,on,AdaBoost,48.53253,-1.46747,False,Momentum,5,5,5,0,0,5,1.23314,False,2.13333
+simulated,shift,5.0,5,on,Logistic Regression,49.24409,-0.75591,False,Momentum,5,5,5,0,0,5,0.1328,False,2.66667
+simulated,shift,5.0,5,on,Mean reversion,46.83123,-3.16877,,Momentum,5,5,5,0,0,5,-0.06018,,
+simulated,shift,5.0,5,on,Momentum,53.16877,3.16877,,Momentum,5,5,5,0,0,5,0.06018,,
+simulated,shift,5.0,5,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,5,on,Random Forest,50.974,0.974,False,Momentum,5,5,5,0,0,5,-0.45226,False,2.4
+simulated,shift,5.0,5,on,Random guess,49.72352,-0.27648,,Momentum,5,5,5,0,0,5,0.12836,,
+simulated,shift,5.0,6,on,AdaBoost,48.40249,-1.59751,False,Momentum,5,5,5,0,0,5,1.1031,False,2.23333
+simulated,shift,5.0,6,on,Logistic Regression,49.23953,-0.76047,False,Momentum,5,5,5,0,0,5,0.12824,False,2.73333
+simulated,shift,5.0,6,on,Mean reversion,46.88696,-3.11304,,Momentum,5,5,5,0,0,5,-0.00445,,
+simulated,shift,5.0,6,on,Momentum,53.11304,3.11304,,Momentum,5,5,5,0,0,5,0.00445,,
+simulated,shift,5.0,6,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,6,on,Random Forest,51.35501,1.35501,False,Momentum,5,5,5,0,0,5,-0.07125,False,2.53333
+simulated,shift,5.0,6,on,Random guess,49.54109,-0.45891,,Momentum,5,5,5,0,0,5,-0.05407,,
+simulated,shift,5.0,7,on,AdaBoost,48.66213,-1.33787,False,Momentum,5,5,5,0,0,5,1.36273,False,2.43333
+simulated,shift,5.0,7,on,Logistic Regression,48.77932,-1.22068,False,Momentum,5,5,5,0,0,5,-0.33197,False,2.63333
+simulated,shift,5.0,7,on,Mean reversion,46.94596,-3.05404,,Momentum,5,5,5,0,0,5,0.05456,,
+simulated,shift,5.0,7,on,Momentum,53.05404,3.05404,,Momentum,5,5,5,0,0,5,-0.05456,,
+simulated,shift,5.0,7,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,7,on,Random Forest,51.62206,1.62206,False,Momentum,5,5,5,0,0,5,0.1958,False,2.6
+simulated,shift,5.0,7,on,Random guess,49.3964,-0.6036,,Momentum,5,5,5,0,0,5,-0.19876,,
+simulated,shift,5.0,8,on,AdaBoost,48.13036,-1.86964,False,Momentum,5,5,5,0,0,5,0.83096,False,2.83333
+simulated,shift,5.0,8,on,Logistic Regression,50.40455,0.40455,False,Momentum,5,5,5,0,0,5,1.29326,False,2.66667
+simulated,shift,5.0,8,on,Mean reversion,46.84924,-3.15076,,Momentum,5,5,5,0,0,5,-0.04217,,
+simulated,shift,5.0,8,on,Momentum,53.15076,3.15076,,Momentum,5,5,5,0,0,5,0.04217,,
+simulated,shift,5.0,8,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,8,on,Random Forest,51.61689,1.61689,False,Momentum,5,5,5,0,0,5,0.19063,False,2.53333
+simulated,shift,5.0,8,on,Random guess,49.55465,-0.44535,,Momentum,5,5,5,0,0,5,-0.04051,,
+simulated,shift,5.0,9,on,AdaBoost,47.35164,-2.64836,False,Momentum,5,5,5,0,0,5,0.05225,False,2.43333
+simulated,shift,5.0,9,on,Logistic Regression,48.80719,-1.19281,False,Momentum,5,5,5,0,0,5,-0.3041,False,2.8
+simulated,shift,5.0,9,on,Mean reversion,46.92138,-3.07862,,Momentum,5,5,5,0,0,5,0.02997,,
+simulated,shift,5.0,9,on,Momentum,53.07862,3.07862,,Momentum,5,5,5,0,0,5,-0.02997,,
+simulated,shift,5.0,9,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,9,on,Random Forest,51.26796,1.26796,False,Momentum,5,5,5,0,0,5,-0.1583,False,2.53333
+simulated,shift,5.0,9,on,Random guess,49.74924,-0.25076,,Momentum,5,5,5,0,0,5,0.15408,,
+simulated,shift,5.0,10,on,AdaBoost,48.33717,-1.66283,False,Momentum,5,5,5,0,0,5,1.03778,False,2.93333
+simulated,shift,5.0,10,on,Logistic Regression,48.55913,-1.44087,False,Momentum,5,5,5,0,0,5,-0.55216,False,2.8
+simulated,shift,5.0,10,on,Mean reversion,46.87839,-3.12161,,Momentum,5,5,5,0,0,5,-0.01302,,
+simulated,shift,5.0,10,on,Momentum,53.12161,3.12161,,Momentum,5,5,5,0,0,5,0.01302,,
+simulated,shift,5.0,10,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,10,on,Random Forest,51.02582,1.02582,False,Momentum,5,5,5,0,0,5,-0.40044,False,2.6
+simulated,shift,5.0,10,on,Random guess,49.89736,-0.10264,,Momentum,5,5,5,0,0,5,0.3022,,
+simulated,shift,5.0,11,on,AdaBoost,47.75592,-2.24408,False,Momentum,5,5,5,0,0,5,0.45652,False,2.86667
+simulated,shift,5.0,11,on,Logistic Regression,48.87565,-1.12435,False,Momentum,5,5,5,0,0,5,-0.23564,False,2.73333
+simulated,shift,5.0,11,on,Mean reversion,46.90439,-3.09561,,Momentum,5,5,5,0,0,5,0.01298,,
+simulated,shift,5.0,11,on,Momentum,53.09561,3.09561,,Momentum,5,5,5,0,0,5,-0.01298,,
+simulated,shift,5.0,11,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,11,on,Random Forest,50.76051,0.76051,False,Momentum,5,5,5,0,0,5,-0.66575,False,2.66667
+simulated,shift,5.0,11,on,Random guess,49.71812,-0.28188,,Momentum,5,5,5,0,0,5,0.12296,,
+simulated,shift,5.0,12,on,AdaBoost,47.69901,-2.30099,False,Momentum,5,5,5,0,0,5,0.39961,False,2.96667
+simulated,shift,5.0,12,on,Logistic Regression,48.83869,-1.16131,False,Momentum,5,5,5,0,0,5,-0.2726,False,3.0
+simulated,shift,5.0,12,on,Mean reversion,46.9366,-3.0634,,Momentum,5,5,5,0,0,5,0.04519,,
+simulated,shift,5.0,12,on,Momentum,53.0634,3.0634,,Momentum,5,5,5,0,0,5,-0.04519,,
+simulated,shift,5.0,12,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,12,on,Random Forest,51.6394,1.6394,False,Momentum,5,5,5,0,0,5,0.21314,False,2.73333
+simulated,shift,5.0,12,on,Random guess,49.53908,-0.46092,,Momentum,5,5,5,0,0,5,-0.05608,,
+simulated,shift,5.0,13,on,AdaBoost,47.28505,-2.71495,False,Momentum,5,5,5,0,0,5,-0.01435,False,2.3
+simulated,shift,5.0,13,on,Logistic Regression,48.62679,-1.37321,False,Momentum,5,5,5,0,0,5,-0.4845,False,2.63333
+simulated,shift,5.0,13,on,Mean reversion,46.89995,-3.10005,,Momentum,5,5,5,0,0,5,0.00854,,
+simulated,shift,5.0,13,on,Momentum,53.10005,3.10005,,Momentum,5,5,5,0,0,5,-0.00854,,
+simulated,shift,5.0,13,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,13,on,Random Forest,51.19341,1.19341,False,Momentum,5,5,5,0,0,5,-0.23285,False,2.4
+simulated,shift,5.0,13,on,Random guess,49.73888,-0.26112,,Momentum,5,5,5,0,0,5,0.14372,,
+simulated,shift,5.0,14,on,AdaBoost,47.15951,-2.84049,False,Momentum,5,5,5,0,0,5,-0.13988,False,2.56667
+simulated,shift,5.0,14,on,Logistic Regression,47.78399,-2.21601,False,Momentum,5,5,5,0,0,5,-1.32729,False,2.8
+simulated,shift,5.0,14,on,Mean reversion,46.9149,-3.0851,,Momentum,5,5,5,0,0,5,0.02349,,
+simulated,shift,5.0,14,on,Momentum,53.0851,3.0851,,Momentum,5,5,5,0,0,5,-0.02349,,
+simulated,shift,5.0,14,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,14,on,Random Forest,50.08228,0.08228,False,Momentum,5,5,5,0,0,5,-1.34399,False,2.43333
+simulated,shift,5.0,14,on,Random guess,49.58571,-0.41429,,Momentum,5,5,5,0,0,5,-0.00945,,
+simulated,shift,5.0,15,on,AdaBoost,47.38947,-2.61053,False,Momentum,5,5,5,0,0,5,0.09008,False,2.73333
+simulated,shift,5.0,15,on,Logistic Regression,49.12652,-0.87348,False,Momentum,5,5,5,0,0,5,0.01523,False,2.83333
+simulated,shift,5.0,15,on,Mean reversion,46.92499,-3.07501,,Momentum,5,5,5,0,0,5,0.03358,,
+simulated,shift,5.0,15,on,Momentum,53.07501,3.07501,,Momentum,5,5,5,0,0,5,-0.03358,,
+simulated,shift,5.0,15,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,15,on,Random Forest,50.98873,0.98873,False,Momentum,5,5,5,0,0,5,-0.43753,False,2.76667
+simulated,shift,5.0,15,on,Random guess,49.5456,-0.4544,,Momentum,5,5,5,0,0,5,-0.04956,,
+simulated,shift,5.0,16,on,AdaBoost,47.93521,-2.06479,False,Momentum,5,5,5,0,0,5,0.63581,False,2.43333
+simulated,shift,5.0,16,on,Logistic Regression,51.03735,1.03735,False,Momentum,5,5,5,0,0,5,1.92606,False,2.53333
+simulated,shift,5.0,16,on,Mean reversion,46.84839,-3.15161,,Momentum,5,5,5,0,0,5,-0.04301,,
+simulated,shift,5.0,16,on,Momentum,53.15161,3.15161,,Momentum,5,5,5,0,0,5,0.04301,,
+simulated,shift,5.0,16,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,16,on,Random Forest,51.82198,1.82198,False,Momentum,5,5,5,0,0,5,0.39572,False,2.43333
+simulated,shift,5.0,16,on,Random guess,49.31844,-0.68156,,Momentum,5,5,5,0,0,5,-0.27672,,
+simulated,shift,5.0,17,on,AdaBoost,47.65136,-2.34864,False,Momentum,5,5,5,0,0,5,0.35197,False,2.53333
+simulated,shift,5.0,17,on,Logistic Regression,48.82573,-1.17427,False,Momentum,5,5,5,0,0,5,-0.28556,False,2.63333
+simulated,shift,5.0,17,on,Mean reversion,46.70007,-3.29993,,Momentum,5,5,5,0,0,5,-0.19134,,
+simulated,shift,5.0,17,on,Momentum,53.29993,3.29993,,Momentum,5,5,5,0,0,5,0.19134,,
+simulated,shift,5.0,17,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,17,on,Random Forest,51.31338,1.31338,False,Momentum,5,5,5,0,0,5,-0.11289,False,2.36667
+simulated,shift,5.0,17,on,Random guess,49.90742,-0.09258,,Momentum,5,5,5,0,0,5,0.31226,,
+simulated,shift,5.0,18,on,AdaBoost,47.03887,-2.96113,False,Momentum,5,5,5,0,0,5,-0.26052,False,2.53333
+simulated,shift,5.0,18,on,Logistic Regression,48.33168,-1.66832,False,Momentum,5,5,5,0,0,5,-0.77961,False,2.6
+simulated,shift,5.0,18,on,Mean reversion,46.95791,-3.04209,,Momentum,5,5,5,0,0,5,0.06651,,
+simulated,shift,5.0,18,on,Momentum,53.04209,3.04209,,Momentum,5,5,5,0,0,5,-0.06651,,
+simulated,shift,5.0,18,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,18,on,Random Forest,50.14824,0.14824,False,Momentum,5,5,5,0,0,5,-1.27803,False,2.43333
+simulated,shift,5.0,18,on,Random guess,49.81495,-0.18505,,Momentum,5,5,5,0,0,5,0.21979,,
+simulated,shift,5.0,19,on,AdaBoost,47.17611,-2.82389,False,Momentum,5,5,5,0,0,5,-0.12329,False,2.46667
+simulated,shift,5.0,19,on,Logistic Regression,48.20984,-1.79016,False,Momentum,5,5,5,0,0,5,-0.90144,False,2.8
+simulated,shift,5.0,19,on,Mean reversion,46.76221,-3.23779,,Momentum,5,5,5,0,0,5,-0.1292,,
+simulated,shift,5.0,19,on,Momentum,53.23779,3.23779,,Momentum,5,5,5,0,0,5,0.1292,,
+simulated,shift,5.0,19,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,shift,5.0,19,on,Random Forest,51.19757,1.19757,False,Momentum,5,5,5,0,0,5,-0.22869,False,2.36667
+simulated,shift,5.0,19,on,Random guess,49.58784,-0.41216,,Momentum,5,5,5,0,0,5,-0.00732,,
+simulated,shift,20.0,0,on,AdaBoost,49.32083,-0.67917,False,Momentum,20,19,19,1,1,19,2.02144,False,2.33333
+simulated,shift,20.0,0,on,Logistic Regression,48.14106,-1.85894,False,Momentum,20,19,19,1,1,19,-0.97023,False,2.43333
+simulated,shift,20.0,0,on,Mean reversion,46.84592,-3.15408,,Momentum,20,19,19,1,1,19,-0.04548,,
+simulated,shift,20.0,0,on,Momentum,53.15408,3.15408,,Momentum,20,19,19,1,1,19,0.04548,,
+simulated,shift,20.0,0,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,0,on,Random Forest,50.5299,0.5299,False,Momentum,20,19,19,1,1,19,-0.89636,False,2.43333
+simulated,shift,20.0,0,on,Random guess,50.30822,0.30822,,Momentum,20,19,19,1,1,19,0.71306,,
+simulated,shift,20.0,1,on,AdaBoost,49.06045,-0.93955,False,Momentum,20,20,20,0,0,20,1.76106,False,2.7
+simulated,shift,20.0,1,on,Logistic Regression,50.21538,0.21538,False,Momentum,20,20,20,0,0,20,1.10409,False,2.43333
+simulated,shift,20.0,1,on,Mean reversion,46.40816,-3.59184,,Momentum,20,20,20,0,0,20,-0.48325,,
+simulated,shift,20.0,1,on,Momentum,53.59184,3.59184,,Momentum,20,20,20,0,0,20,0.48325,,
+simulated,shift,20.0,1,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,1,on,Random Forest,52.22435,2.22435,False,Momentum,20,20,20,0,0,20,0.79809,False,2.56667
+simulated,shift,20.0,1,on,Random guess,50.00216,0.00216,,Momentum,20,20,20,0,0,20,0.407,,
+simulated,shift,20.0,2,on,AdaBoost,49.02364,-0.97636,False,Momentum,20,20,20,0,0,20,1.72424,False,2.5
+simulated,shift,20.0,2,on,Logistic Regression,49.7006,-0.2994,False,Momentum,20,20,20,0,0,20,0.58931,False,2.36667
+simulated,shift,20.0,2,on,Mean reversion,47.1634,-2.8366,,Momentum,20,20,20,0,0,20,0.27199,,
+simulated,shift,20.0,2,on,Momentum,52.8366,2.8366,,Momentum,20,20,20,0,0,20,-0.27199,,
+simulated,shift,20.0,2,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,2,on,Random Forest,51.44885,1.44885,False,Momentum,20,20,20,0,0,20,0.02259,False,2.3
+simulated,shift,20.0,2,on,Random guess,49.81348,-0.18652,,Momentum,20,20,20,0,0,20,0.21832,,
+simulated,shift,20.0,3,on,AdaBoost,48.80099,-1.19901,False,Momentum,20,20,20,0,0,20,1.5016,False,2.43333
+simulated,shift,20.0,3,on,Logistic Regression,48.87606,-1.12394,False,Momentum,20,20,20,0,0,20,-0.23522,False,2.7
+simulated,shift,20.0,3,on,Mean reversion,46.76481,-3.23519,,Momentum,20,20,20,0,0,20,-0.12659,,
+simulated,shift,20.0,3,on,Momentum,53.23519,3.23519,,Momentum,20,20,20,0,0,20,0.12659,,
+simulated,shift,20.0,3,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,3,on,Random Forest,51.47606,1.47606,False,Momentum,20,20,20,0,0,20,0.0498,False,2.46667
+simulated,shift,20.0,3,on,Random guess,50.24378,0.24378,,Momentum,20,20,20,0,0,20,0.64862,,
+simulated,shift,20.0,4,on,AdaBoost,47.01088,-2.98912,False,Momentum,20,19,19,1,1,19,-0.28851,False,2.76667
+simulated,shift,20.0,4,on,Logistic Regression,49.58678,-0.41322,False,Momentum,20,19,19,1,1,19,0.47549,False,2.83333
+simulated,shift,20.0,4,on,Mean reversion,47.0994,-2.9006,,Momentum,20,19,19,1,1,19,0.20799,,
+simulated,shift,20.0,4,on,Momentum,52.9006,2.9006,,Momentum,20,19,19,1,1,19,-0.20799,,
+simulated,shift,20.0,4,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,4,on,Random Forest,50.98588,0.98588,False,Momentum,20,19,19,1,1,19,-0.44039,False,2.6
+simulated,shift,20.0,4,on,Random guess,50.15288,0.15288,,Momentum,20,19,19,1,1,19,0.55772,,
+simulated,shift,20.0,5,on,AdaBoost,49.65518,-0.34482,False,Momentum,20,20,20,0,0,20,2.35579,False,2.3
+simulated,shift,20.0,5,on,Logistic Regression,50.97499,0.97499,False,Momentum,20,20,20,0,0,20,1.8637,False,2.46667
+simulated,shift,20.0,5,on,Mean reversion,46.87157,-3.12843,,Momentum,20,20,20,0,0,20,-0.01984,,
+simulated,shift,20.0,5,on,Momentum,53.12843,3.12843,,Momentum,20,20,20,0,0,20,0.01984,,
+simulated,shift,20.0,5,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,5,on,Random Forest,51.42755,1.42755,False,Momentum,20,20,20,0,0,20,0.00129,False,2.3
+simulated,shift,20.0,5,on,Random guess,50.06645,0.06645,,Momentum,20,20,20,0,0,20,0.47129,,
+simulated,shift,20.0,6,on,AdaBoost,47.17382,-2.82618,False,Momentum,20,19,19,1,1,19,-0.12557,False,2.4
+simulated,shift,20.0,6,on,Logistic Regression,48.7211,-1.2789,False,Momentum,20,19,19,1,1,19,-0.39018,False,2.76667
+simulated,shift,20.0,6,on,Mean reversion,46.87935,-3.12065,,Momentum,20,19,19,1,1,19,-0.01206,,
+simulated,shift,20.0,6,on,Momentum,53.12065,3.12065,,Momentum,20,19,19,1,1,19,0.01206,,
+simulated,shift,20.0,6,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,6,on,Random Forest,50.85901,0.85901,False,Momentum,20,19,19,1,1,19,-0.56725,False,2.3
+simulated,shift,20.0,6,on,Random guess,50.07762,0.07762,,Momentum,20,19,19,1,1,19,0.48246,,
+simulated,shift,20.0,7,on,AdaBoost,48.50367,-1.49633,False,Momentum,20,18,18,2,2,18,1.20427,False,2.6
+simulated,shift,20.0,7,on,Logistic Regression,49.18331,-0.81669,False,Momentum,20,18,18,2,2,18,0.07202,False,2.8
+simulated,shift,20.0,7,on,Mean reversion,46.92022,-3.07978,,Momentum,20,18,18,2,2,18,0.02882,,
+simulated,shift,20.0,7,on,Momentum,53.07978,3.07978,,Momentum,20,18,18,2,2,18,-0.02882,,
+simulated,shift,20.0,7,on,Most common class,50.0,0.0,,Momentum,20,18,18,2,2,18,0.0,,
+simulated,shift,20.0,7,on,Random Forest,50.84117,0.84117,False,Momentum,20,18,18,2,2,18,-0.58509,False,2.36667
+simulated,shift,20.0,7,on,Random guess,50.47539,0.47539,,Momentum,20,18,18,2,2,18,0.88023,,
+simulated,shift,20.0,8,on,AdaBoost,48.44397,-1.55603,False,Momentum,20,19,19,1,1,19,1.14458,False,2.23333
+simulated,shift,20.0,8,on,Logistic Regression,49.92713,-0.07287,False,Momentum,20,19,19,1,1,19,0.81584,False,2.66667
+simulated,shift,20.0,8,on,Mean reversion,46.77808,-3.22192,,Momentum,20,19,19,1,1,19,-0.11332,,
+simulated,shift,20.0,8,on,Momentum,53.22192,3.22192,,Momentum,20,19,19,1,1,19,0.11332,,
+simulated,shift,20.0,8,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,8,on,Random Forest,51.49914,1.49914,False,Momentum,20,19,19,1,1,19,0.07288,False,2.4
+simulated,shift,20.0,8,on,Random guess,50.05555,0.05555,,Momentum,20,19,19,1,1,19,0.46039,,
+simulated,shift,20.0,9,on,AdaBoost,48.47161,-1.52839,False,Momentum,20,20,20,0,0,20,1.17221,False,2.6
+simulated,shift,20.0,9,on,Logistic Regression,48.90876,-1.09124,False,Momentum,20,20,20,0,0,20,-0.20253,False,2.66667
+simulated,shift,20.0,9,on,Mean reversion,46.96315,-3.03685,,Momentum,20,20,20,0,0,20,0.07175,,
+simulated,shift,20.0,9,on,Momentum,53.03685,3.03685,,Momentum,20,20,20,0,0,20,-0.07175,,
+simulated,shift,20.0,9,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,9,on,Random Forest,52.40095,2.40095,False,Momentum,20,20,20,0,0,20,0.97468,False,2.5
+simulated,shift,20.0,9,on,Random guess,50.61363,0.61363,,Momentum,20,20,20,0,0,20,1.01847,,
+simulated,shift,20.0,10,on,AdaBoost,47.55641,-2.44359,False,Momentum,20,19,19,1,1,19,0.25702,False,2.46667
+simulated,shift,20.0,10,on,Logistic Regression,48.45402,-1.54598,False,Momentum,20,19,19,1,1,19,-0.65727,False,2.6
+simulated,shift,20.0,10,on,Mean reversion,47.18066,-2.81934,,Momentum,20,19,19,1,1,19,0.28926,,
+simulated,shift,20.0,10,on,Momentum,52.81934,2.81934,,Momentum,20,19,19,1,1,19,-0.28926,,
+simulated,shift,20.0,10,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,10,on,Random Forest,50.44775,0.44775,False,Momentum,20,19,19,1,1,19,-0.97851,False,2.53333
+simulated,shift,20.0,10,on,Random guess,49.82349,-0.17651,,Momentum,20,19,19,1,1,19,0.22833,,
+simulated,shift,20.0,11,on,AdaBoost,47.42342,-2.57658,False,Momentum,20,20,20,0,0,20,0.12403,False,2.6
+simulated,shift,20.0,11,on,Logistic Regression,49.45339,-0.54661,False,Momentum,20,20,20,0,0,20,0.3421,False,2.73333
+simulated,shift,20.0,11,on,Mean reversion,46.61363,-3.38637,,Momentum,20,20,20,0,0,20,-0.27778,,
+simulated,shift,20.0,11,on,Momentum,53.38637,3.38637,,Momentum,20,20,20,0,0,20,0.27778,,
+simulated,shift,20.0,11,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,11,on,Random Forest,51.46912,1.46912,False,Momentum,20,20,20,0,0,20,0.04286,False,2.63333
+simulated,shift,20.0,11,on,Random guess,50.08028,0.08028,,Momentum,20,20,20,0,0,20,0.48512,,
+simulated,shift,20.0,12,on,AdaBoost,48.70174,-1.29826,False,Momentum,20,19,19,1,1,19,1.40234,False,2.76667
+simulated,shift,20.0,12,on,Logistic Regression,47.84443,-2.15557,False,Momentum,20,19,19,1,1,19,-1.26685,False,2.73333
+simulated,shift,20.0,12,on,Mean reversion,46.98057,-3.01943,,Momentum,20,19,19,1,1,19,0.08916,,
+simulated,shift,20.0,12,on,Momentum,53.01943,3.01943,,Momentum,20,19,19,1,1,19,-0.08916,,
+simulated,shift,20.0,12,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,12,on,Random Forest,51.13668,1.13668,False,Momentum,20,19,19,1,1,19,-0.28959,False,2.36667
+simulated,shift,20.0,12,on,Random guess,50.39673,0.39673,,Momentum,20,19,19,1,1,19,0.80157,,
+simulated,shift,20.0,13,on,AdaBoost,48.00169,-1.99831,False,Momentum,20,19,19,1,1,19,0.70229,False,2.7
+simulated,shift,20.0,13,on,Logistic Regression,49.34786,-0.65214,False,Momentum,20,19,19,1,1,19,0.23657,False,2.76667
+simulated,shift,20.0,13,on,Mean reversion,47.0279,-2.9721,,Momentum,20,19,19,1,1,19,0.1365,,
+simulated,shift,20.0,13,on,Momentum,52.9721,2.9721,,Momentum,20,19,19,1,1,19,-0.1365,,
+simulated,shift,20.0,13,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,13,on,Random Forest,50.92941,0.92941,False,Momentum,20,19,19,1,1,19,-0.49685,False,2.63333
+simulated,shift,20.0,13,on,Random guess,49.85633,-0.14367,,Momentum,20,19,19,1,1,19,0.26117,,
+simulated,shift,20.0,14,on,AdaBoost,50.01692,0.01692,False,Momentum,20,20,20,0,0,20,2.71753,False,2.36667
+simulated,shift,20.0,14,on,Logistic Regression,49.63126,-0.36874,False,Momentum,20,20,20,0,0,20,0.51998,False,2.5
+simulated,shift,20.0,14,on,Mean reversion,46.37282,-3.62718,,Momentum,20,20,20,0,0,20,-0.51858,,
+simulated,shift,20.0,14,on,Momentum,53.62718,3.62718,,Momentum,20,20,20,0,0,20,0.51858,,
+simulated,shift,20.0,14,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,14,on,Random Forest,52.37348,2.37348,False,Momentum,20,20,20,0,0,20,0.94722,False,2.36667
+simulated,shift,20.0,14,on,Random guess,49.82514,-0.17486,,Momentum,20,20,20,0,0,20,0.22998,,
+simulated,shift,20.0,15,on,AdaBoost,48.2628,-1.7372,False,Momentum,20,20,20,0,0,20,0.9634,False,2.56667
+simulated,shift,20.0,15,on,Logistic Regression,48.42554,-1.57446,False,Momentum,20,20,20,0,0,20,-0.68574,False,2.7
+simulated,shift,20.0,15,on,Mean reversion,46.77293,-3.22707,,Momentum,20,20,20,0,0,20,-0.11847,,
+simulated,shift,20.0,15,on,Momentum,53.22707,3.22707,,Momentum,20,20,20,0,0,20,0.11847,,
+simulated,shift,20.0,15,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,15,on,Random Forest,52.08489,2.08489,False,Momentum,20,20,20,0,0,20,0.65863,False,2.4
+simulated,shift,20.0,15,on,Random guess,50.20368,0.20368,,Momentum,20,20,20,0,0,20,0.60852,,
+simulated,shift,20.0,16,on,AdaBoost,48.42502,-1.57498,False,Momentum,20,20,20,0,0,20,1.12562,False,2.4
+simulated,shift,20.0,16,on,Logistic Regression,49.08056,-0.91944,False,Momentum,20,20,20,0,0,20,-0.03073,False,2.43333
+simulated,shift,20.0,16,on,Mean reversion,46.74218,-3.25782,,Momentum,20,20,20,0,0,20,-0.14922,,
+simulated,shift,20.0,16,on,Momentum,53.25782,3.25782,,Momentum,20,20,20,0,0,20,0.14922,,
+simulated,shift,20.0,16,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,16,on,Random Forest,51.19371,1.19371,False,Momentum,20,20,20,0,0,20,-0.23255,False,2.06667
+simulated,shift,20.0,16,on,Random guess,49.83233,-0.16767,,Momentum,20,20,20,0,0,20,0.23717,,
+simulated,shift,20.0,17,on,AdaBoost,46.76783,-3.23217,False,Momentum,20,20,20,0,0,20,-0.53157,False,2.56667
+simulated,shift,20.0,17,on,Logistic Regression,48.21368,-1.78632,False,Momentum,20,20,20,0,0,20,-0.89761,False,2.7
+simulated,shift,20.0,17,on,Mean reversion,47.10558,-2.89442,,Momentum,20,20,20,0,0,20,0.21417,,
+simulated,shift,20.0,17,on,Momentum,52.89442,2.89442,,Momentum,20,20,20,0,0,20,-0.21417,,
+simulated,shift,20.0,17,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,17,on,Random Forest,50.4669,0.4669,False,Momentum,20,20,20,0,0,20,-0.95937,False,2.33333
+simulated,shift,20.0,17,on,Random guess,49.63732,-0.36268,,Momentum,20,20,20,0,0,20,0.04216,,
+simulated,shift,20.0,18,on,AdaBoost,49.34151,-0.65849,False,Momentum,20,20,20,0,0,20,2.04211,False,2.36667
+simulated,shift,20.0,18,on,Logistic Regression,49.36237,-0.63763,False,Momentum,20,20,20,0,0,20,0.25108,False,2.76667
+simulated,shift,20.0,18,on,Mean reversion,47.15853,-2.84147,,Momentum,20,20,20,0,0,20,0.26713,,
+simulated,shift,20.0,18,on,Momentum,52.84147,2.84147,,Momentum,20,20,20,0,0,20,-0.26713,,
+simulated,shift,20.0,18,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,shift,20.0,18,on,Random Forest,51.22799,1.22799,False,Momentum,20,20,20,0,0,20,-0.19827,False,2.7
+simulated,shift,20.0,18,on,Random guess,49.75372,-0.24628,,Momentum,20,20,20,0,0,20,0.15856,,
+simulated,shift,20.0,19,on,AdaBoost,48.20033,-1.79967,False,Momentum,20,19,19,1,1,19,0.90094,False,2.43333
+simulated,shift,20.0,19,on,Logistic Regression,48.70468,-1.29532,False,Momentum,20,19,19,1,1,19,-0.4066,False,2.8
+simulated,shift,20.0,19,on,Mean reversion,46.7146,-3.2854,,Momentum,20,19,19,1,1,19,-0.17681,,
+simulated,shift,20.0,19,on,Momentum,53.2854,3.2854,,Momentum,20,19,19,1,1,19,0.17681,,
+simulated,shift,20.0,19,on,Most common class,50.0,0.0,,Momentum,20,19,19,1,1,19,0.0,,
+simulated,shift,20.0,19,on,Random Forest,51.74144,1.74144,False,Momentum,20,19,19,1,1,19,0.31518,False,2.63333
+simulated,shift,20.0,19,on,Random guess,49.94977,-0.05023,,Momentum,20,19,19,1,1,19,0.35461,,
+simulated,weekend,1.0,0,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,0,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,0,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,0,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,0,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,0,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,0,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,1,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,1,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,1,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,1,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,1,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,1,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,1,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,2,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,2,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,2,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,2,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,2,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,2,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,2,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,3,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,3,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,3,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,3,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,3,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,3,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,3,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,4,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,4,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,4,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,4,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,4,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,4,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,4,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,5,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,5,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,5,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,5,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,5,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,5,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,5,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,6,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,6,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,6,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,6,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,6,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,6,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,6,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,7,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,7,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,7,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,7,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,7,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,7,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,7,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,8,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,8,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,8,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,8,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,8,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,8,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,8,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,9,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,9,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,9,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,9,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,9,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,9,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,9,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,10,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,10,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,10,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,10,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,10,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,10,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,10,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,11,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,11,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,11,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,11,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,11,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,11,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,11,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,12,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,12,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,12,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,12,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,12,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,12,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,12,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,13,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,13,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,13,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,13,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,13,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,13,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,13,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,14,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,14,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,14,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,14,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,14,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,14,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,14,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,15,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,15,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,15,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,15,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,15,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,15,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,15,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,16,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,16,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,16,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,16,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,16,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,16,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,16,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,17,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,17,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,17,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,17,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,17,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,17,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,17,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,18,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,18,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,18,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,18,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,18,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,18,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,18,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,19,on,AdaBoost,47.2994,-2.7006,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,19,on,Logistic Regression,49.11129,-0.88871,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,19,on,Mean reversion,46.89141,-3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,19,on,Momentum,53.10859,3.10859,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,19,on,Most common class,50.0,0.0,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,1.0,19,on,Random Forest,51.42626,1.42626,False,Momentum,1,1,1,0,0,1,0.0,False,3.0
+simulated,weekend,1.0,19,on,Random guess,49.59516,-0.40484,,Momentum,1,1,1,0,0,1,0.0,,
+simulated,weekend,5.0,0,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,0,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,0,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,0,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,0,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,0,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,0,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,1,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,1,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,1,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,1,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,1,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,1,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,1,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,2,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,2,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,2,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,2,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,2,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,2,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,2,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,3,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,3,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,3,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,3,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,3,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,3,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,3,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,4,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,4,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,4,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,4,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,4,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,4,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,4,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,5,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,5,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,5,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,5,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,5,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,5,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,5,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,6,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,6,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,6,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,6,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,6,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,6,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,6,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,7,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,7,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,7,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,7,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,7,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,7,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,7,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,8,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,8,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,8,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,8,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,8,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,8,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,8,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,9,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,9,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,9,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,9,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,9,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,9,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,9,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,10,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,10,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,10,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,10,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,10,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,10,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,10,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,11,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,11,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,11,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,11,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,11,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,11,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,11,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,12,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,12,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,12,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,12,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,12,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,12,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,12,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,13,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,13,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,13,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,13,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,13,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,13,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,13,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,14,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,14,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,14,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,14,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,14,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,14,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,14,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,15,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,15,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,15,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,15,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,15,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,15,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,15,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,16,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,16,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,16,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,16,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,16,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,16,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,16,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,17,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,17,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,17,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,17,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,17,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,17,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,17,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,18,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,18,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,18,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,18,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,18,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,18,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,18,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,19,on,AdaBoost,47.2994,-2.7006,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,19,on,Logistic Regression,49.11129,-0.88871,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,19,on,Mean reversion,46.89141,-3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,19,on,Momentum,53.10859,3.10859,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,19,on,Most common class,50.0,0.0,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,5.0,19,on,Random Forest,51.42626,1.42626,False,Momentum,5,5,5,0,0,5,0.0,False,3.0
+simulated,weekend,5.0,19,on,Random guess,49.59516,-0.40484,,Momentum,5,5,5,0,0,5,0.0,,
+simulated,weekend,20.0,0,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,0,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,0,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,0,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,0,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,0,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,0,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,1,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,1,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,1,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,1,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,1,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,1,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,1,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,2,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,2,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,2,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,2,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,2,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,2,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,2,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,3,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,3,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,3,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,3,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,3,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,3,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,3,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,4,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,4,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,4,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,4,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,4,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,4,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,4,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,5,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,5,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,5,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,5,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,5,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,5,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,5,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,6,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,6,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,6,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,6,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,6,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,6,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,6,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,7,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,7,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,7,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,7,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,7,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,7,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,7,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,8,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,8,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,8,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,8,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,8,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,8,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,8,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,9,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,9,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,9,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,9,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,9,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,9,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,9,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,10,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,10,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,10,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,10,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,10,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,10,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,10,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,11,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,11,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,11,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,11,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,11,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,11,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,11,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,12,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,12,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,12,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,12,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,12,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,12,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,12,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,13,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,13,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,13,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,13,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,13,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,13,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,13,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,14,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,14,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,14,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,14,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,14,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,14,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,14,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,15,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,15,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,15,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,15,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,15,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,15,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,15,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,16,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,16,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,16,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,16,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,16,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,16,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,16,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,17,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,17,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,17,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,17,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,17,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,17,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,17,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,18,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,18,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,18,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,18,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,18,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,18,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,18,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,19,on,AdaBoost,47.2994,-2.7006,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,19,on,Logistic Regression,49.11129,-0.88871,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,19,on,Mean reversion,46.89141,-3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,19,on,Momentum,53.10859,3.10859,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,19,on,Most common class,50.0,0.0,,Momentum,20,20,20,0,0,20,0.0,,
+simulated,weekend,20.0,19,on,Random Forest,51.42626,1.42626,False,Momentum,20,20,20,0,0,20,0.0,False,3.0
+simulated,weekend,20.0,19,on,Random guess,49.59516,-0.40484,,Momentum,20,20,20,0,0,20,0.0,,

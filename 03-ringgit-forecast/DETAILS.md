@@ -447,7 +447,276 @@ removing every possible choice of the same number. Below 0 means the predictions
 No model passed our rule. In the main design, the features each model relied on most were no more useful than
 features picked at random. The test shows whether features are useful, not whether SHAP describes the model correctly.
 
-## 7. Limitations
+## 7. Robustness to data errors
+
+This section adds the robustness stage of the validation framework of Shayea, Zabil et al. (2025) [14] to this case
+study. The question: **how much do the models, their verdicts and their SHAP explanations change when the reference
+rate contains errors, and do the validation checks protect against this?**
+
+**In short: random data errors changed the explanations more than the accuracy, while the white-box stress test did the
+opposite.** It reduced accuracy but barely changed the top features.
+
+### 7.1 How it was done
+
+Every rule is in section 11 of `src/settings.py`. It was committed as `06c6cdb` ("Fix robustness experiment settings
+before running (18 December 2026)") and the code as `ba99c85`. Both were pushed to the public `robustness` branch before
+anything was run.
+
+- **Errors are made in memory, on a copy of the reference rate,** before the features and answers are built from it. So
+  an error spreads the way it would in practice. `data/raw` is never written to, and the code checks this
+  ([robustness_raw_check.csv](output/tables/robustness_raw_check.csv)).
+- **Marking.** Models learn from, and are tested on, the data with the errors. But every prediction is marked against
+  the clean answer for that date. A date without a clean answer is not marked.
+- **Step 1, real errors:** BNM's two impossible reference rates (2017-10-15 and 2024-02-02) are put back, with the
+  checks off.
+- **Step 2, simulated errors, checks off, 20 repeats each with fixed seeds:** (a) 1, 5 or 20 random trading days moved
+  5% up or down; (b) noise on every day with a standard deviation of 0.1% or 0.5%; (c) 1, 5 or 20 fake weekend rows,
+  each valued at the average of the Friday before and the Monday after.
+- **Step 3, checks on:** steps 2a and 2c again, with flagged days dropped. A day is flagged if it falls on a weekend or
+  lies outside BNM's traded range for that day.
+- **Step 4, a white-box stress test:** an exhaustive sign-perturbation search within an FGSM-style budget. FGSM is the
+  Fast Gradient Sign Method of Goodfellow, Shlens and Szegedy (2015) [15], which nudges each input by a fixed small amount.
+  We borrow its budget: each numeric feature of each test day may move by at most 0.5% or 1% of its standard deviation
+  (measured on the training days). FGSM needs a gradient, which tree models do not have. So every combination of "down",
+  "up" and "no change" is tried for every feature, and the one that gives the true answer the lowest probability is
+  kept. For Logistic Regression this gives the same move as FGSM, and a test checks it. The attacker knows the model and
+  the true answers. This is a stress test, not a realistic market scenario.
+- **Step 5, a separate robustness ranking** of the three ML models (section 7.7). The committed ranking of section 6
+  did not change: a test checks that its files are byte-for-byte the same.
+
+SHAP was run on every test day, as in the main results. SHAP splits each prediction (the probability of "up") into
+parts. Those parts must add up to the prediction. Rounding inside the SHAP library can leave a tiny gap, so we allowed
+at most 0.01 percentage points. The largest gap in the whole experiment was 0.0030 percentage points.
+
+### 7.2 Step 1: the two real errors
+
+**No measurable change in accuracy or any verdict; the top features shifted slightly.**
+
+| Method | Balanced accuracy, clean | With the real errors | Change | Edge over chance | Beats momentum? | Top-3 SHAP features the same (of 3) |
+|---|---|---|---|---|---|---|
+| Momentum | 53.11 | 53.11 | +0.00 | +3.11 → +3.11 | - → - | - |
+| Random Forest | 51.43 | 52.11 | +0.68 | +1.43 → +2.11 | No → No | 2.50 |
+| Most common class | 50.00 | 50.00 | +0.00 | +0.00 → +0.00 | - → - | - |
+| Random guess | 49.60 | 49.60 | +0.00 | -0.40 → -0.40 | - → - | - |
+| Logistic Regression | 49.11 | 50.78 | +1.67 | -0.89 → +0.78 | No → No | 2.67 |
+| AdaBoost | 47.30 | 48.32 | +1.02 | -2.70 → -1.68 | No → No | 2.47 |
+| Mean reversion | 46.89 | 46.89 | +0.00 | -3.11 → -3.11 | - → - | - |
+
+The changes are within the range of the simulated runs. For Logistic Regression it is near the top of that range:
+
+| Model | Change from the real errors | Range over every simulated repeat | Small-error repeats with a change at least as large | Top-3 overlap, real | Small-error repeats with overlap at least as low |
+|---|---|---|---|---|---|
+| Random Forest | +0.68 | -5.56 to +1.30 | 28.8% | 2.50 | 30.0% |
+| Logistic Regression | +1.67 | -2.12 to +2.47 | 2.5% | 2.67 | 21.2% |
+| AdaBoost | +1.02 | -1.76 to +4.71 | 31.2% | 2.47 | 23.8% |
+
+"Small-error repeats" are the 80 repeats with 1 or 5 shifted days or fake weekend rows. This comparison was added after
+the results, as context.
+
+**Which rows each bad day contaminated:**
+
+| Bad day | Value | Feature rows changed | From - to | In test years | Answers whose "5 days later" moved | Answers flipped | Flipped |
+|---|---|---|---|---|---|---|---|
+| 2017-10-15 | 4.1833 | 69 | 2017-10-16 to 2018-01-25 | 0 | 5 | 0 | - |
+| 2024-02-02 | 4.4607 | 225 | 2024-02-05 to 2024-12-31 | 225 | 5 | 1 | 2024-01-24 |
+
+| Bad day | Rows changed, per feature |
+|---|---|
+| 2017-10-15 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_change=3`, `islamic_change=2`, `turnover_ratio=19`, `swaps_ratio=19`, `gold_return_1=1`, `gold_return_5=5`, `opr_days_since_change=69` |
+| 2024-02-02 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_level=1`, `overnight_change=5`, `islamic_level=1`, `islamic_change=5`, `overnight_minus_opr=1`, `turnover_ratio=20`, `swaps_ratio=20`, `gold_return_1=2`, `gold_return_5=6`, `opr_days_since_change=225` |
+
+Most features change for at most 20 rows, the longest window. The long tail comes from "days since the last OPR change":
+an extra row adds 1 to that count until the next OPR decision, which was in January 2018 for the first day and after the
+end of the data for the second.
+
+### 7.3 Step 2: simulated errors (checks off)
+
+Change in balanced accuracy, in percentage points: average ± standard deviation over 20 repeats.
+
+| Error | Size | Random Forest | Logistic Regression | AdaBoost | Momentum |
+|---|---|---|---|---|---|
+| Shifted days | 1 | -0.21 ± 0.34 | -0.43 ± 0.38 | +0.26 ± 0.45 | -0.01 ± 0.04 |
+| Shifted days | 5 | -0.39 ± 0.69 | -0.09 ± 0.83 | +1.07 ± 1.19 | +0.01 ± 0.13 |
+| Shifted days | 20 | -1.40 ± 0.93 | +0.30 ± 0.82 | +1.49 ± 0.67 | +0.02 ± 0.22 |
+| Fake weekend rows | 1 | -0.02 ± 0.42 | +0.11 ± 0.62 | +0.35 ± 0.50 | +0.02 ± 0.05 |
+| Fake weekend rows | 5 | -0.03 ± 0.76 | +0.23 ± 0.61 | +0.86 ± 0.65 | +0.01 ± 0.10 |
+| Fake weekend rows | 20 | -0.21 ± 0.54 | +0.30 ± 0.95 | +1.10 ± 0.75 | -0.00 ± 0.18 |
+| Noise | 0.1% | -1.14 ± 1.01 | +0.21 ± 0.93 | +2.40 ± 1.12 | -0.06 ± 0.82 |
+| Noise | 0.5% | -3.14 ± 0.96 | +0.14 ± 0.67 | +1.46 ± 0.94 | -1.96 ± 1.18 |
+
+Top-3 SHAP features still the same as in the clean model (of 3), average ± standard deviation:
+
+| Error | Size | Random Forest | Logistic Regression | AdaBoost |
+|---|---|---|---|---|
+| Shifted days | 1 | 2.83 ± 0.11 | 2.92 ± 0.10 | 2.88 ± 0.14 |
+| Shifted days | 5 | 2.57 ± 0.11 | 2.84 ± 0.11 | 2.61 ± 0.21 |
+| Shifted days | 20 | 2.40 ± 0.16 | 2.69 ± 0.14 | 2.55 ± 0.14 |
+| Fake weekend rows | 1 | 2.66 ± 0.17 | 2.73 ± 0.17 | 2.71 ± 0.21 |
+| Fake weekend rows | 5 | 2.48 ± 0.11 | 2.69 ± 0.15 | 2.48 ± 0.13 |
+| Fake weekend rows | 20 | 2.37 ± 0.13 | 2.62 ± 0.16 | 2.37 ± 0.15 |
+| Noise | 0.1% | 2.29 ± 0.21 | 2.61 ± 0.19 | 2.33 ± 0.26 |
+| Noise | 0.5% | 0.95 ± 0.18 | 1.30 ± 0.23 | 1.22 ± 0.17 |
+
+- **Random errors pull models toward 50%, a coin flip.** Models above chance tend to fall (Random Forest; momentum under
+  0.5% noise) and models below chance tend to rise (AdaBoost in every setting; Logistic Regression moved by less than half
+  a point either way on average). This is not a gain in skill: errors make the answers more random, and a random answer
+  scores 50%.
+- **No verdict changed** in any repeat (0% of repeats). No model beat momentum, with or without errors.
+- Mean reversion moves exactly opposite to momentum. Most common class and random guess do not change.
+
+**The noise in context** (added after the results, as context; it changes no result). A typical day's move of the
+reference rate, 2016 to 2024, is 0.223% on average and 0.155% in the middle (median):
+
+| Noise (standard deviation) | As a multiple of the average daily move | As a multiple of the median daily move | Days the checks would flag |
+|---|---|---|---|
+| 0.1% | 0.45 | 0.65 | 25.3% (23.8 to 26.4) |
+| 0.5% | 2.24 | 3.23 | 73.7% (71.9 to 74.9) |
+
+So 0.1% noise is smaller than a typical day's move, but 0.5% noise is two to three times larger. At 0.5%, the noise
+swamps the short-term returns that the models use, which may be why only about one of the top three SHAP features stayed
+the same. This is a possible explanation, not a tested one.
+
+### 7.4 Step 3: do the validation checks protect?
+
+| Error | Size | Days corrupted | Caught (average) | Missed (average) | Missed with no traded range |
+|---|---|---|---|---|---|
+| Shifted days | 1 | 1 | 1.00 | 0.00 | 0.00 |
+| Shifted days | 5 | 5 | 4.95 | 0.05 | 0.05 |
+| Shifted days | 20 | 20 | 19.50 | 0.50 | 0.50 |
+| Fake weekend rows | 1 | 1 | 1.00 | 0.00 | 0.00 |
+| Fake weekend rows | 5 | 5 | 5.00 | 0.00 | 0.00 |
+| Fake weekend rows | 20 | 20 | 20.00 | 0.00 | 0.00 |
+
+Every missed day was a day for which BNM publishes no traded range, so it could not be checked.
+
+**How much change the checks prevented.** Average size of the change, checks off → on (share prevented):
+
+| Error | Size | Method | Change in balanced accuracy | Top-3 features lost (of 3) |
+|---|---|---|---|---|
+| Shifted days | 1 | AdaBoost | 0.36 → 0.44 (-24%) | 0.12 → 0.16 (-35%) |
+| Shifted days | 1 | Logistic Regression | 0.50 → 0.37 (24%) | 0.08 → 0.13 (-52%) |
+| Shifted days | 1 | Momentum | 0.02 → 0.03 (-47%) | nan → nan (-) |
+| Shifted days | 1 | Random Forest | 0.29 → 0.42 (-46%) | 0.17 → 0.27 (-54%) |
+| Shifted days | 5 | AdaBoost | 1.35 → 0.66 (51%) | 0.39 → 0.42 (-7%) |
+| Shifted days | 5 | Logistic Regression | 0.72 → 0.61 (15%) | 0.16 → 0.27 (-67%) |
+| Shifted days | 5 | Momentum | 0.10 → 0.05 (50%) | nan → nan (-) |
+| Shifted days | 5 | Random Forest | 0.67 → 0.42 (37%) | 0.43 → 0.48 (-10%) |
+| Shifted days | 20 | AdaBoost | 1.52 → 1.20 (21%) | 0.45 → 0.49 (-10%) |
+| Shifted days | 20 | Logistic Regression | 0.67 → 0.60 (10%) | 0.31 → 0.36 (-15%) |
+| Shifted days | 20 | Momentum | 0.15 → 0.18 (-17%) | nan → nan (-) |
+| Shifted days | 20 | Random Forest | 1.41 → 0.48 (66%) | 0.60 → 0.56 (7%) |
+| Fake weekend rows | 1 | AdaBoost | 0.41 → 0.00 (100%) | 0.28 → 0.00 (100%) |
+| Fake weekend rows | 1 | Logistic Regression | 0.34 → 0.00 (100%) | 0.27 → 0.00 (100%) |
+| Fake weekend rows | 1 | Momentum | 0.02 → 0.00 (100%) | nan → nan (-) |
+| Fake weekend rows | 1 | Random Forest | 0.33 → 0.00 (100%) | 0.34 → 0.00 (100%) |
+| Fake weekend rows | 5 | AdaBoost | 0.95 → 0.00 (100%) | 0.53 → 0.00 (100%) |
+| Fake weekend rows | 5 | Logistic Regression | 0.45 → 0.00 (100%) | 0.31 → 0.00 (100%) |
+| Fake weekend rows | 5 | Momentum | 0.07 → 0.00 (100%) | nan → nan (-) |
+| Fake weekend rows | 5 | Random Forest | 0.63 → 0.00 (100%) | 0.52 → 0.00 (100%) |
+| Fake weekend rows | 20 | AdaBoost | 1.10 → 0.00 (100%) | 0.63 → 0.00 (100%) |
+| Fake weekend rows | 20 | Logistic Regression | 0.74 → 0.00 (100%) | 0.38 → 0.00 (100%) |
+| Fake weekend rows | 20 | Momentum | 0.14 → 0.00 (100%) | nan → nan (-) |
+| Fake weekend rows | 20 | Random Forest | 0.46 → 0.00 (100%) | 0.63 → 0.00 (100%) |
+
+- **Fake weekend rows are fully prevented.** Dropping them gives back exactly the clean data.
+- **For shifted days, the checks help when there are many, and can make one bad day slightly worse.** Dropping a day is
+  itself a disturbance (see the limitations below).
+- With the checks on, "random guess" moves a little (by 0.00 to 0.46 points),
+  because dropped test days change which days are marked.
+- **Small noise is not caught, and the checks were not designed to catch it.** They flag about 25% of days at 0.1% noise
+  and 73% at 0.5%, because BNM's traded range is narrow. These flags would remove whole stretches of genuine data, so
+  step 2b was not repeated with the checks on.
+
+### 7.5 Step 4: the white-box stress test
+
+| Model | Budget (share of a standard deviation) | Balanced accuracy, clean → attacked | Change | Answers flipped | Top-3 features the same (of 3) |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.5% | 49.11 → 47.93 | -1.18 | 1.1% | 3.00 |
+| Logistic Regression | 1% | 49.11 → 47.35 | -1.76 | 1.8% | 3.00 |
+| Random Forest | 0.5% | 51.43 → 50.94 | -0.49 | 0.5% | 3.00 |
+| Random Forest | 1% | 51.43 → 48.09 | -3.33 | 3.3% | 2.90 |
+| AdaBoost | 0.5% | 47.30 → 47.30 | +0.00 | 0.0% | 3.00 |
+| AdaBoost | 1% | 47.30 → 44.98 | -2.32 | 2.3% | 3.00 |
+
+The stress test lowered balanced accuracy by up to 3.33 points, but the top three SHAP features stayed
+almost the same. Random data errors did the opposite.
+
+### 7.6 Why accuracy and explanations can disagree
+
+Accuracy only counts whether each answer is right. SHAP describes how the model reached it. Random errors change the
+training data, so the models learn slightly different rules and lean on different features, even when about as many
+answers are right. The stress test leaves the trained model alone and nudges only the test inputs, so the model's rules,
+and therefore its top features, stay the same while some answers flip. [This is an interpretation, not a tested claim.]
+
+### 7.7 Step 5: the robustness ranking
+
+The same method (2TLFFDOSM), opinions, bands, weight patterns, double-one check and tie rule as the committed ranking.
+The opinions are rule-based opinions defined by the author, not expert opinions.
+
+| Rank | Model | Score | Warning | First in | Rank range |
+|---|---|---|---|---|---|
+| 1 | Random Forest | 1.404 | - | 21 of 24 | 1 to 2 |
+| 2 | Logistic Regression | 1.323 | no skill shown | 3 of 24 | 1 to 2 |
+| 3 | AdaBoost | 1.284 | no skill shown | 0 of 24 | 3 to 3 |
+
+| Criterion (main bands) | Random Forest | Logistic Regression | AdaBoost |
+|---|---|---|---|
+| Edge over chance (points) | +1.43 (negligible deviation) | -0.89 (considerable shift) | -2.70 (considerable shift) |
+| Accuracy robustness (points) | 1.52 (negligible deviation) | 0.87 (negligible deviation) | 1.35 (negligible deviation) |
+| Explanation robustness (top-3 overlap, of 3) | 2.42 (moderate discrepancy) | 2.62 (moderate discrepancy) | 2.51 (moderate discrepancy) |
+| Seed stability (points) | 0.51 (negligible deviation) | 0.10 (negligible deviation) | 0.66 (negligible deviation) |
+| Year stability (points) | 17.05 (substantial variation) | 4.36 (minimal difference) | 5.36 (moderate discrepancy) |
+
+Accuracy robustness is the average size of the change in balanced accuracy over the settings of steps 2a, 2b and 4,
+divided by 50. Explanation robustness is (3 minus the average top-3 overlap) divided by 3. Every model got "negligible
+deviation" on accuracy robustness, so the ranking is decided by the edge over chance and year stability. Every table is
+in `output/tables/robustness_ranking*.csv`.
+
+### 7.8 Changes and fixes
+
+**Before any result existed** (all committed and pushed before the full run):
+
+1. `8ab0692`: a coding error in how the two excluded dates were read, caught by the new tests.
+2. `b7546ed`: SHAP values are rounded as in the published tables, so that a tie for third place is broken the same way.
+   Found by the smoke run.
+3. `61e73a4`: the run is started through the module's own name, because the helper processes could not find its
+   functions. The first start crashed in seconds and produced nothing.
+4. `58459dd`: SHAP's rounding gap is allowed up to 0.01 percentage points and recorded, and each finished run is saved as
+   a checkpoint. The second start stopped after 75 minutes on a gap of 0.003 percentage points and produced nothing.
+5. An earlier plan (17 December 2026) also rejected a whole dataset if more than 5% of its days were flagged. That rule was
+   removed because the final brief of 18 December replaced it. This was decided before any robustness result existed.
+
+**After the results:**
+
+1. `0c57028`: the contamination table first compared features exactly, and counted differences of about 0.000000000000001
+   from rounding as changes (1,755 rows for 2017-10-15 instead of 69). Only differences above 0.000000001 now count
+   (`CHANGE_TOLERANCE` in `settings.py`). No other result was affected.
+2. Two context tables were added: the noise compared with a typical day's move
+   ([robustness_noise_context.csv](output/tables/robustness_noise_context.csv)), and the real errors compared with the
+   simulated ones ([robustness_real_in_context.csv](output/tables/robustness_real_in_context.csv)). The chart
+   `output/charts/robustness.png` was also added. None of these changes any result.
+
+![Change in balanced accuracy and SHAP overlap against the size of the error](output/charts/robustness.png)
+
+### 7.9 Limitations of the robustness study
+
+1. **Random corruptions are not real-world errors or real attacks.** Real errors may cluster in time or follow a pattern.
+2. **With accuracy near a coin flip, small accuracy changes may be noise.** Most changes are within one or two standard
+   deviations of zero.
+3. **Rule-based opinions.** The robustness ranking uses rule-based opinions defined by the author, not expert opinions.
+4. **The accuracy-robustness criterion penalises skill.** A model with more skill has more to lose, so random errors move
+   it more. This did not affect this ranking, because every model scored "negligible", but it could elsewhere.
+5. **Rows, not dates.** Rolling windows, the 5-day answers and "days since the last OPR change" count rows, not dates. So
+   dropping or adding a row disturbs everything after it. This is why the checks made a single shifted day slightly worse.
+   A better design would mark bad days as missing and use date-based windows. This is future work.
+6. **The stress test only checks the corners.** For tree models, checking only "down", "up" and "no change" for each
+   feature is not guaranteed to find the worst case inside the budget.
+7. **The stress test moves features independently.** Some combinations could never come from any real exchange rate,
+   because several features are built from the same series.
+8. **The checks cannot test 53 days**, for which BNM publishes no traded range.
+9. **Not fully blind.** The rules were written after the clean results were known, though before any robustness result.
+
+## 8. Limitations
 
 1. **A shorter history than planned.** The 2019 test learned from 587 days.
 2. **Only Malaysian data.** US interest rates, oil prices, world news and trading by foreign investors
@@ -480,7 +749,7 @@ features picked at random. The test shows whether features are useful, not wheth
     that result. (Only momentum and Random Forest have an edge above zero. The bootstrap compared
     each ML model with each simple method.)
 
-## 8. Files
+## 9. Files
 
 | Step | File | What it does |
 |---|---|---|
@@ -497,11 +766,13 @@ features picked at random. The test shows whether features are useful, not wheth
 | 8 | `src/removal.py` | Takes the top features away and trains again |
 | 9 | `src/ranking.py` | Ranks every method on several criteria |
 | 10 | `src/build_page.py` | Makes the web page, from the files in `src/page` |
+| 11 | `src/robustness.py` | The robustness experiment (run on its own: about 4.5 hours) |
+| - | `tests/test_robustness.py` | Checks the robustness experiment |
 | - | `../framework/fuzzy_ranking.py` | The ranking method, shared by every project |
 
 The page font is Fira Sans, under the SIL Open Font License. The charts use the Plotly library.
 
-## 9. References
+## 10. References
 
 Data, all from Bank Negara Malaysia (2026), opened on 17 December 2026:
 
@@ -528,6 +799,11 @@ Reading:
     recursive feature elimination. <https://doi.org/10.1023/A:1012487302797>
 13. S. M. Lundberg and S.-I. Lee (2017). *A Unified Approach to Interpreting Model Predictions*.
     The source of SHAP. <https://arxiv.org/abs/1705.07874>
+14. G. G. Shayea, M. H. M. Zabil et al. (2025). *Validation Framework for Robust and Explainable
+    Machine Learning Models in Autism Spectrum Disorder Triage*. Mesopotamian Journal of Big Data,
+    2025, 448-475. The five-stage framework followed in section 7. <https://doi.org/10.58496/MJBD/2025/027>
+15. I. J. Goodfellow, J. Shlens and C. Szegedy (2015). *Explaining and Harnessing Adversarial
+    Examples*. The source of FGSM, whose budget step 4 borrows. <https://arxiv.org/abs/1412.6572>
 
 References 9, 10, 12 and 13 are cited for well-known ideas. Their details were checked in the
 Crossref and arXiv catalogues, but the full papers were not read for this project.

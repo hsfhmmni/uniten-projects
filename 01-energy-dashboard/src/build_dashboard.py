@@ -1267,6 +1267,9 @@ body.printing .card { margin-bottom: 12px; padding: 12px 16px; }
   list. All sources were checked on @@ACCESSED@@. Opening a link needs
   internet.</p>
   <ol class="refs">@@REFERENCES@@</ol>
+  <!-- How this page was made. The same sentence ends the README. -->
+  <p class="note">I built this project with help from AI coding tools. Every number here comes from
+  the code in this folder or from a source in the data card, and I checked the results myself.</p>
 </div>
 </main>
 <script>

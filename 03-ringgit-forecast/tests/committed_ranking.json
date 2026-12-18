@@ -1,0 +1,11 @@
+{
+ "ranking.csv": "343910a357b5690079c6058bbf667e8f6a56a47dd1aca008d34cea5f57fc5699",
+ "ranking_opinions.csv": "6f58bce4e337bab1c2da0729a5f6b9ac75ce85a158a3cd92dd0fba5d4e12e3a1",
+ "ranking_sensitivity.csv": "8ecfb86e1ece65a9667a8ed6a9936f2216d68c59571bda88d47094b5c7694a05",
+ "ranking_summary.csv": "9328f972f3fb9a2951010eb90d96624dadaa7614ecde85a455e9b9936b695a62",
+ "ranking_price_only.csv": "9d9ceb84fb80c1bf8d93f2fe159ebb53aca17033c02c17ef369e6b433db8210a",
+ "ranking_opinions_price_only.csv": "320d83d43a875f014720c9991ad676bb74e64aa7a19e4f36c9598a2b2c37cd40",
+ "ranking_sensitivity_price_only.csv": "b7b536f111acd3688423f268bbc4d7de69f3e7567bc2dad202477ea364ea1949",
+ "ranking_summary_price_only.csv": "46e5ef008ffd6a5de64b8934a310f8dd5d9ba4fc5e599ad653047f2c7fbc79ec",
+ "reference_lines.csv": "37fc9484409396be21f1fb80b9e102e9c73c0f1555f53c696bdc951007b2a5af"
+}

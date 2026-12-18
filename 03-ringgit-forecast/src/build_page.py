@@ -86,6 +86,10 @@ REFERENCES = [
      "A Benchmark for Interpretability Methods in Deep Neural Networks",
      "Advances in Neural Information Processing Systems, 32. The source of the removal test",
      "https://arxiv.org/abs/1806.10758"),
+    ("I. J. Goodfellow, J. Shlens and C. Szegedy (2015)",
+     "Explaining and Harnessing Adversarial Examples",
+     "The source of FGSM, whose budget the robustness stress test borrows",
+     "https://arxiv.org/abs/1412.6572"),
 ]
 
 
@@ -186,6 +190,52 @@ def removal_table(data):
                   for design in data for m, r in data[design].items()], words=(1,))
 
 
+def robust_data():
+    """The numbers behind the robustness chart (checks off, and the stress test)."""
+    summary = pd.read_csv(s.TABLES / "robustness_summary.csv")
+    attack = pd.read_csv(s.TABLES / "robustness_attack.csv")
+    off = summary[summary["checks"] == "off"]
+    labels = {"shift": "Days moved by 5%", "weekend": "Fake weekend rows added",
+              "noise": "Noise (% of the rate)", "attack": "Budget (share of a standard deviation)"}
+    data = {}                                                  # one entry per kind of error
+    for kind, label in labels.items():
+        if kind == "attack":
+            part = attack.rename(columns={"model": "method", "budget": "size"})
+        else:
+            part = off[(off["kind"] == kind) & off["method"].isin(MODELS)]
+        sizes = sorted(part["size"].unique())
+        text = [f"{v:.1%}" if kind in ("noise", "attack") else f"{v:g}" for v in sizes]
+        short = {"shift": "Days moved", "weekend": "Rows added", "noise": "Noise",
+                 "attack": "Budget"}[kind]                   # for narrow screens
+        data[kind] = {"label": label, "short": short, "sizes": text, "models": {
+            m: {"delta": part[part["method"] == m].set_index("size").loc[sizes, "delta_mean"].round(3).tolist(),
+                "overlap": part[part["method"] == m].set_index("size").loc[sizes, "shap_overlap_mean"]
+                .round(3).tolist()} for m in MODELS}}
+    return data
+
+
+def robust_ranking():
+    """The robustness ranking table."""
+    rank = pd.read_csv(s.TABLES / "robustness_ranking.csv").sort_values("rank")
+    first = pd.read_csv(s.TABLES / "robustness_ranking_summary.csv").set_index("method")
+    return table(["Rank", "Model", "Score", "First in", "Warning"],
+                 [[r.rank, r.method, f"{r.score:.3f}",
+                   f"{first.loc[r.method, 'times_first']} of {first.loc[r.method, 'settings']} settings",
+                   r.flag if isinstance(r.flag, str) else "-"] for r in rank.itertuples()], words=(1, 4))
+
+
+def robust_table(data):
+    """Every number in the robustness chart."""
+    rows = []                                                  # one row per error and model
+    for kind in data.values():
+        for model in MODELS:
+            for size, d, o in zip(kind["sizes"], kind["models"][model]["delta"],
+                                  kind["models"][model]["overlap"]):
+                rows.append([kind["label"], size, model, f"{d:+.2f}", f"{o:.2f}"])
+    return table(["Error", "Size", "Model", "Change in balanced accuracy (points)",
+                  "Top 3 SHAP features the same (of 3)"], rows, words=(1, 2))
+
+
 def page_data(summary, versus, shares):
     """All the numbers that the seven charts need."""
     fakes = pd.read_csv(s.TABLES / "placebo_groups.csv")       # 100 random sets
@@ -199,6 +249,7 @@ def page_data(summary, versus, shares):
                         **{y: getattr(r, f"ba_{y}") for y in YEARS}}
                        for r in summary.itertuples()],
             "placebo": placebo, "ranking": ranking_data(), "removal": removal_data(),
+            "robust": robust_data(),
             "shap": {model: shares[shares["model"] == model].drop(columns="model")
                      .to_dict("records") for model in MODELS}}
 
@@ -380,6 +431,9 @@ def main():
         "OPINION_TABLE": opinion_table(),
         "STEADY_TABLE": steady_table(ranking_data()),
         "REMOVAL_TABLE": removal_table(removal_data()),
+        "ROBUST_RANKING": robust_ranking(),
+        "ROBUST_TABLE": robust_table(robust_data()),
+        "ROBUST_AXIS": "For the change in accuracy, the vertical axis runs from -4 to +3 points, not from zero.",
         "TESTS": str(len(verdicts)),                         # how many tests were run
         # "<\\/" stops the browser from thinking the script has ended early.
         "DATA": json.dumps(page_data(summary, versus, shares),

@@ -272,11 +272,46 @@ function drawRemoval() {
   });
 }
 
+/* Chart 8: how each model changed as the data errors grew */
+function drawRobust() {
+  const kind = byId("robust-kind").value;
+  const measure = byId("robust-measure").value;            /* "delta" or "overlap" */
+  const part = DATA.robust[kind];
+  const isDelta = measure === "delta";
+  /* Each model keeps one colour and one line style, as in the picture chart */
+  const looks = { "Random Forest": ["#1f6f5f", "solid", "circle"],
+                  "Logistic Regression": ["#2a8c74", "dash", "square"],
+                  "AdaBoost": ["#8a6a1b", "dot", "triangle-up"] };
+  const traces = MODELS.map((model) => {
+    const values = part.models[model][measure];
+    return { name: model, x: part.sizes, y: values, mode: "lines+markers", cliponaxis: false,
+             line: { color: looks[model][0], width: 3, dash: looks[model][1] },
+             marker: { size: 10, color: looks[model][0], symbol: looks[model][2] },
+             text: values.map((v, i) => `${model}<br>${part.label}: ${part.sizes[i]}<br>`
+               + (isDelta ? `Change in balanced accuracy: ${v > 0 ? "+" : ""}${v.toFixed(2)} points`
+                          : `Top 3 SHAP features still the same: ${v.toFixed(2)} of 3`)) };
+  });
+  const last = (model) => part.models[model][measure].at(-1);
+  const worst = MODELS.reduce((a, b) => (isDelta ? Math.abs(last(b)) > Math.abs(last(a))
+                                                 : last(b) < last(a)) ? b : a);
+  say("robust", isDelta
+    ? `At the largest size, ${worst} changed most: ${last(worst) > 0 ? "+" : ""}${last(worst).toFixed(2)} points.`
+    : `At the largest size, ${worst} kept the fewest of its top 3 features: ${last(worst).toFixed(2)} of 3.`);
+  draw("robust", traces, 380, {
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: isDelta ? 0 : 3, y1: isDelta ? 0 : 3,
+               line: { color: INK, width: 1.5 } }],
+    /* On a phone, the long axis titles are shortened so they are not cut off */
+    xaxis: axis(narrow() ? part.short : part.label, { type: "category", showgrid: false }),
+    yaxis: axis(isDelta ? "Change in balanced accuracy (points)" : "Top 3 features the same (of 3)",
+                isDelta ? { range: [-4, 3] } : { range: [0, 3.2] }),
+  });
+}
+
 /* ------------------------------------------------------- 4. MENUS AND KEYS */
 /* Redraw everything */
 function update() {
   for (const redraw of [drawYears, drawRank, drawFuzzy, drawSteady, drawPlacebo, drawShap,
-                        drawRemoval]) redraw();
+                        drawRemoval, drawRobust]) redraw();
 }
 /* Each menu redraws only its own chart */
 byId("method").addEventListener("change", drawYears);
@@ -291,6 +326,8 @@ byId("steady-design").addEventListener("change", drawSteady);
 byId("steady-change").addEventListener("change", drawSteady);
 byId("removal-model").addEventListener("change", drawRemoval);
 byId("removal-design").addEventListener("change", drawRemoval);
+byId("robust-kind").addEventListener("change", drawRobust);
+byId("robust-measure").addEventListener("change", drawRobust);
 /* Reset: every menu back to its first choice */
 byId("reset").addEventListener("click", () => {
   for (const menu of document.querySelectorAll("select")) menu.selectedIndex = 0;

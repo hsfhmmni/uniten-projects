@@ -85,6 +85,8 @@ and a simple rule scored 53.1%. The simple rule also came first when the methods
 were ranked on skill and stability together. BNM's market indicators did not
 clearly beat random numbers.
 
+**Robustness:** random data errors changed the models' explanations more than their accuracy, while a white-box stress test did the opposite.
+
 [![Top of the page, showing the headline numbers. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 
 **To use it without internet:** download
@@ -100,4 +102,4 @@ The data belongs to the Department of Statistics Malaysia (DOSM), the Energy
 Commission (Suruhanjaya Tenaga), Tenaga Nasional Berhad (TNB) and Bank Negara
 Malaysia (BNM). Every source is linked in the project folders.
 
-Every number in these projects comes from the code in each folder or from a listed source, and I checked the results and the leakage tests myself.
+I built these projects with help from AI coding tools. Every number in these projects comes from the code in each folder or from a listed source, and I checked the results and the leakage tests myself.

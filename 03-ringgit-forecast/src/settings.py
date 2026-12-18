@@ -270,3 +270,123 @@ def ending(design):
     """Files for the main design have a plain name, such as ranking.csv. Files for
     the check end in its name, such as ranking_price_only.csv."""
     return "" if design == RANKING_DESIGN else f"_{design}"
+
+
+# ------------------------------------------- 11. ROBUSTNESS EXPERIMENT
+# FIXED ON 18 DECEMBER 2026 AND COMMITTED BEFORE ANY ROBUSTNESS RESULT EXISTED.
+# Any later change must be listed in DETAILS.md as a post-hoc change.
+#
+# The question: how much do the models, their verdicts and their SHAP
+# explanations change when the reference rate contains errors, and do the
+# validation checks protect against this? It follows the robustness and
+# explanation stages of Shayea, Zabil et al. (2025), Mesopotamian Journal of Big
+# Data, doi.org/10.58496/MJBD/2025/027.
+#
+# Not fully blind: the clean results were known when these rules were written.
+# Nothing in sections 1 to 10 changes. The committed ranking stays as it is.
+
+# ---- Where errors go in. Corruption happens only in memory, on a copy of the
+# reference rate, BEFORE features and answers are built from it, so an error
+# spreads the way it really would. data/raw is never written to.
+ROBUSTNESS_DESIGN = "main"                     # the design that is tested
+
+# ---- How the models are marked. They learn from, and are tested on, the data
+# as it arrived (with the errors). But every test-year prediction is marked
+# against the CLEAN answer for that date. A date that has no clean answer (an
+# inserted weekend, or one of the two excluded days) is not marked.
+MARK_AGAINST_CLEAN = True
+
+# ---- Step 1: the two real errors, put back in with the checks switched off.
+REAL_ERRORS = list(EXCLUDED_DAYS)              # 2017-10-15 and 2024-02-02
+
+# ---- Step 2: simulated errors, always with the checks switched off.
+CORRUPTION_REPEATS = 20                        # repeats of every setting
+CORRUPTION_SEED = 2026                         # repeat r uses seed [2026, setting, r]
+SHIFT_DAYS = [1, 5, 20]                        # 2a: how many trading days are moved
+SHIFT_SIZE = 0.05                              # 2a: moved 5% up or 5% down, at random
+NOISE_SIZES = [0.001, 0.005]                   # 2b: noise on every day, as a standard
+                                               #     deviation: 0.1% and 0.5%
+WEEKEND_ROWS = [1, 5, 20]                      # 2c: fake weekend rows inserted. Each is a
+                                               #     Saturday or Sunday between two trading
+                                               #     days, valued at the average of the
+                                               #     Friday before and the Monday after.
+
+# ---- Step 3: the same corruptions as 2a and 2c, with the checks switched ON.
+# "On" means: a day is flagged if it falls on a weekend, or if it is outside
+# that day's traded range (by more than RANGE_TOLERANCE). Flagged days are
+# dropped, as the two real errors are, and the rest is used. Days without a
+# published traded range cannot be checked for range.
+CHECKED_STEPS = ["shift", "weekend"]
+# Step 2b is not repeated with the checks on, but we report how many noisy days
+# the checks would flag. They are not designed to catch small noise.
+
+# ---- Step 4: a white-box stress test. The attacker knows the trained model and
+# the true answers, and may move each numeric feature of each test day by at
+# most this share of that feature's standard deviation (measured on the
+# training days). This is the budget of the Fast Gradient Sign Method (FGSM),
+# Goodfellow, Shlens and Szegedy (2015), arxiv.org/abs/1412.6572. FGSM needs a
+# gradient, which tree models do not have, so we search instead: every feature
+# is moved down by the budget, up by the budget, or not at all, every
+# combination is tried (3 to the power of the number of numeric features), and
+# the one that gives the true answer the lowest probability is kept. For
+# Logistic Regression this finds the same move as FGSM.
+ATTACK_BUDGETS = [0.005, 0.01]                 # 0.5% and 1% of a standard deviation
+# Yes/no columns are not moved, because a value between yes and no is
+# meaningless: the five weekday columns and the latest OPR decision.
+NOT_ATTACKED = ["weekday_monday", "weekday_tuesday", "weekday_wednesday",
+                "weekday_thursday", "weekday_friday", "opr_last_move"]
+
+# ---- What is measured, for every corrupted run, compared with the clean run:
+#   balanced accuracy and edge over chance (balanced accuracy - CHANCE), each
+#     averaged over the six test years and five model seeds
+#   the verdict of the "meaningfully beats" rule of section 7, recalculated on
+#     the corrupted run (the best baseline is chosen again by the same rule)
+#   for the ML models: how many of the top 3 SHAP features of each trained
+#     model (one year, one seed) are the same as for the clean model, 0 to 3,
+#     averaged. SHAP is run on every test day, exactly as in explain.py.
+# "Prevented" (step 3): 1 - (average size of the change with the checks on)
+#   / (average size with the checks off), for each measure, in %.
+
+# ---- Step 5: the robustness ranking. A SEPARATE ranking: the committed one of
+# section 9 does not change. Three ML models, five criteria, the same method,
+# opinions, grades, bands, band scales, weight patterns, double-one check and
+# tie rule as section 9. Rule-based opinions defined by the author, not expert
+# opinions (OPINION_LABEL).
+ROBUSTNESS_CRITERIA = {
+    # The same as section 9: balanced accuracy - 50, distance below the highest.
+    "edge_over_chance": {"distance": "below_highest"},
+    # The average size of the change in balanced accuracy, in points, over every
+    # setting of steps 2a, 2b and 4 (each setting counts once: the size is first
+    # averaged over its 20 repeats, or over its trained models in step 4).
+    # Divided by CHANCE (50).
+    "accuracy_robustness": {"distance": "share_of_chance"},
+    # 3 minus the average top-3 SHAP overlap with the clean model, over the same
+    # settings, divided by 3.
+    "explanation_robustness": {"distance": "below_ceiling", "ceiling": 3},
+    # The same as section 9.
+    "seed_stability": {"distance": "share_of_chance"},
+    "year_stability": {"distance": "share_of_chance"},
+}
+ROBUSTNESS_RANKED_STEPS = ["shift", "noise", "attack"]   # 2a, 2b and 4
+# Weights in the same order as ROBUSTNESS_CRITERIA. The same patterns as
+# section 9: equal; half on accuracy; 60% on the two stabilities.
+ROBUSTNESS_WEIGHTS = {
+    "equal": [0.20, 0.20, 0.20, 0.20, 0.20],
+    "accuracy_heavy": [0.50, 0.125, 0.125, 0.125, 0.125],
+    "stability_heavy": [0.40 / 3, 0.40 / 3, 0.40 / 3, 0.30, 0.30],
+}
+
+# ---- The fingerprint of the committed ranking. tests/test_robustness.py checks
+# that these files are byte-for-byte the same after this experiment (with line
+# endings ignored, because Windows and GitHub store them differently).
+COMMITTED_RANKING_FILES = [
+    "ranking.csv", "ranking_opinions.csv", "ranking_sensitivity.csv",
+    "ranking_summary.csv", "ranking_price_only.csv",
+    "ranking_opinions_price_only.csv", "ranking_sensitivity_price_only.csv",
+    "ranking_summary_price_only.csv", "reference_lines.csv",
+]
+
+# ---- Added AFTER the first robustness results (a post-hoc correction, listed in
+# DETAILS.md). Not a rule of the experiment: it only stops rounding noise of
+# about 1e-16 from being counted as a changed feature in the contamination table.
+CHANGE_TOLERANCE = 1e-9
