@@ -770,7 +770,10 @@ in `output/tables/robustness_ranking*.csv`.
 | - | `tests/test_robustness.py` | Checks the robustness experiment |
 | - | `../framework/fuzzy_ranking.py` | The ranking method, shared by every project |
 
-The page font is Public Sans, under the SIL Open Font License. The charts use the Plotly library.
+The page font is Public Sans, under the SIL Open Font License. The charts use the Plotly library. The page opens
+with a rounded title panel whose topographic texture is drawn in code by
+[Taste Skill](https://github.com/leonxlnx/taste-skill) (MIT License; the code and its licence are in
+`../framework/page`). The look changed on 18 December 2026; no number or finding did.
 
 ## 10. References
 

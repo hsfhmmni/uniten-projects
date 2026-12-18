@@ -18,7 +18,7 @@ change charts, while tables and findings cover the complete study period.
 The years and Reset are at the top of the page. Each chart that can be split
 by sector has its own Sector menu, and the Region menu is above the regional
 charts. Sector menus work separately, and Reset clears all of them.
-The findings come first, then the places where sources disagree, and links under the headline numbers jump to each
+The findings come first, then the places where sources disagree, and links in the title panel at the top jump to each
 section. To make a paper or PDF copy, use your browser's Print command. The
 menus are left out and the charts are resized to fit A4.
 The calendar-month chart can show average monthly totals or average daily use.
@@ -250,6 +250,14 @@ These changes were made on 17 December 2026, after the dashboard was first finis
 - **Project 2 now reads this project's electricity file.** It used to keep its own identical copy.
 - **Not changed:** the charts, the five findings, the clean data from the first version, and the rules for
   which source is used. Those choices were made before this section was written.
+
+These changes were made on 18 December 2026. They change how the page looks, not what it says.
+
+- **New look.** A rounded title panel with a topographic texture, the headline numbers in a lighter panel below
+  it, and the charts on white plates on warm paper (see section 10). The findings are no longer numbered.
+- **New font.** Public Sans replaced Fira Sans.
+- **Fixed** charts that were cut off at the right edge and the bottom by their plate.
+- **Not changed:** every number, finding, chart and table.
 
 ## 10. Design
 

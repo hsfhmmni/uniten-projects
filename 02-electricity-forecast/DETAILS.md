@@ -569,6 +569,12 @@ quarterly, and filling in the months between would invent values.
 
 ## 10. Decisions and later changes
 
+**Page design (18 December 2026).** The page has the same look as project 1, with a rounded title panel whose
+topographic texture is drawn in code by [Taste Skill](https://github.com/leonxlnx/taste-skill) (MIT License; the
+code and its licence are in `../framework/page`), the answer in a lighter panel below it, and the charts on white
+plates. The font is Public Sans, under the SIL Open Font License, and the charts use the Plotly library. This
+changed how the page looks, not any number or finding.
+
 ### How the ranking rules were set
 
 - **Not fully blind.** The cut-offs and weights were set on 17 December 2026, after project 2's

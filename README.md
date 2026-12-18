@@ -31,6 +31,8 @@ whether the economic data really helps.
   together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
   reproduce that paper's published scores.
 - [significance.py](framework/significance.py) checks whether a difference is more than luck.
+- [page](framework/page) holds the topographic background texture that all three pages share. It is drawn in
+  code by [Taste Skill](https://github.com/leonxlnx/taste-skill), under the MIT License, which is kept with it.
 
 Both case studies use the ranking. Case study 1 also uses the luck test. In both, a simple method came first. The order of the
 ML models was steady for electricity but not for the ringgit, where it changed when one group of inputs was removed. The
@@ -44,7 +46,7 @@ An interactive dashboard of Malaysia's electricity demand, supply and regional
 capacity. It has 11 charts, five findings and 21 references, and it works
 without internet. Project 2 reads its electricity data from here.
 
-[![Top of the dashboard, showing the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
+[![Top of the dashboard, showing the title panel and the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
 **To use it without internet:** go to
 [dashboard.html](01-energy-dashboard/output/dashboard.html), press the download
@@ -65,7 +67,7 @@ days and Ramadan.
 growth, beat every model one month ahead, and also came first when the methods
 were ranked on accuracy and stability together.
 
-[![Top of the page, showing the headline numbers. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
+[![Top of the page, showing the title panel and the answer. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
 
 **To use it without internet:** download
 [forecast.html](02-electricity-forecast/output/forecast.html), then double-click it.
@@ -87,7 +89,7 @@ clearly beat random numbers.
 
 **Robustness:** random data errors changed the models' explanations more than their accuracy, while a white-box stress test did the opposite.
 
-[![Top of the page, showing the headline numbers. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
+[![Top of the page, showing the title panel and the answer. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 
 **To use it without internet:** download
 [forecast.html](03-ringgit-forecast/output/forecast.html), then double-click it.
