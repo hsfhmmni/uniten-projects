@@ -90,4 +90,4 @@ information are subject to [Terms of Use for BNM Datasets](https://data.bnm.gov.
 **Read more:** [EXPLAINED.md](EXPLAINED.md) walks through every step for beginners.
 [DETAILS.md](DETAILS.md) has every table, limitation and reference.
 
-I built this project with help from AI coding tools. Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.
+Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.
