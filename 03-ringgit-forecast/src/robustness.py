@@ -332,7 +332,13 @@ def contamination():
         daily = build_daily(rate)                      # only this one day put back
         X, y = make_features(daily, families), make_target(daily)
         shared = X.index.intersection(X_clean.index)   # dates in both versions
-        changed = shared[(X.loc[shared] != X_clean.loc[shared]).any(axis=1)]
+        # A real change, not rounding: running averages can differ by about
+        # 1e-16 after a row is inserted, so smaller differences are ignored.
+        # (Correction made after the first results: the first version compared
+        # exactly and counted 1,755 rows for 2017-10-15 instead of 69.)
+        gaps = (X.loc[shared] - X_clean.loc[shared]).abs() > s.CHANGE_TOLERANCE
+        changed = shared[gaps.any(axis=1)]
+        per_feature = gaps.sum()[gaps.sum() > 0]       # rows changed, per feature
         # An answer compares a day with the day 5 rows later. Count the answers
         # whose "5 rows later" is now a different date, and those that flipped.
         both = y.index.intersection(y_clean.index)     # answers in both versions
@@ -347,7 +353,8 @@ def contamination():
                      "feature_rows_in_test_years": int(changed.year.isin(s.TEST_YEARS).sum()),
                      "answers_using_a_different_day": len(moved),
                      "answers_flipped": len(flips),
-                     "flipped_dates": " ".join(flips.strftime("%Y-%m-%d"))})
+                     "flipped_dates": " ".join(flips.strftime("%Y-%m-%d")),
+                     "rows_per_feature": " ".join(f"{k}={v}" for k, v in per_feature.items())})
     return pd.DataFrame(rows)
 
 
@@ -602,6 +609,11 @@ def check_clean(runs, tops):
 def save(table, name):
     """Save one result table in output/tables, rounded for reading."""
     table.round(5).to_csv(s.TABLES / f"robustness_{name}.csv", index=False)
+
+
+def redo_contamination():
+    """Remake only the contamination table (used for the correction above)."""
+    save(contamination(), "contamination")
 
 
 def main():

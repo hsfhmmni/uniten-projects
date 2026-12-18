@@ -385,3 +385,8 @@ COMMITTED_RANKING_FILES = [
     "ranking_opinions_price_only.csv", "ranking_sensitivity_price_only.csv",
     "ranking_summary_price_only.csv", "reference_lines.csv",
 ]
+
+# ---- Added AFTER the first robustness results (a post-hoc correction, listed in
+# DETAILS.md). Not a rule of the experiment: it only stops rounding noise of
+# about 1e-16 from being counted as a changed feature in the contamination table.
+CHANGE_TOLERANCE = 1e-9

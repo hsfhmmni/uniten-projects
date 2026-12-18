@@ -1,0 +1,8 @@
+method,balanced_accuracy_clean,balanced_accuracy_real,edge_over_chance_clean,edge_over_chance_real,meaningful_clean,meaningful_real,shap_overlap_clean,shap_overlap_real,delta_balanced_accuracy
+AdaBoost,47.2994,48.32027,-2.7006,-1.67973,False,False,3.0,2.46667,1.02087
+Logistic Regression,49.11129,50.77942,-0.88871,0.77942,False,False,3.0,2.66667,1.66813
+Mean reversion,46.89141,46.89141,-3.10859,-3.10859,,,,,0.0
+Momentum,53.10859,53.10859,3.10859,3.10859,,,,,0.0
+Most common class,50.0,50.0,0.0,0.0,,,,,0.0
+Random Forest,51.42626,52.11079,1.42626,2.11079,False,False,3.0,2.5,0.68452
+Random guess,49.59516,49.59516,-0.40484,-0.40484,,,,,0.0

@@ -1,0 +1,11 @@
+file,unchanged
+fx_turnover.jsonl,True
+interbank_rates.jsonl,True
+interbank_swap.jsonl,True
+interbank_volumes.jsonl,True
+islamic_rates.jsonl,True
+kijang_emas.jsonl,True
+opr_decisions.jsonl,True
+sources.csv,True
+usd_intraday_range.jsonl,True
+usd_reference_rate.jsonl,True

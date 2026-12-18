@@ -1,0 +1,7 @@
+model,budget,clean_ba,attacked_ba,delta_mean,mean_abs_delta,answers_flipped_pct,shap_overlap_mean,shap_overlap_sd
+Logistic Regression,0.005,49.11129,47.92991,-1.18138,1.18138,1.14598,3.0,0.0
+Logistic Regression,0.01,49.11129,47.35231,-1.75898,1.75898,1.78718,3.0,0.0
+Random Forest,0.005,51.42626,50.93832,-0.48794,0.48794,0.47749,3.0,0.0
+Random Forest,0.01,51.42626,48.09378,-3.33248,3.33248,3.27422,2.9,0.30513
+AdaBoost,0.005,47.2994,47.2994,0.0,0.0,0.0,3.0,0.0
+AdaBoost,0.01,47.2994,44.98272,-2.31667,2.31667,2.25102,3.0,0.0

@@ -1,0 +1,4 @@
+method,good,bad,score,rank,flag
+Logistic Regression,4.26166,1.97435,1.3227,2,no skill shown
+Random Forest,4.51011,1.64375,1.40416,1,
+AdaBoost,4.14522,2.14113,1.28431,3,no skill shown

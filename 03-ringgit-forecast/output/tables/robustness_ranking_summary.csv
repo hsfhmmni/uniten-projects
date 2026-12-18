@@ -1,0 +1,4 @@
+method,settings,times_first,best_rank,worst_rank
+Logistic Regression,24,3,1,2
+Random Forest,24,21,1,2
+AdaBoost,24,0,3,3
