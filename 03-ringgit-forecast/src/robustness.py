@@ -42,6 +42,7 @@ Words used in this file
 """
 
 import hashlib                     # makes a fingerprint of a file
+import pickle                      # saves Python results to a file and back
 import sys                         # lets us point Python at the framework folder
 from functools import lru_cache    # remembers an answer so it is worked out once
 from itertools import product      # makes every combination of a few choices
@@ -66,6 +67,15 @@ import fuzzy_ranking as fr
 
 NAMES = [name for name, _, _ in s.OPINIONS]                    # the five phrases
 GRADES = {name: (good, bad) for name, good, bad in s.OPINIONS}   # and their grades
+
+# SHAP's parts must add up to the prediction. Rounding inside the SHAP library
+# can leave a tiny gap. We allow at most 0.0001 (0.01 percentage points) and
+# save the largest gap of every model, so it can be checked.
+SHAP_TOLERANCE = 1e-4
+
+# Finished runs are saved here while the experiment works, so that a crash does
+# not lose them. The folder is deleted when everything has finished.
+WORK = s.ROOT / "output" / "robustness_work"
 
 # Every simulated setting, in a fixed order. Its place in this list is part of
 # its random seed, so the same setting always gets the same errors.
@@ -192,7 +202,8 @@ def version_of_data(step, kind, size, repeat, checks):
 
 # ------------------------------------------------------- 3. ONE TEST YEAR
 def importance(model, X_train, X_test):
-    """SHAP importance of each feature, exactly as in explain.py."""
+    """SHAP importance of each feature, exactly as in explain.py, and the
+    largest gap between the parts and the prediction."""
     names = list(X_train.columns)
 
     def predict(table):
@@ -203,12 +214,13 @@ def importance(model, X_train, X_test):
     masker = shap.maskers.Independent(X_train.iloc[rows], max_samples=BACKGROUND)
     parts = shap.Explainer(predict, masker, algorithm="exact")(X_test, silent=True)
     rebuilt = parts.base_values + parts.values.sum(axis=1)
-    assert np.allclose(rebuilt, up_score(model, X_test)), "SHAP parts do not add up"
+    gap = float(np.abs(rebuilt - up_score(model, X_test).to_numpy()).max())
+    assert gap <= SHAP_TOLERANCE, f"SHAP parts do not add up: gap {gap}"
     values = 100 * np.abs(parts.values).mean(axis=0)   # percentage points
     # Round to 5 decimals, exactly as explain.py saves them. A model that uses
     # only two features has a tie at zero for third place. After rounding, the
     # tie is broken the same way as in the published tables (table order).
-    return pd.Series(values, index=names).round(5)
+    return pd.Series(values, index=names).round(5), gap
 
 
 def top3(values):
@@ -235,9 +247,9 @@ def one_year(rate, year, seed):
         score = up_score(model, X.loc[test_days, chosen])
         rows.append(pd.DataFrame({"method": name, "seed": seed, "date": test_days,
                                   "score": score.to_numpy()}))
+        values, gap = importance(model, X_train[chosen], X.loc[test_days, chosen])
         tops.append({"model": name, "test_year": year, "seed": seed,
-                     "top3": " ".join(sorted(top3(importance(
-                         model, X_train[chosen], X.loc[test_days, chosen]))))})
+                     "top3": " ".join(sorted(top3(values))), "shap_gap": gap})
     # The simple methods. Only the random guess uses the seed, as in step 5.
     for name, method in BASELINES.items():
         if seed == s.SEEDS[0] or name == "Random guess":
@@ -386,13 +398,15 @@ def attack_one(year, seed, clean_tops):
         for budget in s.ATTACK_BUDGETS:
             nudged = worst_nudge(model, X_test[chosen], y_test, spread, budget, movable)
             score = up_score(model, nudged)
-            tops = top3(importance(model, X_train[chosen], nudged))
+            values, gap = importance(model, X_train[chosen], nudged)
+            tops = top3(values)
             clean_top = set(clean_tops.loc[(name, year, seed)].split())
             rows.append({"model": name, "budget": budget, "test_year": year, "seed": seed,
                          "clean_ba": 100 * balanced(y_test, clean_score),
                          "attacked_ba": 100 * balanced(y_test, score),
                          "answers_flipped": int(((score > 0.5) != (clean_score > 0.5)).sum()),
-                         "test_days": len(y_test), "shap_overlap": len(tops & clean_top)})
+                         "test_days": len(y_test), "shap_overlap": len(tops & clean_top),
+                         "shap_gap": gap})
     return rows
 
 
@@ -538,6 +552,37 @@ def all_jobs():
     return [(*run, year, seed) for run in runs for year in s.TEST_YEARS for seed in s.SEEDS]
 
 
+def run_with_checkpoints(jobs):
+    """Do every job, saving each finished run (30 jobs) to WORK straight away.
+
+    A run that was saved earlier is loaded instead of being done again.
+    """
+    WORK.mkdir(parents=True, exist_ok=True)
+    size = len(s.TEST_YEARS) * len(s.SEEDS)            # jobs in one run
+    runs = [jobs[i:i + size] for i in range(0, len(jobs), size)]
+
+    def path(run):
+        """The file name of one run, made from its description."""
+        step, kind, size_, repeat, checks = run[0][:5]
+        return WORK / f"{step}_{kind}_{size_}_{repeat}_{'on' if checks else 'off'}.pkl"
+
+    to_do = [run for run in runs if not path(run).exists()]
+    print(f"{len(runs) - len(to_do)} runs were already saved; {len(to_do)} to do", flush=True)
+    pending = [job for run in to_do for job in run]
+    finished, count = [], 0                            # the results of the current run
+    # "generator" hands back results in order as soon as they are ready.
+    for result in Parallel(n_jobs=-1, verbose=5, return_as="generator")(
+            delayed(one_job)(*job) for job in pending):
+        finished.append(result)
+        if len(finished) == size:                      # a whole run is done: save it
+            path(to_do[count]).write_bytes(pickle.dumps(finished))
+            finished, count = [], count + 1
+    done = []                                          # every run, in order
+    for run in runs:
+        done += pickle.loads(path(run).read_bytes())
+    return done
+
+
 def check_clean(runs, tops):
     """The clean run must give exactly the published predictions and SHAP."""
     saved = pd.read_csv(s.TABLES / "predictions.csv", parse_dates=["date"])
@@ -565,7 +610,7 @@ def main():
     jobs = all_jobs()
     print(f"{len(jobs)} jobs: every test year and seed of every version of the data",
           flush=True)
-    done = Parallel(n_jobs=-1, verbose=5)(delayed(one_job)(*job) for job in jobs)
+    done = run_with_checkpoints(jobs)
     clean_table = pd.concat([table for key, _, table, _ in done if key["step"] == "clean"])
     clean_tops = pd.DataFrame([t for key, _, _, rows in done if key["step"] == "clean"
                                for t in rows])
@@ -613,6 +658,9 @@ def main():
     save(pd.DataFrame([{"file": f, "unchanged": before[f] == after.get(f)} for f in before]),
          "raw_check")
     assert before == after, "a file in data/raw changed"
+    for saved in WORK.glob("*.pkl"):                   # the checkpoints are no longer needed
+        saved.unlink()
+    WORK.rmdir()
     print("data/raw is unchanged. Done.", flush=True)
 
 

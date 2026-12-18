@@ -10,3 +10,6 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Checkpoints of the robustness run, deleted when it finishes
+03-ringgit-forecast/output/robustness_work/
