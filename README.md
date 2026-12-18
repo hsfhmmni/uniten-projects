@@ -46,7 +46,7 @@ An interactive dashboard of Malaysia's electricity demand, supply and regional
 capacity. It has 11 charts, five findings and 21 references, and it works
 without internet. Project 2 reads its electricity data from here.
 
-[![Top of the dashboard, showing the title panel and the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
+[![Top of the dashboard, showing the title panel and the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview-2026-12-18.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
 **To use it without internet:** go to
 [dashboard.html](01-energy-dashboard/output/dashboard.html), press the download
@@ -67,7 +67,7 @@ days and Ramadan.
 growth, beat every model one month ahead, and also came first when the methods
 were ranked on accuracy and stability together.
 
-[![Top of the page, showing the title panel and the answer. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
+[![Top of the page, showing the title panel and the answer. Opens the live page.](02-electricity-forecast/assets/preview-2026-12-18.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)
 
 **To use it without internet:** download
 [forecast.html](02-electricity-forecast/output/forecast.html), then double-click it.
@@ -89,7 +89,7 @@ clearly beat random numbers.
 
 **Robustness:** random data errors changed the models' explanations more than their accuracy, while a white-box stress test did the opposite.
 
-[![Top of the page, showing the title panel and the answer. Opens the live page.](03-ringgit-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
+[![Top of the page, showing the title panel and the answer. Opens the live page.](03-ringgit-forecast/assets/preview-2026-12-18.png)](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 
 **To use it without internet:** download
 [forecast.html](03-ringgit-forecast/output/forecast.html), then double-click it.
