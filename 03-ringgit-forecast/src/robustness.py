@@ -204,7 +204,11 @@ def importance(model, X_train, X_test):
     parts = shap.Explainer(predict, masker, algorithm="exact")(X_test, silent=True)
     rebuilt = parts.base_values + parts.values.sum(axis=1)
     assert np.allclose(rebuilt, up_score(model, X_test)), "SHAP parts do not add up"
-    return pd.Series(100 * np.abs(parts.values).mean(axis=0), index=names)
+    values = 100 * np.abs(parts.values).mean(axis=0)   # percentage points
+    # Round to 5 decimals, exactly as explain.py saves them. A model that uses
+    # only two features has a tie at zero for third place. After rounding, the
+    # tie is broken the same way as in the published tables (table order).
+    return pd.Series(values, index=names).round(5)
 
 
 def top3(values):
