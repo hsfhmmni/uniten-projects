@@ -6,7 +6,7 @@ This guide assumes no background in machine learning. For the results, see the
 ## The idea in one minute
 
 Suppose you must guess next month's electricity use for Malaysia. The lazy guess is
-"the same as this month last year". Machine learning (ML) means letting a program
+that it will be the same as this month last year. Machine learning (ML) means letting a program
 find patterns in past months and use them to guess. The question is whether the
 clever guess is really better than the lazy one, and whether knowing about the
 economy helps.
@@ -48,7 +48,7 @@ A **feature** is one piece of information given to the model. Each month gets 29
 An older value used as a feature is called a **lag**.
 
 The calendar month is **one-hot encoded**: twelve yes/no columns. If we wrote
-December as 12 and January as 1, the model would think December is "12 times bigger".
+December as 12 and January as 1, the model would think December is 12 times bigger.
 
 **Leakage** means using information you would not have had at the time. It is like
 seeing the exam answers first. `tests/test_leakage.py` checks for it by replacing
@@ -69,7 +69,7 @@ a leak on purpose, to prove that it would notice one.
 Example of the third, with made-up numbers: if last June was 100, and May this year
 was 5% above May last year, guess 105.
 
-Without baselines, "our model is only 5% wrong" sounds good. With them, we can see
+Without baselines, a claim that our model is only 5% wrong sounds good. With them, we can see
 that a one-line formula does better.
 
 ## Step 4: Choose the features (hybrid selection)
@@ -111,7 +111,7 @@ They are kept small because large models memorise small data.
 | 2019-2023 | 2024 |
 
 The months are never shuffled, because shuffling would let a model learn from 2024
-in order to "forecast" 2022. Learning starts in 2019 because the 12-month lag needs
+in order to forecast 2022. Learning starts in 2019 because the 12-month lag needs
 a year of history.
 
 **Forecasting further ahead.** We also forecast 3 and 12 months ahead. To forecast June three months
@@ -224,8 +224,8 @@ The example below uses **made-up numbers** for three models and three criteria. 
 **1. How far is each from the ideal?**
 
 - Accuracy: the ideal is the lowest MAPE, 4.0. For B: (4.3 - 4.0) / 4.0 = 7.5%.
-- Seed spread: the ideal is 0. Divide by one fixed number for everybody. In the real project that is the MAPE of "same
-  month last year". Here we pretend it is 4.0. For B: 0.06 / 4.0 = 1.5%.
+- Seed spread: the ideal is 0. Divide by one fixed number for everybody. In the real project that is the MAPE of same
+  month last year. Here we pretend it is 4.0. For B: 0.06 / 4.0 = 1.5%.
 - Top-3 shared: the ideal is 3. For B: (3 - 2.3) / 3 = 23.3%.
 
 **2. Turn each distance into an opinion.** These are rule-based opinions defined by the author, not expert opinions.

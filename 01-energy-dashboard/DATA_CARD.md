@@ -66,8 +66,8 @@ of the Energy Commission (Suruhanjaya Tenaga), and a TNB results briefing. The l
 **Collected:** 16 December 2026. The disagreements list was made and checked on 17 December 2026.
 
 **Licence: no open licence.** The National Energy Balance 2022 and Annual Report 2024 (both on PDF page 4) say
-all rights are reserved, that reproduction needs written consent, and that excerpts should be credited as
-"Source: Energy Commission". No licence was found on the MyEnergyStats disclaimer page or in the TNB briefing.
+all rights are reserved, that reproduction needs written consent, and that excerpts should be credited with
+the words Source: Energy Commission. No licence was found on the MyEnergyStats disclaimer page or in the TNB briefing.
 These files hold individual figures with their source, not copies of the reports. Anyone who wants to reuse them
 more widely should ask the Energy Commission or TNB first.
 

@@ -1,6 +1,6 @@
 # Can machine learning forecast Malaysia's electricity use?
 
-**Not better than a one-line formula. "Same month last year, adjusted for the latest yearly growth" beat every machine learning model at forecasting next month.**
+**Not better than a one-line formula. The same month last year, adjusted for the latest yearly growth, beat every machine learning model at forecasting next month.**
 
 By Hasif Hammani Mohd Alizam
 
@@ -29,7 +29,7 @@ monthly electricity use for 2022 to 2024, using past use, the economy, temperatu
 ## Results
 
 MAPE (mean absolute percentage error) is the average miss in %. The rank uses three criteria:
-accuracy, stability across random starts and stability across years. "=" marks a tie.
+accuracy, stability across random starts and stability across years. An equals sign (=) marks a tie.
 
 | Method | Total: MAPE, rank | Commercial: MAPE, rank | Domestic: MAPE, rank |
 |---|---|---|---|

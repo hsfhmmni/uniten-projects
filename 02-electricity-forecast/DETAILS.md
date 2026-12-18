@@ -50,7 +50,7 @@ five economic indicators and three new drivers (temperature, working days and Ra
   of MAPE across five seeds. Simple methods have no randomness, so theirs is 0.
 - **Meaningfully better** means a lower MAE in all three test years, and a 95% block-bootstrap
   range for the saving that stays above zero. The rule was fixed before any result was seen.
-- **No ML model passed.** "Naive + latest growth" passed for total and commercial.
+- **No ML model passed.** Naive + latest growth passed for total and commercial.
 
 ## 2. Fuzzy multi-criteria ranking
 
@@ -72,7 +72,7 @@ other, and it brings stability and explanations into one picture.
 ### All six methods, three criteria
 
 Each cell shows the rank, the score in brackets, and the range of ranks over all 18 settings (6
-weight settings x 3 band widths). "=" marks a tie. Scores run from 0 to 2, and higher is better.
+weight settings x 3 band widths). An equals sign (=) marks a tie. Scores run from 0 to 2, and higher is better.
 
 | Method | Total | Commercial | Domestic |
 |---|---|---|---|
@@ -83,7 +83,7 @@ weight settings x 3 band widths). "=" marks a tie. Scores run from 0 to 2, and h
 | Random Forest | 4 (1.137), always 4 | =3 (1.137), 2 to 4 | =4 (1.137), 2 to 4 |
 | AdaBoost | 5 (0.882), always 5 | 5 (0.882), always 5 | =4 (1.137), 2 to 6 |
 
-"Naive + latest growth" is first in every sector and in all 18 settings.
+Naive + latest growth is first in every sector and in all 18 settings.
 
 ### The three ML models, five criteria
 
@@ -113,7 +113,7 @@ Random Forest is first in 71 of the 72 settings.
 | Seed stability | seed spread / the seasonal naive's MAPE for the same sector |
 | Year stability | year range / the seasonal naive's MAPE for the same sector |
 | Explanation stability | (3 - top-3 SHAP features shared by two test years) / 3 |
-| Usefulness of the top features | (highest - value) / highest. If none is above 0, all get "considerable shift" |
+| Usefulness of the top features | (highest - value) / highest. If none is above 0, all get considerable shift |
 
 | Weight setting | Six methods | Three ML models |
 |---|---|---|
@@ -184,8 +184,8 @@ moves, for commercial and domestic.
 
 ### Limits of the ranking
 
-- **Accuracy hardly separates most methods.** "Naive + latest growth" is so far ahead that, for
-  total and commercial, the other five all get "considerable shift". For domestic, four of the
+- **Accuracy hardly separates most methods.** Naive + latest growth is so far ahead that, for
+  total and commercial, the other five all get considerable shift. For domestic, four of the
   five do. Their order is then decided by stability.
 - **The middle of the domestic table is not reliable.** AdaBoost ranges from 2nd to 6th,
   depending on the settings.
@@ -202,7 +202,7 @@ Each cell shows the difference in MAE (MKWh; below 0 is better than the comparis
 and the stricter Holm p-value, which allows for running 30 tests at each horizon. Bold marks a
 Holm value below 5%.
 
-**One month ahead, against "naive + latest growth"**
+**One month ahead, against naive + latest growth**
 
 | Method | Total | Commercial | Domestic |
 |---|---|---|---|
@@ -228,7 +228,7 @@ is clearly better, or clearly worse, than repeating last year.
 
 <details><summary>Three and twelve months ahead</summary>
 
-Three months ahead, against "naive + latest growth"
+Three months ahead, against naive + latest growth
 
 | Method | Total | Commercial | Domestic |
 |---|---|---|---|
@@ -248,7 +248,7 @@ Three months ahead, against seasonal naive
 | Random Forest | +111; 0.51; 1.00 | +103; 0.42; 1.00 | +23; 0.61; 1.00 |
 | AdaBoost | +204; 0.34; 1.00 | +60; 0.61; 1.00 | +48; 0.31; 1.00 |
 
-Twelve months ahead, against "naive + latest growth"
+Twelve months ahead, against naive + latest growth
 
 | Method | Total | Commercial | Domestic |
 |---|---|---|---|
@@ -269,7 +269,7 @@ Twelve months ahead, against seasonal naive
 | AdaBoost | +654; 0.0274; 0.69 | +381; 0.36; 1.00 | +235; 0.14; 1.00 |
 
 With forecasts 12 months ahead, neighbouring misses overlap strongly and there are only 36
-months, so this test can rarely find a difference. "No clear difference" does not mean "equal".
+months, so this test can rarely find a difference. Finding no clear difference does not mean the methods are equal.
 
 </details>
 
@@ -298,8 +298,8 @@ MAPE in %. Bold marks the best in each column for each sector.
 | Domestic | Random Forest | 4.59 | 6.25 | 7.09 |
 | Domestic | AdaBoost | 5.90 | 6.90 | 12.64 |
 
-- **A simple method is best at every horizon, but not always the same one.** At 12 months, "naive
-  + latest growth" loses its lead, because the latest growth is then a year old.
+- **A simple method is best at every horizon, but not always the same one.** At 12 months, naive
+  + latest growth loses its lead, because the latest growth is then a year old.
 - **No ML model is significantly better than either baseline at any horizon.**
 - **Rules.** A forecast for June made 3 months ahead may only use facts from March or earlier. The
   model may only be trained on months known when the first forecast of the year was made. The
@@ -315,8 +315,8 @@ MAPE in %. Bold marks the best in each column for each sector.
 
 ### With and without the three drivers together
 
-"Shuffled as good" counts how many of 20 sets of shuffled driver values did at least as well. A
-low number means the help is less likely to be luck. "Passes" uses the same rule as in section 1.
+Shuffled as good counts how many of 20 sets of shuffled driver values did at least as well. A
+low number means the help is less likely to be luck. Passes uses the same rule as in section 1.
 
 | Sector | Model | Main: MAPE without to with | 95% range of the saving (MKWh) | Shuffled as good | Passes? | Yearly change: MAPE without to with | 95% range of the saving (MKWh) | Shuffled as good | Passes? |
 |---|---|---|---|---|---|---|---|---|---|
@@ -525,9 +525,9 @@ MAPE in %. A star marks a model that is meaningfully better than seasonal naive.
   DOSM publishes later than one month. Temperature stays at one month, because ERA5 is published
   about five days later. No model passed.
 - **Predict the change:** forecast the change since the same month last year, then add it back.
-  AdaBoost passed for total and commercial. It still had a higher error than "naive + latest
-  growth".
-- **No ML model had a lower average error than "naive + latest growth"** in any of the 11 designs
+  AdaBoost passed for total and commercial. It still had a higher error than naive + latest
+  growth.
+- **No ML model had a lower average error than naive + latest growth** in any of the 11 designs
   we ran, including the perfect-weather one.
 
 ## 9. Data, and how it was prepared
@@ -559,7 +559,7 @@ the day before Aidilfitri.
 
 **Consumption.** The electricity figures are read from
 [project 1's cleaned file](../01-energy-dashboard/data/clean/electricity_consumption.csv), so both projects use one copy. Its
-source, checks and known problems are in project 1's [data card](../01-energy-dashboard/DATA_CARD.md). "Total" is DOSM's `local` row: electricity used inside Malaysia. DOSM's own
+source, checks and known problems are in project 1's [data card](../01-energy-dashboard/DATA_CARD.md). Total is DOSM's `local` row: electricity used inside Malaysia. DOSM's own
 `total` row adds exports and losses. Commercial includes industry and mining, and domestic
 includes public lighting.
 
@@ -580,7 +580,7 @@ quarterly, and filling in the months between would invent values.
 ### Changes to the rules before any ranking was calculated
 
 1. The stability distance first divided by the largest value in the table. It was changed on 17
-   December 2026, because that rule forced the least stable method into "considerable shift" even
+   December 2026, because that rule forced the least stable method into considerable shift even
    when every method was stable.
 2. The stability denominator was changed from each method's own MAPE to the seasonal naive's MAPE
    on 17 December 2026, after checking the rule against project 2's known error figures and before
@@ -595,8 +595,8 @@ quarterly, and filling in the months between would invent values.
    published before the upgrade. No forecast, p-value or rank changed. The SHAP numbers, the
    removal test and two ranking scores did. `explain.py` now stops if the explained model does not
    give exactly the saved forecasts.
-2. **A criterion was renamed, with no change to its rule.** "Explanation faithfulness" became
-   "usefulness of the top features", because removing and retraining does not test whether SHAP
+2. **A criterion was renamed, with no change to its rule.** Explanation faithfulness became
+   usefulness of the top features, because removing and retraining does not test whether SHAP
    describes the model correctly.
 3. **The ranking without the new drivers** was added as a robustness check.
 
@@ -642,7 +642,7 @@ upgraded version, which has the same fix.
 ### Changes in the first version of this project
 
 Testing the indicators in the yearly-change design, and the groups of random series, were added
-after the first results. "Naive + latest growth" was not in the original brief.
+after the first results. Naive + latest growth was not in the original brief.
 
 ### Notes on the published paper
 
@@ -658,8 +658,8 @@ after the first results. "Naive + latest growth" was not in the original brief.
    for longer horizons. There are only three test years.
 2. **COVID-19** affects much of the training data, above all for the 2022 test.
 3. **Only two sectors.** Factories cannot be separated from shops and offices.
-4. **The 1-month lags are optimistic.** DOSM publishes later than that. This also helps "naive +
-   latest growth".
+4. **The 1-month lags are optimistic.** DOSM publishes later than that. This also helps naive +
+   latest growth.
 5. **Revised data.** We use today's corrected figures, not the first ones published.
 6. **A possible recording change in January 2023.** Recorded losses fell as private generation
    jumped. See project 1.

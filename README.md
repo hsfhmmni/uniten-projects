@@ -61,8 +61,8 @@ Three machine learning models against simple methods, tested on 2022, 2023 and
 2024. The models get past use, five economic indicators, temperature, working
 days and Ramadan.
 
-**Short answer:** no. "Same month last year, adjusted for the latest yearly
-growth" beat every model one month ahead, and also came first when the methods
+**Short answer:** no. The same month last year, adjusted for the latest yearly
+growth, beat every model one month ahead, and also came first when the methods
 were ranked on accuracy and stability together.
 
 [![Top of the page, showing the headline numbers. Opens the live page.](02-electricity-forecast/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/)

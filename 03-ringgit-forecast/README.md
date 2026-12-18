@@ -14,8 +14,8 @@ Machine learning (ML) models used market data from Bank Negara Malaysia (BNM), t
 
 ## The answer
 
-1. **ML did not win.** Random Forest, the best model, scored 51.4% (a coin flip scores 50%). The rule "the last
-   5-day direction continues" (momentum) scored 53.1%, and even that could be luck.
+1. **ML did not win.** Random Forest, the best model, scored 51.4% (a coin flip scores 50%). The rule that the last
+   5-day direction continues (momentum) scored 53.1%, and even that could be luck.
 2. **No BNM indicator carried a signal we can trust.** Random numbers often did as well.
 3. **Nothing was stable.** Random Forest scored 61.5% in 2020 and 44.5% in 2022.
 4. **Data errors moved the explanations more than the accuracy.** With noise of 0.5% on every day, only about 1 of
@@ -53,7 +53,7 @@ expert opinions. Details: [DETAILS.md](DETAILS.md#7-robustness-to-data-errors).
 ## How it was tested
 
 - Each year is predicted from earlier years only, with a 5-day gap. A test checks that no prediction sees the future.
-- The rule for "beats" was fixed first. **No model passed.**
+- The rule for beats was fixed first. **No model passed.**
 
 ## Main limitations
 

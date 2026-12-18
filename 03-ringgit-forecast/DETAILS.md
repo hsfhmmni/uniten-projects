@@ -19,18 +19,18 @@ exchange. ML is machine learning.
 | AdaBoost | 47.3 | 50.6 | 48.8 | 5.4 | 0.66 | -5.8 (-10.6 to +0.1) | 2 of 6 | No |
 | Mean reversion | 46.9 | 45.9 | 46.9 | 11.5 | 0.00 | - | - | - |
 
-- **Balanced accuracy:** the average of the share of "up" days and the share of "not up" days
+- **Balanced accuracy:** the average of the share of up days and the share of not up days
   answered correctly. A coin flip scores 50%.
-- **F1:** one score that punishes both false "up" calls and missed "up" days. Always answering
-  "up" gives a high F1 here without any skill, so it should not be read alone.
+- **F1:** one score that punishes both false up calls and missed up days. Always answering
+  up gives a high F1 here without any skill, so it should not be read alone.
 - **AUC** (area under the ROC, or receiver operating characteristic, curve): the chance that a
-  random "up" day gets a higher score than a random "not up" day. 50% means no skill.
+  random up day gets a higher score than a random not up day. 50% means no skill.
 - **Year range:** best year minus worst year, in percentage points. **Seed spread:** the
   standard deviation across five random seeds (fixed starting points for randomness).
 
 **The rule, fixed before any result.** A model must have higher balanced accuracy than the best
 baseline in at least 5 of 6 years, and the 95% block-bootstrap range for the gain must stay
-above zero. "Best baseline" means the simple method with the highest six-year average, which
+above zero. Best baseline means the simple method with the highest six-year average, which
 was momentum. No model passed. Random Forest did score above the other three simple methods, but
 none of those gains passed the rule either.
 
@@ -63,7 +63,7 @@ Averages over five seeds, in %.
 |  | AUC | 47.2 | 51.7 | 42.5 | 54.0 | 43.2 | 42.9 |
 
 Logistic Regression has the highest AUC, mainly because of 2020. In that year it ranked the
-days fairly well, but almost never answered "up", so its balanced accuracy stayed near 50%. We did not
+days fairly well, but almost never answered up, so its balanced accuracy stayed near 50%. We did not
 test whether this AUC could be luck.
 
 ### Every model against every simple method
@@ -87,7 +87,7 @@ Gain in balanced accuracy, in percentage points.
 
 ## 2. When the models broke down
 
-How often each method answered "up", in % of days:
+How often each method answered up, in % of days:
 
 | Method | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 |---|---|---|---|---|---|---|
@@ -105,8 +105,8 @@ reasons below are **possible explanations, not proven causes**.
 | Year | What happened | Possible explanation |
 |---|---|---|
 | 2019 | AdaBoost had its worst year | The shortest training period: 587 days |
-| 2020 | Logistic Regression almost never answered "up". Random Forest had its best year | BNM cut the OPR four times. The models had hardly seen such low rates. One good year for one model can also be luck |
-| 2021 | Random Forest and Logistic Regression almost never answered "up", but the rate rose on 54.1% of days | The overnight rate stayed between 1.71% and 1.76%, far below most of the training years |
+| 2020 | Logistic Regression almost never answered up. Random Forest had its best year | BNM cut the OPR four times. The models had hardly seen such low rates. One good year for one model can also be luck |
+| 2021 | Random Forest and Logistic Regression almost never answered up, but the rate rose on 54.1% of days | The overnight rate stayed between 1.71% and 1.76%, far below most of the training years |
 | 2022 | Random Forest had its worst year, and so did momentum | BNM linked the strong dollar to aggressive interest rate policy in the US [8]. US rates are not among the inputs |
 
 ## 3. The BNM indicators
@@ -114,7 +114,7 @@ reasons below are **possible explanations, not proven causes**.
 ### All indicators together, real against random
 
 The fakes are random series with a similar amount of movement, put through the same steps.
-"Random sets as good" counts how many of the 100 fake sets scored at least as well.
+Random sets as good counts how many of the 100 fake sets scored at least as well.
 
 | Model | No indicators | Real indicators | Random, middle result | Random, 95% range | Random sets as good |
 |---|---|---|---|---|---|
@@ -159,7 +159,7 @@ fake versions could do as well.
 signal, for three reasons:
 
 - It scored exactly 50.0% in four of the six years, because it gave the same answer every day.
-- Part of the "gain" is only that the starting model fell below 50% in some years.
+- Part of the gain is only that the starting model fell below 50% in some years.
 - Fakes pass the same rule 3.1% of the time, so about 0.6 lucky passes are expected in 18 tests.
 
 ### Features that survived selection
@@ -333,10 +333,10 @@ Both places have exactly the same days for every series. The one different day i
 
 1. Two checks were added, saved in [later_checks.csv](output/tables/later_checks.csv): whether
    momentum beats 50%, and how many indicator tests pass by luck.
-2. Two tables were added to explain the results: how often each method answered "up", and how
+2. Two tables were added to explain the results: how often each method answered up, and how
    many days each model learned from.
 3. **Predictions are saved with 6 decimals instead of 4.** A score of 0.50003 used to be rounded
-   to 0.5000, which changed the answer from "up" to "not up". Four balanced accuracy scores moved:
+   to 0.5000, which changed the answer from up to not up. Four balanced accuracy scores moved:
    Logistic Regression in 2023 (+0.29 points) and on average (+0.05), and Random Forest in 2024
    (+0.08) and on average (+0.01). Their F1, AUC and ranges moved slightly too. No conclusion changed.
 4. **A later check of the whole project** (17 December 2026) added the comparison with BNM's official
@@ -366,16 +366,16 @@ zero error. We use the edge over chance: balanced accuracy minus 50. The distanc
 **Seed and year stability** are divided by 50, the score of a coin flip, so that every method is divided
 by the same number.
 
-**Two methods are not ranked.** "Random guess" and "Most common class" know nothing about the market.
-"Most common class" always scores exactly 50%, which would earn it perfect marks for stability without any
+**Two methods are not ranked.** Random guess and Most common class know nothing about the market.
+Most common class always scores exactly 50%, which would earn it perfect marks for stability without any
 skill. Both are shown as reference lines.
 
-**"No skill shown"** marks any ranked method whose average is 50% or less. Its score is not changed.
+**No skill shown** marks any ranked method whose average is 50% or less. Its score is not changed.
 
 ### Results of the fuzzy ranking
 
 Each cell shows the rank, the score in brackets (0 to 2, higher is better) and the range of ranks over all
-settings: 18 for the five methods and 24 for the ML models. "=" marks a tie.
+settings: 18 for the five methods and 24 for the ML models. An equals sign (=) marks a tie.
 
 **Five methods, three criteria**
 
@@ -458,8 +458,8 @@ opposite.** It reduced accuracy but barely changed the top features.
 
 ### 7.1 How it was done
 
-Every rule is in section 11 of `src/settings.py`. It was committed as `06c6cdb` ("Fix robustness experiment settings
-before running (18 December 2026)") and the code as `ba99c85`. Both were pushed to the public `robustness` branch before
+Every rule is in section 11 of `src/settings.py`. It was committed as `06c6cdb`, with the message Fix robustness experiment settings
+before running (18 December 2026), and the code as `ba99c85`. Both were pushed to the public `robustness` branch before
 anything was run.
 
 - **Errors are made in memory, on a copy of the reference rate,** before the features and answers are built from it. So
@@ -477,14 +477,14 @@ anything was run.
 - **Step 4, a white-box stress test:** an exhaustive sign-perturbation search within an FGSM-style budget. FGSM is the
   Fast Gradient Sign Method of Goodfellow, Shlens and Szegedy (2015) [15], which nudges each input by a fixed small amount.
   We borrow its budget: each numeric feature of each test day may move by at most 0.5% or 1% of its standard deviation
-  (measured on the training days). FGSM needs a gradient, which tree models do not have. So every combination of "down",
-  "up" and "no change" is tried for every feature, and the one that gives the true answer the lowest probability is
+  (measured on the training days). FGSM needs a gradient, which tree models do not have. So every combination of down,
+  up and no change is tried for every feature, and the one that gives the true answer the lowest probability is
   kept. For Logistic Regression this gives the same move as FGSM, and a test checks it. The attacker knows the model and
   the true answers. This is a stress test, not a realistic market scenario.
 - **Step 5, a separate robustness ranking** of the three ML models (section 7.7). The committed ranking of section 6
   did not change: a test checks that its files are byte-for-byte the same.
 
-SHAP was run on every test day, as in the main results. SHAP splits each prediction (the probability of "up") into
+SHAP was run on every test day, as in the main results. SHAP splits each prediction (the probability of up) into
 parts. Those parts must add up to the prediction. Rounding inside the SHAP library can leave a tiny gap, so we allowed
 at most 0.01 percentage points. The largest gap in the whole experiment was 0.0030 percentage points.
 
@@ -510,12 +510,12 @@ The changes are within the range of the simulated runs. For Logistic Regression 
 | Logistic Regression | +1.67 | -2.12 to +2.47 | 2.5% | 2.67 | 21.2% |
 | AdaBoost | +1.02 | -1.76 to +4.71 | 31.2% | 2.47 | 23.8% |
 
-"Small-error repeats" are the 80 repeats with 1 or 5 shifted days or fake weekend rows. This comparison was added after
+Small-error repeats are the 80 repeats with 1 or 5 shifted days or fake weekend rows. This comparison was added after
 the results, as context.
 
 **Which rows each bad day contaminated:**
 
-| Bad day | Value | Feature rows changed | From - to | In test years | Answers whose "5 days later" moved | Answers flipped | Flipped |
+| Bad day | Value | Feature rows changed | From - to | In test years | Answers whose 5 days later moved | Answers flipped | Flipped |
 |---|---|---|---|---|---|---|---|
 | 2017-10-15 | 4.1833 | 69 | 2017-10-16 to 2018-01-25 | 0 | 5 | 0 | - |
 | 2024-02-02 | 4.4607 | 225 | 2024-02-05 to 2024-12-31 | 225 | 5 | 1 | 2024-01-24 |
@@ -525,7 +525,7 @@ the results, as context.
 | 2017-10-15 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_change=3`, `islamic_change=2`, `turnover_ratio=19`, `swaps_ratio=19`, `gold_return_1=1`, `gold_return_5=5`, `opr_days_since_change=69` |
 | 2024-02-02 | `usd_return_1=1`, `usd_return_5=5`, `usd_return_20=20`, `usd_volatility=20`, `overnight_level=1`, `overnight_change=5`, `islamic_level=1`, `islamic_change=5`, `overnight_minus_opr=1`, `turnover_ratio=20`, `swaps_ratio=20`, `gold_return_1=2`, `gold_return_5=6`, `opr_days_since_change=225` |
 
-Most features change for at most 20 rows, the longest window. The long tail comes from "days since the last OPR change":
+Most features change for at most 20 rows, the longest window. The long tail comes from days since the last OPR change:
 an extra row adds 1 to that count until the next OPR decision, which was in January 2018 for the first day and after the
 end of the data for the second.
 
@@ -621,7 +621,7 @@ Every missed day was a day for which BNM publishes no traded range, so it could 
 - **Fake weekend rows are fully prevented.** Dropping them gives back exactly the clean data.
 - **For shifted days, the checks help when there are many, and can make one bad day slightly worse.** Dropping a day is
   itself a disturbance (see the limitations below).
-- With the checks on, "random guess" moves a little (by 0.00 to 0.46 points),
+- With the checks on, random guess moves a little (by 0.00 to 0.46 points),
   because dropped test days change which days are marked.
 - **Small noise is not caught, and the checks were not designed to catch it.** They flag about 25% of days at 0.1% noise
   and 73% at 0.5%, because BNM's traded range is narrow. These flags would remove whole stretches of genuine data, so
@@ -668,8 +668,8 @@ The opinions are rule-based opinions defined by the author, not expert opinions.
 | Year stability (points) | 17.05 (substantial variation) | 4.36 (minimal difference) | 5.36 (moderate discrepancy) |
 
 Accuracy robustness is the average size of the change in balanced accuracy over the settings of steps 2a, 2b and 4,
-divided by 50. Explanation robustness is (3 minus the average top-3 overlap) divided by 3. Every model got "negligible
-deviation" on accuracy robustness, so the ranking is decided by the edge over chance and year stability. Every table is
+divided by 50. Explanation robustness is (3 minus the average top-3 overlap) divided by 3. Every model got negligible
+deviation on accuracy robustness, so the ranking is decided by the edge over chance and year stability. Every table is
 in `output/tables/robustness_ranking*.csv`.
 
 ### 7.8 Changes and fixes
@@ -705,11 +705,11 @@ in `output/tables/robustness_ranking*.csv`.
    deviations of zero.
 3. **Rule-based opinions.** The robustness ranking uses rule-based opinions defined by the author, not expert opinions.
 4. **The accuracy-robustness criterion penalises skill.** A model with more skill has more to lose, so random errors move
-   it more. This did not affect this ranking, because every model scored "negligible", but it could elsewhere.
-5. **Rows, not dates.** Rolling windows, the 5-day answers and "days since the last OPR change" count rows, not dates. So
+   it more. This did not affect this ranking, because every model scored negligible, but it could elsewhere.
+5. **Rows, not dates.** Rolling windows, the 5-day answers and days since the last OPR change count rows, not dates. So
    dropping or adding a row disturbs everything after it. This is why the checks made a single shifted day slightly worse.
    A better design would mark bad days as missing and use date-based windows. This is future work.
-6. **The stress test only checks the corners.** For tree models, checking only "down", "up" and "no change" for each
+6. **The stress test only checks the corners.** For tree models, checking only down, up and no change for each
    feature is not guaranteed to find the worst case inside the budget.
 7. **The stress test moves features independently.** Some combinations could never come from any real exchange rate,
    because several features are built from the same series.
@@ -725,7 +725,7 @@ in `output/tables/robustness_ranking*.csv`.
 4. **Overlapping answers.** Two neighbouring days share four of their five days ahead, so there
    is less independent evidence than 1,466 test days suggests. The bootstrap re-draws days in runs
    of 20 to allow for this, but it is an approximation.
-5. **Late publication.** BNM marks the turnover and swap pages "Update delayed" at times. A
+5. **Late publication.** BNM marks the turnover and swap pages Update delayed at times. A
    one-day wait may not always be enough, which would flatter the models.
 6. **Today's figures.** Data may have been corrected since it was first published.
 7. **A suspicious value was kept.** FX turnover on 20 July 2023 is USD 57.7 billion, about three

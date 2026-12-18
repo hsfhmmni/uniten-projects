@@ -14,8 +14,8 @@ data. We ask whether it can do better than the coin, and better than very simple
 
 ## Why exchange rates are hard to predict
 
-1. **Efficient markets.** Thousands of traders see the same public data. If it clearly said
-   "the dollar will rise next week", they would buy dollars today, and the price would rise
+1. **Efficient markets.** Thousands of traders see the same public data. If it clearly showed that
+   the dollar will rise next week, they would buy dollars today, and the price would rise
    today. What is left for next week is mostly the part nobody knew.
 2. **News.** Prices move when something surprising happens. A surprise, by definition, is not
    in yesterday's data.
@@ -23,7 +23,7 @@ data. We ask whether it can do better than the coin, and better than very simple
    there. In September 2022, Bank Negara Malaysia (BNM, the central bank) linked the strong dollar
    to aggressive interest rate policy in the US. Our data is Malaysian, so the models cannot see this.
 
-So "no, we cannot predict it" is the expected answer. It is still worth testing fairly, because
+So the expected answer is no: we cannot predict it. It is still worth testing fairly, because
 many people claim the opposite.
 
 ## Step 1: Download the data
@@ -131,7 +131,7 @@ Using both is called **hybrid** selection. It only ever sees the training days.
 | Random Forest | Averages 100 decision trees (flow charts of yes/no questions), each grown on a random re-draw of the days |
 | AdaBoost | Builds 50 tiny trees in a row, each focusing on the days the earlier ones got wrong |
 
-Each gives a probability of "up". Above 50% counts as "up". They are kept small, because large
+Each gives a probability of up. Above 50% counts as up. They are kept small, because large
 models memorise noise.
 
 ## Step 7: Test fairly (walk-forward validation)
@@ -154,9 +154,9 @@ their answers look 5 days ahead, into the test year. This is the **gap**.
 
 **File:** `src/report.py`
 
-**Balanced accuracy.** Made-up example: in a year with 60 "up" days and 40 others, always
-answering "up" is right 60% of the time, with no skill at all. Balanced accuracy averages the two
-groups: 100% of the "up" days and 0% of the others gives 50%. The lazy answer gets no reward.
+**Balanced accuracy.** Made-up example: in a year with 60 up days and 40 others, always
+answering up is right 60% of the time, with no skill at all. Balanced accuracy averages the two
+groups: 100% of the up days and 0% of the others gives 50%. The lazy answer gets no reward.
 
 **Luck.** A small win can be luck. The **bootstrap** re-draws the test days 10,000 times and
 looks at how the gain varies. If the middle 95% of results includes zero, the win is not
@@ -204,11 +204,11 @@ calculator. The opinions come from fixed rules that I set. They are not from exp
 
 **Skill is measured from a coin flip.** In project 2, zero error is perfect. Here the question is yes or no, and a coin
 flip already gets half of them right. So we use the **edge**: the score minus 50. Momentum's edge is 53.1 - 50 = 3.1 points.
-Random Forest's is 1.4. It is (3.1 - 1.4) / 3.1, or about 54%, away from the best, which counts as a "considerable shift".
+Random Forest's is 1.4. It is (3.1 - 1.4) / 3.1, or about 54%, away from the best, which counts as a considerable shift.
 
-**Steady is not the same as good.** Someone who answers "up" every single day is perfectly steady and knows nothing. So two
-no-skill methods are not ranked at all, and any ranked method with an average of 50% or less carries the warning "no skill
-shown".
+**Steady is not the same as good.** Someone who answers up every single day is perfectly steady and knows nothing. So two
+no-skill methods are not ranked at all, and any ranked method with an average of 50% or less carries the warning no skill
+shown.
 
 **The rules came first.** They were published online before any ranking was calculated, so nobody can say they were chosen to
 get a nice result. They are not fully blind, though, because the accuracy results were already known.
@@ -240,12 +240,12 @@ from the question length, the other from the first word. Same mark, different re
 can push a model towards a different shortcut without changing how often it is right. The stress test is different: it
 leaves the model alone and only nudges the questions, so the model keeps the same habits but gets some answers wrong.
 
-**Why do bad models seem to "improve"?** Mistakes make answers more random, and a random answer scores 50%. So a model
+**Why do bad models seem to improve?** Mistakes make answers more random, and a random answer scores 50%. So a model
 below 50% drifts up towards 50%, and a model above 50% drifts down. That is not a gain in skill.
 
 **What the checks protect against.** They caught every fake weekend day, which put the data back exactly as it was. They
 also caught every shifted day that BNM gives a trading range for. But removing a day is itself a small disturbance,
-because the program counts rows, not dates: "five days later" and the 20-day averages all move by one. So for a single
+because the program counts rows, not dates: five days later and the 20-day averages all move by one. So for a single
 bad day, removing it did about as much harm as leaving it in. The checks are not designed to catch small noise. With
 noise, they flag about a quarter of all days, because BNM's trading range for a day is narrow, so they would throw away
 a lot of good data.
@@ -256,7 +256,7 @@ expert opinions.
 
 ## Questions you may be asked
 
-**Is "no" a failed project?**
+**Is a no answer a failed project?**
 No. The question was tested fairly, and the answer is no. Reporting only models that seem to work
 would be misleading.
 
@@ -272,16 +272,16 @@ in advance which year would be the good one.
 No. Its average was 53.1%, but the 95% range for its gain includes zero, so it could be luck. It
 also ignores trading costs.
 
-**Why did some models answer "not up" almost every day in 2021?**
+**Why did some models answer not up almost every day in 2021?**
 We do not know for certain. One possible reason is that interest rates were then far below most of
 what the models had learned from.
 
 **One indicator passed your test. Why not trust it?**
-It was one of 18 tests, and about 0.6 passes are expected from luck. The model that "passed" scored
+It was one of 18 tests, and about 0.6 passes are expected from luck. The model that passed scored
 exactly 50% in four of six years, which is no better than a coin.
 
 **Why not use accuracy, the plain share of right answers?**
-In 2022 the rate was higher on 63.4% of days. Always answering "up" would look good that year
+In 2022 the rate was higher on 63.4% of days. Always answering up would look good that year
 without any skill.
 
 **Which ML model is the best?**
