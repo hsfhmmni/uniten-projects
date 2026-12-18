@@ -617,4 +617,8 @@ def main():
 
 
 if __name__ == "__main__":     # true only when this file is run directly
-    main()
+    # Start through the module's own name. The helper processes that share the
+    # work look functions up by name, and they cannot find them under
+    # "__main__", the name Python gives a file that is run directly.
+    import robustness
+    robustness.main()
