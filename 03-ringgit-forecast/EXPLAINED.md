@@ -213,6 +213,47 @@ shown".
 **The rules came first.** They were published online before any ranking was calculated, so nobody can say they were chosen to
 get a nice result. They are not fully blind, though, because the accuracy results were already known.
 
+## Step 13: What if the data has mistakes? (robustness)
+
+**File:** `src/robustness.py`
+
+**Robustness** means: does the answer stay the same when something small goes wrong? A robust model gives about the
+same answers, for about the same reasons, even if a few numbers in its data are wrong.
+
+BNM's own data had two impossible values, which we normally leave out. So we asked: what if we had not noticed them?
+And what if there were more mistakes like them? We tried four things:
+
+1. **The two real mistakes, put back in.** Nothing measurable changed: not the accuracy, and not any verdict. The
+   features the models relied on shifted a little.
+2. **Made-up mistakes, 20 times each:** a few days moved by 5%, a little noise added to every day, or fake weekend days
+   added. Then we measured what changed.
+3. **The same mistakes with the checks switched on.** The checks look for weekend dates and for rates outside the
+   lowest and highest trade of the day.
+4. **A stress test.** Someone who knows the model nudges each input by a tiny amount, in the direction that fools it most.
+
+**What we found.** The mistakes changed *why* the models answered more than *how often* they were right. With the
+larger noise, only about one of each model's three most important features stayed the same. The stress test did the
+opposite: it made the models wrong more often, but they still relied on the same features.
+
+**Why can the reasons change when the accuracy does not?** Imagine two students who each get 50% in a test. One guessed
+from the question length, the other from the first word. Same mark, different reasons. A mistake in the training data
+can push a model towards a different shortcut without changing how often it is right. The stress test is different: it
+leaves the model alone and only nudges the questions, so the model keeps the same habits but gets some answers wrong.
+
+**Why do bad models seem to "improve"?** Mistakes make answers more random, and a random answer scores 50%. So a model
+below 50% drifts up towards 50%, and a model above 50% drifts down. That is not a gain in skill.
+
+**What the checks protect against.** They caught every fake weekend day, which put the data back exactly as it was. They
+also caught every shifted day that BNM gives a trading range for. But removing a day is itself a small disturbance,
+because the program counts rows, not dates: "five days later" and the 20-day averages all move by one. So for a single
+bad day, removing it did about as much harm as leaving it in. The checks are not designed to catch small noise. With
+noise, they flag about a quarter of all days, because BNM's trading range for a day is narrow, so they would throw away
+a lot of good data.
+
+**The robustness ranking** combines skill, robustness of accuracy, robustness of explanations and two kinds of steadiness,
+with the same fuzzy method as before. Random Forest came first in 21 of 24 settings. The opinions are rules I set, not
+expert opinions.
+
 ## Questions you may be asked
 
 **Is "no" a failed project?**
@@ -250,6 +291,13 @@ best model stayed the same. A ranking should always be shown with how much it ch
 **Why does Logistic Regression rank second if it is worse than a coin flip?**
 Because it was steady from year to year, and stability counts in the score. That is exactly why the warning is shown next to
 the rank.
+
+**Is the stress test a real attack?**
+No. It assumes the attacker knows the model and the right answers, and can change the inputs directly. That does not
+happen in a real market. It is a way to see how fragile a model is.
+
+**Did the data errors help some models?**
+No. They pulled every model towards 50%, a coin flip. Models below 50% therefore rose, and models above 50% fell.
 
 **What would you do next?**
 Add US interest rates and the strength of the dollar against other currencies, and test whether

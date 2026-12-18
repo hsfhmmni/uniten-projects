@@ -31,6 +31,13 @@ It makes, in output/tables:
     robustness_ranking.csv        step 5, and its _opinions, _sensitivity and
                                   _summary files
     robustness_raw_check.csv      proof that data/raw did not change
+    robustness_noise_context.csv  added after the results: noise compared with
+                                  a normal day's move
+    robustness_real_in_context.csv  added after the results: the real errors'
+                                  changes, against the simulated ones
+                                  (python src/robustness.py --report remakes
+                                  both, and the chart)
+and output/charts/robustness.png, the robustness chart.
 
 Words used in this file
   BNM     = Bank Negara Malaysia, the central bank
@@ -547,7 +554,111 @@ def fingerprint():
             for p in sorted(s.RAW.glob("*")) if p.is_file()}
 
 
-# -------------------------------------------------------------------- 9. RUN
+# ------------------------------------------- 9. AFTER THE RESULTS: CONTEXT
+def noise_context():
+    """How big is the noise, compared with a normal day's move of the rate?
+
+    ADDED AFTER THE RESULTS, as context only. It changes no result. A normal
+    day's move is the size of the change from one trading day to the next in
+    the clean reference rate, 2016 to 2024, ignoring up or down.
+    """
+    moves = 100 * clean_rate().pct_change().abs().dropna()    # in %
+    rows = []                                          # one row per noise level
+    for size in s.NOISE_SIZES:
+        rows.append({"noise_sd_pct": 100 * size,
+                     "typical_move_mean_pct": moves.mean(),
+                     "typical_move_median_pct": moves.median(),
+                     "noise_as_multiple_of_mean": 100 * size / moves.mean(),
+                     "noise_as_multiple_of_median": 100 * size / moves.median()})
+    return pd.DataFrame(rows)
+
+
+def real_in_context():
+    """Were the real errors' changes unusual, compared with the simulated runs?
+
+    ADDED AFTER THE RESULTS, as context only. For each ML model: the change
+    caused by the two real errors, the range of changes over every simulated
+    repeat with the checks off, and the share of "small error" repeats (1 or 5
+    shifted days or weekend rows) whose change was at least as large.
+    """
+    runs = pd.read_csv(s.TABLES / "robustness_runs.csv")
+    real = pd.read_csv(s.TABLES / "robustness_real.csv").set_index("method")
+    simulated = runs[(runs["step"] == "simulated") & (runs["checks"] == "off")]
+    small = simulated[simulated["kind"].isin(["shift", "weekend"]) & (simulated["size"] <= 5)]
+    rows = []                                          # one row per ML model
+    for model in MODELS:
+        mine, few = simulated[simulated["method"] == model], small[small["method"] == model]
+        change, overlap = real.loc[model, "delta_balanced_accuracy"], real.loc[model, "shap_overlap_real"]
+        rows.append({"model": model, "real_delta": change, "real_overlap": overlap,
+                     "simulated_delta_min": mine["delta_balanced_accuracy"].min(),
+                     "simulated_delta_max": mine["delta_balanced_accuracy"].max(),
+                     "small_repeats": len(few),
+                     "small_repeats_change_as_large_pct":
+                         100 * (few["delta_balanced_accuracy"].abs() >= abs(change)).mean(),
+                     "small_repeats_overlap_as_low_pct": 100 * (few["shap_overlap"] <= overlap).mean()})
+    return pd.DataFrame(rows)
+
+
+def chart_robustness():
+    """Change in balanced accuracy and SHAP overlap, against the size of the error.
+
+    One column per kind of error (checks off), and one for the stress test.
+    """
+    import matplotlib                                  # the drawing library
+    matplotlib.use("Agg")                              # draw to a file, open no window
+    import matplotlib.pyplot as plt
+    from report import GREY, GRID, INK, finish, tidy   # the project's chart style
+    summary = pd.read_csv(s.TABLES / "robustness_summary.csv")
+    attack = pd.read_csv(s.TABLES / "robustness_attack.csv")
+    off = summary[(summary["checks"] == "off") & summary["method"].isin(MODELS)]
+    # Each model keeps one colour and one line style in every panel.
+    looks = {"Random Forest": ("#1f6f5f", "-", "o"), "Logistic Regression": ("#2a8c74", "--", "s"),
+             "AdaBoost": ("#8a6a1b", ":", "^")}
+    columns = [("shift", "Shifted days (5%)", "days changed", "{:.0f}"),
+               ("weekend", "Fake weekend rows", "rows added", "{:.0f}"),
+               ("noise", "Noise on every day", "noise, % of the rate", "{:.1%}"),
+               ("attack", "White-box stress test", "budget, share of a standard deviation", "{:.1%}")]
+    figure, axes = plt.subplots(2, 4, figsize=(15, 7.2), sharey="row")
+    for col, (kind, title, label, fmt) in enumerate(columns):
+        for model, (colour, style, marker) in looks.items():
+            if kind == "attack":
+                part = attack[attack["model"] == model]
+                x, delta, overlap = part["budget"], part["delta_mean"], part["shap_overlap_mean"]
+            else:
+                part = off[(off["kind"] == kind) & (off["method"] == model)]
+                x, delta, overlap = part["size"], part["delta_mean"], part["shap_overlap_mean"]
+            places = range(len(x))                     # equal spacing for every size
+            for row, values in enumerate([delta, overlap]):
+                axes[row, col].plot(places, values, color=colour, linestyle=style, marker=marker,
+                                    linewidth=2.2, markersize=7, label=model)
+                axes[row, col].set_xticks(list(places), [fmt.format(v) for v in x])
+        axes[0, col].axhline(0, color=INK, linewidth=1)   # no change in accuracy
+        axes[1, col].axhline(3, color=INK, linewidth=1)   # all 3 features the same
+        tidy(axes[0, col], title)
+        tidy(axes[1, col], "")
+        axes[1, col].set_xlabel(label, color=GREY, fontsize=10)
+        for row in (0, 1):
+            axes[row, col].grid(axis="y", color=GRID, linewidth=0.8)
+    axes[0, 0].set_ylabel("Change in balanced accuracy\n(percentage points)", color=GREY)
+    axes[1, 0].set_ylabel("Top-3 SHAP features\nstill the same (of 3)", color=GREY)
+    axes[1, 0].set_ylim(0, 3.2)                        # starts at zero: none the same
+    handles, names = axes[0, 0].get_legend_handles_labels()
+    figure.legend(handles, names, loc="upper left", bbox_to_anchor=(0.0, 0.94), ncols=3,
+                  frameon=False, fontsize=10)
+    figure.tight_layout(rect=(0, 0.04, 1, 0.88))
+    finish(figure, "Data errors changed the explanations more than the accuracy; the stress test did the opposite",
+           "Averages of 20 repeats, checks off. Stress test: averages of 30 trained models. The upper "
+           "axes do not start at zero.", "robustness.png")
+
+
+def report():
+    """Remake the context table and the chart from the saved tables."""
+    save(noise_context(), "noise_context")
+    save(real_in_context(), "real_in_context")
+    chart_robustness()
+
+
+# -------------------------------------------------------------------- 10. RUN
 def all_jobs():
     """Every run of steps 0 to 3, split into one job per test year and seed."""
     runs = [("clean", "none", 0, 0, False), ("real", "real", 0, 0, False)]
@@ -681,4 +792,8 @@ if __name__ == "__main__":     # true only when this file is run directly
     # work look functions up by name, and they cannot find them under
     # "__main__", the name Python gives a file that is run directly.
     import robustness
-    robustness.main()
+    if "--report" in sys.argv:                         # only the context and the chart
+        robustness.report()
+    else:
+        robustness.main()
+        robustness.report()

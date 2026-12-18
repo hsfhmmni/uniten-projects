@@ -1,0 +1,4 @@
+model,real_delta,real_overlap,simulated_delta_min,simulated_delta_max,small_repeats,small_repeats_change_as_large_pct,small_repeats_overlap_as_low_pct
+Logistic Regression,1.66813,2.66667,-2.11869,2.46734,80,2.5,21.25
+Random Forest,0.68452,2.5,-5.56415,1.29697,80,28.75,30.0
+AdaBoost,1.02087,2.46667,-1.7594,4.70652,80,31.25,23.75

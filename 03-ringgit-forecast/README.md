@@ -2,32 +2,27 @@
 
 **No. No machine learning model beat the best simple rule at predicting whether the US dollar would cost more ringgit 5 trading days later.**
 
+**Random data errors changed the models' explanations more than their accuracy, while a white-box stress test did the opposite.**
+
 By Hasif Hammani Mohd Alizam
 
-**[Open the live page](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)** on a phone or a computer,
-or download [forecast.html](output/forecast.html), which works without internet.
+**[Open the live page](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)**, or download
+[forecast.html](output/forecast.html), which works without internet.
 
-Machine learning (ML) programs learn patterns from past examples. Here they get market data
-from Bank Negara Malaysia (BNM), the central bank, and are tested on 2019 to 2024.
+Machine learning (ML) models used market data from Bank Negara Malaysia (BNM), the central bank, and were tested on
+2019 to 2024.
 
 ## The answer
 
-1. **ML did not win.** The best model, Random Forest, scored 51.4%, where a coin flip scores
-   50%. The simple rule "the last 5-day direction continues" (momentum) scored 53.1%, and even
-   that could be luck.
-2. **No BNM indicator carried a signal we can trust.** Random numbers did as well as the real
-   indicators in 15 to 87 of 100 tries, depending on the model.
+1. **ML did not win.** Random Forest, the best model, scored 51.4% (a coin flip scores 50%). The rule "the last
+   5-day direction continues" (momentum) scored 53.1%, and even that could be luck.
+2. **No BNM indicator carried a signal we can trust.** Random numbers often did as well.
 3. **Nothing was stable.** Random Forest scored 61.5% in 2020 and 44.5% in 2022.
-4. **The models got stuck.** In 2021, two of the three almost never answered "up".
-5. **Judging on several criteria gives the same winner.** Momentum came first in 17 of 18 ranking settings. There is
-   no reliable best ML model: it changes when BNM's indicators are removed.
+4. **Data errors moved the explanations more than the accuracy.** With noise of 0.5% on every day, only about 1 of
+   each model's top 3 SHAP (SHapley Additive exPlanations) features stayed the same. A stress test cut accuracy by up to
+   3.3 points but left the top features almost unchanged.
 
 ![Balanced accuracy of every method in every year](output/charts/balanced_accuracy.png)
-
-## Results
-
-Balanced accuracy in %: the average of the share of "up" days and the share of other days
-answered correctly.
 
 | Method | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | Average |
 |---|---|---|---|---|---|---|---|
@@ -39,42 +34,37 @@ answered correctly.
 | *AdaBoost* | 45.0 | 49.6 | 45.3 | 47.8 | 50.3 | 45.7 | **47.3** |
 | Mean reversion | 47.2 | 51.7 | 42.5 | 54.0 | 43.2 | 42.9 | **46.9** |
 
-ML models are in italics. The others are simple methods.
+Balanced accuracy in %. ML models are in italics. The multi-criteria ranking is in
+[DETAILS.md](DETAILS.md#results-of-the-fuzzy-ranking).
 
-## Ranking on several criteria
+## Robustness to data errors
 
-The same ranking method as in [project 2](../02-electricity-forecast/README.md), on skill, stability across random
-starts and stability across years. "=" marks a tie.
+![Change in balanced accuracy and SHAP overlap against the size of the error](output/charts/robustness.png)
 
-| Method | Balanced accuracy | Rank | Warning |
-|---|---|---|---|
-| Momentum | 53.1 | 1 | - |
-| *Logistic Regression* | 49.1 | 2 | no skill shown |
-| *AdaBoost* | 47.3 | 3 | no skill shown |
-| Mean reversion | 46.9 | =4 | no skill shown |
-| *Random Forest* | 51.4 | =4 | - |
+| Rank | Model | Score | First in | Warning |
+|---|---|---|---|---|
+| 1 | *Random Forest* | 1.404 | 21 of 24 settings | - |
+| 2 | *Logistic Regression* | 1.323 | 3 of 24 | no skill shown |
+| 3 | *AdaBoost* | 1.284 | 0 of 24 | no skill shown |
 
-"No skill shown" means 50% or less. Such a method can still rank well by being steady, so read the warning with the
-rank. The opinions behind the ranking are rule-based and defined by the author, not expert opinions.
+A ranking of the ML models on skill, robustness and stability, with rule-based opinions defined by the author, not
+expert opinions. Details: [DETAILS.md](DETAILS.md#7-robustness-to-data-errors).
 
 ## How it was tested
 
-- Each year is predicted from earlier years only, with a 5-day gap in between.
-- The rule for "beats" was fixed first: better than the best simple method in at least 5 of 6
-  years, with a 95% range for the gain above zero. **No model passed.**
-- A test replaces all later data with nonsense and checks that earlier predictions do not move.
+- Each year is predicted from earlier years only, with a 5-day gap. A test checks that no prediction sees the future.
+- The rule for "beats" was fixed first. **No model passed.**
 
 ## Main limitations
 
 1. BNM's reference rate starts in June 2016, not January 2015 as planned.
 2. US interest rates, oil prices and world news are not included.
-3. There are only six test years.
-4. The ranking orders differences that are not statistically reliable.
+3. There are only six test years, and the differences are small.
 
 ## How to run it
 
-With Python from python.org, run these in this folder (about 20 minutes on a 16-core computer). Keep the whole
-repository together, because the ranking tool is in the `framework` folder:
+With Python from python.org, in this folder (about 20 minutes; the robustness study, `python src/robustness.py`, takes
+about 4.5 hours more):
 
 ```
 python -m pip install -r requirements.txt
@@ -83,11 +73,9 @@ python src/run_all.py
 
 ## Data
 
-Source: Bank Negara Malaysia, downloaded on 17 December 2026 and included here. Data and
-information are subject to [Terms of Use for BNM Datasets](https://data.bnm.gov.my/terms-of-use). Every address is in
-[sources.csv](data/raw/sources.csv).
+Source: Bank Negara Malaysia, downloaded on 17 December 2026 and included here. Data and information are subject to
+[Terms of Use for BNM Datasets](https://data.bnm.gov.my/terms-of-use).
 
-**Read more:** [EXPLAINED.md](EXPLAINED.md) walks through every step for beginners.
-[DETAILS.md](DETAILS.md) has every table, limitation and reference.
+**Read more:** [EXPLAINED.md](EXPLAINED.md) for beginners, [DETAILS.md](DETAILS.md) for every table and limitation.
 
 Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.
