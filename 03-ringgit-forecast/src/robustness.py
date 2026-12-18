@@ -87,7 +87,7 @@ def raw_rate():
 
 def clean_rate():
     """The reference rate of the published results: the two bad days left out."""
-    return raw_rate().drop(pd.to_datetime(s.EXCLUDED_DAYS))
+    return raw_rate().drop(pd.to_datetime(list(s.EXCLUDED_DAYS)))
 
 
 @lru_cache(maxsize=None)
