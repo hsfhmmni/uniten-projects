@@ -314,7 +314,7 @@ def findings(scores, versus, verdicts, stability, checks, calls):
          f"{top_rule['times_first']} of {top_rule['settings']} settings. But steadier is not better, because "
          "two models that cannot beat a coin flip still ranked above Random Forest."),
         ("Is there a best ML model?",
-         f"Not one to rely on. With BNM's indicators, {BEST} came first in {forest['times_first']} of "
+         f"There is no clear winner. With BNM's indicators, {BEST} came first in {forest['times_first']} of "
          f"{forest['settings']} settings. Without them, Logistic Regression came first in all "
          f"{other['settings']}, and {BEST} fell below a coin flip."),
         ("Do BNM's indicators carry a real signal?",

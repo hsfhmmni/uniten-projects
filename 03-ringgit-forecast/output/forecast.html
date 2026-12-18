@@ -67,15 +67,16 @@ header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .jump a { display: flex; align-items: center; min-height: 44px;
           font-weight: 600; text-underline-offset: 4px; }
 
-/* Findings: big numbers on the left, answers on the right */
-.findings { list-style: none; margin: 0; padding: 0; counter-reset: item;
+/* Findings: questions and answers in two columns. The first finding answers the
+   page's main question, so it runs across both columns in larger type. */
+.findings { list-style: none; margin: 0; padding: 0;
             display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-.findings li { counter-increment: item; display: grid; gap: 4px 24px;
-               grid-template-columns: 56px 1fr; grid-template-rows: auto 1fr;
-               padding: 24px 0; border-bottom: 1px solid var(--line); }
-.findings li::before { content: counter(item); grid-row: span 2;
-                       font-size: 2.5rem; font-weight: 600; line-height: 1;
-                       color: var(--accent); }
+.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.findings li:first-child { grid-column: 1 / -1; }
+.findings li:first-child h3 { font-size: 1.5rem; }
+.findings li:first-child p { max-width: 72ch; font-size: 1.1875rem; }
+/* An odd one out at the end also runs across both columns */
+.findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
 .findings h3 { font-size: 1.25rem; margin: 0; }
 .findings p { margin: 4px 0 0; font-size: 1.0625rem; }
 
@@ -158,9 +159,8 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .controls label { display: grid; grid-template-columns: 6rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .findings li { grid-template-columns: 28px 1fr; gap: 4px 12px; }
-  .findings li::before { font-size: 1.75rem; }
-  .findings p { font-size: 1rem; }
+  .findings li:first-child h3 { font-size: 1.25rem; }
+  .findings p, .findings li:first-child p { font-size: 1rem; }
   th, td { padding: 8px; }
   tbody th { max-width: 9rem; }
 }
@@ -3846,7 +3846,7 @@ return Plotly;
 <main id="main">
 <section class="answers">
   <h2 id="findings">Findings</h2>
-  <ol class="findings"><li><h3>Did ML beat the best simple rule?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Does judging on more criteria change that?</h3><p>No. Ranking on skill and stability together, momentum came first in 17 of 18 settings. But steadier is not better, because two models that cannot beat a coin flip still ranked above Random Forest.</p></li><li><h3>Is there a best ML model?</h3><p>Not one to rely on. With BNM&#x27;s indicators, Random Forest came first in 18 of 24 settings. Without them, Logistic Regression came first in all 24, and Random Forest fell below a coin flip.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests passed, the Islamic interbank rate (what banks charge each other overnight in the Islamic market) with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason is that interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
+  <ol class="findings"><li><h3>Did ML beat the best simple rule?</h3><p>No. The best model, Random Forest, averaged 51.4%. Momentum, which needs no learning at all, averaged 53.1%. The other two models scored below 50%.</p></li><li><h3>Does momentum work, then?</h3><p>Not proven. The 95% range for its gain over a coin flip runs from -1.3 to +6.3 percentage points, so it could be luck too. This check was added after the first results.</p></li><li><h3>Does judging on more criteria change that?</h3><p>No. Ranking on skill and stability together, momentum came first in 17 of 18 settings. But steadier is not better, because two models that cannot beat a coin flip still ranked above Random Forest.</p></li><li><h3>Is there a best ML model?</h3><p>There is no clear winner. With BNM&#x27;s indicators, Random Forest came first in 18 of 24 settings. Without them, Logistic Regression came first in all 24, and Random Forest fell below a coin flip.</p></li><li><h3>Do BNM&#x27;s indicators carry a real signal?</h3><p>None that we can trust. Out of 100 sets of random numbers, 15 did as well as the real indicators for Random Forest, 76 for Logistic Regression and 87 for AdaBoost.</p></li><li><h3>Did any single indicator pass?</h3><p>One of 18 tests passed, the Islamic interbank rate (what banks charge each other overnight in the Islamic market) with AdaBoost. But that model scored exactly 50% in 4 of 6 years, no better than a coin flip. About 0.6 passes would be expected from luck alone.</p></li><li><h3>Was it stable over time?</h3><p>No. Random Forest scored 61.5% in 2020 and 44.5% in 2022. Between two test years, its top 3 inputs had 1.8 of 3 in common on average.</p></li><li><h3>When did the models break down?</h3><p>In 2021, Random Forest and Logistic Regression almost never answered up. A possible reason is that interest rates were far below most of what they had learned from. In 2022, Random Forest had its worst year. A possible reason is the sharp rise in US interest rates, which the models could not see. Neither is proven.</p></li></ol>
 </section>
 <div class="page">
   <h2 id="charts">Charts</h2>
@@ -3906,8 +3906,9 @@ return Plotly;
     <div class="chart" id="chart-fuzzy" role="img" aria-label="Bar chart of the ranking score of each method. The opinions are in the table below."></div>
     <div class="notes">
       <p>Methods are judged on their edge over a coin flip, stability across random starts and stability
-      across years. The ML models are also judged on their explanations. <strong>No skill shown</strong>
-      means the method averaged 50% or less. Being steady is then no use. Click a bar to see each opinion.</p>
+      across years. The ML models are also judged on their explanations. The warning <strong>no skill shown</strong>
+      marks a method that averaged 50% or less, because steadiness does not help a method that cannot beat
+      a coin flip. Click a bar to see each opinion.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>. The method is 2TLFFDOSM, the 2-Tuple Linguistic Fermatean Fuzzy Decision by Opinion Score
       Method <a href="#ref-14">[14]</a>. <strong>The opinions are rule-based and defined by the author. They
@@ -4070,12 +4071,12 @@ return Plotly;
     <li><strong>The simple methods.</strong> Random guess flips a coin. Most common class always gives the
       answer seen most often before. Momentum says the last five-day direction continues. Mean
       reversion says the opposite.</li>
-    <li><strong>No peeking.</strong> A test replaced all later data with nonsense and ran everything
+    <li><strong>Future data is never used.</strong> A test replaced all later data with nonsense and ran everything
       again. The earlier predictions did not change.</li>
-    <li><strong>Late data waits.</strong> Only the exchange rate itself is used on the same day. Every
+    <li><strong>Later data waits a day.</strong> Only the exchange rate itself is used on the same day. Every
       other series waits one more trading day, because it is published later or its timing could not be
       confirmed.</li>
-    <li><strong>Rules first.</strong> The ranking rules were published in the project's repository before any
+    <li><strong>Rules fixed in advance.</strong> The ranking rules were published in the project's repository before any
       ranking was calculated. Our code reproduces the published scores of the ranking method
       <a href="#ref-14">[14]</a>.</li>
     <li><strong>Skill is measured from a coin flip.</strong> For a yes or no question, a coin flip already gets

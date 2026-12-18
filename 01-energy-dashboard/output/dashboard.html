@@ -166,19 +166,17 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .compare th, .compare td { padding: 8px 5px; }
 }
 /* Findings: big numbers on the left, answers on the right */
-.findings { list-style: none; margin: 0; padding: 0; counter-reset: item; }
-.findings li { counter-increment: item; display: grid; gap: 4px 24px;
-               grid-template-columns: 56px 1fr; padding: 24px 0;
-               border-bottom: 1px solid var(--line); }
-/* Wide screens: two findings side by side, and an odd last one across both */
+.findings { list-style: none; margin: 0; padding: 0; }
+.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+/* Wide screens: two findings side by side. The first finding, total growth, runs
+   across both columns in larger type, and so does an odd one out at the end. */
 @media (min-width: 961px) {
   .findings { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-  .findings li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .findings li:first-child,
+  .findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .findings li:first-child h3 { font-size: 1.5rem; }
+  .findings li:first-child p { font-size: 1.1875rem; }
 }
-.findings li::before { content: counter(item); grid-row: span 2;
-                       font-size: 2.5rem; font-weight: 600; line-height: 1;
-                       color: var(--accent); }
-.findings li { grid-template-rows: auto 1fr; }  /* answer right under question */
 .findings h3 { font-size: 1.25rem; }
 .findings p { margin: 4px 0 0; max-width: 72ch; font-size: 1.0625rem; }
 /* Limitations and references */
@@ -222,8 +220,6 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .filters form { grid-template-columns: repeat(2, minmax(0, 1fr));
                   gap: 12px; padding-top: 16px; padding-bottom: 16px; }
   th, td { padding: 8px; }
-  .findings li { grid-template-columns: 28px 1fr; gap: 4px 12px; }
-  .findings li::before { font-size: 1.75rem; }
   .findings p { font-size: 1rem; }
   .refs { padding-left: 28px; }
 }

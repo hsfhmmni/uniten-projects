@@ -66,15 +66,16 @@ header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .jump a { display: flex; align-items: center; min-height: 44px;
           font-weight: 600; text-underline-offset: 4px; }
 
-/* Findings: big numbers on the left, answers on the right */
-.findings { list-style: none; margin: 0; padding: 0; counter-reset: item;
+/* Findings: questions and answers in two columns. The first finding answers the
+   page's main question, so it runs across both columns in larger type. */
+.findings { list-style: none; margin: 0; padding: 0;
             display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-.findings li { counter-increment: item; display: grid; gap: 4px 24px;
-               grid-template-columns: 56px 1fr; grid-template-rows: auto 1fr;
-               padding: 24px 0; border-bottom: 1px solid var(--line); }
-.findings li::before { content: counter(item); grid-row: span 2;
-                       font-size: 2.5rem; font-weight: 600; line-height: 1;
-                       color: var(--accent); }
+.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.findings li:first-child { grid-column: 1 / -1; }
+.findings li:first-child h3 { font-size: 1.5rem; }
+.findings li:first-child p { max-width: 72ch; font-size: 1.1875rem; }
+/* An odd one out at the end also runs across both columns */
+.findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
 .findings h3 { font-size: 1.25rem; margin: 0; }
 .findings p { margin: 4px 0 0; font-size: 1.0625rem; }
 
@@ -157,9 +158,8 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .controls label { display: grid; grid-template-columns: 6rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .findings li { grid-template-columns: 28px 1fr; gap: 4px 12px; }
-  .findings li::before { font-size: 1.75rem; }
-  .findings p { font-size: 1rem; }
+  .findings li:first-child h3 { font-size: 1.25rem; }
+  .findings p, .findings li:first-child p { font-size: 1rem; }
   th, td { padding: 8px; }
   tbody th { max-width: 9rem; }
 }
@@ -4049,12 +4049,12 @@ return Plotly;
       call it seasonal naive). Straight-line trend draws a line through time, plus a fixed amount
       for each month. Last year + latest growth takes the same month last year and adds the latest
       yearly growth.</li>
-    <li><strong>No peeking.</strong> A test replaced all later months with nonsense and ran
+    <li><strong>Future data is never used.</strong> A test replaced all later months with nonsense and ran
       everything again. The earlier forecasts did not change. This was checked 1, 3 and 12 months
       ahead.</li>
-    <li><strong>Rules first.</strong> The ranking rules were fixed before any ranking was calculated.
+    <li><strong>Rules fixed in advance.</strong> The ranking rules were fixed before any ranking was calculated.
       Our code reproduces the published scores of the ranking method <a href="#ref-12">[12]</a>.</li>
-    <li><strong>New inputs.</strong> Temperature is the average of five cities, weighted by how many
+    <li><strong>How the new inputs were made.</strong> Temperature is the average of five cities, weighted by how many
       people live near them. Holidays announced at the last minute are not counted.
   </ul>
   <p>For every step in plain language, read the
@@ -4072,8 +4072,8 @@ return Plotly;
     Chandran et al. <a href="#ref-3">[3]</a> find that electricity use, GDP and price move together in
     the long run.</p>
     <p>Manufacturing output also moved closely with consumption here, but it did not improve the
-    forecasts. Both can be true. Those studies ask what moves together over many years. This one
-    asks what improves next month's forecast when recent consumption is already known.</p>
+    forecasts. Both can be true, because those studies ask what moves together over many years,
+    while this one asks what improves next month's forecast when recent consumption is already known.</p>
     <p><strong>This is a comparison, not proof of cause.</strong></p>
   </div>
 

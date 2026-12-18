@@ -97,8 +97,9 @@
     <div class="chart" id="chart-fuzzy" role="img" aria-label="Bar chart of the ranking score of each method. The opinions are in the table below."></div>
     <div class="notes">
       <p>Methods are judged on their edge over a coin flip, stability across random starts and stability
-      across years. The ML models are also judged on their explanations. <strong>No skill shown</strong>
-      means the method averaged 50% or less. Being steady is then no use. Click a bar to see each opinion.</p>
+      across years. The ML models are also judged on their explanations. The warning <strong>no skill shown</strong>
+      marks a method that averaged 50% or less, because steadiness does not help a method that cannot beat
+      a coin flip. Click a bar to see each opinion.</p>
       <p class="small">Source: this project's calculations from BNM data <a href="#ref-1">[1]</a> to
       <a href="#ref-6">[6]</a>. The method is 2TLFFDOSM, the 2-Tuple Linguistic Fermatean Fuzzy Decision by Opinion Score
       Method <a href="#ref-14">[14]</a>. <strong>The opinions are rule-based and defined by the author. They
@@ -261,12 +262,12 @@
     <li><strong>The simple methods.</strong> Random guess flips a coin. Most common class always gives the
       answer seen most often before. Momentum says the last five-day direction continues. Mean
       reversion says the opposite.</li>
-    <li><strong>No peeking.</strong> A test replaced all later data with nonsense and ran everything
+    <li><strong>Future data is never used.</strong> A test replaced all later data with nonsense and ran everything
       again. The earlier predictions did not change.</li>
-    <li><strong>Late data waits.</strong> Only the exchange rate itself is used on the same day. Every
+    <li><strong>Later data waits a day.</strong> Only the exchange rate itself is used on the same day. Every
       other series waits one more trading day, because it is published later or its timing could not be
       confirmed.</li>
-    <li><strong>Rules first.</strong> The ranking rules were published in the project's repository before any
+    <li><strong>Rules fixed in advance.</strong> The ranking rules were published in the project's repository before any
       ranking was calculated. Our code reproduces the published scores of the ranking method
       <a href="#ref-14">[14]</a>.</li>
     <li><strong>Skill is measured from a coin flip.</strong> For a yes or no question, a coin flip already gets

@@ -56,15 +56,16 @@ header > .byline { margin-bottom: 16px; font-weight: 600; color: var(--text); }
 .jump a { display: flex; align-items: center; min-height: 44px;
           font-weight: 600; text-underline-offset: 4px; }
 
-/* Findings: big numbers on the left, answers on the right */
-.findings { list-style: none; margin: 0; padding: 0; counter-reset: item;
+/* Findings: questions and answers in two columns. The first finding answers the
+   page's main question, so it runs across both columns in larger type. */
+.findings { list-style: none; margin: 0; padding: 0;
             display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-.findings li { counter-increment: item; display: grid; gap: 4px 24px;
-               grid-template-columns: 56px 1fr; grid-template-rows: auto 1fr;
-               padding: 24px 0; border-bottom: 1px solid var(--line); }
-.findings li::before { content: counter(item); grid-row: span 2;
-                       font-size: 2.5rem; font-weight: 600; line-height: 1;
-                       color: var(--accent); }
+.findings li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.findings li:first-child { grid-column: 1 / -1; }
+.findings li:first-child h3 { font-size: 1.5rem; }
+.findings li:first-child p { max-width: 72ch; font-size: 1.1875rem; }
+/* An odd one out at the end also runs across both columns */
+.findings li:last-child:nth-child(even) { grid-column: 1 / -1; }
 .findings h3 { font-size: 1.25rem; margin: 0; }
 .findings p { margin: 4px 0 0; font-size: 1.0625rem; }
 
@@ -147,9 +148,8 @@ thead th:first-child { z-index: 1; background: var(--page); }
   .controls label { display: grid; grid-template-columns: 6rem 1fr; gap: 0;
                     margin-bottom: 8px; }
   .controls select { width: 100%; min-width: 0; }
-  .findings li { grid-template-columns: 28px 1fr; gap: 4px 12px; }
-  .findings li::before { font-size: 1.75rem; }
-  .findings p { font-size: 1rem; }
+  .findings li:first-child h3 { font-size: 1.25rem; }
+  .findings p, .findings li:first-child p { font-size: 1rem; }
   th, td { padding: 8px; }
   tbody th { max-width: 9rem; }
 }
