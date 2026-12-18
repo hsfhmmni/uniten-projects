@@ -52,3 +52,5 @@ rebuilds the page.
 **Read more:** [DATA_CARD.md](DATA_CARD.md) describes every dataset, its licence and its known
 problems. [EXPLAINED.md](EXPLAINED.md) walks through each step for beginners.
 [DETAILS.md](DETAILS.md) has every decision, limitation and reference.
+
+Every number here comes from the code in this folder or from a source in the [data card](DATA_CARD.md), and I checked the results myself.

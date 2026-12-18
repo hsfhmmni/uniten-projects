@@ -74,3 +74,5 @@ figures are read from [project 1](../01-energy-dashboard/DATA_CARD.md). Every ot
 
 **Read more:** [EXPLAINED.md](EXPLAINED.md) walks through every step for beginners.
 [DETAILS.md](DETAILS.md) has every table, decision, limitation and reference.
+
+Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.
