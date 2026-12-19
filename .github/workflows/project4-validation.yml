@@ -1,0 +1,100 @@
+name: Project 4 validation only
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/project4-validation.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: |
+          python3 -m venv /tmp/check
+          /tmp/check/bin/pip -q install pandas requests openpyxl
+          /tmp/check/bin/python -u - <<'PY'
+          import pandas as pd, requests, hashlib, io, time
+          from itertools import product
+          from concurrent.futures import ThreadPoolExecutor
+          def get(url):
+              for attempt in range(3):
+                  try:
+                      r=requests.get(url,timeout=40)
+                      r.raise_for_status()
+                      print(url, len(r.content), hashlib.sha256(r.content).hexdigest(),flush=True)
+                      return r.content
+                  except requests.RequestException:
+                      if attempt==2: raise
+                      time.sleep(2)
+          def grid(df,keys,col,expected):
+              s=df.set_index(keys)[col]
+              assert s.index.is_unique
+              s=s.reindex(expected)
+              bad=s[~((s>0)&(s<float('inf')))]
+              print(col,len(s)-len(bad), '/',len(s),'invalid',list(bad.index)[:15],flush=True)
+              assert bad.empty
+          def dosm(name):
+              d=pd.read_csv(io.BytesIO(get('https://storage.dosm.gov.my/'+name+'.csv')))
+              d['date']=pd.to_datetime(d.date)
+              if 'series' in d: d=d[d.series=='abs']
+              print(name,d.date.min(),d.date.max(),d.columns.tolist(),flush=True)
+              years=pd.date_range('1980','2024',freq='YS')
+              if 'gni' in name: grid(d,['date'],'gdp',years)
+              elif 'population' in name:
+                  print(d[['sex','age','ethnicity']].head())
+                  grid(d[(d.sex=='both')&(d.age=='overall')&(d.ethnicity=='overall')],['date'],'population',years)
+              else:
+                  q='qtr' in name
+                  for k,x in d.groupby('sector'):
+                      print(name,k,x.date.min(),x.date.max(),flush=True)
+                      grid(x,['date'],'value',pd.date_range('2018','2024-10',freq='QS') if q else pd.date_range(max(x.date.min(),years[0]),years[-1],freq='YS'))
+          def bank(code):
+              countries='MYS IDN THA PHL VNM SGP'.split()
+              url='https://api.worldbank.org/v2/country/'+';'.join(countries)+'/indicator/'+code+'?date=1990:2023&format=json&per_page=500'
+              import json
+              meta,rows=json.loads(get(url))
+              print(code,meta,flush=True)
+              grid(pd.DataFrame(rows),['countryiso3code','date'],'value',pd.MultiIndex.from_product([countries,list(map(str,range(1990,2024)))]))
+          def imf():
+              f=pd.ExcelFile(io.BytesIO(get('https://www.imf.org/-/media/files/publications/weo/weo-database/2025/april/weohistorical.xlsx')))
+              print(f.sheet_names)
+              found=False
+              for name in f.sheet_names:
+                  if 'GDP' not in name.upper() and 'GROWTH' not in name.upper(): continue
+                  d=f.parse(name,header=None)
+                  m=d[d.astype(str).apply(lambda x:x.str.fullmatch('Malaysia|MYS',case=False)).any(axis=1)]
+                  print(name,d.iloc[:5,:8].to_string(),d.iloc[:5,-10:].to_string(),m.iloc[:5,:6].to_string(),m.iloc[:5,-10:].to_string())
+                  found |= not m.empty
+              assert found
+          tasks=[(dosm,n) for n in ['gdp/gdp_gni_annual_real','gdp/gdp_annual_real_supply','gdp/gdp_qtr_real_supply','population/population_malaysia']]+[(bank,c) for c in 'EG.USE.PCAP.KG.OE EG.USE.ELEC.KH.PC NY.GDP.PCAP.PP.KD SP.POP.TOTL NY.GDP.MKTP.KD'.split()]+[(imf,)]
+          def run(t):
+              try:
+                  t[0](*t[1:])
+                  print('PASS',t[0].__name__,t[1:],flush=True)
+                  return True
+              except Exception as e:
+                  print('FAIL',t[0].__name__,t[1:],repr(e),flush=True)
+                  return False
+          with ThreadPoolExecutor(3) as pool:
+              assert all(list(pool.map(run,tasks)))
+          PY
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: python -m pip install -q -r 01-energy-dashboard/requirements.txt -r 02-electricity-forecast/requirements.txt -r 03-ringgit-forecast/requirements.txt
+      - run: |
+          failed=0
+          for f in framework/tests/test_*.py 0*/tests/test_*.py; do
+            echo "$f"
+            python "$f" || failed=1
+          done
+          (cd 01-energy-dashboard && node --no-opt tests/mobile.cjs) || failed=1
+          exit "$failed"
