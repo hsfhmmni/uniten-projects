@@ -2,7 +2,7 @@
 
 **Does manufacturing help explain electricity demand?** Across 2019–2024, manufacturing growth tracked commercial electricity growth much more closely than domestic growth. Outside comparisons touching 2020 or 2021, the correlation gap shrank from 1.243 to 0.049.
 
-[Download the offline dashboard](https://github.com/hsfhmmni/uniten-projects/actions/runs/50492144849/artifacts/17311567218) · [One-page brief](EXECUTIVE_SUMMARY.md) · [Slides and handout](https://github.com/hsfhmmni/uniten-projects/actions/runs/50493592939/artifacts/17312316021)
+[Explore the published dashboard](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/) · [Download the offline dashboard](https://github.com/hsfhmmni/uniten-projects/actions/runs/50492144849/artifacts/17311567218) · [One-page brief](EXECUTIVE_SUMMARY.md) · [Slides and handout](https://github.com/hsfhmmni/uniten-projects/actions/runs/50493592939/artifacts/17312316021)
 
 Adding manufacturing cut three-month random forest error by **9.71%** under the main reporting delay. A simple growth rule still had lower average error in a later comparison. The study also examines 45 years of national accounts and six Southeast Asian economies. These results describe associations and simulated forecasts.
 
@@ -10,7 +10,7 @@ Adding manufacturing cut three-month random forest error by **9.71%** under the 
 
 - [Beginner guide](EXPLAINED.md) · [Study diagram](methodology.svg) · [Questions and answers](QUESTIONS.md)
 - [Technical record and results](DETAILS.md) · [Data card](DATA_CARD.md) · [Registration](PREREGISTRATION.md)
-- [Literature review](LITERATURE_REVIEW.md) · [Robustness audit](ROBUSTNESS.md) · [Software](requirements.txt)
+- [Literature review](LITERATURE_REVIEW.md) · [Robustness audit](ROBUSTNESS.md) · [Software](requirements.txt) · [Pre-merge audit](FINAL_AUDIT.md)
 
 Extract the dashboard ZIP and open `Malaysia-energy-economy.html`. GitHub downloads may require sign-in and expire in March 2027. With a full checkout, open [the dashboard file](output/dashboard.html) locally or follow the [rebuild instructions](DETAILS.md#reproducing-the-outputs).
 
