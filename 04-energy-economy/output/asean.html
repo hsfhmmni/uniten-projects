@@ -1,18 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Energy and output in six Southeast Asian economies</title><link rel="stylesheet" href="../../framework/page/texture.css"><style>@font-face{font-family:"Public Sans";font-weight:100 900;src:url(../../02-electricity-forecast/assets/fonts/public-sans.woff2) format('woff2')}
-*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#132f37;font:16px/1.55 'Public Sans',sans-serif;font-variant-numeric:tabular-nums}header{--gr-a:#073940;--gr-b:#09444a;--gr-ink:#76bab2;color:#fff;background:#073940}main,.wrap,footer{max-width:1150px;padding:28px;margin:auto}header .wrap{padding-top:46px;padding-bottom:48px}h1,h2,h3,p{margin:0 0 14px}h1,h2{letter-spacing:-.045em;line-height:1.1}h1{font-size:clamp(35px,5vw,60px);max-width:780px}h2{font-size:clamp(24px,3vw,32px)}p{max-width:770px}header p{font-size:18px;color:#d4e9e7}nav{display:flex;flex-wrap:wrap;gap:16px}a{color:#006c68;text-underline-offset:4px}header a,.over{color:#baf1ca}.over,.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;margin-bottom:13px}.tag{color:#12685b}.control,.tiles,.pair{display:grid;gap:14px;margin:0 0 18px}.control{grid-template-columns:1fr 1.4fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1.15fr 1fr}section,.tile{background:#fff;border:1px solid #d6dfdb;border-radius:14px;padding:23px;min-width:0}section{margin-bottom:18px}.pair section{margin:0}.tile strong{display:block;font-size:clamp(25px,3.7vw,39px);line-height:1.2;letter-spacing:-.035em;color:#096050}.tile{border-top:4px solid #10866d}.tile span,.note,footer,label{color:#4b6268;font-size:14px}.tile span{display:block}label{font-weight:650}select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #acbfbc;border-radius:7px;background:white;padding:10px}select{display:block;width:100%;margin-top:5px;color:#132f37;font-size:16px}button{background:#075750;color:white;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #c4770e}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit;fill:#4b6268;font-size:13px}.rank{display:grid;grid-template-columns:100px minmax(35px,1fr) 85px;gap:10px;align-items:center;margin:14px 0;font-size:14px}.rank b{text-align:right}.bar{height:14px;background:#eef2ef;border-radius:4px}.bar i{display:block;height:100%;background:#91b3b5;border-radius:4px}.focus{color:#00624f;font-weight:750}.focus i{background:#00866c}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}td,th{text-align:right;padding:11px 9px;border-bottom:1px solid #dfe7e5}td:first-child,th:first-child{text-align:left}th{background:#ebf1ed}tr.focus{background:#edf9f2}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}.legend b{font-weight:600}input{width:100%;accent-color:#00866c}.call{border-left:4px solid #da9841;background:#fff6e6;padding:14px;margin-top:14px}footer{padding-top:0}.pair svg{min-width:0}.year{font-size:20px;color:#0a594d}summary{cursor:pointer;font-weight:700}details p{margin-top:12px}
-@media(max-width:780px){.pair,.control{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile:last-child{grid-column:1/-1}main,.wrap,footer{padding:15px}section,.tile{padding:15px}.tiles,.pair{gap:9px}.rank{grid-template-columns:86px 1fr 79px;gap:6px;font-size:13px}svg text{font-size:16px}header .wrap{padding-block:30px}.tile{overflow-wrap:anywhere}nav{gap:12px}.note{font-size:13px}}</style></head>
-<body><header class="ground" data-ground="topo" data-quiet="left" data-quiet-phone="top" data-seed="4"><div class="wrap">
-<div class="over">Malaysia &nbsp; / &nbsp; Project 04 &nbsp; / &nbsp; 1990–2023</div>
-<h1>How much energy does growth take?</h1><p>Malaysia used 5.4% less primary energy per unit of output in 2023 than in 1990. Its energy use per person rose 158.9%. Explore the difference across six Southeast Asian economies.</p>
-<nav><a href="#compare">Compare countries</a><a href="#growth">Growth and demand</a><a href="#limits">Data notes</a></nav></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Hasif Hammani Mohd Alizam"><title>Energy and output in six Southeast Asian economies</title><style>/* Styles for the background texture, from Taste Skill 2.6, MIT License, Copyright (c) 2026 Leonxlnx. */
+/* taste-skill grounds.css - the grounds of assets/grounds (references/grounds.md). Link after system.css; load
+   grounds.js with defer. One ground on a section: <section class="ground" data-ground="limewash" data-quiet="left">.
+   The colours are the section's own tokens; --gr-a is the base, --gr-b the second tone, --gr-c a third, --gr-ink the
+   detail and shadow tone. Without script the section keeps its flat --gr-a. */
+
+.ground { position: relative; isolation: isolate; background-color: var(--gr-a, var(--bg)); }
+.ground > .gr-canvas, .ground > .gr-layer {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; display: block; pointer-events: none;
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+
+/* the tones each ground mixes from (all from the page's palette) */
+.ground { --gr-a: var(--bg); --gr-b: var(--surface); --gr-c: var(--accent); --gr-ink: var(--ink); }
+[data-ground="limewash"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 9%); }
+[data-ground="terrazzo"] { --gr-b: color-mix(in oklab, var(--surface) 88%, var(--muted)); }
+[data-ground="metal"] { --gr-a: color-mix(in oklab, var(--surface) 85%, var(--muted)); }
+/* (html[data-ground] is system.css's page tone, never a ground: the sky's tone stays off the root) */
+:not(html)[data-ground="sky"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); }
+[data-ground="mark"] { --gr-b: var(--accent); }
+[data-ground="duotone"] { --gr-b: color-mix(in oklab, var(--bg) 60%, var(--accent)); }
+[data-ground="photo"] { --gr-ink: var(--p-inv-bg, #111); }
+[data-ground="flow"], [data-ground="bars"], [data-ground="dots"] { --gr-b: color-mix(in oklab, var(--accent) 85%, var(--bg)); --gr-c: var(--ink); }
+
+/* leaf shadows: two layers, the near one sways a little when motion is welcome */
+[data-ground="leaves"] > .gr-layer { mix-blend-mode: multiply; transform-origin: 70% 0; }
+[data-ground="leaves"] > .gr-layer[data-layer="far"] { opacity: 0.55; }
+[data-ground="leaves"] { background-color: var(--gr-a); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ground="leaves"][data-motion="sway"] > .gr-layer[data-layer="near"] { animation: gr-sway 9s ease-in-out infinite alternate; }
+  [data-ground="leaves"][data-motion="sway"] > .gr-layer[data-layer="far"] { animation: gr-sway 13s ease-in-out -4s infinite alternate-reverse; }
+}
+@keyframes gr-sway { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-4px, 2px, 0) rotate(0.5deg); } }
+
+/* a shaped lower edge: the next section's ground (--gr-next) cut into this one */
+.gr-edge { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(20px, 4vw, 56px); z-index: 0; pointer-events: none; color: var(--gr-next, var(--bg)); }
+.gr-edge svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.gr-edge[data-kind="torn"] { filter: drop-shadow(0 -1px 1px rgb(0 0 0 / 0.1)); height: clamp(14px, 2.4vw, 32px); }
+.gr-edge[data-kind="arch"] { height: clamp(32px, 6vw, 88px); }
+
+/* a wipe that follows the story: the previous ground (--gr-prev) lifts off this one as it enters; still without
+   scroll-driven animation or under reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ground[data-change="wipe"]::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gr-prev, transparent); transform-origin: 50% 0;
+      animation: gr-wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes gr-wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+@media print { .ground { background-image: none !important; } .ground > .gr-canvas, .ground > .gr-layer { display: none; } }
+
+/* screen: the page's own product screen (HTML it builds: few words, one-colour icons, no bezel, no glow) set large on
+   the ground by grounds.js: the focus region in the free part, the rest cropped by the box and falling off into the
+   ground. <div class="gr-screen" role="img" aria-label="..."><div class="app" inert aria-hidden="true">...</div></div> */
+[data-ground="screen"] { overflow: clip; }
+[data-ground="screen"] .gr-screen {
+  position: absolute; left: 0; top: 0; z-index: -1; width: max-content; margin: 0;
+  transform-origin: var(--gr-ox, 50%) var(--gr-oy, 0); translate: var(--gr-sx, 0) var(--gr-sy, 0); scale: var(--gr-ss, 1);
+  /* fall-off from the focus: right and bottom fade into the ground before the box crops them (and the left, when the
+     screen runs past the box's left edge) */
+  -webkit-mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, transparent var(--gr-ty0, 0), #000 var(--gr-ty1, 0), #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, transparent var(--gr-ty0, 0), #000 var(--gr-ty1, 0), #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* before the script places it (and without script): the screen under the text at its own size, cropped by the box */
+[data-ground="screen"]:not(.gr-live) .gr-screen { position: relative; translate: none; scale: none; margin: 0 0 0 clamp(20px, 4.5vw, 64px); }
+/* the push on scroll, within a few percent, from assets/motion's --m-p (0 at the top of the page, 1 as the box leaves) */
+html.m-live [data-ground="screen"][data-scroll][data-push="in"].gr-live .gr-screen { scale: calc(var(--gr-ss, 1) * (1 + 0.04 * var(--m-p, 0))); translate: var(--gr-sx, 0) calc(var(--gr-sy, 0) - 2% * var(--m-p, 0)); will-change: scale, translate; }
+html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live { perspective: 1800px; }
+html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live .gr-screen { rotate: x calc(6deg * var(--m-p, 0)); will-change: rotate; }
+
+</style><style>@font-face{font-family:"Public Sans";font-weight:100 900;src:url(data:font/woff2;base64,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) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#14201c;font:16px/1.55 'Public Sans',sans-serif;font-variant-numeric:tabular-nums}
+/* Title panel: the same pine panel, brass lines and byline as projects 1 to 3 */
+header.mast{--bg:#0e3a32;--surface:#164a40;--ink:#c9d6d1;--accent:#e8c477;margin:12px;border-radius:24px;overflow:hidden;text-align:center;color:#f6f3ec;background-color:#0e3a32;padding:72px 26px 56px}
+.mast h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;letter-spacing:-.035em;margin:0 auto;max-width:17ch;text-wrap:balance;overflow-wrap:break-word}
+.mast .byline{margin:24px auto 0;font-size:17px;font-weight:600;color:#e8c477}.mast .lede{max-width:58ch;margin:12px auto 0;font-size:1.1875rem;color:#c9d6d1}
+main,.wrap,footer{max-width:1150px;padding:28px;margin:auto}h1,h2,h3,p{margin:0 0 14px}h1,h2{letter-spacing:-.045em;line-height:1.1}h2{font-size:clamp(24px,3vw,32px)}p{max-width:770px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:40px}nav a{display:flex;align-items:center;min-height:44px;font-weight:600}a{color:#1f6f5f;text-underline-offset:4px}header a{color:#f6f3ec}header a:hover{color:#e8c477}header :focus-visible{outline:3px solid #e8c477;outline-offset:3px}.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;margin-bottom:13px}.tag{color:#1f6f5f}.control,.tiles,.pair{display:grid;gap:14px;margin:0 0 18px}.control{grid-template-columns:1fr 1.4fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1.15fr 1fr}section,.tile{background:#fff;border:1px solid #d6dfdb;border-radius:14px;padding:23px;min-width:0}section{margin-bottom:18px}.pair section{margin:0}.tile strong{display:block;font-size:clamp(25px,3.7vw,39px);line-height:1.2;letter-spacing:-.035em;color:#0e3a32}.tile{border-top:4px solid #1f6f5f}.tile span,.note,footer,label{color:#4f5a55;font-size:14px}.tile span{display:block}label{font-weight:650}select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #acbfbc;border-radius:7px;background:white;padding:10px}select{display:block;width:100%;margin-top:5px;color:#14201c;font-size:16px}button{background:#1f6f5f;color:white;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #c4770e}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit;fill:#4f5a55;font-size:13px}.rank{display:grid;grid-template-columns:100px minmax(35px,1fr) 85px;gap:10px;align-items:center;margin:14px 0;font-size:14px}.rank b{text-align:right}.bar{height:14px;background:#eef2ef;border-radius:4px}.bar i{display:block;height:100%;background:#91b3b5;border-radius:4px}.focus{color:#0e3a32;font-weight:750}.focus i{background:#1f6f5f}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}td,th{text-align:right;padding:11px 9px;border-bottom:1px solid #dfe7e5}td:first-child,th:first-child{text-align:left}th{background:#ebf1ed}tr.focus{background:#edf9f2}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}.legend b{font-weight:600}input{width:100%;accent-color:#1f6f5f}.call{border-left:4px solid #da9841;background:#fff6e6;padding:14px;margin-top:14px}footer{padding-top:0}.pair svg{min-width:0}.year{font-size:20px;color:#0e3a32}summary{cursor:pointer;font-weight:700}details p{margin-top:12px}
+@media(max-width:780px){.pair,.control{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile:last-child{grid-column:1/-1}main,.wrap,footer{padding:15px}section,.tile{padding:15px}.tiles,.pair{gap:9px}.rank{grid-template-columns:86px 1fr 79px;gap:6px;font-size:13px}svg text{font-size:16px}header.mast{margin:8px;border-radius:18px;padding:48px 18px 24px}.mast .lede{font-size:16px}.tile{overflow-wrap:anywhere}nav{gap:0 20px;margin-top:24px}.note{font-size:13px}}</style></head>
+<body><header class="mast ground" data-ground="topo" data-quiet="center" data-seed="4">
+<h1>How much energy does growth take?</h1>
+<p class="byline">By Hasif Hammani Mohd Alizam</p>
+<p class="lede">Malaysia used 5.4% less primary energy per unit of output in 2023 than in 1990. Its energy use per person rose 158.9%. Explore the difference across six Southeast Asian economies.</p>
+<nav aria-label="Sections"><a href="https://hsfhmmni.github.io/uniten-projects/04-energy-economy/output/dashboard.html">Main dashboard</a><a href="#compare">Compare countries</a><a href="#growth">Growth and demand</a><a href="#limits">Data notes</a></nav></header>
 <main id="compare"><div class="control"><label>Highlight country<select id="country"></select></label><label>Measure<select id="metric"></select></label><label>Trend scale<select id="scale"><option value="level">Original units</option><option value="index">Index · 1990 = 100</option></select></label></div>
 <div class="tiles" aria-live="polite" id="cards"></div>
-<div class="pair"><section><div class="tag">01 &nbsp; / &nbsp; Annual trend</div><h2 id="metricTitle"></h2><p class="note" id="units"></p><div id="trend"></div><div class="legend" id="legend"></div>
+<div class="pair"><section><div class="tag">01 &nbsp; / &nbsp; Annual trend</div><h2 id="metricTitle"></h2><p class="note" id="units"></p><div id="trend"></div><p class="note" aria-live="polite" id="picked">Select a point to read its values.</p><div class="legend" id="legend"></div>
 <label>Comparison year &nbsp; <output class="year" id="chosen">2023</output><input aria-label="Comparison year" type="range" id="year" min="1990" max="2023" value="2023"></label></section>
 <section><div class="tag">02 &nbsp; / &nbsp; Country levels</div><h2 id="rankTitle"></h2><div id="bars"></div><p class="note" id="barUnit"></p><p class="note">Sorted from lowest to highest in original units. A lower value is not a measure of overall performance.</p></section></div>
 <section style="margin-top:18px"><div class="tag">03 &nbsp; / &nbsp; Compare all six</div><h2 id="compareTitle"></h2><p class="note">Percentage change and compound annual growth start in 1990. Adjust the year above. The peer median gives equal weight to each of the other five countries.</p><div class="scroll" id="rows"></div><p id="peer" class="call"></p><button id="download">Download annual comparison CSV</button></section>
 <section id="growth"><div class="tag">04 &nbsp; / &nbsp; Growth relationships</div><h2 id="growthTitle"></h2><p>Each dot shows one year from 1991 to 2023. The horizontal axis shows growth in real gross domestic product (GDP). The vertical axis shows growth in total use. Both are annual log changes multiplied by 100.</p>
 <div class="pair"><div><h3>Primary energy</h3><div id="energyPlot"></div></div><div><h3>Electricity</h3><div id="powerPlot"></div></div></div>
+<p class="note" aria-live="polite" id="pickedGrowth">Select a point to read its values.</p>
 <p class="note">The line shows the fitted relationship. Its slope measures the change in use growth associated with one percentage point more GDP growth. R² shows how much variation the line explains. Select a country above to change both charts.</p>
 <div id="fits" class="scroll"></div></section>
 <section><div class="tag">05 &nbsp; / &nbsp; Decoupling</div><h2>When did output rise while use fell?</h2><label>National total<select id="fuel"><option value="energy">Primary energy</option><option value="electricity">Electricity</option></select></label>
@@ -24,7 +105,787 @@
 <p><a href="https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE">Energy</a> · <a href="https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC">Electricity</a> · <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Purchasing power</a> · <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD">GDP</a> · <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Population</a></p></details>
 <details><summary>Registered and exploratory findings</summary><p>The registered comparison covers intensity trends and endpoint changes, Malaysia against the median of five peers and country electricity slopes. Ranks, other growth comparisons, primary energy slopes, alternative countries and years, and decoupling counts are exploratory. Relationships do not establish causality. With six countries, inference from a pooled panel would be fragile. No pooled effect is estimated.</p></details>
 </section></main><footer>Public Sans · Topographic texture from Taste Skill, MIT licence. <a href="https://github.com/hsfhmmni/uniten-projects/tree/main/04-energy-economy">Research files</a><p>I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources. The registered measures were checked against the earlier study.</p></footer>
-<script src="../../framework/page/texture.js"></script><script>
+<script>/* Topographic background texture, from Taste Skill 2.6 (https://github.com/leonxlnx/taste-skill),
+   MIT License, Copyright (c) 2026 Leonxlnx. The full licence is in LICENSE-taste-skill.txt. */
+/* Added for these pages: on a phone the words fill the whole width, so a panel can ask for its
+   texture to be calm along a different side (data-quiet-phone) before the texture is drawn. */
+if (innerWidth < 760) document.querySelectorAll("[data-quiet-phone]")
+  .forEach((el) => { el.dataset.quiet = el.dataset.quietPhone; });
+/*
+  taste-skill grounds.js - paints the grounds of assets/grounds on the sections that name one.
+
+    <section class="ground" data-ground="limewash" data-quiet="left" data-seed="3"> ... </section>
+    <script src="grounds.js" defer><\/script>
+
+  Every ground is made from code at load, from the section's own colour tokens (--bg, --surface, --ink, --muted,
+  --accent, or --gr-a/--gr-b/--gr-c when the section sets them): no image files, no third-party code.
+  Textures are seamless tiles (periodic noise, wrapped strokes); light and colour fields are drawn once at the box's
+  size with a dither (no banding); busy grounds keep the text side calm (data-quiet: left, right, center, top,
+  bottom, none). Shader grounds (flow, bars, dots) start when in view, stop off screen, cap the pixel ratio at 1.5,
+  show a still before they start and when WebGL fails; prefers-reduced-motion gets the still.
+
+    data-ground   the ground id (index.json)
+    data-quiet    where the text sits; the ground is calm there (default left)
+    data-seed     a number; the same seed draws the same ground
+    data-src      a photograph (photo, duotone, halftone, dither)
+    data-time     sky: dawn, day, dusk, night
+    data-mark     mark: an SVG path in a 100 x 100 box; data-initials: one to three letters instead
+    data-layout   mark: grid or crop
+    data-edge     a shaped lower edge: torn, horizon, arch (paints --gr-next, the next section's ground)
+    data-motion   leaves: sway (a slow sway of the shadows; still under reduced motion)
+    data-plant    window: none leaves the pot plant on the sill out
+    data-push     screen: in (a slow push toward the focus as the hero leaves, 4%), tilt (it tips back into depth,
+                  6 degrees), none; --m-p comes from assets/motion (data-scroll="scrub" data-range="exit" on the box)
+
+  window.tasteGrounds.paint(el) repaints one box; tasteGrounds.ready is a promise for the first paint.
+*/
+(function () {
+  'use strict';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(1.5, window.devicePixelRatio || 1);
+
+  /* ------------------------------------------------------------ colour */
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+  const cv1 = document.createElement('canvas'); cv1.width = cv1.height = 1;
+  const c1 = cv1.getContext('2d', { willReadFrequently: true });
+  // the token resolved on this element, as sRGB 0..1
+  function tone(el, name, fallback) {
+    probe.style.color = `var(${name}, ${fallback || 'currentColor'})`;
+    el.appendChild(probe);
+    const c = getComputedStyle(probe).color;
+    probe.remove();
+    c1.clearRect(0, 0, 1, 1); c1.fillStyle = '#000'; c1.fillStyle = c; c1.fillRect(0, 0, 1, 1);
+    const d = c1.getImageData(0, 0, 1, 1).data;
+    return [d[0] / 255, d[1] / 255, d[2] / 255];
+  }
+  const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const toSrgb = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+  function oklab([r, g, b]) {
+    r = toLin(r); g = toLin(g); b = toLin(b);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function fromOklab([L, A, B]) {
+    const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+    const f = (v) => Math.min(1, Math.max(0, toSrgb(v)));
+    return [f(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), f(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), f(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
+  }
+  const mix = (a, b, t) => { const p = oklab(a), q = oklab(b); return fromOklab([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]); };
+  // how sRGB moves per unit of OKLab lightness at a colour (small steps around a tone, no per-pixel conversion)
+  function slope(c) { const L = oklab(c), up = fromOklab([L[0] + 0.02, L[1], L[2]]), dn = fromOklab([L[0] - 0.02, L[1], L[2]]); return [(up[0] - dn[0]) / 0.04, (up[1] - dn[1]) / 0.04, (up[2] - dn[2]) / 0.04]; }
+  const put = (o, c, d, dl) => { o[0] = c[0] + d[0] * dl; o[1] = c[1] + d[1] * dl; o[2] = c[2] + d[2] * dl; };
+  const lum = ([r, g, b]) => 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+  const css = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
+  // a ramp of n colours from stops [[t, colour], ...], mixed in OKLab
+  function ramp(stops, n = 1024) {
+    const out = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      let k = 0; while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+      const [t0, a] = stops[k], [t1, b] = stops[k + 1];
+      const c = mix(a, b, Math.min(1, Math.max(0, (t - t0) / (t1 - t0 || 1))));
+      out[i * 3] = c[0]; out[i * 3 + 1] = c[1]; out[i * 3 + 2] = c[2];
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ random and noise */
+  function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+  // periodic gradient noise: the lattice wraps every `per` cells, so a tile made of it has no seam
+  function noise2(seed) {
+    const r = rng(seed * 9973 + 7), P = new Uint16Array(512), G = new Float32Array(512);
+    for (let i = 0; i < 256; i++) P[i] = i;
+    for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; }
+    for (let i = 0; i < 256; i++) { P[i + 256] = P[i]; const a = r() * Math.PI * 2; G[i * 2] = Math.cos(a); G[i * 2 + 1] = Math.sin(a); }
+    const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    return function (x, y, per = 256, perY = per) {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const X0 = ((xi % per) + per) % per, Y0 = ((yi % perY) + perY) % perY, X1 = (X0 + 1) % per, Y1 = (Y0 + 1) % perY;
+      const g = (X, Y, dx, dy) => { const h = P[P[X & 255] + (Y & 255)] & 255; return G[h * 2] * dx + G[h * 2 + 1] * dy; };
+      const u = fade(xf), v = fade(yf);
+      const a = g(X0, Y0, xf, yf), b = g(X1, Y0, xf - 1, yf), c = g(X0, Y1, xf, yf - 1), d = g(X1, Y1, xf - 1, yf - 1);
+      return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 1.41;
+    };
+  }
+  // tile fbm: cells per tile along x and y can differ; each octave wraps on its own period
+  function tileFbm(n, u, v, cx, cy, oct, gain = 0.5) {
+    let s = 0, a = 1, norm = 0;
+    for (let o = 0; o < oct; o++) {
+      const kx = cx << o, ky = cy << o;
+      s += a * n(u * kx, v * ky, kx, ky);
+      norm += a; a *= gain;
+    }
+    return s / norm;
+  }
+
+  /* ------------------------------------------------------------ canvases */
+  function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  // write float sRGB pixels with a triangular dither of one level (no banding)
+  function pixels(cv, fn, alpha = false) {
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, img = ctx.createImageData(w, h), d = img.data, o = [0, 0, 0, 1];
+    let s = 0x9e3779b9;
+    const rnd = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; };
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+      o[3] = 1; fn(x, y, o);
+      const dz = rnd() + rnd() - 1;
+      d[i] = o[0] * 255 + dz + 0.5; d[i + 1] = o[1] * 255 + dz + 0.5; d[i + 2] = o[2] * 255 + dz + 0.5;
+      d[i + 3] = alpha ? o[3] * 255 + dz * 0.5 + 0.5 : 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return cv;
+  }
+  const urls = new WeakMap();
+  function toUrl(cv) {
+    return new Promise((res) => cv.toBlob((b) => res(URL.createObjectURL(b)), 'image/png'));
+  }
+  // draw fn(ctx, dx, dy) nine times so a stroke near an edge wraps onto the other side of the tile
+  function wrapDraw(ctx, T, fn) { for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) { ctx.save(); ctx.translate(dx, dy); fn(ctx); ctx.restore(); } }
+
+  // how calm the ground must be at (x, y) in 0..1 box units: 0 = text here, 1 = free
+  function quietFn(where) {
+    const s = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+    switch (where) {
+      case 'right': return (x) => s(0.62, 0.38, x);
+      case 'center': return (x, y) => Math.max(s(0.26, 0.42, Math.abs(x - 0.5)), s(0.2, 0.38, Math.abs(y - 0.5)));
+      case 'top': return (x, y) => s(0.42, 0.66, y);
+      case 'bottom': return (x, y) => s(0.58, 0.34, y);
+      case 'none': return () => 1;
+      default: return (x) => s(0.4, 0.62, x);
+    }
+  }
+
+  /* ------------------------------------------------------------ texture tiles (seamless) */
+  const T = {};
+  // paper: formation clouds, a fine grain and short fibres, tone on tone
+  T.paper = (k) => {
+    const S = Math.round(512 * k.dpr), n = noise2(k.seed), r = rng(k.seed + 11), a = k.a, dA = slope(a);
+    const cv = pixels(canvas(S, S), (x, y, o) => {
+      const u = x / S, v = y / S;
+      put(o, a, dA, tileFbm(n, u, v, 6, 6, 3, 0.55) * 0.014 + (r() - 0.5) * 0.016);
+    });
+    const ctx = cv.getContext('2d'), dark = css(mix(a, k.ink, 0.22), 0.16), light = css(mix(a, [1, 1, 1], 0.7), 0.32);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 170; i++) {
+      const x = r() * S, y = r() * S, len = (6 + r() ** 2 * 26) * k.dpr, ang = r() * Math.PI * 2, bend = (r() - 0.5) * len * 0.6;
+      const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len, mx = (x + ex) / 2 - Math.sin(ang) * bend, my = (y + ey) / 2 + Math.cos(ang) * bend;
+      const col = r() < 0.55 ? light : dark, wdt = (0.35 + r() * 0.5) * k.dpr;
+      wrapDraw(ctx, S, (c) => { c.strokeStyle = col; c.lineWidth = wdt; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(mx, my, ex, ey); c.stroke(); });
+    }
+    return { cv, size: 512 };
+  };
+  // limewash or plaster: large soft clouds (about half a tile across) of a slightly darker wash over the base, laid
+  // on in crossing diagonal strokes, with a fine grain; low contrast (a few lightness steps), so it is felt beside a
+  // photograph of the room and never reads as smoke
+  T.limewash = (k) => {
+    const S = Math.round(900 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), n2 = noise2(k.seed + 5), r = rng(k.seed + 3);
+    const ra = ramp([[0, mix(k.a, [1, 1, 1], 0.1)], [0.5, k.a], [1, mix(k.a, k.b, 0.6)]], 256);
+    return {
+      cv: pixels(canvas(S, S), (x, y, o) => {
+        const u = x / S, v = y / S;
+        const wx = tileFbm(n2, u, v, 2, 2, 2) * 0.12, wy = tileFbm(n2, u + 0.37, v + 0.71, 2, 2, 2) * 0.12;
+        // clouds two cells a tile, and the brush: strokes stretched along both diagonals (periodic on the tile)
+        const cloud = tileFbm(n, u + wx, v + wy, 2, 2, 4, 0.48);
+        const brush = n2((u + v) * 3, (u - v) * 16, 3, 16) * 0.5 + n2((u - v) * 3 + 7, (u + v) * 16 + 3, 3, 16) * 0.5;
+        let t = 0.5 + cloud * 0.54 + brush * 0.08 + n(u * 24, v * 24, 24) * 0.03;
+        t = Math.min(1, Math.max(0, t));
+        const i = Math.round(t * 255) * 3, g = (r() - 0.5) * 0.01;
+        o[0] = ra[i] + g; o[1] = ra[i + 1] + g; o[2] = ra[i + 2] + g;
+      }),
+      size: 900,
+    };
+  };
+
+  /* ------------------------------------------------------------ full-box grounds */
+  const F = {};
+  // brushed metal: streaks along the grain and one broad sheen across it
+  F.metal = (k) => {
+    const { W, H } = k, n = noise2(k.seed), r = rng(k.seed + 41);
+    const rows = new Float32Array(H);
+    for (let y = 0; y < H; y++) rows[y] = (r() - 0.5);
+    for (let p = 0; p < 2; p++) for (let y = 1; y < H - 1; y++) rows[y] = (rows[y - 1] + rows[y] * 2 + rows[y + 1]) / 4;
+    const dA = slope(k.a), hx = k.quietSide === 'right' ? 0.28 : 0.7;
+    return pixels(canvas(W, H), (x, y, o) => {
+      const u = x / W, v = y / H;
+      const streak = rows[y] * (0.6 + 0.4 * n(u * 3, y * 0.02, 256)) * 0.05 + n(u * 0.8, v * 40, 256) * 0.006;
+      const sheen = Math.exp(-((u - hx - (v - 0.5) * 0.12) ** 2) / 0.03) * 0.06 - Math.abs(v - 0.5) * 0.02;
+      put(o, k.a, dA, streak + sheen);
+    });
+  };
+  // light falling through a window onto a wall: the shadow of a real window (frame, two casements, glazing bars, a
+  // sash rail, a deeper sill) thrown across a plastered wall by a low sun through parallel rays (an affine skew), sharp
+  // at the sill and softer the further the light travels; a pot plant on the sill thrown into the light by the same
+  // sun (data-plant="none" leaves it out); a small bright warm patch against a cooler shade, the plaster's clouds
+  // showing more where the light rakes it
+  F.window = (k) => {
+    const s = 0.5, W = Math.round(k.W * s), H = Math.round(k.H * s), n = noise2(k.seed), r = rng(k.seed + 51), sc = W / 720;
+    const fromRight = k.quietSide !== 'right', dark = lum(k.a) < 0.2;
+    const shape = canvas(W, H), m = shape.getContext('2d');
+    // the opening in window units (0..1 across, 0..1 down), drawn through the sun's skew onto the wall
+    const pw = 0.25 * W, ph = 0.66 * H, lean = (fromRight ? -0.3 : 0.3), y0 = 0.17 * H;
+    const x0 = fromRight ? 0.57 * W + ph * 0.3 : 0.43 * W - ph * 0.3 - pw;
+    m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
+    m.setTransform(pw, 0, lean * ph, ph, x0, y0);
+    m.fillStyle = '#fff';
+    const fr = 0.035, frB = 0.075, mull = 0.05, bar = 0.016, rail = 0.6, cols = 2, rowsTop = 1, rowsBot = 2;
+    const paneW = (1 - 2 * fr - mull) / 2;
+    for (let c = 0; c < 2; c++) {
+      const cx = fr + c * (paneW + mull);
+      // the upper light (above the rail) and the lower sash, each split by glazing bars; the sill is deeper
+      const parts = [[fr, rail - bar * 1.6, rowsTop], [rail + bar * 1.6, 1 - frB, rowsBot]];
+      for (const [ya, yb, rows] of parts) {
+        const rh = (yb - ya - bar * (rows - 1)) / rows, cw = (paneW - bar * (cols - 1)) / cols;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) m.fillRect(cx + i * (cw + bar), ya + j * (rh + bar), cw, rh);
+      }
+    }
+    const sill = y0 + ph * (1 - frB);
+    // a pot plant on the sill: a tapered pot with a rim, stems and pointed leaves, skewed by the same sun
+    if (k.el.dataset.plant !== 'none') {
+      m.setTransform(1, 0, lean, 1, -lean * y0, 0);
+      m.fillStyle = '#000'; m.strokeStyle = '#000'; m.lineCap = 'round';
+      const bx = x0 + pw * (fromRight ? 0.3 : 0.7), u = sc * 0.8;
+      m.beginPath(); m.moveTo(bx - 15 * u, sill); m.lineTo(bx + 15 * u, sill); m.lineTo(bx + 19 * u, sill - 24 * u); m.lineTo(bx - 19 * u, sill - 24 * u); m.closePath(); m.fill();
+      m.fillRect(bx - 21 * u, sill - 30 * u, 42 * u, 7 * u);                        // the rim
+      for (let st = 0; st < 5; st++) {
+        let x = bx + (r() - 0.5) * 14 * u, y = sill - 29 * u, ang = -Math.PI / 2 + (st - 2) * 0.34 + (r() - 0.5) * 0.2;
+        const len = (13 + r() * 13) | 0;
+        m.lineWidth = 1.5 * u; m.beginPath(); m.moveTo(x, y);
+        const pts = [];
+        for (let i = 0; i < len; i++) { ang += (r() - 0.5) * 0.14; x += Math.cos(ang) * 6 * u; y += Math.sin(ang) * 6 * u; m.lineTo(x, y); if (i > 2 && i % 3 === 0) pts.push([x, y, ang]); }
+        m.stroke();
+        pts.push([x, y, ang]);
+        for (const [px, py, a] of pts) for (const side of [-1, 1]) {
+          if (r() < 0.25) continue;
+          const la = a + side * (0.7 + r() * 0.4), L = (13 + r() * 10) * u, w = L * 0.34;
+          m.save(); m.translate(px, py); m.rotate(la); m.beginPath(); m.moveTo(0, 0); m.bezierCurveTo(L * 0.3, -w, L * 0.7, -w * 0.8, L, 0); m.bezierCurveTo(L * 0.7, w * 0.8, L * 0.3, w, 0, 0); m.fill(); m.restore();
+        }
+      }
+    }
+    m.setTransform(1, 0, 0, 1, 0, 0);
+    const blurred = (px) => { const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${px * sc}px)`; x.drawImage(shape, 0, 0); return x.getImageData(0, 0, W, H).data; };
+    const sharp = blurred(1), soft = blurred(7), wide = blurred(46);
+    const warm = mix([1, 0.88, 0.7], k.accent, 0.08), cool = [0.6, 0.67, 0.8];
+    const shade = dark ? mix(k.a, cool, 0.06) : mix(mix(k.a, k.ink, 0.19), cool, 0.09);
+    const lit = dark ? mix(k.a, warm, 0.5) : mix(mix(k.a, [1, 1, 1], 0.8), warm, 0.42);
+    const bloom = mix(shade, lit, 0.2), dS = slope(shade), litTop = mix(lit, shade, 0.22);
+    const sillV = sill / H, span = ph / H;
+    return pixels(canvas(W, H), (x, y, o) => {
+      const u = x / W, v = y / H, i = (y * W + x) * 4;
+      // distance from the sill: the light at the bottom of the patch travelled least
+      const far = Math.min(1, Math.max(0, (sillV - v) / span));
+      const L = (sharp[i] * (1 - far) + soft[i] * far) / 255, t = L * L * (3 - 2 * L), B = wide[i] / 255;
+      const wall = tileFbm(n, u, v, 5, 3, 4, 0.55) * 0.028 * (0.35 + 0.9 * t) + (r() - 0.5) * 0.01;
+      for (let c = 0; c < 3; c++) {
+        const b = shade[c] + (bloom[c] - shade[c]) * B;           // the room lit a little around the patch
+        const l = lit[c] + (litTop[c] - lit[c]) * far;             // warm and full at the sill, dimmer far away
+        o[c] = b + (l - b) * t + dS[c] * wall;
+      }
+    });
+  };
+  // leaf shadows on a sunlit wall: branches reach in from the free side; the far layer is large and soft, the near one
+  // smaller and sharper; leaves are pointed ovals on short stalks, in clusters
+  F.leaves = (k, layer) => {
+    const s = 0.5, W = Math.round(k.W * s), H = Math.round(k.H * s), r = rng(k.seed + (layer === 'near' ? 61 : 67)), q = k.quiet, sc = W / 720;
+    const out = canvas(W, H), cv = canvas(W, H), ctx = cv.getContext('2d');
+    const shadow = mix(k.a, mix(k.ink, k.accent, 0.25), 0.24);
+    const leaf = (x, y, len, ang) => { const w = len * (0.3 + r() * 0.1); ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(len * 0.25, -w, len * 0.7, -w * 0.9, len, 0); ctx.bezierCurveTo(len * 0.7, w * 0.9, len * 0.25, w, 0, 0); ctx.fill(); ctx.restore(); };
+    const fromRight = k.quietSide !== 'right';
+    const near = layer === 'near', blur = near ? 1.8 : 6, scale = (near ? 1 : 1.5) * sc, branches = near ? 4 : 5;
+    ctx.fillStyle = css(shadow, near ? 0.95 : 0.85); ctx.strokeStyle = css(shadow, near ? 0.95 : 0.85); ctx.lineCap = 'round';
+    for (let b = 0; b < branches; b++) {
+      let x = fromRight ? W * (1.01 + r() * 0.04) : -W * (0.01 + r() * 0.04), y = H * (-0.08 + (b / branches) * 0.9 + r() * 0.12);
+      let ang = (fromRight ? Math.PI : 0) + (r() - 0.5) * 0.7 + 0.25 * (fromRight ? -1 : 1);
+      const steps = 26 + r() * 22, pts = [];
+      ctx.lineWidth = (near ? 2.4 : 3.2) * scale; ctx.beginPath(); ctx.moveTo(x, y);
+      for (let i = 0; i < steps; i++) { ang += (r() - 0.5) * 0.18; x += Math.cos(ang) * 9 * scale; y += Math.sin(ang) * 9 * scale + 1.2 * scale; ctx.lineTo(x, y); pts.push([x, y, ang, i / steps]); }
+      ctx.stroke();
+      for (const [px, py, a, f] of pts) {
+        if (q(px / W, py / H) < 0.4) continue;
+        for (const side of [-1, 1]) if (r() < 0.7) {
+          const len = (24 + r() * 22) * scale * (1 - f * 0.35), st = 5 * scale, aa = a + side * (0.5 + r() * 0.6);
+          const sx = px + Math.cos(aa) * st, sy = py + Math.sin(aa) * st;
+          ctx.lineWidth = 1 * scale; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy); ctx.stroke();
+          leaf(sx, sy, len, aa + (r() - 0.5) * 0.3);
+        }
+      }
+    }
+    const oc = out.getContext('2d'); oc.filter = `blur(${blur}px)`; oc.drawImage(cv, 0, 0);
+    return out;
+  };
+  // sky by time of day over the sea: zenith to horizon in the page's tones (the colour drains toward the horizon), a
+  // low horizon with the sea under it (darker with depth, a bright band where it reflects the sky near the horizon,
+  // long flat swell lines), a far headland in haze on the free side; data-horizon moves the horizon (default 0.76)
+  F.sky = (k) => {
+    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), t = k.el.dataset.time || 'day', n = noise2(k.seed);
+    const { a, b, ink, accent } = k, hz = +(k.el.dataset.horizon || 0.76);
+    const stops = t === 'night' ? [[0, mix(ink, accent, 0.12)], [0.7, mix(ink, accent, 0.28)], [1, mix(mix(ink, accent, 0.4), a, 0.18)]]
+      : t === 'dusk' ? [[0, mix(ink, accent, 0.5)], [0.5, mix(accent, a, 0.3)], [0.86, mix(accent, a, 0.6)], [1, mix(a, [1, 0.92, 0.8], 0.4)]]
+        : t === 'dawn' ? [[0, mix(b, a, 0.15)], [0.6, mix(a, accent, 0.16)], [1, mix(a, accent, 0.34)]]
+          : [[0, mix(b, ink, 0.12)], [0.55, b], [0.92, mix(b, a, 0.7)], [1, mix(a, [1, 1, 1], 0.4)]];
+    const ra = ramp(stops, 1024), atHz = [ra[1023 * 3], ra[1023 * 3 + 1], ra[1023 * 3 + 2]];
+    const sea = mix(mix(stops[0][1], ink, 0.35), accent, 0.1), seaFar = mix(atHz, sea, 0.55), land = mix(mix(atHz, ink, 0.3), sea, 0.4);
+    const fromRight = k.quietSide !== 'right', ridge = new Float32Array(W);
+    for (let x = 0; x < W; x++) { const u = x / W, f = fromRight ? (u - 0.55) / 0.45 : (0.45 - u) / 0.45; ridge[x] = f <= 0 ? 0 : Math.min(1, f * 3) * (0.035 + n(u * 6, 1.7, 256) * 0.012 + n(u * 22, 4.2, 256) * 0.004) * (1 - f * 0.4); }
+    return pixels(canvas(W, H), (x, y, o) => {
+      const v = y / H, u = x / W;
+      if (v < hz - ridge[x]) {
+        let tt = 1 - Math.exp(-3 * v / hz); tt /= 1 - Math.exp(-3);
+        tt = Math.min(1, Math.max(0, tt + (u - 0.5) * 0.04));
+        const i = Math.round(tt * 1023) * 3; o[0] = ra[i]; o[1] = ra[i + 1]; o[2] = ra[i + 2];
+      } else if (v < hz) { for (let c = 0; c < 3; c++) o[c] = land[c]; }
+      else {
+        const d = (v - hz) / (1 - hz), glint = Math.exp(-d * 9) * 0.55;
+        const swell = n(u * 3, d * d * 90 + d * 30, 256) * 0.5 + n(u * 14, d * 160, 256) * 0.5;
+        const line = Math.max(0, swell) * 0.18 * (1 - d * 0.5);
+        for (let c = 0; c < 3; c++) { const base = seaFar[c] + (sea[c] - seaFar[c]) * Math.min(1, d * 1.6); o[c] = base + (atHz[c] - base) * Math.min(1, glint + line); }
+      }
+    });
+  };
+  // the still of the shader grounds (before they start and when WebGL fails): one long soft transition between the
+  // two tones along a gently bent line
+  function still(k) {
+    const W = Math.round(k.W * 0.5), H = Math.round(k.H * 0.5), r = rng(k.seed + 71), ph = r() * 6.28;
+    const ra = ramp([[0, k.a], [0.5, mix(k.a, k.b, 0.5)], [1, k.b]], 1024);
+    const toB = k.quietSide === 'right' ? -1 : 1;
+    return pixels(canvas(W, H), (x, y, o) => {
+      const u = x / W, v = y / H;
+      const d = (toB > 0 ? u : 1 - u) * 0.8 + (1 - v) * 0.35 + Math.sin(v * 2.4 + ph) * 0.06;
+      let t = Math.min(1, Math.max(0, (d - 0.38) / 0.62)); t = t * t * (3 - 2 * t);
+      const i = Math.round(t * 1023) * 3; o[0] = ra[i]; o[1] = ra[i + 1]; o[2] = ra[i + 2];
+    });
+  }
+  // terrazzo: marble chips of three sizes, angular, densely packed in a binder (--gr-b), in four or five tones of the
+  // palette (dark, the accent, a mid, a light), large ones first; a polished floor, so one faint sheen. Where the text
+  // sits the chips stay but their tones close in on the binder (a tone-on-tone pour), so the floor stays one surface
+  F.terrazzo = (k) => {
+    const { W, H, dpr } = k, r = rng(k.seed + 81), q = k.quiet, n = noise2(k.seed);
+    const dark = lum(k.a) < 0.2, binder = k.b, dB = slope(binder);
+    const cv = pixels(canvas(W, H), (x, y, o) => put(o, binder, dB, n(x / W * 6, y / H * 4, 256) * 0.012 + (r() - 0.5) * 0.035));
+    const ctx = cv.getContext('2d');
+    const tones = [
+      [mix(binder, dark ? [0, 0, 0] : k.ink, 0.72), 0.24],
+      [k.accent, 0.22],
+      [mix(binder, k.accent, 0.45), 0.18],
+      [mix(binder, k.muted, 0.55), 0.14],
+      [mix(binder, [1, 1, 1], dark ? 0.35 : 0.7), 0.22],
+    ];
+    const pick = () => { let x = r(); for (const [c, p] of tones) { if ((x -= p) <= 0) return c; } return tones[0][0]; };
+    const A = (W * H) / (dpr * dpr);
+    const chip = (R, elong) => {
+      const x = r() * W, y = r() * H, calm = q(x / W, y / H);
+      if (R > 4 * dpr && r() > calm * 1.4) R *= 0.35;             // under the text the pour is finer
+      const c = mix(pick(), binder, (1 - calm) * 0.96), sides = 4 + Math.floor(r() * 4), rot = r() * 6.28;
+      ctx.fillStyle = css(c); ctx.beginPath();
+      for (let j = 0; j < sides; j++) {
+        const a = (j / sides) * 6.28 + (r() - 0.5) * (5 / sides), rr = R * (0.6 + r() * 0.45);
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr * elong;
+        ctx[j ? 'lineTo' : 'moveTo'](x + px * Math.cos(rot) - py * Math.sin(rot), y + px * Math.sin(rot) + py * Math.cos(rot));
+      }
+      ctx.closePath(); ctx.fill();
+      // a faint facet: chips are broken stone, one side catches the polish
+      if (R > 5 * dpr) { ctx.fillStyle = css(mix(c, [1, 1, 1], 0.5), 0.12); ctx.beginPath(); ctx.ellipse(x - R * 0.15, y - R * 0.15, R * 0.4, R * 0.25 * elong, rot, 0, 6.28); ctx.fill(); }
+    };
+    // large, medium and small chips: coverage of about 20%, 26% and 16% of the floor
+    for (let i = 0, N = Math.round(A * 0.2 / (Math.PI * 21 * 21)); i < N; i++) chip((14 + r() * 16) * dpr, 0.55 + r() * 0.45);
+    for (let i = 0, N = Math.round(A * 0.26 / (Math.PI * 8 * 8)); i < N; i++) chip((5 + r() * 6) * dpr, 0.6 + r() * 0.4);
+    for (let i = 0, N = Math.round(A * 0.16 / (Math.PI * 2.6 * 2.6)); i < N; i++) chip((1.4 + r() * 2.4) * dpr, 0.6 + r() * 0.4);
+    // the polish: one broad soft sheen from the free side
+    const fromRight = k.quietSide !== 'right', g = ctx.createLinearGradient(fromRight ? W : 0, 0, fromRight ? W * 0.3 : W * 0.7, H);
+    g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0.03)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    return cv;
+  };
+  // a topographic map of the place: contour lines from a seeded height field (every fifth an index line in the
+  // accent), a faint layer tint between them (the higher, the lighter) so the terrain reads from across the room;
+  // calm under the text
+  F.topo = (k) => {
+    const { W, H, dpr } = k, n = noise2(k.seed), q = k.quiet, G = 6 * dpr, dark = lum(k.a) < 0.2;
+    const cv = canvas(W, H), ctx = cv.getContext('2d');
+    const cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1, h = new Float32Array(cols * rows);
+    const sc = 1 / (560 * dpr);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = i * G * sc, y = j * G * sc;
+      const wx = n(x * 0.7 + 9, y * 0.7, 256) * 0.6;
+      h[j * cols + i] = n(x + wx, y, 256) + 0.5 * n(x * 2.1, y * 2.1 + 4, 256) + 0.22 * n(x * 4.3 + 7, y * 4.3, 256);
+    }
+    // layer tint between the lines, the higher the lighter, drawn at the grid's size and scaled up
+    const tint = canvas(cols, rows), tc = tint.getContext('2d'), td = tc.createImageData(cols, rows), step = 0.075;
+    const lo = mix(k.a, dark ? [0, 0, 0] : k.ink, 0.1), hi = mix(k.a, dark ? k.ink : [1, 1, 1], dark ? 0.06 : 0.35);
+    for (let i = 0; i < cols * rows; i++) { const band = Math.floor((h[i] + 1.6) / step) * step - 1.6, t = Math.min(1, Math.max(0, (band + 0.9) / 1.8)); const c = mix(lo, hi, t); td.data[i * 4] = c[0] * 255; td.data[i * 4 + 1] = c[1] * 255; td.data[i * 4 + 2] = c[2] * 255; td.data[i * 4 + 3] = 255; }
+    tc.putImageData(td, 0, 0); ctx.drawImage(tint, 0, 0, cols * G, rows * G);
+    { const id = ctx.getImageData(0, 0, W, H), d = id.data, r = rng(k.seed + 5); for (let i = 0; i < d.length; i += 4) { const z = r() + r() - 1; d[i] += z; d[i + 1] += z; d[i + 2] += z; } ctx.putImageData(id, 0, 0); }   // a dither: no bands in the tint
+    const line = k.ink, idxLine = mix(k.accent, line, 0.2);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    for (let lv = -1.6, idx = 0; lv < 1.6; lv += step, idx++) {
+      const index = idx % 5 === 0;
+      ctx.beginPath();
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const a = h[j * cols + i], b = h[j * cols + i + 1], c = h[(j + 1) * cols + i + 1], d = h[(j + 1) * cols + i];
+        const cs = (a > lv) | ((b > lv) << 1) | ((c > lv) << 2) | ((d > lv) << 3);
+        if (cs === 0 || cs === 15) continue;
+        const x0 = i * G, y0 = j * G, I = (p, q2) => (lv - p) / (q2 - p);
+        const e = [[x0 + I(a, b) * G, y0], [x0 + G, y0 + I(b, c) * G], [x0 + I(d, c) * G, y0 + G], [x0, y0 + I(a, d) * G]];
+        const segs = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[0, 3]] }[cs];
+        for (const [p1, p2] of segs) { ctx.moveTo(e[p1][0], e[p1][1]); ctx.lineTo(e[p2][0], e[p2][1]); }
+      }
+      ctx.strokeStyle = index ? css(idxLine, 0.62) : css(line, 0.3); ctx.lineWidth = (index ? 1.6 : 0.9) * dpr; ctx.stroke();
+    }
+    // calm the text side: paint the ground back over it with a soft mask
+    const m = canvas(W, H), mc = m.getContext('2d'), md = mc.createImageData(W, H);
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const t = 1 - q(x / W, y / H); md.data[i] = k.a[0] * 255; md.data[i + 1] = k.a[1] * 255; md.data[i + 2] = k.a[2] * 255; md.data[i + 3] = t * 0.9 * 255; }
+    mc.putImageData(md, 0, 0); ctx.drawImage(m, 0, 0);
+    return cv;
+  };
+  // the brand mark as one big crop: the mark (data-mark, a path in a 100 x 100 box) or the initials (data-initials)
+  // set larger than the screen in the second tone (--gr-b, the accent by default), bleeding off the free side and the
+  // bottom; the text side stays the plain ground. A pattern of repeated marks reads as wallpaper: the kit has none.
+  F.mark = (k) => {
+    const { W, H, el } = k;
+    const cv = canvas(W, H), ctx = cv.getContext('2d');
+    ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H);
+    const d = el.dataset.mark, initials = (el.dataset.initials || '').slice(0, 3) || '·', right = k.quietSide !== 'right';
+    ctx.fillStyle = css(k.b);
+    if (d) {
+      const size = H * 1.35, x = right ? W * 0.56 : W * 0.44 - size, y = H * 0.16;
+      ctx.save(); ctx.translate(x, y); ctx.scale(size / 100, size / 100); ctx.fill(new Path2D(d)); ctx.restore();
+    } else {
+      const fam = (getComputedStyle(el).getPropertyValue('--font-display') || '').trim() || 'Georgia, serif';
+      const size = H * 1.3; ctx.font = `700 ${size}px ${fam}`;
+      const w = ctx.measureText(initials).width;
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.fillText(initials, right ? W * 0.56 : W * 0.44 - w, H * 1.12);
+    }
+    return cv;
+  };
+
+  /* ------------------------------------------------------------ photographs */
+  function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  // the photograph drawn to cover the box, focus from data-focus "x y" (0..1)
+  function cover(img, W, H, el) {
+    const cv = canvas(W, H), ctx = cv.getContext('2d'), [fx, fy] = (el.dataset.focus || '0.5 0.5').split(/\s+/).map(Number);
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.drawImage(img, (W - w) * fx, (H - h) * fy, w, h);
+    return cv;
+  }
+  // photograph as a ground: a grade (shadows toward the ink, a little less colour) and a scrim on the text side,
+  // made just strong enough that the light text reaches 7:1 on the brightest part under it
+  F.photo = async (k) => {
+    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), img = await loadImage(k.el.dataset.src);
+    const cv = cover(img, W, H, k.el), ctx = cv.getContext('2d'), id = ctx.getImageData(0, 0, W, H), d = id.data;
+    // the scrim is the palette's dark when the text is light (and its light when the text is dark)
+    const q = k.quiet, sh = [k.ink, k.a].sort((x, y) => (lum(k.textInk) > 0.4 ? lum(x) - lum(y) : lum(y) - lum(x)))[0];
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const t = (1 - l) ** 2 * 0.28, sat = 0.86;
+      d[i] = 255 * ((l + (r - l) * sat) * (1 - t) + sh[0] * t); d[i + 1] = 255 * ((l + (g - l) * sat) * (1 - t) + sh[1] * t); d[i + 2] = 255 * ((l + (b - l) * sat) * (1 - t) + sh[2] * t);
+    }
+    // how bright the text side is: the 97th percentile of luminance where quiet < 0.5
+    const L = [];
+    for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) if (q(x / W, y / H) < 0.5) { const i = (y * W + x) * 4; L.push(lum([d[i] / 255, d[i + 1] / 255, d[i + 2] / 255])); }
+    L.sort((a, b) => a - b);
+    const hi = L.length ? L[Math.floor(L.length * 0.97)] : 0.5, text = lum(k.textInk), scrimL = lum(k.ink);
+    // need (text + .05) / (bg' + .05) >= 7.5 with bg' = hi (1 - a) + scrimL a
+    const want = (text + 0.05) / 7.5 - 0.05, alpha = Math.min(0.92, Math.max(0.12, hi <= want ? 0.12 : (hi - want) / Math.max(1e-3, hi - scrimL)));
+    k.el.style.setProperty('--gr-scrim-alpha', alpha.toFixed(2));
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+      const a = alpha * (1 - q(x / W, y / H) * 0.82), dz = Math.random() + Math.random() - 1;
+      d[i] = d[i] * (1 - a) + sh[0] * 255 * a + dz; d[i + 1] = d[i + 1] * (1 - a) + sh[1] * 255 * a + dz; d[i + 2] = d[i + 2] * (1 - a) + sh[2] * 255 * a + dz;
+    }
+    ctx.putImageData(id, 0, 0);
+    return cv;
+  };
+  // duotone: the photograph's light mapped from the ink to a light tone of the palette; the text side is pressed
+  // toward the light end (as a print knocks the image back under type)
+  F.duotone = async (k) => {
+    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), img = await loadImage(k.el.dataset.src);
+    const cv = cover(img, W, H, k.el), ctx = cv.getContext('2d'), id = ctx.getImageData(0, 0, W, H), d = id.data, q = k.quiet;
+    const ra = ramp([[0, mix(k.ink, k.accent, 0.2)], [0.55, mix(k.b, k.accent, 0.3)], [1, k.a]], 256);
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+      let l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      l = Math.min(1, Math.max(0, (l - 0.06) / 0.88));
+      const calm = q(x / W, y / H); l = l + (1 - l) * (1 - calm) * 0.78;
+      const j = Math.round(l * 255) * 3, dz = Math.random() + Math.random() - 1; d[i] = ra[j] * 255 + dz; d[i + 1] = ra[j + 1] * 255 + dz; d[i + 2] = ra[j + 2] * 255 + dz;
+    }
+    ctx.putImageData(id, 0, 0);
+    return cv;
+  };
+  // halftone: an amplitude screen at 45 degrees, ink dots on the page's paper; lighter under the text
+  F.halftone = async (k) => {
+    const { W, H, dpr } = k, img = await loadImage(k.el.dataset.src), q = k.quiet;
+    const src = cover(img, Math.round(W / 4), Math.round(H / 4), k.el), sd = src.getContext('2d').getImageData(0, 0, src.width, src.height).data;
+    const cv = canvas(W, H), ctx = cv.getContext('2d'); ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H); ctx.fillStyle = css(mix(k.ink, k.accent, 0.12));
+    const cell = 6.5 * dpr, ang = Math.PI / 4, ca = Math.cos(ang), sa = Math.sin(ang), D = Math.hypot(W, H);
+    for (let gy = -D; gy < D; gy += cell) for (let gx = -D; gx < D; gx += cell) {
+      const x = gx * ca - gy * sa + W / 2, y = gx * sa + gy * ca + H / 2;
+      if (x < -cell || y < -cell || x > W + cell || y > H + cell) continue;
+      const sx = Math.min(src.width - 1, Math.max(0, Math.floor(x / 4))), sy = Math.min(src.height - 1, Math.max(0, Math.floor(y / 4))), i = (sy * src.width + sx) * 4;
+      let dark = 1 - (0.2126 * sd[i] + 0.7152 * sd[i + 1] + 0.0722 * sd[i + 2]) / 255;
+      dark = Math.min(1, Math.max(0, (dark - 0.08) / 0.85)) * (0.1 + 0.9 * q(x / W, y / H));
+      const rr = Math.sqrt(dark) * cell * 0.56;
+      if (rr < 0.35 * dpr) continue;
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
+    }
+    return cv;
+  };
+  // ordered dither (8 x 8 Bayer) of the photograph in two tones, 2 px cells; lighter under the text
+  F.dither = async (k) => {
+    const px = 2, W = Math.ceil(k.W / px), H = Math.ceil(k.H / px), img = await loadImage(k.el.dataset.src), q = k.quiet;
+    const cv = cover(img, W, H, k.el), ctx = cv.getContext('2d'), id = ctx.getImageData(0, 0, W, H), d = id.data;
+    const B = [0, 48, 12, 60, 3, 51, 15, 63, 32, 16, 44, 28, 35, 19, 47, 31, 8, 56, 4, 52, 11, 59, 7, 55, 40, 24, 36, 20, 43, 27, 39, 23, 2, 50, 14, 62, 1, 49, 13, 61, 34, 18, 46, 30, 33, 17, 45, 29, 10, 58, 6, 54, 9, 57, 5, 53, 42, 26, 38, 22, 41, 25, 37, 21];
+    const lo = k.a, hi = mix(k.a, k.accent, 0.85);
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+      let l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      l = Math.min(1, Math.max(0, (l - 0.1) / 0.8)) * (0.25 + 0.75 * q(x / W, y / H));
+      const c = l > (B[(y & 7) * 8 + (x & 7)] + 0.5) / 64 ? hi : lo;
+      d[i] = c[0] * 255; d[i + 1] = c[1] * 255; d[i + 2] = c[2] * 255;
+    }
+    ctx.putImageData(id, 0, 0);
+    return cv;
+  };
+
+  /* ------------------------------------------------------------ shaders (tech) */
+  const HEAD = 'precision mediump float;uniform vec2 R;uniform float t;uniform vec3 A;uniform vec3 B;uniform vec3 C;uniform float S;uniform float Q;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}' +
+    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}' +
+    // quiet: 0 where text sits (Q: 0 left, 1 right, 2 center), smooth
+    'float qz(vec2 u){float n=smoothstep(.975,.86,u.y);if(Q<.5)return n*smoothstep(.36,.64,u.x);if(Q<1.5)return n*smoothstep(.64,.36,u.x);return n*smoothstep(.2,.46,length((u-.5)*vec2(1.,1.5)));}' +
+    'vec3 dz(vec3 c){return c+(h(gl_FragCoord.xy+fract(t))-.5)/255.;}';
+  const FS = {
+    // slow ink in water: a twice-warped field between the ground and the second tone, a thin, faint lit edge (cool or
+    // neutral accents only: ground.mjs deals it to no warm palette)
+    flow: HEAD + 'void main(){vec2 u=gl_FragCoord.xy/R;vec2 p=u*vec2(R.x/R.y,1.)*1.6+S;float tt=t*.035;' +
+      'vec2 q=vec2(fb(p+tt),fb(p+vec2(5.2,1.3)-tt));vec2 r=vec2(fb(p+2.4*q+vec2(1.7,9.2)+tt*.7),fb(p+2.4*q+vec2(8.3,2.8)));float f=fb(p+2.2*r);' +
+      'float m=smoothstep(.3,.7,f)*(.2+.8*qz(u));vec3 c=mix(A,B,m);c=mix(c,C,smoothstep(.025,0.,abs(f-.6))*.24*qz(u));gl_FragColor=vec4(dz(c),1.);}',
+    // light through slats: soft vertical bars of the second tone drifting at three depths, lit from the top
+    bars: HEAD + 'float bar(float x,float w){return smoothstep(w,0.,abs(fract(x)-.5));}void main(){vec2 u=gl_FragCoord.xy/R;float tt=t*.02;' +
+      'float b=bar(u.x*3.+tt+S,.22)*.85+bar(u.x*5.3-tt*1.3+S*2.,.16)*.5+bar(u.x*8.1+tt*1.9,.1)*.3;' +
+      'float fall=pow(u.y,.85);float m=min(1.,b*fall*(.15+.85*qz(u)));vec3 c=mix(A,B,m);c=mix(c,C,min(1.,b*fall*fall)*.3*qz(u));gl_FragColor=vec4(dz(c),1.);}',
+    // a dot matrix whose dots swell with a slow wave field (data moving through a grid)
+    dots: HEAD + 'void main(){vec2 u=gl_FragCoord.xy/R;float cell=14.*min(1.5,R.x/1440.+.5);vec2 g=gl_FragCoord.xy/cell;vec2 id=floor(g),f=fract(g)-.5;' +
+      'vec2 cu=(id+.5)*cell/R;float w=fb(cu*vec2(R.x/R.y,1.)*2.2+vec2(t*.04,-t*.025)+S);float rad=.07+.38*smoothstep(.35,.75,w)*qz(cu);' +
+      'float px=1./cell;float d=smoothstep(rad+px,rad-px,length(f));vec3 c=mix(A,mix(B,C,smoothstep(.7,.9,w)*.4),d*(.45+.55*qz(cu)));gl_FragColor=vec4(dz(c),1.);}',
+  };
+  function shader(k) {
+    const el = k.el, cv = document.createElement('canvas');
+    cv.className = 'gr-canvas'; cv.setAttribute('aria-hidden', 'true');
+    let gl = null;
+    try { gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }); } catch { gl = null; }
+    if (!gl) return false;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS[k.id]));
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+    } catch (e) { console.warn('grounds: shader', k.id, e.message); return false; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(prog, n);
+    gl.uniform3fv(U('A'), k.a.map(toLin).map(toSrgb)); gl.uniform3fv(U('B'), k.b); gl.uniform3fv(U('C'), k.c);
+    gl.uniform1f(U('S'), (k.seed % 97) * 0.37); gl.uniform1f(U('Q'), { left: 0, right: 1, center: 2 }[k.quietSide] ?? 0);
+    const scale = k.id === 'dots' ? DPR : Math.min(DPR, 0.75);
+    const size = () => { const r = el.getBoundingClientRect(); cv.width = Math.max(1, Math.round(r.width * scale)); cv.height = Math.max(1, Math.round(r.height * scale)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('R'), cv.width, cv.height); };
+    size();
+    const t0 = 40 + (k.seed % 13) * 7;
+    const frame = (t) => { gl.uniform1f(U('t'), t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    frame(t0);
+    el.prepend(cv);
+    el.classList.add('gr-live');
+    if (RM || el.dataset.motion === 'still') return true;
+    let on = false, raf = 0, last = performance.now(), clock = t0;
+    const tick = (now) => { clock += Math.min(0.05, (now - last) / 1000); last = now; frame(clock); raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !on) { on = true; last = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
+    }, { rootMargin: '80px' }).observe(el);
+    new ResizeObserver(() => { size(); frame(clock); }).observe(el);
+    return true;
+  }
+
+  /* ------------------------------------------------------------ the product's own screen at full bleed */
+  // screen: not painted. The page builds its product screen in HTML (.gr-screen > the app at its own width); this
+  // sets it large on the ground: the focus region ([data-screen-focus], else the whole screen) is placed in the free
+  // part of the box at a readable scale, the rest runs on past the box's right and bottom edges, where the box crops
+  // it, and falls off into the ground (a mask from the focus outward). Below the text when data-quiet is top, beside
+  // it when left. The push on scroll is CSS (grounds.css) from --m-p of assets/motion (data-scroll="scrub").
+  F.screen = (k) => {
+    const el = k.el, sc = el.querySelector(':scope .gr-screen');
+    if (!sc) { console.warn('grounds: screen needs a .gr-screen with the product screen inside'); return; }
+    const app = sc.firstElementChild || sc;
+    const layout = () => {
+      sc.style.removeProperty('--gr-ss');
+      const box = el.getBoundingClientRect(), W = box.width, H = box.height;
+      if (!W || !H) return;
+      const W0 = app.offsetWidth || sc.offsetWidth, H0 = app.offsetHeight || sc.offsetHeight;
+      // a region's rect in the screen's own pixels (offset walk: transforms on the screen do not count)
+      const rectIn = (e) => { let x = 0, y = 0; for (let n = e; n && n !== sc; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; if (n.offsetParent && !sc.contains(n.offsetParent)) break; } return [x, y, e.offsetWidth, e.offsetHeight]; };
+      // the smallest text in a region, in CSS px at the screen's own size
+      const smallest = (e) => { let m = Infinity, n; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        while ((n = w.nextNode())) { if (!n.textContent.trim() || !n.parentElement.getClientRects().length) continue; m = Math.min(m, parseFloat(getComputedStyle(n.parentElement).fontSize) || m); }
+        return Number.isFinite(m) ? m : 14; };
+      const f = sc.querySelector('[data-screen-focus]'), fn = sc.querySelector('[data-screen-focus-narrow]');
+      let [fx, fy, fw, fh] = f ? rectIn(f) : [0, 0, W0, H0];
+      // the text: every heading, paragraph, link and button on the ground outside the screen and the nav
+      let tb = 0, tr = 0;
+      for (const t of el.querySelectorAll('h1, h2, h3, p, a, button, ul, ol, form')) {
+        if (sc.contains(t) || t.closest('nav, header, [data-part^="nav"]') || !t.getClientRects().length) continue;
+        const r = t.getBoundingClientRect(); tb = Math.max(tb, r.bottom - box.top); tr = Math.max(tr, r.right - box.left);
+      }
+      // the page's nav or header, never one inside the app (an app's own <header> bar would push the screen out of the box)
+      const nav = [...el.querySelectorAll('nav, header, [data-part^="nav"]')].find((n) => !sc.contains(n));
+      const top0 = nav ? Math.max(0, nav.getBoundingClientRect().bottom - box.top) : 0;
+      const narrow = W < 720, side = !narrow && (el.dataset.quiet || 'top') === 'left';
+      const gap = Math.max(24, Math.min(64, W * 0.04)), pad = Math.max(20, Math.min(64, W * 0.045));
+      // the free area for the focus
+      const ax = side ? tr + gap : pad, ay = side ? top0 + gap : Math.max(top0, tb) + gap;
+      const aw = W - ax, ah = H - ay;
+      // the focus at a readable size: about 0.66 of the free width, never above 1.25x; and no word of the app under
+      // data-screen-text px (12): the scale never drops below that over the smallest text in the focus. A picture of
+      // an app with 8 px words is grey noise; a crop of it at a readable size is the app.
+      const minText = +el.dataset.screenText || 12;
+      let s = Math.max(Math.min((aw * (narrow ? 0.9 : side ? 0.72 : 0.66)) / fw, 1.25), minText / smallest(f || app), 0.5);
+      // a focus that no longer fits the free width at that size gives way to its narrow region (the in-focus row or
+      // panel: data-screen-focus-narrow), set at the text's left edge with a little of the screen above it for
+      // context; the rest is cut by the box
+      const crop = !!fn && fw * s > aw * 0.98;
+      if (crop) { [fx, fy, fw, fh] = rectIn(fn); s = Math.max(s, minText / smallest(fn)); }
+      el.dataset.screenFocus = crop ? 'narrow' : 'focus';
+      // where the focus sits: its left edge at the free area's start plus a share, its top a little below the area's
+      const ctx0 = Math.min(ah * 0.2, 120);
+      const fxT = ax + (narrow || crop ? 0 : aw * (side ? 0.04 : 0.32)), fyT = ay + (crop ? ctx0 : Math.min(ah * 0.08, 48));
+      let x = fxT - fx * s, y = fyT - fy * s;
+      // the screen's top edge never rises over the text, and its left edge stays on the page when the focus allows
+      if (!side && !crop) y = Math.max(y, ay);
+      // and its lower edge runs past the box's bottom (cropped there), unless that would open a gap under the text
+      if (y + H0 * s < H + 8 && H - H0 * s + 12 < ay + 96) y = Math.max(y, H - H0 * s + 12);
+      if (x > pad && fx * s < aw) x = Math.min(x, ax);
+      // cropped: the rows just above the focus show (ctx0 px), anything higher is cut at the free area's top edge
+      const ty1 = crop && y < ay ? (ay - y) / s : 0, ty0 = Math.max(0, ty1 - 12 / s);
+      // the fall-off: opaque over the focus and a margin, then a fade that reaches the ground before the box edge
+      const m = 0.18 * Math.max(fw, fh);
+      const mx0 = fx + fw + m, mx1 = Math.max(mx0 + 160 / s, (W - x) / s - 8 / s);
+      // (cropped: the rows run on to the box's bottom and fade only in its last 160 px)
+      const my0 = crop ? Math.max(fy + fh, (H - y - 160) / s) : fy + fh + m * 0.6, my1 = Math.max(my0 + 140 / s, (H - y) / s - 4 / s);
+      // a screen that runs past the box's left edge fades in from that edge to the focus (no sliver of a cut side bar)
+      // (cropped to the narrow region: everything left of it is cut, the row starts clean)
+      const lx0 = crop ? Math.max(0, fx - 14) : x < 0 ? -x / s : 0, lx = Math.max(lx0 + 1, crop ? fx + 4 : fx);
+      const st = sc.style;
+      // scaled about the focus's centre (so the push grows toward it): move the top-left corner back to x, y
+      const ox = fx + fw / 2, oy = fy + Math.min(fh / 2, 160);
+      st.setProperty('--gr-sx', (x - ox * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-sy', (y - oy * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-ss', s.toFixed(4));
+      st.setProperty('--gr-ox', ox.toFixed(0) + 'px'); st.setProperty('--gr-oy', oy.toFixed(0) + 'px');
+      st.setProperty('--gr-mx0', mx0.toFixed(0) + 'px'); st.setProperty('--gr-mx1', mx1.toFixed(0) + 'px');
+      st.setProperty('--gr-ty0', ty0.toFixed(0) + 'px'); st.setProperty('--gr-ty1', ty1.toFixed(0) + 'px');
+      st.setProperty('--gr-my0', my0.toFixed(0) + 'px'); st.setProperty('--gr-my1', my1.toFixed(0) + 'px');
+      st.setProperty('--gr-lx0', (x < 0 || crop ? lx0 : 0).toFixed(0) + 'px'); st.setProperty('--gr-lx1', (x < 0 || crop ? lx : 0).toFixed(0) + 'px');
+      el.classList.add('gr-live');
+      el.dataset.screenScale = s.toFixed(2);
+    };
+    layout();
+    if (!el.__grScreen) {
+      el.__grScreen = new ResizeObserver(() => requestAnimationFrame(layout));
+      el.__grScreen.observe(el); el.__grScreen.observe(app);
+      document.fonts?.ready.then(layout);
+    }
+  };
+
+  /* ------------------------------------------------------------ edges between sections */
+  function edge(el, kind, seed) {
+    const r = rng(seed + 91), W = 1440, H = 64;
+    let d = '';
+    if (kind === 'torn') {
+      let y = H * 0.55, pts = [];
+      for (let x = 0; x <= W; x += 6 + r() * 10) { y = Math.min(H * 0.85, Math.max(H * 0.25, y + (r() - 0.5) * 9)); pts.push(`${x.toFixed(1)},${y.toFixed(1)}`); }
+      d = `M0,${H} L${pts.join(' L')} L${W},${H} Z`;
+    } else if (kind === 'arch') {
+      d = `M0,${H} L0,${H * 0.98} C${W * 0.2},${H * 0.98} ${W * 0.3},0 ${W / 2},0 C${W * 0.7},0 ${W * 0.8},${H * 0.98} ${W},${H * 0.98} L${W},${H} Z`;
+    } else {
+      const a = 0.3 + r() * 0.4;
+      d = `M0,${H} L0,${H * 0.55} C${W * a * 0.5},${H * 0.2} ${W * a},${H * 0.25} ${W * (a + 0.12)},${H * 0.5} S${W * 0.85},${H * 0.75} ${W},${H * 0.42} L${W},${H} Z`;
+    }
+    let e = el.querySelector(':scope > .gr-edge');
+    if (!e) { e = document.createElement('i'); e.className = 'gr-edge'; e.setAttribute('aria-hidden', 'true'); el.append(e); }
+    e.dataset.kind = kind;
+    e.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+  }
+
+  /* ------------------------------------------------------------ paint */
+  const TILE = new Set(['paper', 'limewash']);
+  const SHADER = new Set(['flow', 'bars', 'dots']);
+  // a scene's data-ground names a colour of the palette (--p-bg, #fff, surface, inverse: scene.js paints it), never a
+  // ground of this kit: it is left alone, unmarked and unwarned (clean-4 item 5, r22 Feld: a warning for every scene)
+  const known = (id) => TILE.has(id) || SHADER.has(id) || id === 'leaves' || id === 'screen' || !!F[id];
+  async function paint(el) {
+    const id = el.dataset.ground;
+    if (el.dataset.edge) edge(el, el.dataset.edge, +el.dataset.seed || 1);
+    if (!id || id === 'cut') return;
+    if (!known(id)) {
+      const token = /^(--|#|rgb|hsl|oklch|oklab|lab|lch|color|var\()/i.test(id) || /^[a-z][a-z-]*$/.test(id) && !!getComputedStyle(document.documentElement).getPropertyValue('--p-' + id.replace(/^p-/, '')).trim()
+        || ['page', 'bg', 'base', 'surface', 'inverse', 'dark', 'light', 'brand', 'accent', 'ink', 'muted', 'tint', 'lit', 'band'].includes(id);
+      if (!token) console.warn('grounds: unknown ground', id);
+      return;
+    }
+    // the box the layers sit in (grounds.css .ground: relative, isolated): without it a shader's canvas would sit in the
+    // flow at its own pixel size, an opaque block over the content (round 15's dark strip under a WebGL hero)
+    el.classList.add('ground');
+    const rect = el.getBoundingClientRect(), dpr = Math.min(DPR, 2);
+    const k = {
+      el, id, dpr, seed: (+el.dataset.seed || 1) * 7 + 1,
+      W: Math.round(Math.min(rect.width, 2400) * dpr), H: Math.round(Math.min(rect.height, 1800) * dpr),
+      a: tone(el, '--gr-a', 'var(--bg)'), b: tone(el, '--gr-b', 'var(--surface)'), c: tone(el, '--gr-c', 'var(--accent)'),
+      ink: tone(el, '--gr-ink', '#111'), muted: tone(el, '--muted', '#555'), accent: tone(el, '--accent', '#36c'),
+      textInk: tone(el, '--ink', '#fff'),
+      quietSide: el.dataset.quiet || 'left',
+    };
+    const side = quietFn(k.quietSide), nav = [...el.querySelectorAll('nav, header, [data-part^="nav"]')].find((n) => !n.closest('.gr-screen'));
+    const navEnd = nav ? (nav.getBoundingClientRect().bottom - rect.top) / Math.max(1, rect.height) : 0, fade = 90 / Math.max(1, rect.height);
+    k.quiet = navEnd > 0 && navEnd < 0.4 ? (x, y) => { const t = Math.min(1, Math.max(0, (y - navEnd) / fade)); return side(x, y) * t * t * (3 - 2 * t); } : side;
+    const t0 = performance.now();
+    try {
+      if (SHADER.has(id)) {
+        // the still first (also the fallback), then the shader over it
+        const cvStill = still({ ...k, a: k.a, b: mix(k.a, k.b, 0.6) });
+        el.style.backgroundImage = `url(${await toUrl(cvStill)})`; el.style.backgroundSize = '100% 100%';
+        if (!el.querySelector(':scope > .gr-canvas')) shader(k);
+      } else if (TILE.has(id)) {
+        const { cv, size } = T[id](k);
+        el.style.backgroundImage = `url(${await toUrl(cv)})`; el.style.backgroundSize = `${size}px ${size}px`; el.style.backgroundRepeat = 'repeat';
+      } else if (id === 'leaves') {
+        const base = canvas(4, 4), bctx = base.getContext('2d'); bctx.fillStyle = css(k.a); bctx.fillRect(0, 0, 4, 4);
+        for (const layer of ['far', 'near']) {
+          let c = el.querySelector(`:scope > .gr-layer[data-layer="${layer}"]`);
+          if (!c) { c = document.createElement('i'); c.className = 'gr-layer'; c.dataset.layer = layer; c.setAttribute('aria-hidden', 'true'); el.prepend(c); }
+          c.style.backgroundImage = `url(${await toUrl(F.leaves(k, layer))})`;
+        }
+      } else if (id === 'screen') {
+        F.screen(k);
+      } else if (F[id]) {
+        const cv = await F[id](k);
+        el.style.backgroundImage = `url(${await toUrl(cv)})`; el.style.backgroundSize = '100% 100%'; el.style.backgroundRepeat = 'no-repeat';
+      } else return;
+      el.dataset.painted = String(Math.round(performance.now() - t0));
+    } catch (e) { console.warn('grounds:', id, e && e.message); }
+  }
+  // (data-ground on <html> is system.css's page tone, sky, sage or painting: never a ground to paint; grounds sit in the body)
+  const all = () => [...document.querySelectorAll('[data-ground], [data-edge]')].filter((el) => el !== document.documentElement && el !== document.body);
+  let ready;
+  function start() {
+    ready = Promise.all(all().map(paint)).then(() => { document.documentElement.dataset.grounds = 'ready'; });
+    // repaint the full-box grounds when a box changes width (tiles and shaders look after themselves)
+    let w = innerWidth, timer = 0;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - w) < 80) return; w = innerWidth; clearTimeout(timer); timer = setTimeout(() => all().filter((el) => !TILE.has(el.dataset.ground) && !SHADER.has(el.dataset.ground)).forEach(paint), 300); });
+    return ready;
+  }
+  window.tasteGrounds = { paint, get ready() { return ready; }, ids: [...TILE, ...Object.keys(F).filter((x) => x !== 'leaves'), 'leaves', ...SHADER] };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script><script>
 const head=["country","year","gdp_bn","primary_kg_per_person","kwh_per_person","ppp_per_person","energy_mtoe","electricity_twh","E","X","E_rank","X_rank"],levels=[["IDN",1990,269.9151089122145,461.47874965682007,160.66933833823708,4873.0538013255355,84.68185726569361,29.483,94.70011382416745,32.97097567331042,3,1],["IDN",1991,288.571594912183,477.03466544776916,175.86631264826474,5118.467895918152,89.0996942772538,32.848,93.19872179489339,34.359170795720665,3,1],["IDN",1992,307.3215530973141,489.7595473272837,191.97159155104836,5357.375897975897,93.07573803382219,36.483,91.41780540587469,35.83313831377379,2,1],["IDN",1993,327.28641542863045,534.3347690705921,210.14440752044456,5609.151788142686,103.28967230343201,40.622,95.26124256436322,37.46456067826041,2,1],["IDN",1994,351.9637165514943,524.021858215958,236.77484701958213,5931.234734267616,103.018415018632,46.548,88.34953963100295,39.919992653741915,2,1],["IDN",1995,380.89516009394544,574.7571879427794,259.72036938655117,6312.934535611582,114.887097544666,51.91499999999999,91.04437638320897,41.140988857314376,3,1],["IDN",1996,410.67425627621907,587.2187520789023,292.30181629774967,6695.4097578739475,119.32540364956698,59.39699999999999,87.70467728107609,43.65704667350588,2,1],["IDN",1997,429.9754488053725,595.3877914482164,325.284546509897,6897.002365633312,122.96906945638901,67.183,86.32558898557741,47.16317745963655,1,1],["IDN",1998,373.5337519560545,567.577817932084,324.3341836791592,5897.685308592068,119.093030476738,68.054,96.23738606486953,54.99347060899495,3,1],["IDN",1999,376.4888748928463,587.0527432870015,348.9735727294014,5855.658007449942,125.04497468233697,74.333,100.2539326135706,59.59596210800135,3,1],["IDN",2000,395.01238259755604,585.7864957742626,382.177177950589,6056.3819784216485,126.575451418747,82.58,96.72218460813203,63.103215634722574,3,1],["IDN",2001,409.40452621984224,591.12494475388,402.6966903589976,6190.5195404099095,129.514235215441,88.23,95.48874547526881,65.050548298945,4,1],["IDN",2002,427.82558212616135,606.3223057509665,408.6028859802035,6381.949551799957,134.657208369162,90.746,95.00581300896685,64.02477529220859,4,1],["IDN",2003,448.2772241487533,597.2756150700654,419.82597775315566,6599.091935970344,134.41568739849302,94.481,90.50875800266311,63.61874964413927,4,1],["IDN",2004,470.8294862198977,634.7523882975306,464.7152953141517,6843.546549723642,144.67698480940297,105.921,92.75196474307073,67.90562348595671,3,1],["IDN",2005,497.6317904424399,637.3297582713858,490.7142128537653,7140.854564070404,147.14137288621598,113.292,89.25118871320316,68.71925600093024,4,1],["IDN",2006,525.0062753025235,643.6246566288619,505.8139106450935,7434.487853522205,150.57705168625498,118.336,86.57283047734548,68.03614729230557,4,1],["IDN",2007,558.3180401618921,628.6005161765743,535.3528595307824,7802.464069059544,149.017507404225,126.91200000000002,80.56435897850172,68.61330661600987,3,1],["IDN",2008,591.8936322430667,632.5070701754171,558.9322621625323,8165.0615511662445,151.90157160600202,134.232,77.46507068095205,68.45413946483943,3,1],["IDN",2009,619.2916260173827,674.8945423795651,582.7110586468644,8435.455746862897,164.147869494605,141.727,80.00688553556279,69.07878793194686,3,1],["IDN",2010,657.8354337735178,674.6789202305299,655.8242375290616,8848.224737020655,166.17700869399297,161.533,76.2502016260615,74.11930155719446,3,1],["IDN",2011,698.4224604791974,670.586456660097,699.394627086912,9274.969551817021,167.29122480176102,174.478,72.30066394436035,75.40667634320121,3,1],["IDN",2012,740.5376886184141,685.8193243152845,751.5516760535108,9708.611825310807,173.30553167096903,189.916,70.64030745645029,77.41082758033238,3,1],["IDN",2013,781.6913206906993,700.2587966864592,795.2981747094117,10121.8141535043,179.16294067068202,203.479,69.18313121210794,78.5726908880331,3,1],["IDN",2014,820.8280132305878,709.3805473543483,837.917874785199,10504.38694110877,183.64259100029003,216.918,67.5318370630653,79.76837482119201,3,1],["IDN",2015,860.8542326862139,703.6577219167577,859.4027708612716,10893.66211421693,184.217063150858,224.991,64.59331256460021,78.89016217417793,2,1],["IDN",2016,904.1816217803885,723.8397376990542,909.4560262081384,11319.663428773802,191.54784083309798,240.667,63.94534097710923,80.34302715188191,2,2],["IDN",2017,950.0216941640009,760.7797447454121,952.7704662760362,11772.574329610683,203.391922231779,254.72,64.62305723837133,80.93136128090552,3,2],["IDN",2018,999.1785863090206,832.8171654483815,1066.9643651927463,12262.231030077104,224.82053119327801,288.029,67.91726264214293,87.01225434227015,3,2],["IDN",2019,1049.3302339974518,850.030013085431,1108.8395404296507,12757.78508548416,231.624152097071,302.147,66.62833770829056,86.91473739366336,3,2],["IDN",2020,1027.656193885376,856.0034607234821,1121.2894137975782,12388.544926813132,235.24247635426002,308.147,69.09636811913174,90.51017859011971,3,2],["IDN",2021,1065.7091273968615,904.4438675022656,1216.4018222804884,12757.07464402037,250.31212381771698,336.649,70.89743477562908,95.35115661102235,3,2],["IDN",2022,1122.2684126502022,969.8118660169777,1352.9616048607074,13334.265394763685,270.413155631991,377.247,72.73080573286168,101.46502749165397,3,3],["IDN",2023,1178.9298501751616,991.7570005960024,1480.7884376655452,13889.949501285811,278.87221744530893,416.383,71.40105156640016,106.60862644090005,3,3],["MYS",1990,74.62755367950899,1189.140612927426,1170.1228009309168,12013.696948311284,21.206147893379597,20.867,98.98207171728087,97.39906091899515,5,5],["MYS",1991,81.75110249817315,1433.6055620527807,1278.508710716292,12795.049896422852,26.295858412152896,23.451,112.04376486672224,99.92213559665198,6,5],["MYS",1992,89.01478440371443,1542.8971262270254,1431.8350318764876,13567.893612118163,29.059807012516,26.968,113.71677655616249,105.53112169140567,6,5],["MYS",1993,97.82274687914007,1630.9973864688482,1546.5776354647578,14533.790397007053,31.5152144836157,29.884,112.22106153427944,106.4125457446562,6,6],["MYS",1994,106.83421920504814,1582.3522003453404,1799.2531550500933,15474.014464830796,31.362926339926002,35.662,102.25867398157709,116.27578345227866,5,6],["MYS",1995,117.33504563059124,1671.756885238482,2020.0585334450795,16568.516059020996,33.9878188592726,41.069,100.89961462349955,121.92151223737542,5,6],["MYS",1996,129.07171904501718,1807.0283445016655,2205.458423267011,17771.71187950573,37.6766981943257,45.984,101.68003829645268,124.09937985829815,6,6],["MYS",1997,138.52330783250474,2055.193506284062,2493.5886034004425,18604.514527465137,43.930209229006195,53.301,110.46746225224302,134.03137177910514,6,6],["MYS",1998,128.3288024767162,1904.990792445845,2549.309885056695,16817.171919040204,41.73208655775369,55.847,113.27652482930479,151.5896904265096,6,6],["MYS",1999,136.20512647055665,1885.3698585727702,2674.7751145270418,17428.625656304404,42.299273908475,60.00999999999999,108.17662251474091,153.47022578108465,6,6],["MYS",2000,148.27135906494806,2104.6726603593393,2774.1427395621768,18532.909670622776,48.3397344033638,63.716,113.56407049755045,149.6873825462807,6,6],["MYS",2001,149.03892329625913,2138.372137884669,2779.7545053165068,18186.44113301472,50.30849336008491,65.398,117.58057127531012,152.84763439891958,6,6],["MYS",2002,157.0735942239318,2156.9710167235303,2832.945344165249,18708.869487728025,51.98834432024551,68.281,115.29136050355064,151.42258307074636,6,6],["MYS",2003,166.16579810390192,2256.6636493825104,2916.9433121328293,19329.006275753884,55.6935607146279,71.989,116.75011209517,150.9101539168009,6,6],["MYS",2004,177.43755153637423,2373.581485435708,2976.5482303122503,20168.50620994262,59.949006401070996,75.178,117.6875203710221,147.5839707377475,6,6],["MYS",2005,186.89876870890092,2517.4626677836313,2857.555237404325,20767.58572433476,65.04134422470732,73.828,121.22076688161943,137.5968913929142,6,6],["MYS",2006,197.33677911168223,2474.3889060126753,3040.5131609772748,21444.485771502896,65.36818094965241,80.324,115.385788793352,141.78531457339702,6,6],["MYS",2007,209.76660038397196,2586.9863402633914,3239.1932718652215,22305.11826311714,69.8444635521174,87.453,115.98173610857421,145.22197253808886,6,6],["MYS",2008,219.90203981877838,2680.998301834157,3246.2752437345166,22898.002757544393,73.91528136046752,89.5,117.08437326267796,141.77110895250198,6,6],["MYS",2009,216.5737592990797,2485.9166742798575,3887.4617961428885,22106.641731180192,69.9158545906193,109.334,112.45112235991999,175.85040022880722,6,6],["MYS",2010,232.65403039922737,2531.6771063741285,4080.747979046179,23307.969854378614,72.54717206458521,116.937,108.61851642126308,175.07951162377074,6,6],["MYS",2011,244.9705319736761,2593.2731029282418,4030.7195254762537,24115.818120395947,75.6251313652444,117.544,107.53411267167344,167.14006986423877,6,6],["MYS",2012,258.3788818264732,2589.319903697752,4251.583404159906,25006.358778153877,76.8065587083227,126.114,103.54645898945674,170.02009136468865,6,6],["MYS",2013,270.50646960410137,2871.756710193902,4415.285674729774,25736.35255541436,86.653147988919,133.228,111.5836715405015,171.55833038978537,6,6],["MYS",2014,286.7550410780301,2883.1355090614725,4388.500090418544,26818.431728166048,88.5011225757157,134.71,107.50574598414941,163.63746153767534,6,6],["MYS",2015,301.3552669649473,2708.6628949190463,4475.455577178836,27699.627886038856,84.59912104710179,139.781,97.78697771908568,161.57096389856386,5,5],["MYS",2016,314.7649175750878,2760.831973971617,4567.393479992016,28425.37076094134,87.7659787904859,145.196,97.12562756666709,160.6801725966568,5,5],["MYS",2017,333.06132847726815,2619.4417887645445,4699.087429692328,29551.545759719917,84.7537259959888,152.042,88.63975543150643,159.01325324570314,5,5],["MYS",2018,349.191778300005,2841.1172808354827,4778.802154309231,30459.965533806288,93.5039170727063,157.275,93.27381797862644,156.8879698503083,5,5],["MYS",2019,364.60226593614016,2879.89449600209,4916.270032986255,31300.508655485115,96.3053883634295,164.403,92.00791359974963,157.06677763924213,5,5],["MYS",2020,344.7064796412438,2719.433077869794,4738.244151782682,29200.45263212722,92.1603850195869,160.577,93.12982617528988,162.26612003163,5,5],["MYS",2021,356.13470434213946,2782.65468383292,4860.540827379087,29822.849183162023,95.39607815037901,166.631,93.30613137406088,162.98043146472227,6,5],["MYS",2022,388.29985502474193,3037.260185773034,5243.96641373564,32129.221782011457,105.379239514667,181.942,94.53264092047006,163.21485933629546,6,5],["MYS",2023,402.19602974681294,3078.429991127218,5315.703920749063,32870.8881560216,108.13384924047202,186.72099999999998,93.6521695585302,161.71464231565895,6,5],["PHL",1990,107.10910804866099,427.11786002808446,355.53446421941055,4504.462244433685,26.8463504347,22.347,94.82105451230908,78.92939155140138,4,3],["PHL",1991,106.64169452578881,432.40281393172364,349.0558399101591,4378.395263165685,27.8390656348529,22.473,98.7582865278102,79.7223226616099,4,3],["PHL",1992,107.08706123870789,445.1239855634606,330.65799028837205,4293.718044687993,29.345299512754902,21.799,103.6686575435826,77.00971206002876,5,3],["PHL",1993,109.42358310376251,415.05892517363935,330.8276996297724,4283.159621382707,28.029186968568396,22.341,96.9048463899294,77.23917128331847,3,3],["PHL",1994,114.20940506443493,446.1920423400611,372.7218814809326,4374.067158829239,30.795858412153,25.725,102.0085028734421,85.21174182901554,4,3],["PHL",1995,119.4918471539044,459.5219764987169,394.33707074930675,4477.323118066135,32.4175503964847,27.819,102.6331949652085,88.07429357915775,6,3],["PHL",1996,126.49448507536906,463.39588033641724,423.5891050205927,4631.771915978861,33.452660743289,30.579,100.04721491958114,91.45292831870219,5,3],["PHL",1997,133.05500981636214,478.61145040091026,456.7791038713788,4758.708395330328,35.3736027515053,33.76,100.57591485760439,95.98804253683866,5,3],["PHL",1998,132.3709865186767,482.9768120803289,471.6521576486419,4616.672868124421,36.6053071558237,35.747,104.61577544621306,102.16278500154078,5,3],["PHL",1999,136.8007169642805,483.9236007102893,458.861806907973,4650.759208144638,37.62663609439251,35.678,104.05260282295814,98.66384957199926,5,3],["PHL",2000,142.79601031826476,487.4027795476925,489.1027419304421,4740.438691494517,38.8096398203885,38.945,102.81807471156834,103.17668337489727,5,3],["PHL",2001,147.15020149057426,454.32383132008346,507.9268329836919,4778.400956378545,36.982635903315796,41.346,95.07863309662622,106.29640283862649,3,3],["PHL",2002,152.61867196960725,451.2844686814615,511.58743678394444,4856.499400086016,37.487699436324306,42.497,92.92381847580761,105.34078039315385,3,3],["PHL",2003,160.38224015000645,442.568789118581,544.4234743647414,5003.382839662503,37.4996656157454,46.13,88.45391274285018,108.81107678769288,3,3],["PHL",2004,170.91812723222426,430.07575264053025,564.0520836834713,5229.450797957256,37.1561813318053,48.731,82.2410936170444,107.86067322859276,1,4],["PHL",2005,179.36577038593424,434.4700891481206,565.2383825561095,5386.81670699693,38.240302856597594,49.75,80.65432940827333,104.92994532780779,2,3],["PHL",2006,188.90158826410266,423.3560123584128,557.4635824832158,5578.572010332868,37.894167383204994,49.89800000000001,75.88967419874743,99.92944098429814,2,2],["PHL",2007,201.21663447933292,425.6250192873033,570.9897879536537,5840.067876713653,38.7638769465947,52.00299999999999,72.8801493873754,97.77108759820844,2,3],["PHL",2008,209.95848056801447,439.08188695004515,573.2634175123285,5987.03777421757,40.70249355116149,53.141,73.33875340504723,95.75076008055532,2,3],["PHL",2009,212.99934754909387,420.71703502775836,576.2931845090679,5965.307220622925,39.709061813318705,54.392999999999994,70.5273038701643,96.60746097313135,2,3],["PHL",2010,228.62178505517005,431.4606920392663,622.2108039865213,6273.039196553449,41.5656826215733,59.94200000000001,68.78016835544733,99.1880943974299,2,3],["PHL",2011,237.44253771201377,428.32978664066957,625.9223158099717,6388.312669264343,42.082807872361506,61.49600000000001,67.04897033319358,97.97928627091618,2,3],["PHL",2012,253.8188395757804,437.46640624730725,644.4788622592715,6697.556018708945,43.823421228624,64.561,65.31731948568837,96.2259756333482,2,3],["PHL",2013,270.9529715677617,443.26971934561016,661.5147314848762,7016.538569680624,45.2473488105482,67.525,63.1749850647207,94.27935511441031,2,3],["PHL",2014,288.15302938417915,465.625886441589,672.7274812361102,7340.361621796279,48.316661889749604,69.807,63.433644067203936,91.64773016611753,2,3],["PHL",2015,306.4458614011785,499.7772465188568,711.5266462090451,7691.762754318304,52.6330371644224,74.933,64.97564504810971,92.5050172419294,3,3],["PHL",2016,328.3550877360547,521.8065737490549,773.0308164223825,8131.825325406072,55.695399828031896,82.51,64.16844347588072,95.06239810725157,3,3],["PHL",2017,351.11333647908634,545.6570617899702,796.4321541312553,8584.136070864184,58.9962740040136,86.11,63.565751670923554,92.77953512811415,2,3],["PHL",2018,373.37913464516805,555.4816806316034,829.1395609276574,9016.286350019192,60.805961593580804,90.762,61.60869997550831,91.96020720059457,2,3],["PHL",2019,396.2244463606875,553.6103960399689,866.8857434482259,9452.294036453972,61.34262443871321,96.055,58.56889278993017,91.71167762079459,2,3],["PHL",2020,358.5106228231307,520.6487747280294,821.0560509024951,8455.184325137703,58.35497277156879,92.025,61.577460018241524,97.10681864870205,2,3],["PHL",2021,378.99854970951446,534.0194608489115,850.1962185109851,8857.789729283879,60.398108340499704,96.158,60.288116693879246,95.98288562893224,2,3],["PHL",2022,407.7303731783977,553.5613013719546,884.8908506799733,9457.103975777878,63.0862472532733,100.846,58.53391300230707,93.56890364602215,2,2],["PHL",2023,430.23280928050144,582.8111680631664,924.6661269502462,9898.533014250108,66.9598738893677,106.236,58.87853960017519,93.41446107408845,2,2],["SGP",1990,70.91498918044111,3782.7177295755155,4983.046353095304,45961.05982710939,11.526440240756898,15.184,82.30266542601223,108.41887397374884,1,6],["SGP",1991,75.65806557198185,4167.37343867502,5104.809027384602,47659.496688695275,13.065061622241599,16.004,87.44056753044796,107.1100070722201,1,6],["SGP",1992,80.68161402360296,4588.887017977818,5236.639264951413,49319.819269952524,14.8253081112069,16.918,93.04346783714877,106.17717871772025,3,6],["SGP",1993,89.92744531122139,5487.722621993855,5499.972687251526,53598.46396195194,18.1834097640206,18.224,102.38581885274617,102.6143713960871,5,5],["SGP",1994,99.90551524739509,6460.589507621068,5842.562023112867,57706.871164823,22.089065634852798,19.976,111.9552901970419,101.24551730460792,6,5],["SGP",1995,107.07413670830829,5346.987801828682,6069.219345916847,59997.007444282804,18.845490589472,21.391,89.12090835187486,101.1587011494386,2,4],["SGP",1996,115.07406397177819,5359.513368455996,6312.685522995044,61911.50303580827,19.673187159644897,23.172,86.56732764759676,101.96304747025644,1,4],["SGP",1997,124.64386376447908,5818.450534299472,6829.225629458925,64846.062927779094,22.087059329321097,25.924,89.727120993909,105.31442189581853,3,4],["SGP",1998,121.91289800520062,5083.3587822271675,6965.754085658201,61306.773454267626,19.9634326932267,27.356,82.91675610720482,113.62128021391261,1,4],["SGP",1999,128.88433073300234,4587.57994680042,7187.671377866044,64296.638487438446,18.160958249737597,28.454,71.35023003880195,111.789224863914,1,4],["SGP",2000,140.53330423872126,4634.81368272521,7575.435954385016,68904.12801545113,18.668505780070998,30.513,67.26467363008925,109.94168524542235,1,4],["SGP",2001,139.028385430873,5146.023238652957,7516.169600281488,66352.1492865891,21.2943059138248,31.102,77.55624036270751,113.27695758305502,1,4],["SGP",2002,144.4829705598894,5066.196034867538,7756.318921443025,68328.93217205802,21.156181331805097,32.39,74.14422959384802,113.5144173175714,1,4],["SGP",2003,151.05442510865015,6217.058806195207,8113.587306000302,72497.86860121,25.582115219261,33.386,85.75505633680717,111.91483918831906,1,4],["SGP",2004,166.06920880839377,7371.027933279165,8314.325321168206,78712.53472973878,30.7125967325887,34.643,93.64490622221419,105.62898717104747,4,3],["SGP",2005,178.30240212390666,4925.757575542049,8678.168167844338,82547.48283577802,21.012109486959403,37.019,59.67180834988599,105.12941000404456,1,4],["SGP",2006,194.36168239594127,5128.308656662194,8720.022084058013,87210.04804676458,22.571558230629996,38.38,58.8041030995906,99.98873156659748,1,3],["SGP",2007,211.8960594984816,4537.417169322598,8706.579066943963,91198.15157084557,20.820387885736505,39.951,49.75338963748394,95.46881068286149,1,2],["SGP",2008,215.8447075082283,4958.462482579934,8401.255032652834,88083.28536645825,23.9959635043474,40.657,56.29288760008145,95.37853859220375,1,2],["SGP",2009,216.12088811303255,5321.08304981114,8119.379906820412,85575.75510667503,26.539290149995697,40.496,62.179796639575166,94.87944215857803,1,2],["SGP",2010,247.50110014001783,4856.84920025022,8688.069411582097,96280.01687564483,24.6569217540847,44.107,50.445038938072905,90.23751442424027,1,2],["SGP",2011,262.8831305802557,4086.3260711538,8651.75527539466,100153.72940594527,21.182239419127097,44.84799999999999,40.800538286407836,86.38475398481845,1,2],["SGP",2012,274.5433055116106,4787.023088380737,8673.796978674758,102061.1193610502,25.430758574568095,46.07899999999999,46.90349389022691,84.98630068900614,1,2],["SGP",2013,287.76978888222135,5273.752922086761,8680.606360764874,105259.693561054,28.473846374319802,46.868,50.10230168519173,82.46847456125116,1,2],["SGP",2014,299.09508482897826,4986.327796518417,8844.687593012006,107990.89120262518,27.2738368204839,48.378,46.17359613379321,81.90216317797179,1,2],["SGP",2015,307.99854526939794,5242.6504334370975,8948.686920076994,109894.04133734055,29.018080634375202,49.531,47.70641219157452,81.43013771426703,1,2],["SGP",2016,320.04422381030315,5449.419850108083,9040.028833929016,112719.94795111142,30.5564392853736,50.69,48.34476904186994,80.19901533178346,1,1],["SGP",2017,333.89187714800073,5799.395294718075,9218.0448743134,117492.9679945258,32.547673640967396,51.734,49.35950971115378,78.45614109214507,1,1],["SGP",2018,344.5317040350591,5692.665647487336,9326.125494708333,120668.88872615836,32.099097162511306,52.587,47.17591839605043,77.28690960163483,1,1],["SGP",2019,348.52406669939813,5565.894254626287,9451.801144160787,120678.34197855699,31.745461927964595,53.90899999999999,46.1217328923468,78.3222655299677,1,1],["SGP",2020,335.9394104704235,5538.1321170889905,9306.5065346045,116684.21359657156,31.488750358269403,52.915000000000006,47.46256538383795,79.75806021867851,1,1],["SGP",2021,370.00731002127543,5966.875088697047,10220.468588809597,133990.18678210382,32.5407471099652,55.738,44.53217979612521,76.27773969320774,1,1],["SGP",2022,384.84563489898716,5784.446243223638,10143.476466829472,134828.0013926137,32.607050730869,57.179,42.902410355988025,75.2327139915994,1,1],["SGP",2023,390.42692706344445,5196.42214520737,9750.495467118017,130296.84378926073,30.7505971147421,57.7,39.88141227435984,74.83293672783245,1,1],["THA",1990,144.04499170843863,774.4947701388492,733.1425846046561,8702.899560468995,42.3945495366397,40.131,88.99272762572386,84.24118645868268,2,4],["THA",1991,156.37273707855869,825.479872492741,814.7931480808406,9295.040573429947,45.9275819241433,45.333,88.80863574198817,87.65891247531964,2,4],["THA",1992,169.01295217951304,865.7043091134127,913.639931083666,9887.97373654022,48.9372551829568,51.647,87.5512346795857,92.39910576495389,1,4],["THA",1993,182.95975887924186,899.1255534076563,1024.853628048036,10539.961108100128,51.61717779688631,58.835,85.30634450981646,97.23504835899438,1,4],["THA",1994,197.5910959278724,979.2624310005361,1118.0062688404807,11216.254828563571,57.05266552020731,65.136,87.30743425218229,99.67732419856765,1,4],["THA",1995,213.63611601333443,1052.2802114770184,1255.5028718964047,11955.218808981139,62.187900066877894,74.198,88.01848199436652,105.01713870374596,1,5],["THA",1996,225.71071064757976,1160.5801502115817,1384.8950495112956,12457.682083122801,69.54203687780759,82.983,93.16180509887084,111.16795566548444,4,5],["THA",1997,219.49559660121045,1166.7956659422205,1412.9532777038044,11954.147433591934,70.8531814273443,85.801,97.60592902371678,118.19774564042213,4,5],["THA",1998,202.7392253054556,1079.8059535103457,1360.4587450178901,10898.337023987231,66.43250214961421,83.699,99.07988265858302,124.83177406089769,4,5],["THA",1999,212.0090866187294,1138.849297610851,1358.3354723442542,11254.609830333278,70.94922136237821,84.623,101.18958495935054,120.6914760104154,4,5],["THA",2000,221.45461518194398,1153.0455222562598,1446.8046543115327,11623.787458046098,72.6508789529008,91.16,99.19705830977756,124.46929708010451,4,5],["THA",2001,229.08206357224697,1174.202791950135,1502.1097579381963,11902.61092297048,74.7393474730117,95.611,98.65085900473126,126.20002179852163,5,5],["THA",2002,243.1684022501999,1286.144036843527,1612.5991238630515,12513.542196703173,82.65589471673019,103.636,102.78017340145107,128.86831710112492,5,5],["THA",2003,260.65037032498077,1379.291757437155,1705.2123841454065,13288.748156113725,89.4721266838651,110.614,103.7939572060132,128.32001661201573,5,5],["THA",2004,277.0435639113451,1477.3848087710367,1814.4887049903878,13998.521730811986,96.6978599407679,118.762,105.53863023401833,129.62002273401035,5,5],["THA",2005,288.6451466583339,1508.5802606271875,1897.3628475635674,14459.825626203005,99.5925766695345,125.259,104.32907696296505,131.2161637776122,5,5],["THA",2006,302.9844916945868,1525.126557576666,1982.5084203391355,15052.695510105854,101.52414732015099,131.971,101.31916616215013,131.70454547546973,5,5],["THA",2007,319.45215841690253,1569.8723731987866,2055.604752343113,15744.365244914668,105.34219451610002,137.936,99.71010890425357,130.56129735094024,5,5],["THA",2008,324.9649406367332,1596.8283545025622,2070.3246370184606,15893.508494796755,107.97726187064299,139.995,100.47047541613198,130.26227894843024,5,5],["THA",2009,322.7206735081112,1578.7610726973207,2061.667254835067,15667.604734316363,107.54690933410001,140.443,100.76594983529294,131.58790317957465,5,4],["THA",2010,346.967938038265,1718.6211836804255,2260.3419359739078,16732.18702901403,117.862090379289,155.013,102.71348154908223,135.08944957729784,5,4],["THA",2011,349.88292700363314,1704.8233408052533,2229.969947487225,16768.168854248648,117.645098882203,153.884,101.67021549125755,132.98828076401463,5,4],["THA",2012,375.2242343538356,1818.1920430868395,2366.7948622343383,17871.578647756483,126.248160886598,164.341,101.73651018317214,132.43345251604032,5,4],["THA",2013,385.30836900416693,1943.9230397822819,2420.570177607556,18244.40715050881,135.77352632082,169.065,106.54898368281968,132.67464147444497,5,4],["THA",2014,389.1016099259328,1926.2258261764812,2418.6241364495545,18326.60487374703,135.252579535686,169.827,105.10543766542438,131.97338803949705,5,4],["THA",2015,401.29623822808395,1932.6739096881458,2487.567655000202,18814.040855456573,136.33235406516,175.475,102.72508306622599,132.21868040531768,6,4],["THA",2016,415.0813969232929,1985.0053092834771,2713.878514065534,19372.712802410726,140.657160599983,192.305,102.46398269200917,140.0876863114298,6,4],["THA",2017,432.4221737103334,1988.1378152909854,2690.338629942049,20096.860545516436,141.47625871787798,191.445,98.92778082368365,133.8686022052463,6,4],["THA",2018,450.6828012003389,1951.8556356188044,2700.176343393702,20882.170741957634,139.315802044523,192.728,93.46995864261497,129.30534745453238,6,4],["THA",2019,460.21274950962624,1989.8123422686342,2774.0170610633995,21280.150451860092,142.31589758288203,198.404,93.50555799734514,130.35702296084676,6,4],["THA",2020,432.1716961512168,1884.3507372740212,2673.060206290534,19950.284406314742,134.997683194805,191.502,94.45232453315698,133.98607016571887,6,4],["THA",2021,438.90744780279687,1848.0633609330682,2722.0028203474794,20236.976040878446,132.556654246682,195.242,91.32112214789416,134.50640129479163,5,4],["THA",2022,450.48513339750235,1867.4696831205304,2828.5504900939395,20768.480009357656,133.963552116177,202.907,89.91845731026557,136.19439115522556,5,4],["THA",2023,460.61579795280846,1851.3802409397113,2966.4682935802666,21245.270677187928,132.748471386264,212.70299999999997,87.14317031166976,139.6295833860807,5,4],["VNM",1990,45.057981855078324,272.7802510851337,98.86335838156712,2467.9646008194836,17.868348141779197,6.476,110.52842937640088,40.058661436529405,6,2],["VNM",1991,47.74381783216629,270.7488665865841,102.53876504248841,2560.8438349616385,18.1108722652148,6.859,105.7264261452475,40.04100665670792,5,2],["VNM",1992,51.87177098083895,276.93320686275104,105.7568760611305,2726.4737374848687,18.903554026942096,7.219,101.57193265988242,38.78888492749233,4,2],["VNM",1993,56.0592393393434,294.7475138396802,116.43082359330526,2890.42431737761,20.5104136810933,8.102,101.97378705528442,40.281567966788785,4,2],["VNM",1994,61.01430482663842,289.6770045264929,134.41651061541126,3089.6093372563023,20.5248877424289,9.524,93.75845710763477,43.50598925065993,3,2],["VNM",1995,66.83536248248463,304.05853836766414,159.18125677828462,3328.214860395573,21.9073994458779,11.469,91.3578453079575,47.82781865211828,4,2],["VNM",1996,73.07779703413063,315.96053991007653,186.99650626827187,3584.028983351464,23.1145504920229,13.679999999999998,88.1579198655415,52.17494254005989,3,2],["VNM",1997,79.03516053846255,335.5656810649777,210.8400366880525,3820.302494854335,24.9079965606195,15.65,87.83746352990632,55.18935659467763,2,2],["VNM",1998,83.59110716424705,352.5127597192059,241.67439799860983,3982.958059656028,26.5440909525179,18.198,88.5052652926125,60.67711343650981,2,2],["VNM",1999,87.5814012915701,358.0754262149062,262.4284790636342,4119.053672082304,27.3166618897492,20.02,86.93147861651642,63.710866610526296,2,2],["VNM",2000,93.52582810883897,372.4867382024766,296.8607814828966,4349.223487514616,28.738845896628,22.904,85.64442348657872,68.2560421038605,2,2],["VNM",2001,99.31778286309603,393.0816273049384,338.14564672397404,4570.268465773846,30.6483233018062,26.365,86.00843260055208,73.9881364204977,2,2],["VNM",2002,105.59548213070657,424.57244952502543,390.7976496893118,4809.621511185344,33.444516098213995,30.784,88.27564675050458,81.25330626962342,2,2],["VNM",2003,112.88058148605913,441.33150122399167,448.1059263941178,5090.289908698839,35.1140011464609,35.653,86.70066128646162,88.0315138099199,2,2],["VNM",2004,121.38772560456688,485.4327053723715,500.36737463316524,5421.0970282912085,38.999164039362505,40.199,89.54510550890942,92.30002193686741,2,2],["VNM",2005,130.54915796849275,509.24512663164916,589.2464429491831,5776.363044512672,41.2938282220318,47.781000000000006,88.1601663031573,102.0099391967659,3,2],["VNM",2006,139.65881921711005,515.0750424726715,664.4444119094346,6098.244954365132,42.3226330371651,54.596,84.4628325570917,108.95666161029239,3,4],["VNM",2007,149.6158009983645,544.6854635996682,743.6385294746266,6418.543814028772,45.5538836342799,62.193,84.86122076617589,115.85782554748376,4,4],["VNM",2008,158.08670534327538,572.0995423051079,812.6135563312898,6659.135614320646,48.7290293302769,69.215,85.91198249136012,122.02988546797921,4,4],["VNM",2009,166.6200637222913,615.1421470701741,912.7802864903406,6914.338635895446,53.185201108245906,78.919,88.966158509607,132.01266737959392,4,5],["VNM",2010,177.32247833840432,670.1080291006401,1028.4242602425527,7274.733106980149,58.60439954141691,89.941,92.11444863285328,141.36934580538406,4,5],["VNM",2011,188.6944683662676,663.5744401407039,1107.8316695398987,7652.6189567227,58.705311932742,98.008,86.71207123905792,144.76503740810023,4,5],["VNM",2012,199.0812397316883,664.3473126141025,1210.2398520233792,7979.868289268575,59.46596445973161,108.32899999999998,83.25291703216769,151.66163251728412,4,5],["VNM",2013,210.13723790138866,674.6781651072752,1229.9677838136142,8324.198712500458,61.10769561479041,111.402,81.0502233799525,147.7580997635929,4,5],["VNM",2014,223.63276220756018,745.633531778112,1384.5068091391083,8751.88280634374,68.3593675360669,126.931,85.19692828126594,158.19530948649796,4,5],["VNM",2015,239.2583283817414,680.1908438512531,1615.4895841078787,9248.02396069621,63.137527467279206,149.955,73.54985743354919,174.68483980725557,4,6],["VNM",2016,255.26473190812396,738.8795333858989,1788.721177868321,9743.188223145493,69.4547625871799,168.14,75.83549824385501,183.58684415221632,4,6],["VNM",2017,272.98059025918724,757.4799799413119,1918.1949853271763,10290.548714224407,72.0946546288347,182.568,73.6092895507373,186.4035668647772,4,6],["VNM",2018,293.35861003684096,885.6468417877653,2115.3540239415856,10936.893785955755,85.2322776344717,203.576,80.97791375875286,193.41451652917638,4,6],["VNM",2019,314.94764080560105,987.2714724403896,2290.2681069015985,11628.613914745041,95.9368969141126,222.55399999999997,84.9001849815078,196.951083223904,4,6],["VNM",2020,323.9721921070652,994.7818830604945,2312.253982600652,11851.396568564884,97.56740231202991,226.784,83.9379458197436,195.10392460697554,4,6],["VNM",2021,332.24556239477016,972.9606764415496,2402.322379061069,12048.901993553583,96.259959873891,237.67400000000004,80.75098270050698,199.38102080557735,4,6],["VNM",2022,360.6110286536781,1034.0267712430161,2490.8845151549217,12979.763898371059,103.07246584503902,248.29300000000003,79.66452851833344,191.90522529208133,4,6],["VNM",2023,378.56462423176777,1093.837474409966,2550.108721093008,13534.799784301627,109.768988248784,255.909,80.8166719746129,188.41126294684895,4,6]],slopes=[["MYS",33,4.123947567526992,0.49307121963319145,0.13356003212430295,-0.10836600353090141,0.988369735952155,0.391549997442907],["IDN",33,5.878183965605515,0.4802364736884501,0.2759642368202255,2.1496328770353617,0.32726596080346454,0.14012958732731967],["THA",33,1.6647296609231501,0.9621040998276188,0.6356497535061753,0.1267181853773965,0.9459590776916761,0.6617309161739521],["PHL",33,1.9512038290340916,0.6580998637928184,0.3198978789408334,0.6747248740614668,0.49717019383345135,0.2182366675324405],["VNM",33,0.7054122429517141,1.6180574773387193,0.2738471719124082,0.392991630122765,0.7919709169292838,0.0667863609289613],["SGP",33,1.290588569682984,0.5329713653104022,0.5207529272725364,2.016823457941746,0.18508718018752252,0.003280451014988513]],counts=[["MYS","energy",3,12,15,0,3,0],["MYS","electricity",1,13,16,0,3,0],["IDN","energy",3,19,9,0,2,0],["IDN","electricity",0,6,25,0,2,0],["THA","energy",5,12,12,0,4,0],["THA","electricity",2,7,20,0,4,0],["PHL","energy",5,17,8,0,3,0],["PHL","electricity",2,16,12,0,3,0],["VNM","energy",2,17,14,0,0,0],["VNM","electricity",0,6,27,0,0,0],["SGP","energy",11,5,14,0,3,0],["SGP","electricity",1,25,4,0,3,0]],changes=[["MYS",1991,9.11695,21.51203,11.67442,"none","none"],["MYS",1992,8.51232,9.99446,13.97378,"none","none"],["MYS",1993,9.43547,8.11144,10.26722,"relative","none"],["MYS",1994,8.81211,-0.48439,17.67625,"absolute","none"],["MYS",1995,9.37552,8.03757,14.11679,"relative","none"],["MYS",1996,9.53347,10.30396,11.30399,"none","none"],["MYS",1997,7.06704,15.35604,14.76616,"none","none"],["MYS",1998,-7.64429,-5.13319,4.66607,"contraction","contraction"],["MYS",1999,5.95663,1.34996,7.18954,"relative","none"],["MYS",2000,8.48821,13.3484,5.99245,"none","relative"],["MYS",2001,0.51634,3.992,2.6056,"none","none"],["MYS",2002,5.25069,3.28456,4.31399,"relative","relative"],["MYS",2003,5.62716,6.8845,5.28818,"none","relative"],["MYS",2004,6.56327,7.36298,4.33453,"none","relative"],["MYS",2005,5.19484,8.15288,-1.81206,"none","absolute"],["MYS",2006,5.43447,0.50125,8.43304,"relative","none"],["MYS",2007,6.10837,6.62352,8.50331,"none","none"],["MYS",2008,4.71867,5.66488,2.31371,"none","relative"],["MYS",2009,-1.5251,-5.56271,20.01688,"contraction","contraction"],["MYS",2010,7.16213,3.69446,6.72279,"relative","relative"],["MYS",2011,5.15854,4.15517,0.51774,"relative","relative"],["MYS",2012,5.32891,1.55014,7.03735,"relative","none"],["MYS",2013,4.5869,12.06233,5.48757,"none","none"],["MYS",2014,5.83323,2.11019,1.10624,"relative","relative"],["MYS",2015,4.96615,-4.50914,3.69526,"absolute","relative"],["MYS",2016,4.35362,3.67501,3.80076,"relative","relative"],["MYS",2017,5.65006,-3.49242,4.60722,"absolute","relative"],["MYS",2018,4.72946,9.82536,3.38391,"none","relative"],["MYS",2019,4.31858,2.95209,4.43249,"relative","none"],["MYS",2020,-5.61138,-4.39939,-2.35472,"contraction","contraction"],["MYS",2021,3.26158,3.45071,3.70082,"none","none"],["MYS",2022,8.64688,9.95282,8.79062,"none","none"],["MYS",2023,3.51617,2.58042,2.59276,"relative","relative"],["IDN",1991,6.68357,5.08545,10.8077,"relative","none"],["IDN",1992,6.29514,4.36576,10.49555,"relative","none"],["IDN",1993,6.29411,10.41238,10.74634,"none","none"],["IDN",1994,7.26924,-0.26296,13.61742,"absolute","none"],["IDN",1995,7.89961,10.90421,10.91237,"none","none"],["IDN",1996,7.52762,3.79044,13.4636,"relative","none"],["IDN",1997,4.59278,3.00786,12.31765,"relative","none"],["IDN",1998,-14.07197,-3.20279,1.28813,"contraction","contraction"],["IDN",1999,0.78801,4.87685,8.82535,"none","none"],["IDN",2000,4.80286,1.21651,10.52125,"relative","none"],["IDN",2001,3.57866,2.29522,6.61795,"relative","none"],["IDN",2002,4.40119,3.89416,2.81174,"relative","relative"],["IDN",2003,4.66963,-0.17952,4.03344,"absolute","relative"],["IDN",2004,4.90842,7.35664,11.42948,"none","none"],["IDN",2005,5.53644,1.68903,6.7275,"relative","none"],["IDN",2006,5.35498,2.30811,4.35595,"relative","relative"],["IDN",2007,6.15185,-1.04111,6.99659,"absolute","none"],["IDN",2008,5.83982,1.9169,5.60757,"relative","relative"],["IDN",2009,4.52493,7.75349,5.4333,"none","none"],["IDN",2010,6.03785,1.22859,13.08068,"relative","none"],["IDN",2011,5.98694,0.66826,7.70892,"relative","none"],["IDN",2012,5.85524,3.532,8.47832,"relative","none"],["IDN",2013,5.40834,3.32396,6.89809,"relative","none"],["IDN",2014,4.88537,2.46958,6.39566,"relative","none"],["IDN",2015,4.76116,0.31233,3.6541,"relative","relative"],["IDN",2016,4.91051,3.90228,6.73538,"relative","none"],["IDN",2017,4.94546,5.99972,5.67507,"none","none"],["IDN",2018,5.04487,10.01677,12.28963,"none","none"],["IDN",2019,4.89738,2.98136,4.78525,"relative","relative"],["IDN",2020,-2.08714,1.55008,1.96633,"contraction","contraction"],["IDN",2021,3.63598,6.20918,8.84639,"none","none"],["IDN",2022,5.17116,7.72424,11.38593,"none","none"],["IDN",2023,4.92551,3.08027,9.87054,"relative","none"],["THA",1991,8.21168,8.0046,12.18861,"relative","none"],["THA",1992,7.77329,6.34731,13.03969,"relative","none"],["THA",1993,7.92909,5.33155,13.03048,"relative","none"],["THA",1994,7.69335,10.01203,10.17405,"none","none"],["THA",1995,7.80745,8.61857,13.02598,"none","none"],["THA",1996,5.498,11.1771,11.18986,"none","none"],["THA",1997,-2.7922,1.86785,3.33949,"contraction","contraction"],["THA",1998,-7.94116,-6.44234,-2.48036,"contraction","contraction"],["THA",1999,4.47086,6.5778,1.09791,"none","relative"],["THA",2000,4.35885,2.37011,7.44101,"relative","none"],["THA",2001,3.38626,2.83412,4.76717,"relative","none"],["THA",2002,5.96739,10.06794,8.05969,"none","none"],["THA",2003,6.94257,7.9241,6.51619,"none","relative"],["THA",2004,6.09948,7.76641,7.10748,"none","none"],["THA",2005,4.10233,2.94964,5.32621,"relative","none"],["THA",2006,4.84836,1.9209,5.21986,"relative","none"],["THA",2007,5.29259,3.69174,4.42076,"relative","relative"],["THA",2008,1.71098,2.47066,1.48169,"none","relative"],["THA",2009,-0.69301,-0.39935,0.3195,"contraction","contraction"],["THA",2010,7.24452,9.15881,9.87073,"none","none"],["THA",2011,0.83662,-0.18428,-0.73099,"absolute","absolute"],["THA",2012,6.99252,7.0577,6.57445,"none","relative"],["THA",2013,2.65202,7.27387,2.83397,"none","none"],["THA",2014,0.97965,-0.38443,0.4497,"absolute","relative"],["THA",2015,3.08594,0.79517,3.27163,"relative","none"],["THA",2016,3.37747,3.12298,9.15861,"relative","none"],["THA",2017,4.09277,0.58065,-0.44821,"relative","absolute"],["THA",2018,4.13614,-1.53886,0.66793,"absolute","relative"],["THA",2019,2.09251,2.13059,2.90255,"none","none"],["THA",2020,-6.28659,-5.27916,-3.54071,"contraction","contraction"],["THA",2021,1.54656,-1.82475,1.93416,"absolute","none"],["THA",2022,2.60365,1.05576,3.85079,"relative","none"],["THA",2023,2.22392,-0.91116,4.71491,"absolute","none"],["PHL",1991,-0.43735,3.63104,0.56225,"contraction","contraction"],["PHL",1992,0.41676,5.26921,-3.04505,"none","absolute"],["PHL",1993,2.15843,-4.5886,2.45595,"absolute","none"],["PHL",1994,4.28072,9.41339,14.10397,"none","none"],["PHL",1995,4.52145,5.13197,7.8256,"none","none"],["PHL",1996,5.69506,3.14314,9.45943,"relative","none"],["PHL",1997,5.05639,5.58345,9.89632,"none","none"],["PHL",1998,-0.51542,3.42274,5.71897,"contraction","contraction"],["PHL",1999,3.29168,2.7519,-0.19321,"relative","absolute"],["PHL",2000,4.28919,3.09565,8.76161,"relative","none"],["PHL",2001,3.00367,-4.82202,5.98253,"absolute","none"],["PHL",2002,3.64886,1.35644,2.74578,"relative","relative"],["PHL",2003,4.96175,0.03192,8.203,"relative","none"],["PHL",2004,6.36247,-0.92019,5.48519,"absolute","relative"],["PHL",2005,4.82425,2.87599,2.06951,"relative","relative"],["PHL",2006,5.17991,-0.90928,0.29705,"absolute","relative"],["PHL",2007,6.31559,2.26916,4.13205,"relative","relative"],["PHL",2008,4.25277,4.88006,2.16473,"none","relative"],["PHL",2009,1.43793,-2.47099,2.32867,"absolute","none"],["PHL",2010,7.07799,4.56955,9.7142,"relative","none"],["PHL",2011,3.78566,1.23644,2.55947,"relative","relative"],["PHL",2012,6.66951,4.05291,4.86384,"relative","relative"],["PHL",2013,6.53245,3.19757,4.48874,"relative","relative"],["PHL",2014,6.15464,6.56324,3.32364,"none","relative"],["PHL",2015,6.15494,8.55675,7.08601,"none","none"],["PHL",2016,6.90545,5.65535,9.63251,"relative","none"],["PHL",2017,6.70135,5.75767,4.27061,"relative","relative"],["PHL",2018,6.14853,3.02135,5.26151,"relative","relative"],["PHL",2019,5.93865,0.87871,5.66802,"relative","relative"],["PHL",2020,-10.00225,-4.99304,-4.28607,"contraction","contraction"],["PHL",2021,5.55741,3.44132,4.39324,"relative","relative"],["PHL",2022,7.30737,4.3545,4.76019,"relative","relative"],["PHL",2023,5.37204,5.95907,5.20684,"none","relative"],["VNM",1991,5.78994,1.34815,5.74586,"relative","relative"],["VNM",1992,8.29251,4.28375,5.11548,"relative","relative"],["VNM",1993,7.76342,8.15828,11.53945,"none","none"],["VNM",1994,8.46994,0.07054,16.1704,"relative","none"],["VNM",1995,9.1124,6.51863,18.58328,"relative","none"],["VNM",1996,8.92923,5.36379,17.62872,"relative","none"],["VNM",1997,7.83682,7.47266,13.4536,"relative","none"],["VNM",1998,5.60443,6.36183,15.08408,"none","none"],["VNM",1999,4.66315,2.86897,9.54201,"relative","none"],["VNM",2000,6.5669,5.07529,13.45798,"relative","none"],["VNM",2001,6.0087,6.43282,14.07258,"none","none"],["VNM",2002,6.1291,8.73099,15.49577,"none","none"],["VNM",2003,6.67149,4.87121,14.68382,"relative","none"],["VNM",2004,7.26593,10.49403,12.00088,"none","none"],["VNM",2005,7.27601,5.71728,17.2786,"relative","none"],["VNM",2006,6.74526,2.4609,13.33325,"relative","none"],["VNM",2007,6.88682,7.35739,13.02818,"none","none"],["VNM",2008,5.5073,6.73791,10.69751,"none","none"],["VNM",2009,5.25725,8.75052,13.12044,"none","none"],["VNM",2010,6.22538,9.70296,13.07319,"none","none"],["VNM",2011,6.21592,0.17204,8.58952,"relative","none"],["VNM",2012,5.35838,1.28739,10.01238,"relative","none"],["VNM",2013,5.40478,2.72337,2.79724,"relative","relative"],["VNM",2014,6.22444,11.21408,13.04984,"none","none"],["VNM",2015,6.75386,-7.94633,16.66916,"absolute","none"],["VNM",2016,6.47573,9.53603,11.44617,"none","none"],["VNM",2017,6.70995,3.73043,8.23257,"relative","none"],["VNM",2018,7.19951,16.74003,10.89167,"none","none"],["VNM",2019,7.10106,11.83104,8.91304,"none","none"],["VNM",2020,2.82513,1.68528,1.88283,"relative","relative"],["VNM",2021,2.52167,-1.3491,4.6902,"absolute","none"],["VNM",2022,8.19256,6.83798,4.37095,"relative","relative"],["VNM",2023,4.85869,6.29458,3.02124,"none","relative"],["SGP",1991,6.47422,12.52981,5.25964,"none","relative"],["SGP",1992,6.42867,12.63941,5.55395,"none","relative"],["SGP",1993,10.84925,20.41739,7.43613,"none","relative"],["SGP",1994,10.52217,19.45731,9.17921,"none","relative"],["SGP",1995,6.92966,-15.88091,6.84387,"absolute","relative"],["SGP",1996,7.20545,4.2983,7.99744,"relative","none"],["SGP",1997,7.98846,11.57352,11.22245,"none","none"],["SGP",1998,-2.21537,-10.10897,5.37667,"contraction","contraction"],["SGP",1999,5.56085,-9.46281,3.93529,"absolute","relative"],["SGP",2000,8.65292,2.75638,6.98641,"relative","relative"],["SGP",2001,-1.07664,13.16018,1.91193,"contraction","contraction"],["SGP",2002,3.84835,-0.65076,4.05776,"absolute","none"],["SGP",2003,4.44786,18.99614,3.02869,"none","relative"],["SGP",2004,9.47644,18.27794,3.6959,"none","relative"],["SGP",2005,7.10764,-37.9574,6.63356,"absolute","relative"],["SGP",2006,8.62398,7.15917,3.61052,"relative","relative"],["SGP",2007,8.63751,-8.07579,4.01172,"absolute","relative"],["SGP",2008,1.84633,14.19529,1.75173,"none","relative"],["SGP",2009,0.12787,10.07407,-0.39678,"none","absolute"],["SGP",2010,13.55771,-7.35686,8.54153,"absolute","relative"],["SGP",2011,6.02945,-15.18946,1.66605,"absolute","relative"],["SGP",2012,4.33994,18.27963,2.70783,"none","relative"],["SGP",2013,4.70518,11.30266,1.69778,"none","relative"],["SGP",2014,3.86007,-4.30581,3.171,"absolute","relative"],["SGP",2015,2.93335,6.19912,2.35536,"none","relative"],["SGP",2016,3.83641,5.16563,2.31299,"none","relative"],["SGP",2017,4.2358,6.31305,2.03866,"none","relative"],["SGP",2018,3.13689,-1.3878,1.63537,"absolute","relative"],["SGP",2019,1.15212,-1.10781,2.48285,"absolute","none"],["SGP",2020,-3.67765,-0.81194,-1.86106,"contraction","contraction"],["SGP",2021,9.65919,3.28627,5.19753,"relative","relative"],["SGP",2022,3.93195,0.20355,2.55246,"relative","relative"],["SGP",2023,1.43985,-5.86191,0.90705,"absolute","relative"]];
 const el=id=>document.getElementById(id), names={MYS:'Malaysia',IDN:'Indonesia',PHL:'Philippines',THA:'Thailand',VNM:'Viet Nam',SGP:'Singapore'}, codes=Object.keys(names);
 const units={8:['Primary energy intensity','kg of oil equivalent per 1,000 international dollars'],9:['Electricity intensity','kWh per 1,000 international dollars'],3:['Primary energy per person','kg of oil equivalent per person'],4:['Electricity per person','kWh per person'],2:['Real GDP','billion constant 2015 US dollars'],5:['GDP per person','constant 2021 international dollars'],6:['Total primary energy','million tonnes of oil equivalent'],7:['Total electricity','terawatt-hours']};
@@ -35,25 +896,31 @@ const frame=(title,body)=>'<svg role="img" aria-label="'+title+'" viewBox="0 0 5
 const line=(a,b,c,d,color='#dce5e3',w=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'"/>';
 const dot=(x,y,t,color,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"><title>'+t+'</title></circle>';
 const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+const side=(y,t)=>'<text transform="translate(13 '+y+') rotate(-90)" text-anchor="middle">'+t+'</text>';
+// Round tick values from zero, in steps of 1, 2 or 5 times a power of ten
+function ticks(hi){let raw=hi/5,p=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].find(m=>m*p>=raw*.999)*p;return Array.from({length:Math.ceil(hi/step-1e-9)+1},(_,i)=>i*step)}
 function graph(country,idx){
  const rows=changes.filter(r=>r[0]===country),fit=slopes.find(r=>r[0]===country),j=idx===3?5:2;
- const a=fit[j],b=fit[j+1],xmax=Math.ceil(Math.max(...rows.map(r=>Math.abs(r[2])))),ymax=Math.ceil(Math.max(...rows.map(r=>Math.abs(r[idx])),Math.abs(a)+Math.abs(b)*xmax));
+ const a=fit[j],b=fit[j+1],xmax=2*Math.ceil(Math.max(...rows.map(r=>Math.abs(r[2])))/2),ymax=2*Math.ceil(Math.max(...rows.map(r=>Math.abs(r[idx])),Math.abs(a)+Math.abs(b)*xmax)/2);
  const x=v=>270+v*201/xmax,y=v=>129-v*105/ymax;
  let s='';for(let v of [-1,-.5,0,.5,1])s+=line(69,y(v*ymax),471,y(v*ymax),v?'#e5eae6':'#899e99')+label(60,y(v*ymax)+5,v*ymax,'end')+label(x(v*xmax),255,v*xmax);
- s+=line(x(0),24,x(0),234,'#899e99')+line(69,y(a-b*xmax),471,y(a+b*xmax),'#bd5d21',2.5);
- for(let r of rows)s+=dot(x(r[2]),y(r[idx]),r[1]+' · GDP '+fmt(r[2])+' · use '+fmt(r[idx]),'#04685e',4.3);
- return frame(names[country]+' growth relationship',s+label(270,280,'Real GDP growth'))+'<b>Slope '+fmt(b,3)+' &nbsp; · &nbsp; R² '+fmt(fit[j+2]*100,1)+'%</b>'
+ s+=line(x(0),24,x(0),234,'#899e99')+line(69,y(a-b*xmax),471,y(a+b*xmax),'#b8821b',2.5);
+ for(let r of rows)s+=dot(x(r[2]),y(r[idx]),r[1]+' · GDP '+fmt(r[2])+' · use '+fmt(r[idx]),'#1f6f5f',4.3);
+ return frame(names[country]+' growth relationship',s+label(270,278,'Real GDP growth (log points)')+side(129,'Growth in use (log points)'))+'<b>Slope '+fmt(b,3)+' &nbsp; · &nbsp; R² '+fmt(fit[j+2]*100,1)+'%</b>'
 }
 function draw(){
+ // Clear the last reading, because it may belong to another country or measure
+ for(let id of ['picked','pickedGrowth'])el(id).textContent='Select a point to read its values.';
  const c=el('country').value,k=+el('metric').value,t=+el('year').value,index=el('scale').value==='index';
  const values=code=>levels.filter(r=>r[0]===code).map(r=>r[k]);
- const series=codes.map((code,i)=>{let raw=values(code),v=raw[t-1990],ratio=v/raw[0];return {code,v,start:raw[0],diff:100*(ratio-1),annual:t>1990?pct(100*(ratio**(1/(t-1990))-1)):'—',data:index?raw.map(x=>100*x/raw[0]):raw,color:code===c?'#007362':['#6372b1','#9d6239','#765785','#406985','#886837','#b44f6b'][i]}});
+ const series=codes.map((code,i)=>{let raw=values(code),v=raw[t-1990],ratio=v/raw[0];return {code,v,start:raw[0],diff:100*(ratio-1),annual:t>1990?pct(100*(ratio**(1/(t-1990))-1)):'—',data:index?raw.map(x=>100*x/raw[0]):raw,color:code===c?'#1f6f5f':['#6372b1','#9d6239','#765785','#406985','#886837','#b44f6b'][i]}});
  const sorted=series.slice().sort((a,b)=>a.v-b.v),self=series.find(r=>r.code===c),median=series.filter(r=>r!==self).map(r=>r.diff).sort((a,b)=>a-b)[2];
  el('cards').innerHTML=[[names[c]+' · '+t,fmt(self.v)],['Change since 1990',pct(self.diff)],['Other five · median change',pct(median)]].map(r=>'<div class="tile"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('');
  el('metricTitle').textContent=units[k][0];el('units').textContent=index?'Index, 1990 = 100. Only the chart is indexed.':units[k][1];
- const max=Math.max(...series.flatMap(r=>r.data))*1.03,x=i=>85+388*i/33,y=v=>236-214*v/max;
- let s='';for(let i=0;i<=4;i++){let v=max*i/4;s+=line(85,y(v),473,y(v))+label(77,y(v)+5,v>=1000?fmt(v/1000,1)+'k':fmt(v,v>30?0:1),'end')}
- for(let i of [0,8,16,24,33])s+=label(x(i),261,i+1990);
+ const marks=ticks(Math.max(...series.flatMap(r=>r.data))),max=marks.at(-1),x=i=>85+388*i/33,y=v=>236-214*v/max;
+ let s='';for(let v of marks)s+=line(85,y(v),473,y(v))+label(77,y(v)+5,max>=5000?fmt(v/1000,marks[1]%1000?1:0)+'k':fmt(v,0),'end');
+ for(let i of [0,8,16,24,33])s+=label(x(i),255,i+1990);
+ s+=label(279,277,'Year')+side(129,index?'Index, 1990 = 100':{8:'kg per 1,000 dollars',9:'kWh per 1,000 dollars',3:'kg per person',4:'kWh per person',2:'Billion dollars',5:'Dollars per person',6:'Million tonnes',7:'Terawatt-hours'}[k]);
  s+=line(x(t-1990),18,x(t-1990),236,'#aaac9f');
  for(let r of [...series.filter(r=>r!==self),self]){
  s+='<polyline points="'+r.data.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+r.color+'" stroke-width="'+(r===self?3.8:1.7)+'"/>';
@@ -75,4 +942,8 @@ function draw(){
 }
 for(let id of ['metric','country','scale','fuel','year'])el(id).addEventListener('input',draw);
 el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[head,...levels].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='asean-1990-2023.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+// A click or tap reads the nearest point, because the points are small
+for(let [box,out] of [['trend','picked'],['energyPlot','pickedGrowth'],['powerPlot','pickedGrowth']])el(box).addEventListener('click',e=>{
+ let near=[...el(box).querySelectorAll('circle')].map(c=>{let r=c.getBoundingClientRect();return [Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY),c]}).sort((a,b)=>a[0]-b[0])[0];
+ if(near&&near[0]<40)el(out).textContent=(box==='energyPlot'?'Primary energy · ':box==='powerPlot'?'Electricity · ':'')+near[1].textContent});
 draw();</script></body></html>

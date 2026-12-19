@@ -139,7 +139,7 @@ cp -R results extension-data
 python 04-energy-economy/audit/check.py
 ```
 
-To regenerate the portable page from the committed results and check the interface, use the [dashboard workflow](../.github/workflows/phase11-dashboard.yml). The optional refresh flag rewrites the embedded data and requires a reviewed change. The [briefing workflow](../.github/workflows/phase12-brief.yml) builds the editable slides, notes and handout, converts both to PDF and checks page count and bounds. Its source is [briefing.py](src/briefing.py).
+The editable pages are in [src/page](src/page). The build script checks their data and writes the finished pages to [output](output). To check the interface, use the [dashboard workflow](../.github/workflows/phase11-dashboard.yml). The optional refresh flag rewrites the embedded data and requires a reviewed change. The [briefing workflow](../.github/workflows/phase12-brief.yml) builds the editable slides, notes and handout, converts both to PDF and checks page count and bounds. Its source is [briefing.py](src/briefing.py).
 
 ```sh
 python 04-energy-economy/src/dashboard.py

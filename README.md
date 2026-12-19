@@ -8,7 +8,7 @@ By Hasif Hammani Mohd Alizam
 
 ## ▶ [Open project 3: the ringgit forecast](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 
-## ▶ [Open project 4 — Electricity and the economy](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/)
+## ▶ [Open project 4: electricity and the economy](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/)
 
 They open in your browser, on a phone or a computer. Nothing to download.
 
@@ -107,9 +107,12 @@ Manufacturing growth tracked commercial electricity growth much more closely tha
 
 Adding manufacturing reduced three-month random forest error by **9.71%** against the same model without manufacturing. A simple growth rule still had lower error in a follow-up comparison. Project 4 uses the shared statistical tests and reports individual errors without a composite ranking.
 
+[![Top of the page, showing the title panel and the headline numbers. Opens the live page.](04-energy-economy/assets/preview-2026-12-19.png)](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/)
+
 [Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/) · [Compare six economies](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/output/asean.html) · [One-page summary](04-energy-economy/EXECUTIVE_SUMMARY.md) · [Beginner guide](04-energy-economy/EXPLAINED.md) · [Audit](04-energy-economy/FINAL_AUDIT.md)
 
-For offline use, see the [download and rebuild options](04-energy-economy/README.md).
+**To use it without internet:** download
+[dashboard.html](04-energy-economy/output/dashboard.html), then double-click it.
 
 ## Data credits
 
