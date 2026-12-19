@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/phase5-inputs.yml'
       - '04-energy-economy/src/prepare.py'
-      - '04-energy-economy/tests/test_inputs.py'
+      - '04-energy-economy/tests/test_prepared.py'
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.15'
@@ -29,6 +29,7 @@ jobs:
       - name: Prepare and check tables
         run: |
           python -u 04-energy-economy/src/prepare.py build
+          python 04-energy-economy/tests/test_prepared.py build
           python -m pip freeze > build/environment.txt
           cat build/manifest.json
       - name: Seal source and table archives
