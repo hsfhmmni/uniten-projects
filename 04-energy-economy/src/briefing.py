@@ -113,8 +113,8 @@ box(s,.55,.38,7.2,.35,'PROJECT 04    /    MALAYSIA                              
 box(s,.55,.88,7.25,.67,'Electricity and Malaysia’s economy',27,dark,True)
 box(s,.55,1.58,7.2,.4,'For Dr. Hazli     •     Hasif Hammani     •     College of Computing, UNITEN',12,ink)
 texts=(p/'EXECUTIVE_SUMMARY.md').read_text().split('\n\n')
-for i,y,height in [(2,2.13,.8),(3,3.03,.33),(4,3.42,1.72),(5,5.27,.33),(6,5.65,.92),(7,6.62,.68),(8,7.46,.33),(9,7.85,1.65),(10,9.65,1.06)]:
-    head=i in [3,5,8]
-    box(s,.55,y,7.17,height,texts[i].replace('## ','').replace('**',''),15 if head else 11.5,teal if head else ink,head,'DFEEE7' if i==10 else None)
+for i,y,height in [(2,2.08,.67),(3,2.85,.32),(4,3.20,.91),(5,4.16,1.08),(6,5.35,.32),(7,5.72,.88),(8,6.65,.65),(9,7.41,.32),(10,7.79,1.45),(11,9.42,1.21)]:
+    head=i in [3,6,9]
+    box(s,.55,y,7.17,height,texts[i].replace('## ','').replace('**',''),14 if head else 10.8,teal if head else ink,head,'DFEEE7' if i==11 else None)
 box(s,.55,10.97,7.2,.35,'Sources   /   Project 4 results, forecasts and robustness audit     •     AI-assisted preparation',10,ink)
 h.save(out/'Executive-summary.pptx')
