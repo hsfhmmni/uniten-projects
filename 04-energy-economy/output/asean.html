@@ -47,7 +47,7 @@ function graph(country,idx){
 function draw(){
  const c=el('country').value,k=+el('metric').value,t=+el('year').value,index=el('scale').value==='index';
  const values=code=>levels.filter(r=>r[0]===code).map(r=>r[k]);
- const series=codes.map((code,i)=>{let raw=values(code),v=raw[t-1990],ratio=v/raw[0];return {code,v,start:raw[0],diff:100*(ratio-1),annual:t>1990?pct(100*(ratio**(1/(t-1990))-1)):'—',data:index?raw.map(x=>100*x/raw[0]):raw,color:code===c?'#007362':['#6372b1','#9d6239','#765785','#537d99','#886837','#b44f6b'][i]}});
+ const series=codes.map((code,i)=>{let raw=values(code),v=raw[t-1990],ratio=v/raw[0];return {code,v,start:raw[0],diff:100*(ratio-1),annual:t>1990?pct(100*(ratio**(1/(t-1990))-1)):'—',data:index?raw.map(x=>100*x/raw[0]):raw,color:code===c?'#007362':['#6372b1','#9d6239','#765785','#406985','#886837','#b44f6b'][i]}});
  const sorted=series.slice().sort((a,b)=>a.v-b.v),self=series.find(r=>r.code===c),median=series.filter(r=>r!==self).map(r=>r.diff).sort((a,b)=>a-b)[2];
  el('cards').innerHTML=[[names[c]+' · '+t,fmt(self.v)],['Change since 1990',pct(self.diff)],['Other five · median change',pct(median)]].map(r=>'<div class="tile"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('');
  el('metricTitle').textContent=units[k][0];el('units').textContent=index?'Index, 1990 = 100. Only the chart is indexed.':units[k][1];
