@@ -10,6 +10,6 @@ requests==2.32.5
 openpyxl==3.1.5
 statsmodels==0.14.6
 # Optional dashboard checks and briefing build
-playwright==1.56.0
+playwright==1.66.1
 python-pptx==1.0.2
 PyMuPDF==1.26.6
