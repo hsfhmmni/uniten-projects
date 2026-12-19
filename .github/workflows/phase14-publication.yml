@@ -1,0 +1,63 @@
+name: Project 4 publication review
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase14-publication.yml','README.md','04-energy-economy/**']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/phase14-publication.yml','04-energy-economy/**']
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify links, disclosures, licences and published results
+        run: |
+          python 04-energy-economy/tests/test_headlines.py -v
+          python 04-energy-economy/src/dashboard.py
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, urllib.parse as url
+          p=Path('04-energy-economy')
+          docs=[Path('README.md'),*p.rglob('*.md')]
+          links=set()
+          for f in docs:
+              for u in re.findall(r'\]\(([^)]+)\)',f.read_text()):
+                  if u.startswith(('http','#')): continue
+                  target=f.parent/url.unquote(u.split('#')[0])
+                  assert target.exists(),(f,u)
+                  links.add(str(target))
+          print('PASS local publication references',len(links),len(docs))
+          for f in [Path('README.md'),p/'README.md',*p.glob('output/*.html')]:
+              content=f.read_text()
+              assert 'with help from AI coding tools' in content,f
+              assert 'Every number' in content,f
+              assert '/tree/codex/04-energy-economy/' not in content,f
+              print('PASS disclosure',f)
+          for name in ['LICENSE-taste-skill.txt','OFL.txt']:
+              assert (Path('portable')/name).stat().st_size>1000
+          print('PASS third party notices')
+          for file in ['settings.json','validation/phase5-manifest.json','src/forecast.py','src/analyse.py','RESULTS.md','FORECASTS.md','audit/TABLES.md']:
+              path=str(p/file)
+              assert Path(path).read_bytes()==subprocess.check_output(['git','show','a5703cedca79eaef61b229bda0da4d49f0c113f1:'+path]),file
+          print('PASS registered research unchanged')
+          PY
+      - name: Compare the existing public site with main without deploying
+        run: |
+          python - <<'PY'
+          import subprocess, urllib.request as net
+          from pathlib import Path
+          root='https://hsfhmmni.github.io/uniten-projects/'
+          for path in ['04-energy-economy/index.html','04-energy-economy/output/dashboard.html','04-energy-economy/output/asean.html','framework/page/texture.js','framework/page/texture.css','02-electricity-forecast/assets/fonts/public-sans.woff2']:
+              with net.urlopen(root+path,timeout=25) as r:
+                  data=r.read()
+                  main=subprocess.check_output(['git','show','origin/main:'+path])
+                  print('SITE',path,r.status,'main',main==data,'candidate',Path(path).read_bytes()==data)
+                  assert r.status==200 and main==data
+          PY
