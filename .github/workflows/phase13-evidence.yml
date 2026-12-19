@@ -37,10 +37,15 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request as net
-          for tail in ['01-energy-dashboard/','04-energy-economy/']:
+          import subprocess,hashlib
+          from pathlib import Path
+          rev='434ec6a621b23f718e7ef73c6378edde1c4959ac'
+          for tail in ['04-energy-economy/index.html','04-energy-economy/output/dashboard.html','04-energy-economy/output/asean.html','framework/page/texture.css','framework/page/texture.js','02-electricity-forecast/assets/fonts/public-sans.woff2']:
+              original=subprocess.check_output(['git','show',rev+':'+tail])
               try:
                   with net.urlopen('https://hsfhmmni.github.io/uniten-projects/'+tail,timeout=20) as r:
-                      print('SITE',tail,r.status,r.read(200)[:60])
+                      live=r.read()
+                      print('SITE',tail,r.status,'published snapshot',live==original,'branch',live==Path(tail).read_bytes())
               except OSError as e:
                   print('SITE',tail,str(e))
           PY
