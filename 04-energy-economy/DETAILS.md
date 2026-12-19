@@ -76,3 +76,75 @@ All 14 input hashes matched. There were 20 annual targets and 24 monthly targets
 [ASEAN report and international data limitations](ASEAN.md) · [Regional dashboard](output/asean.html) · [Regional data checks](https://github.com/hsfhmmni/uniten-projects/actions/runs/50467790284) · [Chrome checks](https://github.com/hsfhmmni/uniten-projects/actions/runs/50468050570)
 
 The original workplan’s regional comparison extends the earlier Q8 report. All 408 annual intensity measurements and six electricity slopes matched Phase 06. No registered rules changed. After seeing the Phase 06 and 07 results, [2c2eeea](https://github.com/hsfhmmni/uniten-projects/commit/2c2eeea5acad58acf4e69548f7bd0acf674d2bd9) added post-hoc descriptive comparisons to address the original workplan. These include annual ranks, growth in output and per-person use, primary energy slopes, comparisons of decoupling and panel feasibility. The growth classification applies Q1’s categories to international totals. No pooled model, additional significance test or forecast was run.
+
+## Phase 09 | 19 December 2026
+
+The [extension plan](extension/PLAN.md) at 2eb5253999fece8cda12124b88a0864bbf0ed1f2 followed the registered results. It added the six-month horizon, alternative inputs, artificial indicators, the growth rule and stability measures. See [every comparison](extension/RESULTS.md) and [the scoring run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50470015165). The 576 overlapping model predictions agreed within 0.000001 gigawatt-hours. Keep the 14 new comparisons separate from the eight original slots.
+
+## Phase 10 | 19 December 2026
+
+The [audit plan](audit/PLAN.md) at f023cb1e52b177d355904779623b4304ecd0e5f1 followed Phase 09. These are additional diagnostics. The encrypted archive could not be read directly in the first run. The replacement build matched all 14 table fingerprints. [ROBUSTNESS.md](ROBUSTNESS.md) describes what was recomputed, and [14 full-precision tables](audit/TABLES.md) retain the results. The audit did not change the original decisions.
+
+## Phases 11 and 12 | Presentation and documentation
+
+The [dashboard](output/dashboard.html) uses saved outputs. Custom correlations use published values rounded to six decimals. User-selected periods and indicators have exploratory status. The [brief](EXECUTIVE_SUMMARY.md), [research background](LITERATURE_REVIEW.md), [beginner guide](EXPLAINED.md), [registration guide](PREREGISTRATION.md) and [questions](QUESTIONS.md) add no tests. The earlier sections preserve their original checkpoint wording.
+
+![Four research tracks and sensitivity checks](methodology.svg)
+
+## Technical reading guide
+
+Use this record together with the original tables linked below. They are the numerical record, including negative results, unavailable comparisons, per-date forecasts and limitations. A positive forecast gain means baseline error minus candidate error. Abbreviations and units follow the [data card](DATA_CARD.md).
+
+| Questions | Estimates and limitations | Tables and implementation |
+|---|---|---|
+| Q1 | Final energy per unit of output rose 4.97% over 1980–2024 and fell 15.03% over 1997–2024. One rising-output year had falling energy use in each account. Counts of slower positive growth differ by one. | [06G](RESULTS.md) and [national sensitivity](ROBUSTNESS.md) |
+| Q2 | Fit 100 ln(Xₜ/Xₜ₋₁) on a constant and 100 ln(Yₜ/Yₜ₋₁). Full slope 0.685, R² 0.407. Early and late slopes 0.532 and 0.662. Without 2020–2022 the late slope is 0.175. | [06G](RESULTS.md) and [estimator](src/analyse.py) |
+| Q3 and Q4 | On 72 dates, commercial +0.766 and domestic −0.476 give a gap of 1.243 from unrounded data. The paired 95% interval is 1.000–1.437. Outside pandemic comparisons both correlations are negative and the gap is 0.049. | [06A–D](RESULTS.md) and [exact resampling choices](settings.json) |
+| Q5 | For each factor F and each consecutive pair multiply ln(F₂/F₁) by (E₂−E₁)/ln(E₂/E₁). Use E₁ for equal levels. Sum over 44 transitions and repeat for S. Require absolute residual no greater than 10⁻⁹ times the largest of one and the absolute endpoint levels at each step and cumulatively. Both sources reconcile to +61,475 thousand tonnes of oil equivalent. | [06H](RESULTS.md) and [alternative start](audit/TABLES.md) |
+| Q6A and Q6B | Average absolute annual growth error fell from 3.278 to 2.666 with future output known and to 3.260 with published forecasts. Adjusted p-values 0.489 and 1.000. | [Annual predictions](FORECASTS.md) and [source evidence](PREPARATION.md) |
+| Q7 | Adding manufacturing reduced three-month forest error by 85.67 gigawatt-hours at delay two, adjusted p = 0.000285. Delay three saved 37.41 descriptively. No other registered forecast comparison passed. | [Original forecasts](FORECASTS.md) and [forecast code](src/forecast.py) |
+| Q8 | Malaysia’s primary intensity change was −5.38% versus a peer median of −26.88%. Electricity intensity changed +66.03% versus +65.75%. Both divide use per person by comparable output per person. | [06I](RESULTS.md), [regional extension](ASEAN.md) and [code](src/asean.py) |
+| Q9 and Q10 | The gap stayed positive in 37 rolling windows. Omitting 2023 gave 1.320, ranks gave 0.926 and residual correlations gave 1.230. All windows still touch pandemic comparisons. | [06E–F](RESULTS.md), [audit checks](audit/check.py) and [tables](audit/TABLES.md) |
+
+### Forecast specification
+
+Annual training targets run from 1983 to y−2 for target y. Fit a constant and a two-year lag of electricity log growth. Add contemporaneous real output log growth for the augmented model. Replace only its target input with the previous autumn forecast converted to log points in Q6B. Also score zero growth.
+
+For monthly target t and horizon h, origin o = t−h. At reporting delay b, let c = o−b. Inputs are local electricity at c, c−1, c−2 and c−11, temperature at o−1 and the sine and cosine of 2π times target month divided by twelve. Add manufacturing at c and c−2. Use the historical cutoff appropriate to each training example and labels only through c, with at least 18 complete examples. Scale ridge inputs on training data. Use penalty 1 and an unpenalised intercept. Average forest predictions over seeds 0–4, 100 trees each, squared error, depth four, minimum leaf size three, all predictors and bootstrap sampling.
+
+Score the mean absolute error and square root of the mean squared error. Use paired absolute losses in [shared significance functions](../framework/significance.py). Preserve unavailable slots at one for Holm adjustment. The [extension](extension/RESULTS.md) adds percentage and scaled errors, annual subperiods, normalized variation across seeds and years, and twenty independent random walks. Its only adjusted rejection favoured the growth rule over the combined ridge model one month ahead. At three months the growth rule scored 545.75 versus the combined forest’s 796.96. This comparison reuses known outcomes.
+
+## Reproducing the outputs
+
+From the repository root in a disposable checkout, use a new output directory for each independent build. The original preparation and model jobs used Python 3.15. The audit and documentation environment targets Python 3.13 on Linux. [Direct dependency pins](requirements.txt) cover this project, with the original numerical model pins shared with Project 2. The briefing build uses LibreOffice Impress and Liberation Sans in addition to the Python packages. The dependency resolution check is separate from fresh-environment execution.
+
+```sh
+python -m pip install -r 04-energy-economy/requirements.txt
+python 04-energy-economy/src/prepare.py prepared
+python 04-energy-economy/tests/test_prepared.py prepared
+python 04-energy-economy/src/analyse.py prepared associations
+python 04-energy-economy/src/forecast.py prepared forecasts
+python 04-energy-economy/src/asean.py regional-build
+```
+
+If a source or table hash differs, stop and retain the discrepancy. See the [manifest](validation/phase5-manifest.json) and [preparation notes](PREPARATION.md). Do not overwrite raw inputs. The following shell loop uses a fresh preparation workspace per horizon because the input builder requires new table directories. Use a working directory with no existing results, extension-data or audit-results folders.
+
+```sh
+for h in 1 3 6 12
+do
+  python 04-energy-economy/extension/fit.py "fit-$h" "$h" || exit 1
+done
+python 04-energy-economy/extension/score.py
+cp -R results extension-data
+python 04-energy-economy/audit/check.py
+```
+
+To regenerate the portable page from the committed results and check the interface, use the [dashboard workflow](../.github/workflows/phase11-dashboard.yml). The optional refresh flag rewrites the embedded data and requires a reviewed change. The [briefing workflow](../.github/workflows/phase12-brief.yml) builds the editable slides, notes and handout, converts both to PDF and checks page count and bounds. Its source is [briefing.py](src/briefing.py).
+
+```sh
+python 04-energy-economy/src/dashboard.py
+python -m playwright install --with-deps chromium webkit
+python 04-energy-economy/tests/dashboard_browser.py
+python 04-energy-economy/src/briefing.py
+libreoffice --headless --convert-to pdf --outdir briefing briefing/*.pptx
+```
