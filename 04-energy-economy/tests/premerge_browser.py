@@ -24,6 +24,7 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e:problems.append(str(e)))
         page.on('response',lambda r:problems.append(r.url) if r.status>=400 else None)
         for suffix in ['', 'output/asean.html']:
+            page.set_viewport_size(opts["viewport"])
             page.goto(uri+suffix)
             page.wait_for_selector('svg')
             if not suffix:
@@ -42,17 +43,27 @@ with sync_playwright() as pw:
                     page.locator('.cell').first.focus()
                     page.keyboard.press('Enter')
                     assert page.input_value('#y')=='0'
-                for w,h in [(320,640),(844,390),(1024,768),(1920,1080)]:
-                    page.set_viewport_size(dict(width=w,height=h))
-                    page.wait_for_timeout(480)
-                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(engine,w)
+            for w,h in [(320,640),(844,390),(1024,768),(1920,1080)]:
+                page.set_viewport_size(dict(width=w,height=h))
+                page.wait_for_timeout(480)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(engine,w)
             assert page.evaluate("document.fonts.ready.then(()=>document.fonts.check('16px \"Public Sans\"'))")
+            page.set_viewport_size(opts["viewport"])
+            page.wait_for_timeout(480)
             if engine=='chromium':
                 page.add_script_tag(path='node_modules/axe-core/axe.min.js')
                 issues=page.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary])""")
                 print('AXE',suffix,issues,flush=True)
                 problems.extend(issues)
             print('PASS route',engine,device,suffix)
+        page.context.set_offline(True)
+        folder = Path('portable').resolve()
+        page.goto((folder/'dashboard.html').as_uri())
+        for name in ('asean.html', 'dashboard.html'):
+            page.locator(f'a[href="{name}"]').click()
+            page.wait_for_url((folder/name).as_uri())
+            page.wait_for_selector('main svg')
+        print('PASS offline round trip', engine)
         b.close()
 server.shutdown()
 assert not problems,problems

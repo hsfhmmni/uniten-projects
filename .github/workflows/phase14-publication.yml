@@ -1,7 +1,7 @@
 name: Project 4 publication review
 on:
   push:
-    branches: ['codex/04-energy-economy']
+    branches: [main]
     paths: ['.github/workflows/phase14-publication.yml','README.md','04-energy-economy/**']
   pull_request:
     branches: [main]
@@ -21,6 +21,7 @@ jobs:
         run: |
           python 04-energy-economy/tests/test_headlines.py -v
           python 04-energy-economy/src/dashboard.py
+          git diff --exit-code --stat -- 04-energy-economy/output/*.html
           python - <<'PY'
           from pathlib import Path
           import re, subprocess, urllib.parse as url
@@ -49,6 +50,7 @@ jobs:
           print('PASS registered research unchanged')
           PY
       - name: Compare the existing public site with main without deploying
+        if: github.event_name == 'pull_request'
         run: |
           python - <<'PY'
           import subprocess, urllib.request as net

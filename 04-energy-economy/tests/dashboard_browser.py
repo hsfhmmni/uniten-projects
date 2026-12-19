@@ -3,7 +3,7 @@ from pathlib import Path
 from math import isclose
 import csv, io
 root=Path('04-energy-economy')
-file=Path('portable/Malaysia-energy-economy.html').resolve()
+file=Path('portable/dashboard.html').resolve()
 with sync_playwright() as pw:
     for engine in ['chromium','webkit']:
         browser=getattr(pw,engine).launch()
