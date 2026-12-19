@@ -1,0 +1,58 @@
+# How Malaysia’s energy use moves with its economy
+
+## Phase 04 research record
+
+[Registered settings at fc3528a1bee2beb3ee01b1f14365e7b29787b948](https://github.com/hsfhmmni/uniten-projects/blob/fc3528a1bee2beb3ee01b1f14365e7b29787b948/04-energy-economy/settings.json) are the controlling rules. The [starting revision](https://github.com/hsfhmmni/uniten-projects/tree/1c4d7ab9c6814951d5184dde1de63e1b14b1a63a) fixes the repository inputs. The settings were pushed before new Project 4 analysis. This is a repository record after exploratory work, not an independent registry or a blind test. No results are reported here.
+
+## The main monthly question
+
+When Malaysian factories produce more than they did one year earlier, does commercial electricity use move more closely with production than domestic electricity use does?
+
+Q3 compares the manufacturing component of the Industrial Production Index with two electricity groups. Commercial includes industry and mining. Domestic includes public lighting. Neither label identifies a single kind of customer. The headline production index includes electricity production, so it could give a misleadingly strong link.
+
+We compare each month with the same month a year earlier. This turns 84 monthly readings into 72 changes from January 2019 through December 2024. For each electricity group we measure how closely those changes follow manufacturing growth using Pearson correlation. A correlation can run from −1 to +1. We subtract the domestic correlation from the commercial one. A positive difference favours the commercial group, even if both correlations are negative. Report both numbers so the reader can tell.
+
+The two correlations share the same manufacturing data. Resample all three series together in consecutive 12-month blocks, 10,000 times. This keeps adjacent months together within blocks. A 95% interval spanning zero leaves the direction uncertain. Only six blocks fit in the sample, so even an interval above zero needs caution. Repeat with six and eighteen months per block. A shared disruption can make two series move together without either causing the other.
+
+## Four pillars and what will be reported
+
+| Pillar | Questions | Planned evidence |
+|---|---|---|
+| Economic development | Q1, Q2, Q5 | Annual energy intensity, the relationship between electricity and output growth, and an accounting breakdown for 1980–2024 |
+| Monthly economic activity | Q3, Q4, Q9, Q10 | The primary difference, disruption checks, moving windows and adjustments for weather and calendar effects |
+| Predictive value | Q6A, Q6B, Q7 | Annual scenarios using economic growth and paired monthly forecasts with and without manufacturing information |
+| Regional comparisons | Q8 | Malaysia and five neighbours on common World Bank measures over 1990–2023 |
+
+### Development
+
+Real gross domestic product (GDP) measures economic output after allowing for changes in prices. Q1 divides national final energy by real GDP. A decrease can reflect changes in the mix of industries as well as better equipment. Q2 estimates how annual electricity growth varies with GDP growth in two equal periods. Its slope describes short-run association.
+
+Q5 uses the national logarithmic mean Divisia index. The identity is **energy = population × real GDP per person × energy per unit of real GDP**. Assign each annual change to the three factors and check that the contributions add back to the observed change. Report negative contributions too. This accounts for changes without identifying their causes. Sector GDP starts in 2015 and the categories do not match household and transport use. The industry breakdown is therefore excluded.
+
+[Project 1](../01-energy-dashboard/data/clean) supplies the overlapping clean values. Check the archived annual files before extending them. Published national totals differ in 28 years. In 1996 the [Energy Commission handbook](https://www.st.gov.my/sites/default/files/2026-02/Malaysia_Energy_Statistics_Handbook_2023.pdf#page=55) shows a combined residential and commercial figure that accounts for a gap of 1,755 thousand tonnes of oil equivalent. The reason is unresolved. The commodity total is the primary source. Show the sector total alongside it throughout Q1 and Q5. Preserve disagreements and the [2012 fishery reporting change](https://www.st.gov.my/sites/default/files/2026-02/National-Energy-Balance-2012.pdf#page=9).
+
+### Monthly activity
+
+Q4 removes changes with either date in 2020 or 2021. That also removes 2022 because its comparison year is 2021. The remaining 36 observations cover 2019, 2023 and 2024. Never join the gap as though the months were consecutive. Q9 examines all 37 three-year windows and the possible January 2023 reporting change. Q10 repeats the comparison using ranks, adjusting for weather and calendar effects, and leaving out each year. These are separate checks. Keep the original estimate visible even if another looks stronger.
+
+Use [Project 2’s data and source notes](../02-electricity-forecast/data/raw/sources.csv) for manufacturing and controls. Its five-city weather series uses the ERA5 atmospheric reanalysis. Credit [Zippenfenig (2023)](https://doi.org/10.5281/zenodo.7970649) and [Hersbach and colleagues](https://doi.org/10.24381/cds.adbb2d47).
+
+### Predictive value
+
+Q6A asks what knowing future economic growth would add. Q6B substitutes the International Monetary Fund’s autumn forecast for the following year. Check each release against the year-end cutoff. The 20 targets are 2005–2024. Revised historical data limit claims about what could actually have been known.
+
+Q7 uses 2023–2024 as the common test period so the longest horizon has enough training examples under the assumed delays. It compares ridge regression and random forests at one, three and twelve months ahead. The only extra information in each augmented pair is manufacturing production. These forecasts target all local consumption. Q3 separately compares two customer groups. An association in Q3 need not improve forecasts in Q7.
+
+Show absolute forecast errors and the gain from adding economic information. Use the [shared significance functions](../framework/significance.py) for paired loss comparisons and Holm adjustment across the eight planned secondary comparisons. The twelve-month tests have too few errors for the registered minimum, so show effect sizes only. Forecast comparisons remain secondary. Do not select a winner by changing the window, lag or model after seeing the scores.
+
+### Regional comparisons
+
+Use the same World Bank series for Malaysia, Indonesia, Thailand, the Philippines, Viet Nam and Singapore. The [international energy measure](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.USE.PCAP.KG.OE) covers primary energy before conversion losses. Keep it separate from national final energy. Compare each country’s change with Malaysia’s using common purchasing power units. Report the five-peer median without population weights.
+
+## Prior knowledge and amendments
+
+Earlier work reported a correlation of +0.766 over 72 months, −0.145 after exclusions, a rank correlation of +0.440 and an adjusted value of +0.815. The exact specifications are unverified. These are not the registered difference between correlations. Existing Project 2 scores, the data checks and the handbook comparisons were visible before registration. Do not call 2025 an unseen test set.
+
+The validation jobs recorded checksums for external files but did not preserve permanent copies. Verify these before analysis. If a file changes, preserve both versions where available, document the revision and stop the affected question until the decision is recorded.
+
+No post-registration amendments at this checkpoint. For each later change append the date, question, rule before and after, reason, results already seen and commit. Keep any original result or explain why it cannot be computed. Mark changes made after examining results as post hoc.
