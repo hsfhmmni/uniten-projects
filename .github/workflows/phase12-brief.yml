@@ -1,0 +1,47 @@
+name: Project 4 research briefing
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['04-energy-economy/src/briefing.py','04-energy-economy/EXECUTIVE_SUMMARY.md','.github/workflows/phase12-brief.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install -q python-pptx==1.0.2 PyMuPDF==1.26.6
+          python 04-energy-economy/src/briefing.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-impress fonts-liberation > /tmp/office-install
+          libreoffice --headless --convert-to pdf --outdir briefing briefing/*.pptx
+          cp 04-energy-economy/{QUESTIONS.md,methodology.svg,EXECUTIVE_SUMMARY.md} briefing/
+          python - <<'PY'
+          from pathlib import Path
+          import pymupdf as pdf, base64, textwrap
+          for name,count in [('Executive-summary',1),('Briefing-for-Dr-Hazli',9)]:
+              doc=pdf.open('briefing/'+name+'.pdf')
+              assert len(doc)==count
+              for i,page in enumerate(doc):
+                  assert len(page.get_text())>110
+                  for w in page.get_text('words'):
+                      assert page.rect.contains(pdf.Rect(w[:4])),w
+                  if count==1 or i in [5,6]:
+                      jpg=page.get_pixmap(matrix=pdf.Matrix(.84,.84)).tobytes('jpg',jpg_quality=79)
+                      for chunk in textwrap.wrap(base64.b64encode(jpg).decode(),1000):
+                          print('VIEW',i,chunk)
+              print('PASS',name,count)
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Dr-Hazli-briefing
+          path: briefing/
+          retention-days: 90
+      - run: python -m pip install --dry-run -r 04-energy-economy/requirements.txt > /tmp/resolution && tail -1 /tmp/resolution
