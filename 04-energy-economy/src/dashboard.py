@@ -38,14 +38,18 @@ def embed(page):
     page=page.replace('<link rel="stylesheet" href="../../framework/page/texture.css">','<style>'+read(shared/'texture.css')+'</style>')
     page=page.replace('<script src="../../framework/page/texture.js"></script>','<script>'+read(shared/'texture.js').replace('</script>',r'<\/script>')+'</script>')
     assert '../../' not in page and 'data:font/woff2' in page
-    return page
+    notices = '\n\n'.join(read(f).strip() for f in [
+        shared/'LICENSE-taste-skill.txt', font.parent/'OFL.txt'])
+    assert '-->' not in notices and '</head>' in page
+    return page.replace('</head>', f'<!--\n{notices}\n-->\n</head>')
 output=Path('portable')
 output.mkdir(exist_ok=True)
-# The published pages, and the same dashboard with its licences for sharing
+# The published pages, and both dashboards with its licences for sharing
 page=embed(page)
 (p/'output/dashboard.html').write_text(page,encoding='utf8',newline='\n')
 (p/'output/asean.html').write_text(embed(read(p/'src/page/asean.html')),encoding='utf8',newline='\n')
-(output/'Malaysia-energy-economy.html').write_text(page,encoding='utf8',newline='\n')
+for name in ['dashboard.html', 'asean.html']:
+    (output/name).write_bytes((p/'output'/name).read_bytes())
 for folder in [shared,font.parent,root]:
     for f in folder.iterdir():
         if f.is_file() and ('license' in f.name.lower() or 'ofl' in f.name.lower()):

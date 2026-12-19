@@ -14,7 +14,7 @@ Adding manufacturing cut three-month random forest error by **9.71%** under the 
 - [Technical record and results](DETAILS.md) · [Data card](DATA_CARD.md) · [Registration](PREREGISTRATION.md)
 - [Literature review](LITERATURE_REVIEW.md) · [Robustness audit](ROBUSTNESS.md) · [Software](requirements.txt) · [Pre-merge audit](FINAL_AUDIT.md)
 
-**To use it without internet:** download [dashboard.html](output/dashboard.html) or [asean.html](output/asean.html), then double-click it. Each file works on its own.
+**To use it without internet:** download [dashboard.html](output/dashboard.html) and [asean.html](output/asean.html) into the same folder. Keep both filenames so the links work offline. Double-click either file to open it. Both include the font and design licences.
 
 The slides and handout need a GitHub sign-in and expire on 19 March 2027. After that, rebuild them with the [rebuild instructions](DETAILS.md#reproducing-the-outputs).
 
