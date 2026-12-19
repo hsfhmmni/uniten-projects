@@ -34,7 +34,7 @@ shared=root/'framework/page'
 font=root/'02-electricity-forecast/assets/fonts/public-sans.woff2'
 page=page.replace('../../02-electricity-forecast/assets/fonts/public-sans.woff2','data:font/woff2;base64,'+base64.b64encode(font.read_bytes()).decode())
 page=page.replace('<link rel="stylesheet" href="../../framework/page/texture.css">','<style>'+read(shared/'texture.css')+'</style>')
-page=page.replace('<script src="../../framework/page/texture.js"></script>','<script>'+read(shared/'texture.js')+'</script>')
+page=page.replace('<script src="../../framework/page/texture.js"></script>','<script>'+read(shared/'texture.js').replace('</script>',r'<\/script>')+'</script>')
 assert '../../' not in page and 'data:font/woff2' in page
 output=Path('portable')
 output.mkdir(exist_ok=True)
