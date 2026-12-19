@@ -20,12 +20,12 @@ jobs:
           python -m venv env
           source env/bin/activate
           python -m pip install -q -r 04-energy-economy/requirements.txt
-          python -m pip install -q --upgrade playwright
           python -m playwright --version
           python -m pip check
           npm install --ignore-scripts --no-save axe-core@4.10.3
           python -m playwright install --with-deps chromium webkit firefox > /tmp/browsers
           python 04-energy-economy/src/dashboard.py
+          python 04-energy-economy/tests/test_headlines.py -v
           python -u 04-energy-economy/tests/premerge_browser.py
       - if: always()
         run: env/bin/python -u 04-energy-economy/tests/dashboard_browser.py
