@@ -1,0 +1,31 @@
+name: Phase 13 offline and Pages preflight
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase13-browser.yml','04-energy-economy/tests/premerge_browser.py','04-energy-economy/output/*.html']
+permissions:
+  contents: read
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m venv env
+          source env/bin/activate
+          python -m pip install -q -r 04-energy-economy/requirements.txt
+          python -m playwright --version
+          python -m pip check
+          npm install --ignore-scripts --no-save axe-core@4.10.3
+          python -m playwright install --with-deps chromium webkit firefox > /tmp/browsers
+          python 04-energy-economy/src/dashboard.py
+          python 04-energy-economy/tests/test_headlines.py -v
+          python -u 04-energy-economy/tests/premerge_browser.py
+      - if: always()
+        run: env/bin/python -u 04-energy-economy/tests/dashboard_browser.py

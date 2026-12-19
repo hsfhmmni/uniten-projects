@@ -8,11 +8,13 @@ By Hasif Hammani Mohd Alizam
 
 ## ▶ [Open project 3: the ringgit forecast](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/)
 
+## ▶ [Open project 4 — Electricity and the economy](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/)
+
 They open in your browser, on a phone or a computer. Nothing to download.
 
-## One framework, two case studies
+## Four projects on energy, economics and forecasting
 
-**The question:** does machine learning (ML) really beat simple methods, once the test is fair?
+**The forecasting question for Projects 2 and 3** is whether machine learning (ML) can beat simple methods in a fair test.
 ML programs learn patterns from past examples. Simple methods are ones anyone could do by hand.
 
 | # | Part | Role | Short answer |
@@ -20,8 +22,9 @@ ML programs learn patterns from past examples. Simple methods are ones anyone co
 | 1 | [Malaysia's electricity, 2018-2024](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/) | The data foundation | Official sources disagree in places, so every figure is checked and traced |
 | 2 | [Can ML forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Case study 1 | Not better than a one-line formula |
 | 3 | [Can ML predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Case study 2 | No |
+| 4 | [How does electricity use move with Malaysia’s economy?](04-energy-economy/README.md) | Economic relationships and forecasts | Manufacturing improved a three-month forecast, but a simple growth rule still had lower error |
 
-**What both case studies share:** simple methods to beat, training only on the past, a test that catches
+**Projects 2 and 3 share** simple methods to beat, training only on the past, a test that catches
 any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
 whether the economic data really helps.
 
@@ -31,7 +34,7 @@ whether the economic data really helps.
   together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
   reproduce that paper's published scores.
 - [significance.py](framework/significance.py) checks whether a difference is more than luck.
-- [page](framework/page) holds the topographic background texture that all three pages share. It is drawn in
+- [page](framework/page) holds the topographic background texture used across the four projects. It is drawn in
   code by [Taste Skill](https://github.com/leonxlnx/taste-skill), under the MIT License, which is kept with it.
 
 Both case studies use the ranking. Case study 1 also uses the luck test. In both, a simple method came first. The order of the
@@ -44,7 +47,7 @@ These are student projects, not official UNITEN publications.
 
 An interactive dashboard of Malaysia's electricity demand, supply and regional
 capacity. It has 11 charts, five findings and 21 references, and it works
-without internet. Project 2 reads its electricity data from here.
+without internet. Projects 2 and 4 read their electricity data from here.
 
 [![Top of the dashboard, showing the title panel and the headline numbers. Opens the live dashboard.](01-energy-dashboard/assets/preview-2026-12-18.png)](https://hsfhmmni.github.io/uniten-projects/01-energy-dashboard/)
 
@@ -98,10 +101,20 @@ Read the [short results](03-ringgit-forecast/README.md), the
 [step-by-step explanation for beginners](03-ringgit-forecast/EXPLAINED.md), or
 [every table and limitation](03-ringgit-forecast/DETAILS.md).
 
+## 4. Electricity and Malaysia’s economy
+
+Manufacturing growth tracked commercial electricity growth much more closely than domestic growth during 2019–2024. When we removed year-on-year comparisons involving 2020 or 2021, the gap between the two correlations fell from **1.243 to 0.049**.
+
+Adding manufacturing reduced three-month random forest error by **9.71%** against the same model without manufacturing. A simple growth rule still had lower error in a follow-up comparison. Project 4 uses the shared statistical tests and reports individual errors without a composite ranking.
+
+[Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/) · [Compare six economies](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/output/asean.html) · [One-page summary](04-energy-economy/EXECUTIVE_SUMMARY.md) · [Beginner guide](04-energy-economy/EXPLAINED.md) · [Audit](04-energy-economy/FINAL_AUDIT.md)
+
+For offline use, see the [download and rebuild options](04-energy-economy/README.md).
+
 ## Data credits
 
-The data belongs to the Department of Statistics Malaysia (DOSM), the Energy
+Sources include the Department of Statistics Malaysia (DOSM), the Energy
 Commission (Suruhanjaya Tenaga), Tenaga Nasional Berhad (TNB) and Bank Negara
-Malaysia (BNM). Every source is linked in the project folders.
+Malaysia (BNM). Project 4 also uses the International Monetary Fund, World Bank, International Energy Agency and Open-Meteo. See the [data card and credits](04-energy-economy/DATA_CARD.md) for coverage, transformations and terms.
 
-I built these projects with help from AI coding tools. Every number in these projects comes from the code in each folder or from a listed source, and I checked the results and the leakage tests myself.
+I built these projects with help from AI coding tools. Every number in these projects comes from the code in each folder or from a listed source, and the project reports document the checks on results and data leakage.

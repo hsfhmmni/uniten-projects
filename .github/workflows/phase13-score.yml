@@ -1,0 +1,73 @@
+name: Phase 13 independent scoring
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase13-score.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 50494172729
+          pattern: recheck-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+      - run: |
+          python -m venv env
+          source env/bin/activate
+          python -m pip install -q -r 04-energy-economy/requirements.txt
+          python -m pip check
+          python 04-energy-economy/extension/score.py > scoring.log
+          cp -r results extension-data
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          s=Path('04-energy-economy/extension/RESULTS.md').read_text()
+          for header,k,places in [('arm | period','annual',3),('h | model | base','tests',8),('h | delay | model | arm','scores',5),('h | delay | model | min','placebo',3)]:
+              table=s.split('| '+header,1)[1].split('\n\n',1)[0].splitlines()[2:]
+              frame=pd.read_csv('results/'+k+'.csv')
+              assert len(frame)==len(table),(k,len(table))
+              for line,r in zip(table,frame.values):
+                  cells=[v.strip() for v in line.split('|')[1:-1]]
+                  assert len(cells)==len(r)
+                  for u,v in zip(cells,r):
+                      assert str(v)==u or abs(float(u)-float(v))<=0.50001*10**(-places),(k,u,v)
+              print('PASS',k,len(frame))
+          PY
+          python -u 04-energy-economy/src/prepare.py prepared
+          lscpu | grep 'Model name'
+          diff_tables() {
+            python -c "import json; t=lambda p:json.load(open(p))['tables']; a=t('04-energy-economy/validation/phase5-manifest.json'); b=t('prepared/manifest.json'); changed=[k for k in a if a[k]!=b[k]]; print('Changed tables',changed); exit(bool(changed))"
+          }
+          if ! diff_tables; then
+            mv prepared prepared-native
+            mkdir prepared
+            cp -r prepared-native/sources prepared/
+            NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX python -u 04-energy-economy/src/prepare.py prepared
+            diff_tables
+          fi
+          python 04-energy-economy/tests/test_prepared.py prepared
+          python -m pip freeze > versions.txt
+          python -u 04-energy-economy/audit/check.py > audit.log
+          python 04-energy-economy/tests/compare_published.py audit
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fresh-audit
+          path: |
+            audit-results/*.csv
+            versions.txt
+          retention-days: 90

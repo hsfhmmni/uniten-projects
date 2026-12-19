@@ -1,0 +1,38 @@
+name: Phase 13 fresh forecast fits
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase13-fits.yml']
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        horizon: [1, 3, 6, 12]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m venv env
+          source env/bin/activate
+          python -m pip install -q -r 04-energy-economy/requirements.txt
+          python -m pip check
+          python -u 04-energy-economy/extension/fit.py fresh ${{ matrix.horizon }}
+          sha256sum run*.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: recheck-${{ matrix.horizon }}
+          path: run*.csv
+          if-no-files-found: error
+          retention-days: 30

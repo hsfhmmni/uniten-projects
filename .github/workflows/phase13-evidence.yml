@@ -1,0 +1,76 @@
+name: Project 4 evidence checks
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase13-evidence.yml','04-energy-economy/tests/test_headlines.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          python 04-energy-economy/tests/test_headlines.py -v
+          python - <<'PY'
+          import re, subprocess
+          from pathlib import Path
+          root=Path('04-energy-economy')
+          files=list(root.rglob('*.md'))
+          links=set()
+          for path in files:
+              for url in re.findall(r'\]\(([^)]+)\)',path.read_text()):
+                  links.add(url)
+                  if not url.startswith(('http','#')):
+                      assert (path.parent/url.split('#')[0]).exists(),(path,url)
+          for url in links:
+              match=re.search(r'hsfhmmni/uniten-projects/(?:commit|blob|tree)/([a-f0-9]{40})(?:$|/)',url)
+              if match:
+                  subprocess.run(['git','cat-file','-e',match[1]+'^{commit}'],check=True)
+          print('PASS',len(files),'documents',len(links),'unique targets. Checked local files and commit identifiers.')
+          PY
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 50469556346
+          pattern: forecasts-*
+          merge-multiple: true
+          path: prior
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 50494172729
+          pattern: recheck-*
+          merge-multiple: true
+          path: fresh
+          github-token: ${{ github.token }}
+      - run: |
+          python - <<'PY'
+          import csv,math
+          for h in [1,3,6,12]:
+              a,b=[list(csv.reader(open(f'{src}/run{h}.csv'))) for src in ('prior','fresh')]
+              assert len(a)==len(b)==49 and a[0]==b[0]
+              delta=[abs(float(x)-float(y)) for r,s in zip(a[1:],b[1:]) for x,y in zip(r,s) if x!=y]
+              print('PASS raw fit',h,len(a[0]),len(delta),max(delta,default=0))
+              assert max(delta,default=0)<1e-6
+          PY
+      - if: always()
+        run: |
+          python - <<'PY'
+          import urllib.request as net
+          import subprocess,hashlib
+          from pathlib import Path
+          rev='434ec6a621b23f718e7ef73c6378edde1c4959ac'
+          for tail in ['04-energy-economy/index.html','04-energy-economy/output/dashboard.html','04-energy-economy/output/asean.html','framework/page/texture.css','framework/page/texture.js','02-electricity-forecast/assets/fonts/public-sans.woff2']:
+              original=subprocess.check_output(['git','show',rev+':'+tail])
+              try:
+                  with net.urlopen('https://hsfhmmni.github.io/uniten-projects/'+tail,timeout=20) as r:
+                      live=r.read()
+                      print('SITE',tail,r.status,'published snapshot',live==original,'branch',live==Path(tail).read_bytes())
+              except OSError as e:
+                  print('SITE',tail,str(e))
+          PY
