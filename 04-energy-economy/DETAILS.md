@@ -2,7 +2,7 @@
 
 ## Phase 04 research record
 
-[Registered settings at fc3528a1bee2beb3ee01b1f14365e7b29787b948](https://github.com/hsfhmmni/uniten-projects/blob/fc3528a1bee2beb3ee01b1f14365e7b29787b948/04-energy-economy/settings.json) are the controlling rules. The [starting revision](https://github.com/hsfhmmni/uniten-projects/tree/1c4d7ab9c6814951d5184dde1de63e1b14b1a63a) fixes the repository inputs. The settings were pushed before new Project 4 analysis. This is a repository record after exploratory work, not an independent registry or a blind test. No results are reported here.
+[Registered settings at fc3528a1bee2beb3ee01b1f14365e7b29787b948](https://github.com/hsfhmmni/uniten-projects/blob/fc3528a1bee2beb3ee01b1f14365e7b29787b948/04-energy-economy/settings.json) are the controlling rules. The [starting revision](https://github.com/hsfhmmni/uniten-projects/tree/1c4d7ab9c6814951d5184dde1de63e1b14b1a63a) fixes the repository inputs. The settings were pushed before new Project 4 analysis. This is a repository record after exploratory work, not an independent registry or a blind test. [Phase 06 findings and all 21 tables](RESULTS.md) are available in the companion report.
 
 ## The main monthly question
 
@@ -56,3 +56,11 @@ Earlier work reported a correlation of +0.766 over 72 months, −0.145 after exc
 The validation jobs recorded checksums for external files but did not preserve permanent copies. Verify these before analysis. If a file changes, preserve both versions where available, document the revision and stop the affected question until the decision is recorded.
 
 No post-registration amendments at this checkpoint. For each later change append the date, question, rule before and after, reason, results already seen and commit. Keep any original result or explain why it cannot be computed. Mark changes made after examining results as post hoc.
+
+## Phase 06 | 19 December 2026
+
+[Results, tables and limitations](RESULTS.md) · [Input manifest](validation/phase5-manifest.json) · [Analysis run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50464794663)
+
+The initial rebuild stopped at the annual changes checksum before estimating results. The runner configuration in [bdb3dc4](https://github.com/hsfhmmni/uniten-projects/commit/bdb3dc4cfd0abd783ddb7f6e5e436802d6d0892f) added a diagnostic comparison and a fallback for numerical portability. The successful run matched the frozen registration and all 14 table fingerprints on the native build. The fallback was not used. No change to the registration, exclusion rules, estimates or required fingerprints. The cause of the prior mismatch remains unknown.
+
+The strongest limitation is sample sensitivity. The commercial coefficient changes sign in the pandemic-excluded subset even though the difference between the two coefficients stays positive. No Phase 07 forecasts or scores are included.
