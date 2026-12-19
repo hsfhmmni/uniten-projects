@@ -50,6 +50,15 @@ with sync_playwright() as pw:
             assert page.evaluate("document.fonts.ready.then(()=>document.fonts.check('16px \"Public Sans\"'))")
             page.set_viewport_size(opts["viewport"])
             page.wait_for_timeout(480)
+            if suffix:
+                for region in page.locator('.scroll').all():
+                    region.focus()
+                    assert region.evaluate('el => el === document.activeElement')
+                    if region.evaluate('el => el.scrollWidth > el.clientWidth'):
+                        page.keyboard.press('ArrowRight')
+                        page.wait_for_function('el => el.scrollLeft > 0', arg=region.element_handle())
+                        region.evaluate('el => el.scrollLeft = 0')
+                print('PASS table keyboard access', engine)
             if engine=='chromium':
                 page.add_script_tag(path='node_modules/axe-core/axe.min.js')
                 issues=page.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary])""")
