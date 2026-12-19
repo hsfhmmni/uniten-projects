@@ -5,7 +5,7 @@
 <style>
 @font-face{font-family:"Public Sans";font-weight:100 900;src:url(../../02-electricity-forecast/assets/fonts/public-sans.woff2) format('woff2')}
 *{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:#f6f6ef;color:#132f37;font:16px/1.54 "Public Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
-header.ground{--gr-a:#073940;--gr-b:#09444a;--gr-ink:#76bab2;background-color:#073940;color:white}
+header.ground{overflow:hidden;--gr-a:#073940;--gr-b:#09444a;--gr-ink:#76bab2;background-color:#073940;color:white}
 .wrap,main,footer{max-width:1110px;margin:auto;padding:0 26px}header .wrap{padding-block:46px 56px}
 h1,h2,h3,p{margin:0 0 14px}h1,h2{line-height:1.08;letter-spacing:-.044em}h1{font-size:clamp(38px,6vw,70px);max-width:800px}h2{font-size:clamp(27px,4vw,39px)}h3{font-size:19px;margin-top:22px}p{max-width:76ch}header p{font-size:19px;max-width:620px;color:#daeeea}
 .tag,small{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#11655c}.tag{margin-bottom:13px}header .tag{color:#baf1ca}
@@ -14,7 +14,7 @@ a{color:#00645e;text-underline-offset:4px}button,select{font:inherit;font-size:1
 section{padding:38px 0;border-bottom:1px solid #bfd1cb}section:first-child{padding-top:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0}.tile,figure,details,.note{background:white;border:1px solid #ccd9d2;border-radius:10px;padding:19px;margin:0;min-width:0}.tile{border-top:4px solid #097369}.tile strong{display:block;font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;color:#075852}.tile p{margin:0;font-size:15px}
 .controls{margin:20px 0;align-items:flex-end}label{display:grid;gap:5px;font-size:14px;font-weight:650;min-width:0}.controls label{flex:1 1 175px}.controls label.check{display:flex;align-items:center;min-height:44px}input{width:20px;height:20px;accent-color:#006b64;flex:none}
-figure{margin:15px 0}figcaption{font-size:18px;font-weight:700;margin-bottom:8px}svg{width:100%;display:block;overflow:visible}svg text{font:13px "Public Sans",Arial,sans-serif;fill:#385860}.legend{font-size:14px;margin-block:8px}.legend span:before{display:inline-block;content:"";width:18px;border-top:4px solid var(--c);margin-right:6px;vertical-align:middle}
+figure{margin:15px 0}figcaption{font-size:18px;font-weight:700;margin-bottom:8px}svg{width:100%;display:block;overflow:hidden}.controls select{min-width:0;width:100%}.controls label{grid-template-columns:minmax(0,1fr)}.controls .check{overflow-wrap:anywhere}section,figure,details,.wrap{min-width:0;overflow-wrap:anywhere}svg text{font:13px "Public Sans",Arial,sans-serif;fill:#385860}.legend{font-size:14px;margin-block:8px}.legend span:before{display:inline-block;content:"";width:18px;border-top:4px solid var(--c);margin-right:6px;vertical-align:middle}
 .read{padding:10px 12px;background:#edf5ef;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-radius:5px;font-size:14px}.read label{display:flex;align-items:center}.read output{flex:1 1 190px}.note{margin-top:14px;background:#fff4db;border-color:#e6cb92}
 details{padding:12px 15px;margin:12px 0}summary{cursor:pointer;font-weight:650;padding:6px}.scroll{overflow:auto;max-height:440px;margin:12px 0}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}td,th{padding:10px;border-bottom:1px solid #d6e1dd}th{background:#eaf1eb}th:first-child,td:first-child{text-align:left}thead th{position:sticky;top:0}tbody tr:hover{background:#eef6f4}
 .heat{display:grid;gap:4px;grid-template-columns:1.2fr repeat(4,1fr);margin:18px 0;max-width:780px;align-items:center;text-align:center}.heat b{font-size:14px}.heat button{padding:10px 0;width:100%;border:1px solid transparent;font-weight:700}.heat button[aria-pressed=true]{border:3px solid #091e25}
@@ -61,7 +61,7 @@ function stats(x,y){
 }
 function plot(id){
  let {labels,rows:r,scatter:s}=plots[id],box=$('svg'+id);if(!box)return;
- let W=Math.max(260,Math.floor(box.clientWidth)),H=W<510?247:300,L=52,R=W-26,B=H-31,T=15;
+ let W=Math.max(260,Math.floor(box.clientWidth)),H=W<510?247:300,L=54,R=W-32,B=H-31,T=15;
  let x=r.map((v,i)=>s?v[1]:i),y=s?r.map(v=>v[2]):r.flatMap(v=>v.slice(1));
  let lo=Math.min(...x),hi=Math.max(...x),mn=Math.min(...y),mx=Math.max(...y),pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
  let X=v=>L+(v-lo)/(hi-lo)*(R-L),Y=v=>B-(v-mn)/(mx-mn)*(B-T);
