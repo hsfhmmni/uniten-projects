@@ -70,3 +70,9 @@ The strongest limitation is sample sensitivity. The commercial coefficient chang
 [All forecasting results and individual errors](FORECASTS.md) · [Registered forecasting run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50465536069) · [Forecast code](src/forecast.py)
 
 All 14 input hashes matched. There were 20 annual targets and 24 monthly targets evaluated at three horizons and two availability delays. Prediction replays passed for all dates. All eight slots were retained for Holm adjustment. Both twelve-month tests were withheld as planned. The only adjusted comparison below 0.05 was the three-month random forest with a two-month delay, against its paired baseline. The test does not establish superiority over a seasonal forecast. Realised future GDP was restricted to the annual what-if scenario. Published GDP forecasts remained retrospective because other inputs can reflect revisions. No tuning, extra hypothesis tests or amendments.
+
+## Phase 08 | 19 December 2026
+
+[ASEAN report and international data limitations](ASEAN.md) · [Regional dashboard](output/asean.html) · [Regional data checks](https://github.com/hsfhmmni/uniten-projects/actions/runs/50467790284) · [Chrome checks](https://github.com/hsfhmmni/uniten-projects/actions/runs/50468050570)
+
+The original workplan’s regional comparison extends the earlier Q8 report. All 408 annual intensity measurements and six electricity slopes matched Phase 06. No registered rules changed. After seeing the Phase 06 and 07 results, [2c2eeea](https://github.com/hsfhmmni/uniten-projects/commit/2c2eeea5acad58acf4e69548f7bd0acf674d2bd9) added post-hoc descriptive comparisons to address the original workplan. These include annual ranks, growth in output and per-person use, primary energy slopes, comparisons of decoupling and panel feasibility. The growth classification applies Q1’s categories to international totals. No pooled model, additional significance test or forecast was run.
