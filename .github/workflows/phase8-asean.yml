@@ -1,0 +1,38 @@
+name: Phase 08 ASEAN comparison
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths:
+      - '.github/workflows/phase8-asean.yml'
+      - '04-energy-economy/src/asean.py'
+      - '04-energy-economy/src/prepare.py'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Verify the registration and base files
+        run: |
+          git diff --exit-code fc3528a1bee2beb3ee01b1f14365e7b29787b948 -- 04-energy-economy/settings.json 01-energy-dashboard/data 02-electricity-forecast/data
+      - name: Install input readers
+        run: |
+          python -m pip install -q pandas==3.1.2 numpy==2.5.5 pyarrow==26.0.1 requests openpyxl
+      - name: Rebuild only the regional data and check the frozen fingerprint
+        run: |
+          python -u 04-energy-economy/src/asean.py build
+          sha256sum build/results/*.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: phase8-results
+          path: build/results/*.csv
+          if-no-files-found: error
+          retention-days: 90
