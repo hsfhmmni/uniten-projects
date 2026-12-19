@@ -64,3 +64,9 @@ No post-registration amendments at this checkpoint. For each later change append
 The initial rebuild stopped at the annual changes checksum before estimating results. The runner configuration in [bdb3dc4](https://github.com/hsfhmmni/uniten-projects/commit/bdb3dc4cfd0abd783ddb7f6e5e436802d6d0892f) added a diagnostic comparison and a fallback for numerical portability. The successful run matched the frozen registration and all 14 table fingerprints on the native build. The fallback was not used. No change to the registration, exclusion rules, estimates or required fingerprints. The cause of the prior mismatch remains unknown.
 
 The strongest limitation is sample sensitivity. The commercial coefficient changes sign in the pandemic-excluded subset even though the difference between the two coefficients stays positive. No Phase 07 forecasts or scores are included.
+
+## Phase 07 | 19 December 2026
+
+[All forecasting results and individual errors](FORECASTS.md) · [Registered forecasting run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50465536069) · [Forecast code](src/forecast.py)
+
+All 14 input hashes matched. There were 20 annual targets and 24 monthly targets evaluated at three horizons and two availability delays. Prediction replays passed for all dates. All eight slots were retained for Holm adjustment. Both twelve-month tests were withheld as planned. The only adjusted comparison below 0.05 was the three-month random forest with a two-month delay, against its paired baseline. The test does not establish superiority over a seasonal forecast. Realised future GDP was restricted to the annual what-if scenario. Published GDP forecasts remained retrospective because other inputs can reflect revisions. No tuning, extra hypothesis tests or amendments.
