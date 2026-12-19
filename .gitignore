@@ -13,3 +13,32 @@ desktop.ini
 
 # Checkpoints of the robustness run, deleted when it finishes
 03-ringgit-forecast/output/robustness_work/
+
+# Project 4 local replays (root only). Keep published project folders tracked.
+/prepared/
+/prepared-native/
+/associations/
+/forecasts/
+/regional-build/
+/fit-1/
+/fit-3/
+/fit-6/
+/fit-12/
+/run1.csv
+/run3.csv
+/run6.csv
+/run12.csv
+/results/
+/extension-data/
+/audit-results/
+
+# Local packaging, browser previews and test environments
+/portable/
+/briefing/
+/site-check/
+/check-375.png
+/check-1440.png
+/preview.pdf
+/env/
+node_modules/
+.pytest_cache/
