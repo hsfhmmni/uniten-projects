@@ -29,7 +29,7 @@ Real gross domestic product (GDP) measures economic output after allowing for ch
 
 Q5 uses the national logarithmic mean Divisia index. The identity is **energy = population × real GDP per person × energy per unit of real GDP**. Assign each annual change to the three factors and check that the contributions add back to the observed change. Report negative contributions too. This accounts for changes without identifying their causes. Sector GDP starts in 2015 and the categories do not match household and transport use. The industry breakdown is therefore excluded.
 
-[Project 1](../01-energy-dashboard/data/clean) supplies the overlapping clean values. Check the archived annual files before extending them. Published national totals differ in 28 years. In 1996 the [Energy Commission handbook](https://www.st.gov.my/sites/default/files/2026-02/Malaysia_Energy_Statistics_Handbook_2023.pdf#page=55) shows a combined residential and commercial figure that accounts for a gap of 1,755 thousand tonnes of oil equivalent. The reason is unresolved. The commodity total is the primary source. Show the sector total alongside it throughout Q1 and Q5. Preserve disagreements and the [2012 fishery reporting change](https://www.st.gov.my/sites/default/files/2026-02/National-Energy-Balance-2012.pdf#page=9).
+[Project 1](../01-energy-dashboard/data/clean) supplies the overlapping clean values. Check the archived annual files before extending them. Published national totals differ in 28 years. In 1996 the [Energy Commission handbook](https://www.st.gov.my/sites/default/files/2026-02/Malaysia_Energy_Statistics_Handbook_2023.pdf#page=55) shows a combined residential and commercial figure that accounts for a gap of 1,755 thousand tonnes of oil equivalent. The reason is unresolved. The commodity total is the primary source. Show the sector total alongside it throughout Q1 and Q5. Preserve disagreements and the [2012 fishery reporting change](https://www.st.gov.my/contents/publications/statistics_electricity/National%20Energy%20Balance%202012.pdf#page=9).
 
 ### Monthly activity
 
@@ -116,7 +116,7 @@ Score the mean absolute error and square root of the mean squared error. Use pai
 
 ## Reproducing the outputs
 
-From the repository root in a disposable checkout, use a new output directory for each independent build. The original preparation and model jobs used Python 3.15. The audit and documentation environment targets Python 3.13 on Linux. [Direct dependency pins](requirements.txt) cover this project, with the original numerical model pins shared with Project 2. The briefing build uses LibreOffice Impress and Liberation Sans in addition to the Python packages. The dependency resolution check is separate from fresh-environment execution.
+From the repository root in a disposable checkout, use a new output directory for each independent build. The original preparation and model jobs used Python 3.15. The audit and documentation environment targets Python 3.13 on Linux. [Direct dependency pins](requirements.txt) cover this project, with the original numerical model pins shared with Project 2. The briefing build uses LibreOffice Impress and Liberation Sans in addition to the Python packages. Phase 13 tested fresh installations. The browser check uses Playwright 1.66.1 because the earlier 1.56.0 environment could not reliably open the offline page.
 
 ```sh
 python -m pip install -r 04-energy-economy/requirements.txt
