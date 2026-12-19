@@ -1,0 +1,46 @@
+name: Project 4 evidence checks
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase13-evidence.yml','04-energy-economy/tests/test_headlines.py']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          python 04-energy-economy/tests/test_headlines.py -v
+          python - <<'PY'
+          import re, subprocess
+          from pathlib import Path
+          root=Path('04-energy-economy')
+          files=list(root.rglob('*.md'))
+          links=set()
+          for path in files:
+              for url in re.findall(r'\]\(([^)]+)\)',path.read_text()):
+                  links.add(url)
+                  if not url.startswith(('http','#')):
+                      assert (path.parent/url.split('#')[0]).exists(),(path,url)
+          for url in links:
+              match=re.search(r'hsfhmmni/uniten-projects/(?:commit|blob|tree)/([a-f0-9]{40})(?:$|/)',url)
+              if match:
+                  subprocess.run(['git','cat-file','-e',match[1]+'^{commit}'],check=True)
+          print('PASS',len(files),'documents',len(links),'unique targets. Checked local files and commit identifiers.')
+          PY
+      - if: always()
+        run: |
+          python - <<'PY'
+          import urllib.request as net
+          for tail in ['01-energy-dashboard/','04-energy-economy/']:
+              try:
+                  with net.urlopen('https://hsfhmmni.github.io/uniten-projects/'+tail,timeout=20) as r:
+                      print('SITE',tail,r.status,r.read(200)[:60])
+              except OSError as e:
+                  print('SITE',tail,str(e))
+          PY
