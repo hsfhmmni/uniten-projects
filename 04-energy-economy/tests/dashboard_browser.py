@@ -17,6 +17,7 @@ with sync_playwright() as pw:
         for url in [(root/'index.html').resolve().as_uri(),file.as_uri()]:
             page.goto(url)
             page.wait_for_selector('#s13')
+            page.wait_for_function("document.querySelectorAll('main figure svg').length === 5")
             assert page.locator('section').count()==13
             print('Charts',ev("Array.from(document.querySelectorAll('main figure svg')).map(s=>s.parentElement.id)"),errors)
             assert page.locator('main figure svg').count()==5,errors
@@ -28,8 +29,9 @@ with sync_playwright() as pw:
             assert not errors,errors
         for w in [320,375,430,768,1440]:
             page.set_viewport_size(dict(width=w,height=850))
-            page.wait_for_timeout(350)
-            assert ev('document.documentElement.scrollWidth<=innerWidth'),w
+            page.wait_for_timeout(600)
+            overflow=ev("""() => [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+0.5&&!e.closest('.scroll')).map(e=>[e.tagName,e.id,e.className.toString(),e.getBoundingClientRect().right]).slice(0,8)""")
+            assert ev('document.documentElement.scrollWidth<=innerWidth'),(w,overflow)
             assert ev("Array.from(document.querySelectorAll('svg')).every(s=>!s.innerHTML.includes('NaN')&&s.clientWidth>220)")
             assert ev("document.fonts.check('16px \"Public Sans\"')")
             if engine=='chromium' and w in [375,1440]:
