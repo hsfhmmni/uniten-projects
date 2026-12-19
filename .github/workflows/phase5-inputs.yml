@@ -1,0 +1,60 @@
+name: Prepare Project 4 inputs
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths:
+      - '.github/workflows/phase5-inputs.yml'
+      - '04-energy-economy/src/prepare.py'
+      - '04-energy-economy/tests/test_inputs.py'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Verify the registration and base files
+        run: |
+          git diff --exit-code fc3528a1bee2beb3ee01b1f14365e7b29787b948 -- 04-energy-economy/settings.json 01-energy-dashboard/data 02-electricity-forecast/data
+      - name: Install input readers
+        run: |
+          python -m pip install -q pandas==3.1.2 numpy==2.5.5 pyarrow==26.0.1 requests openpyxl
+      - name: Prepare and check tables
+        run: |
+          python -u 04-energy-economy/src/prepare.py build
+          python -m pip freeze > build/environment.txt
+          cat build/manifest.json
+      - name: Seal source and table archives
+        run: |
+          set -eo pipefail
+          if ! command -v age; then
+            sudo apt-get update -qq
+            sudo apt-get install -y age
+          fi
+          recipient='ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDFV9lsxOJLE1dpLd4OHjYL+im9SwdQAMcvL7twtPoDozKD9hFf4t2bzch38H68StaxffbBjyJhyDn9BSv+gjm/WEkAnjz9ZUapgafnb9ZAogCRkiu45Q9KNuwLxZGTbVUFGTxpzmA+2oMNUeJeQuaYzaF0TCOAD/4sh7cAKxWxL40An3dQ6JIyw+ESfYPbZIeyEp1CgjpFhK5o43VXKVC7vPqrWZn0VWOH+e1dVkWB1WCLs5CRH+b3x2zUoCSsySUqjG6B2cClbwnzPME1l9EAiu5LdJsmHMhd5LbQhtEWU9At0sBqWWX52Y0/3k9XUrXIzfINCk2kjlJ9qmisxeA1uT0Nvkbbe93C0zxh2seIFtFfrmKyR03ksUVeO260laXM0Pl9hNaoyhWXgPSNmMukmmNooysyfQj8IRAmD7EsyTQdHrKjBiULYlS9Q2ZFr6kSP7NdJGF5MsXk84XRW22Ij8BMd8XwgDMImHkT8f5KDJ/+ItXLddA0WtMdQXnaJhE='
+          tar -C build -cf - tables manifest.json environment.txt | age -r "$recipient" -o tables.tar.age
+          tar -C build -cf - sources manifest.json | age -r "$recipient" -o sources.tar.age
+          sha256sum *.tar.age
+      - uses: actions/upload-artifact@v7
+        with:
+          name: phase5-prepared
+          path: |
+            tables.tar.age
+            build/manifest.json
+            build/environment.txt
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: phase5-sources
+          path: sources.tar.age
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
