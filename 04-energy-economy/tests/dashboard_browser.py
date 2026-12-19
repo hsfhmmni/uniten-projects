@@ -18,7 +18,8 @@ with sync_playwright() as pw:
             page.goto(url)
             page.wait_for_selector('#s13')
             assert page.locator('section').count()==13
-            assert page.locator('svg').count()==5
+            print('Charts',ev("Array.from(document.querySelectorAll('main figure svg')).map(s=>s.parentElement.id)"),errors)
+            assert page.locator('main figure svg').count()==5,errors
             assert page.locator('details').count()==14,page.locator('details').count()
             assert '0.662 to 0.175' in page.inner_text('#s12')
             assert '9.71%' in page.inner_text('#s1')
