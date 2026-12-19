@@ -1,0 +1,41 @@
+name: Score the separate forecast extension
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/phase9-score.yml','04-energy-economy/extension/score.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 50469556346
+          github-token: ${{ github.token }}
+          pattern: forecasts-*
+          merge-multiple: true
+      - run: |
+          git diff --exit-code 13a4120fe858e2e8c546df4ef284fc03b95b4ffa -- 04-energy-economy/extension/fit.py 04-energy-economy/extension/PLAN.md 04-energy-economy/settings.json 04-energy-economy/FORECASTS.md 04-energy-economy/RESULTS.md framework
+          echo 'b3fe25e67a7072798f1f93029265f8d001bbb842252fc9af6f2b9fc1cb9a0a63  run12.csv' | sha256sum -c -
+          echo 'ec81e2eb77a8eb430c54657197f616058f59edc011072cf9dd7ad09f1c5bfe87  run3.csv' | sha256sum -c -
+          echo '980e27f8d430a9dfecf87602b7100cb818a84679f6545f9bc85211adff9b0819  run1.csv' | sha256sum -c -
+          echo 'ac7e5fb36642c15a884382a1f23183700c8ebeaddf57b6ed122c49e1880b0e4a  run6.csv' | sha256sum -c -
+          python -m pip install -q -r 02-electricity-forecast/requirements.txt
+          python -u 04-energy-economy/extension/score.py
+          sha256sum results/*.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: phase9-extension
+          path: results/*.csv
+          retention-days: 90
+          if-no-files-found: error

@@ -1,0 +1,53 @@
+name: Phase 06 registered analysis
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths:
+      - '.github/workflows/phase6-analysis.yml'
+      - '04-energy-economy/src/analyse.py'
+      - '04-energy-economy/tests/test_analysis.py'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Verify the registration and base files
+        run: |
+          git diff --exit-code fc3528a1bee2beb3ee01b1f14365e7b29787b948 -- 04-energy-economy/settings.json 01-energy-dashboard/data 02-electricity-forecast/data
+      - name: Install input readers
+        run: |
+          python -m pip install -q pandas==3.1.2 numpy==2.5.5 pyarrow==26.0.1 requests openpyxl
+      - name: Prepare and check tables
+        run: |
+          python -u 04-energy-economy/src/prepare.py build
+          lscpu | grep 'Model name'
+          diff_tables() {
+            python -c "import json; t=lambda p:json.load(open(p))['tables']; a=t('04-energy-economy/validation/phase5-manifest.json'); b=t('build/manifest.json'); changed=[k for k in a if a[k]!=b[k]]; print('Changed tables',changed); exit(bool(changed))"
+          }
+          if ! diff_tables; then
+            mv build build-native
+            mkdir build
+            cp -r build-native/sources build/
+            NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX python -u 04-energy-economy/src/prepare.py build
+            diff_tables
+          fi
+          python 04-energy-economy/tests/test_prepared.py build
+      - name: Verify frozen tables and run 06A to 06I
+        run: |
+          python -u 04-energy-economy/src/analyse.py build results
+          sha256sum results/*.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: phase6-results
+          path: results/*.csv
+          if-no-files-found: error
+          retention-days: 90

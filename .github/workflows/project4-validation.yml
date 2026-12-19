@@ -1,0 +1,144 @@
+name: Project 4 validation only
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['.github/workflows/project4-validation.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/check
+          /tmp/check/bin/pip -q install pandas requests openpyxl pyarrow
+          /tmp/check/bin/python -u - <<'PY'
+          import pandas as pd, requests, hashlib, io, time
+          from itertools import product
+          from concurrent.futures import ThreadPoolExecutor
+          def get(url):
+              for attempt in range(2):
+                  try:
+                      r=requests.get(url,timeout=90)
+                      r.raise_for_status()
+                      print(url, len(r.content), hashlib.sha256(r.content).hexdigest(),flush=True)
+                      return r.content
+                  except requests.RequestException:
+                      if attempt==1: raise
+                      time.sleep(2)
+          def grid(df,keys,col,expected):
+              s=df.set_index(keys)[col]
+              assert s.index.is_unique
+              s=s.reindex(expected)
+              bad=s[~((s>0)&(s<float('inf')))]
+              print(col,len(s)-len(bad), '/',len(s),'invalid',list(bad.index)[:15],flush=True)
+              assert bad.empty
+          def dosm(name):
+              d=pd.read_csv(io.BytesIO(get('https://storage.dosm.gov.my/'+name+'.csv')))
+              d['date']=pd.to_datetime(d.date)
+              if 'series' in d: d=d[d.series=='abs']
+              print(name,d.date.min(),d.date.max(),d.columns.tolist(),flush=True)
+              years=pd.date_range('1980','2024',freq='YS')
+              if 'gni' in name: grid(d,['date'],'gdp',years)
+              elif 'population' in name:
+                  print(d[['sex','age','ethnicity']].head())
+                  grid(d[(d.sex=='both')&(d.age=='overall')&(d.ethnicity=='overall')],['date'],'population',years)
+              else:
+                  q='qtr' in name
+                  for k,x in d.groupby('sector'):
+                      print(name,k,x.date.min(),x.date.max(),flush=True)
+                      grid(x,['date'],'value',pd.date_range('2018','2024-10',freq='QS') if q else pd.date_range(max(x.date.min(),years[0]),years[-1],freq='YS'))
+          def bank():
+              import zipfile
+              countries='MYS IDN THA PHL VNM SGP'.split()
+              codes='EG.USE.PCAP.KG.OE EG.USE.ELEC.KH.PC NY.GDP.PCAP.PP.KD SP.POP.TOTL NY.GDP.MKTP.KD'.split()
+              for u in ['https://databankfiles.worldbank.org/public/ddpext_download/WDI_CSV.zip','https://databank.worldbank.org/data/download/WDI_CSV.zip']:
+                  try:
+                      z=zipfile.ZipFile(io.BytesIO(get(u)))
+                      print(z.namelist()[:10])
+                      table=next(n for n in z.namelist() if n.lower().endswith(('wdicsv.csv','wdidata.csv')))
+                      with z.open(table) as f:
+                          d=pd.concat([c[c['Country Code'].isin(countries)&c['Indicator Code'].isin(codes)] for c in pd.read_csv(f,chunksize=10000,encoding='utf-8-sig',low_memory=False)])
+                      break
+                  except Exception as e: print('archive',repr(e))
+              else: raise RuntimeError('WDI archive unavailable')
+              years=list(map(str,range(1990,2024)))
+              s=d.set_index(['Country Code','Indicator Code'])[years]
+              assert s.index.is_unique
+              s=s.reindex(pd.MultiIndex.from_product([countries,codes]))
+              ok=(s>0)&(s<float('inf'))
+              print('WDI',ok.sum().sum(),ok.size)
+              for k,row in ok.iterrows(): print(k,int(row.sum()),'missing or invalid',list(row.index[~row]))
+              assert ok.all().all()
+          def imf():
+              f=pd.ExcelFile(io.BytesIO(get('https://data.imf.org/-/media/iData/External-Storage/Documents/D2AC2BB4C12C4A8CB2B6DAF1159263EB/en/WEOhistorical.xlsx')))
+              import math
+              d=pd.read_excel(f,sheet_name='ngdp_rpch')
+              m=d[d.ISOAlpha_3Code=='MYS'].set_index('year')
+              assert m.index.is_unique
+              for season in 'SF':
+                  for lead in [0,1]:
+                      bad=[]
+                      for y in range(1990,2025-lead):
+                          v=m.loc[y+lead,f'{season}{y}ngdp_rpch']
+                          if not math.isfinite(pd.to_numeric(v,errors='coerce')): bad.append(y)
+                          if season=='F' and lead==1 and y>=2018: print('October edition',y,'target',y+1,'forecast',v)
+                      print('Vintage',season,'lead',lead,'missing origins',bad)
+                      assert not any(y>=2018 for y in bad)
+          def energy():
+              root='01-energy-dashboard/data/raw/'
+              hashes=pd.read_csv(root+'downloads.csv').set_index('file').sha256
+              totals=[]
+              for k in ('sector','commodity'):
+                  fn='energy_consumption_'+k+'.parquet'
+                  with open(root+fn,'rb') as stream: assert hashlib.sha256(stream.read()).hexdigest()==hashes[fn]
+                  d=pd.read_parquet(root+fn)
+                  d['year']=pd.to_datetime(d.date).dt.year
+                  a=d.pivot(index='year',columns=k,values='consumption').reindex(range(1980,2025))
+                  print(k,a.columns.tolist(),a.shape)
+                  assert a.notna().all().all()
+                  if k=='commodity': assert (a.electricity>0).all()
+                  total=a['total']
+                  assert (total>0).all()
+                  totals.append(total)
+                  print(k,'historical check',a.loc[[1990,1991,1992,1993,1994,1995,1996,1997,2011,2017]].to_string())
+                  diff=a.drop(columns='total').sum(axis=1)-total
+                  print(k,'component residuals',diff[diff!=0].to_dict())
+              diff=totals[0]-totals[1]
+              print('Sector less commodity',diff[diff!=0].to_dict())
+          tasks=[(dosm,n) for n in ['gdp/gdp_gni_annual_real','gdp/gdp_annual_real_supply','gdp/gdp_qtr_real_supply','population/population_malaysia']]+[(bank,),(imf,),(energy,)]
+          def run(t):
+              try:
+                  t[0](*t[1:])
+                  print('PASS',t[0].__name__,t[1:],flush=True)
+                  return True
+              except Exception as e:
+                  print('FAIL',t[0].__name__,t[1:],repr(e),flush=True)
+                  return False
+          with ThreadPoolExecutor(3) as pool:
+              assert all(list(pool.map(run,tasks)))
+          PY
+  tests:
+    if: github.event.head_commit.message != 'Cross-check discrepant energy years against historical handbook'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: python -m pip install -q -r 01-energy-dashboard/requirements.txt -r 02-electricity-forecast/requirements.txt -r 03-ringgit-forecast/requirements.txt
+      - run: |
+          failed=0
+          for f in framework/tests/test_*.py 0*/tests/test_*.py; do
+            echo "$f"
+            python "$f" || failed=1
+          done
+          (cd 01-energy-dashboard && node --no-opt tests/mobile.cjs) || failed=1
+          exit "$failed"

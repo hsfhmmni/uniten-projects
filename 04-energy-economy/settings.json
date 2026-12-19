@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "phase": 4,
+  "project": "Malaysia’s energy use and economy",
+  "base_commit": "1c4d7ab9c6814951d5184dde1de63e1b14b1a63a",
+  "primary": "Q3",
+  "pillars": {
+    "development": [
+      "Q1",
+      "Q2",
+      "Q5"
+    ],
+    "activity": [
+      "Q3",
+      "Q4",
+      "Q9",
+      "Q10"
+    ],
+    "prediction": [
+      "Q6A",
+      "Q6B",
+      "Q7"
+    ],
+    "regional": [
+      "Q8"
+    ]
+  },
+  "integrity": {
+    "scope": "Prospective decisions after exploratory exposure. No blind replication or causal claims.",
+    "prior": "Reported Pearson +0.766 on 72 months and -0.145 on 36, rank +0.440 and adjusted +0.815. Exact definitions unverified. These are not estimates of the Q3 contrast. Earlier Project 2 scores and historical source discrepancies were seen.",
+    "changes": "Keep this version immutable. Before running an amendment, record its date, rationale, affected questions and information already seen. Preserve the original outcome or explain why unavailable. Label changes after results post hoc and all unlisted analyses exploratory.",
+    "publication": "Report null, negative, unstable and unavailable results, denominators, omissions and unrounded calculations. No selection by fit. No 2025 extension."
+  },
+  "data": {
+    "annual": [
+      1980,
+      2024
+    ],
+    "monthly": [
+      "2018-01",
+      "2024-12"
+    ],
+    "regional": [
+      1990,
+      2023
+    ],
+    "external_sha256": {
+      "https://storage.dosm.gov.my/gdp/gdp_gni_annual_real.csv": "cc210e953e35f749c9ec6f4790ba90645f5085c3c308b3258044b5d346271343",
+      "https://storage.dosm.gov.my/population/population_malaysia.csv": "ed287ef3277e96e74d27fd65f2dc4ab88b37817780e265e11b0d478e6bc9fe04",
+      "https://data.imf.org/-/media/iData/External-Storage/Documents/D2AC2BB4C12C4A8CB2B6DAF1159263EB/en/WEOhistorical.xlsx": "6b15feaec5d77201a496b44bce59138586e3c9fd32531bcdd60d273879691b84",
+      "https://databankfiles.worldbank.org/public/ddpext_download/WDI_CSV.zip": "f7354ba43bff804fcaf52592c6847b843501e6042cfdf7ae23f30dffd33a5ccb"
+    },
+    "policy": "Use base_commit files. Verify Project 1 downloads.csv hashes. For external files record retrieval time, URL, units, licence and SHA-256. Require pinned version or documented amendment before using a revision. Do not edit raw data. Stop affected question for unexpected missing, duplicate, nonfinite or misaligned keys, invalid log inputs or zero denominators. No interpolation, clipping or silent year drops.",
+    "annual_inputs": "Use 01-energy-dashboard/data/clean energy_consumption_commodity and energy_consumption_sector for 2018–24, verifying overlap to 1e-6 with matching archived Parquets before extending to 1980. E = published commodity total including non-energy uses in thousand tonnes of oil equivalent. S = sector total. X = commodity electricity component. Y = gdp_gni_annual_real series abs, gdp in millions of 2015 ringgit. P = population_malaysia both/overall/overall times 1000 people.",
+    "monthly_inputs": "Read 01-energy-dashboard/data/clean/electricity_consumption.csv local, local_commercial and local_domestic in million kilowatt-hours. Verify 252 matches to 02-electricity-forecast/data/clean/monthly.csv total, commercial and domestic to 1e-6. M = ipi_manufacturing, manufacturing section C of the Industrial Production Index. Exclude headline production. Controls from drivers.csv. Match exact calendar dates.",
+    "growth": "Monthly g(Z,t) = 100*(Z[t]/Z[t-12 months]-1). Annual d(Z,y) = 100*ln(Z[y]/Z[y-1]). Form changes on full calendar before filtering. No bridging gaps.",
+    "flags": "List all E versus S discrepancies. Show 1990–96, 2011 and 2017 explicitly, the 2012 fishery coverage change and 2024 commodity rounding discrepancy of 2. Do not infer zero use from early sector zeros or splice corrected values."
+  },
+  "Q3": {
+    "role": "Sole primary monthly contrast. Evidence is conditional on this previously explored sample.",
+    "window": [
+      "2019-01",
+      "2024-12"
+    ],
+    "n": 72,
+    "estimand": "D = Pearson(g(M),g(local_commercial)) minus Pearson(g(M),g(local_domestic)). Report both signed coefficients and D on the same 72 dates. No absolute correlations. Commercial includes mining and industry. Domestic includes public lighting.",
+    "hypothesis": "Null D = 0. Expected D > 0. Use two-sided 95% interval. Lower bound above zero supports the direction, upper below zero indicates opposite, otherwise inconclusive. Require positive commercial coefficient to describe a positive business link.",
+    "bootstrap": {
+      "generator": "NumPy default_rng PCG64, reset for each block length",
+      "seed": 4103,
+      "draws": 10000,
+      "months": 12,
+      "sensitivity_months": [
+        6,
+        18
+      ],
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "algorithm": "Ordinary moving blocks of aligned triplets of growth values. Independently sample starts uniformly with replacement from 0 through n-L inclusive. Concatenate ceil(n/L) runs of length L without wrapping, truncate at n. Recompute both correlations in every draw. Use linear percentile quantiles. Report undefined draws, no replacements. Inconclusive if fewer than 95% valid or observed series constant. Approximate under dependence, with only six primary block lengths in the sample. No independent-correlation test."
+    }
+  },
+  "Q4": {
+    "role": "Descriptive",
+    "rule": "Show local group levels and year-on-year growth. Report mean growth by group and year 2019–24. Recompute Q3 coefficients and D excluding either endpoint in 2020 or 2021. Retain 2019, 2023 and 2024 only, 36 months. Show sign and change from full D. No causal or exclusion-sample significance claim."
+  },
+  "Q9": {
+    "role": "Descriptive stability",
+    "rule": "Repeat Q3 in every complete 36-calendar-month window ending Dec 2021 through Dec 2024 inclusive, stepping one month. Show all 37 D values, range and sign counts. No break search. Separately omit changes spanning Jan 2023 (the 12 target months of 2023), leaving 60. Flag directional sensitivity if any specified check reverses sign."
+  },
+  "Q10": {
+    "role": "Descriptive robustness",
+    "rule": "On the full Q3 dates repeat D with Spearman correlations using average ranks. Separately regress each growth series on the same intercept and 12-month differences of temperature in degrees Celsius, working_days and ramadan_share using ordinary least squares. Compute D from Pearson correlations between residuals. Require full rank. Also drop each calendar year in turn and show all six unadjusted D values. No adjustment chosen by result."
+  },
+  "Q1": {
+    "rule": "Report E/Y annually and percent change 100*(last/first-1) over 1980–2024 with E and Y changes alongside. Decline means lower endpoint intensity. Repeat for S/Y. For years with rising Y, identify falling E as absolute decoupling and rising E slower than Y as relative. Label flat E separately, other rising-output years as no decoupling, and flat or falling Y separately. Repeat classifications for S.",
+    "sensitivity": "Repeat endpoint comparison for 1997–2024. Show annual changes excluding either endpoint in 1990–96, 2011 or 2017 separately, without joining across holes. Report any disagreement, no source-independent direction where signs differ."
+  },
+  "Q2": {
+    "rule": "Fit d(X) on intercept and d(Y) by ordinary least squares over 44 changes, then separately for target years 1981–2002 and 2003–2024. Report slopes, later minus earlier slope, counts and fit. Repeat excluding 2020–22 targets. Descriptive short-run elasticity, no long-run equilibrium or causation claim."
+  },
+  "Q5": {
+    "rule": "Replace industry attribution with national additive logarithmic mean Divisia index. Identity E=P*(Y/P)*(E/Y). For each consecutive annual pair a,b and each factor F, contribution = L(Eb,Ea)*ln(Fb/Fa), where L(u,v)=(u-v)/ln(u/v), or u when equal. Sum contributions over all 44 transitions. Report population, real output per person and intensity contributions in energy units. Repeat entire identity for S. Intensity includes economic composition and technology.",
+    "check": "At each step and cumulatively require absolute residual <= 1e-9 times max(1, absolute start energy, absolute end energy). Otherwise stop Q5. No causal attribution or industry efficiency claim."
+  },
+  "Q6A": {
+    "targets": [
+      2005,
+      2024
+    ],
+    "rule": "Annual retrospective scenario for X. At end of December y-1 assume final annual history only through y-2. Fit least squares on target years k=1983 through y-2, expanding each year. Baseline d(X,k) on intercept and d(X,k-2). Augmented adds d(Y,k). Predict d(X,y) from d(X,y-2) with realised d(Y,y) for the augmented model. This is a what-if scenario. Also show zero growth benchmark. Score annual growth errors in percentage points."
+  },
+  "Q6B": {
+    "rule": "Use Q6A’s fitted augmented equation and replace only the target GDP input with 100*ln(1+f/100), where f is Malaysia’s following-year percentage growth forecast from IMF World Economic Outlook ngdp_rpch, ISOAlpha_3Code MYS, row year y and column F{y-1}ngdp_rpch. Use fall edition, never later revisions or spring substitutes. Require evidence of release by 31 Dec y-1 per origin. Report missing evidence and withhold the paired real-time claim. Show a separate vintage simulation across all 20 targets when cells are available. Compare Q6A and Q6B against the same baseline on identical dates. Retraining uses realised historical GDP. Other data are revised. Neither arm establishes real-time performance."
+  },
+  "Q7": {
+    "targets": [
+      "2023-01",
+      "2024-12"
+    ],
+    "horizons_months": [
+      1,
+      3,
+      12
+    ],
+    "outcome": "Local monthly electricity level in million kilowatt-hours. Direct horizon-specific fits. 24 targets per horizon, retrospective. Fixed common target window to allow at least 18 training rows even at 12 months.",
+    "clock": "At end of month o=t-h assume electricity and manufacturing available through o-2 months, temperature through o-1. Repeat with both electricity and manufacturing through o-3. These are assumed delays, not verified release histories. Build each training row at its own historical origin. Only labels through o-delay may train. Start with first complete row since Jan 2018. Require at least 18 eligible rows. If fewer, report that date as unavailable for both variants and show counts.",
+    "features": "For delay b, baseline uses local at o-b, o-b-1, o-b-2 and o-b-11, temperature at o-1 and sine and cosine of 2*pi*target month number/12. Augmented adds M at o-b and o-b-2 only. All offsets in calendar months. No realised target weather, retrospective holiday exceptions or unavailable data. Seasonal benchmark is the most recent observed same calendar month at or before o-b.",
+    "models": "Refit at every origin. Compare baseline and augmented versions of ridge regression with alpha 1, unpenalised intercept and training-only standardisation, and random forest regression with squared error, bootstrap sampling, all features, 100 trees, depth 4, minimum leaf 3 and mean predictions over seeds 0 through 4. No tuning. Use pinned Project 2 package versions. No feature selection or fuzzy ranking.",
+    "audit": "Assert identical target and training dates for each pair, correct lags and label cutoffs. Changing unavailable future rows must not alter predictions. Stop affected run on failure."
+  },
+  "forecast_scoring": {
+    "metrics": "Report mean absolute error (MAE), root mean squared error, yearly errors and paired absolute loss differences. Gain = MAE baseline minus MAE augmented, positive favours economics. Show every arm, horizon and benchmark. For Q7 distinguish beating the paired baseline from beating seasonal persistence.",
+    "tests": "Secondary diagnostics only. Import framework.significance.diebold_mariano on baseline and augmented absolute losses with horizon in observation steps. One fixed Holm family via framework.significance.holm contains Q6A and Q6B against baseline (h=1 annual), and the six Q7 model/horizon pairs at delay 2. Use two-sided adjusted threshold 0.05. Reserve p=1 for unavailable slots during correction, display as unavailable. Withhold tests for missing dates, undefined variance or fewer than max(20,3*h) errors. Thus 12-month results are descriptive. No tests for alternative delays. Small samples, nested models and overlapping forecasts limit inference. No significance claim from raw improvements alone."
+  },
+  "Q8": {
+    "countries": [
+      "MYS",
+      "IDN",
+      "THA",
+      "PHL",
+      "VNM",
+      "SGP"
+    ],
+    "indicators": [
+      "EG.USE.PCAP.KG.OE",
+      "EG.USE.ELEC.KH.PC",
+      "NY.GDP.PCAP.PP.KD",
+      "SP.POP.TOTL",
+      "NY.GDP.MKTP.KD"
+    ],
+    "rule": "Require all 1020 unique, positive, finite World Development Indicators cells in the pinned World Bank archive. For each country divide primary energy per person and separately electricity per person by real GDP per person at purchasing power parity. Scale per 1000 constant 2021 international dollars. Report annual series and endpoint percentage changes. Compare Malaysia with the unweighted median change of the other five. Use population to reconstruct total electricity and constant-dollar GDP for a descriptive within-country annual log-growth slope as in Q2 over 1991–2023. No pooled causal model. Never combine domestic final energy and international primary energy."
+  }
+}

@@ -1,0 +1,37 @@
+name: Exploratory forecast extension
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths: ['04-energy-economy/extension/fit.py','.github/workflows/phase9-fit.yml']
+permissions:
+  contents: read
+jobs:
+  fit:
+    strategy:
+      fail-fast: false
+      matrix:
+        horizon: [1, 3, 6, 12]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: |
+          git diff --exit-code 3e4f24a613cc53143ccf89e967fbc2016a88aef4 -- 04-energy-economy/settings.json 04-energy-economy/src 04-energy-economy/FORECASTS.md 04-energy-economy/validation 01-energy-dashboard/data 02-electricity-forecast/data framework
+          python -m pip install -q -r 02-electricity-forecast/requirements.txt requests
+          python -u 04-energy-economy/extension/fit.py build ${{ matrix.horizon }}
+          sha256sum run*.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: forecasts-${{ matrix.horizon }}
+          path: run*.csv
+          if-no-files-found: error
+          retention-days: 90

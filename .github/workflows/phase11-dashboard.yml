@@ -1,0 +1,38 @@
+name: Verify Project 4 dashboard
+on:
+  push:
+    branches: ['codex/04-energy-economy']
+    paths:
+      - '.github/workflows/phase11-dashboard.yml'
+      - '04-energy-economy/output/dashboard.html'
+      - '04-energy-economy/index.html'
+      - '04-energy-economy/src/dashboard.py'
+      - '04-energy-economy/tests/dashboard_browser.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python -u 04-energy-economy/src/dashboard.py
+      - run: |
+          python -m pip install -q playwright
+          python -m playwright install --with-deps chromium webkit > /tmp/browser-install.log
+          python -u 04-energy-economy/tests/dashboard_browser.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Malaysia-energy-economy-offline
+          path: portable/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-previews
+          path: |
+            check-*.png
+            preview.pdf

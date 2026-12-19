@@ -1,0 +1,282 @@
+{
+  "registration": "fc3528a1bee2beb3ee01b1f14365e7b29787b948",
+  "settings_sha256": "3bd2ee939533919c42e98d7a75aa269cc20c75422f520cc8eb09d5786ad4ca17",
+  "sources": [
+    {
+      "url": "https://storage.dosm.gov.my/gdp/gdp_gni_annual_real.csv",
+      "sha256": "cc210e953e35f749c9ec6f4790ba90645f5085c3c308b3258044b5d346271343",
+      "units": "million 2015 MYR",
+      "terms": "CC BY 4.0",
+      "cached": false,
+      "verified_utc": "2026-12-19T08:15:20.440255+00:00"
+    },
+    {
+      "url": "https://storage.dosm.gov.my/population/population_malaysia.csv",
+      "sha256": "ed287ef3277e96e74d27fd65f2dc4ab88b37817780e265e11b0d478e6bc9fe04",
+      "units": "thousand people",
+      "terms": "CC BY 4.0",
+      "cached": false,
+      "verified_utc": "2026-12-19T08:15:21.071375+00:00"
+    },
+    {
+      "url": "https://data.imf.org/-/media/iData/External-Storage/Documents/D2AC2BB4C12C4A8CB2B6DAF1159263EB/en/WEOhistorical.xlsx",
+      "sha256": "6b15feaec5d77201a496b44bce59138586e3c9fd32531bcdd60d273879691b84",
+      "units": "percent",
+      "terms": "https://www.imf.org/en/About/copyright-and-terms",
+      "cached": false,
+      "verified_utc": "2026-12-19T08:15:23.266261+00:00"
+    },
+    {
+      "url": "https://databankfiles.worldbank.org/public/ddpext_download/WDI_CSV.zip",
+      "sha256": "f7354ba43bff804fcaf52592c6847b843501e6042cfdf7ae23f30dffd33a5ccb",
+      "units": "kg oil equivalent/person, kWh/person, 2021 international dollars/person, people, 2015 USD",
+      "terms": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "cached": false,
+      "verified_utc": "2026-12-19T08:15:29.170075+00:00"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/electricity_consumption.csv",
+      "sha256": "241d2ab6f21ad0df203d4ba8cda1edec2afd539261dd4c38aae9abc2fae4deae"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/electricity_supply.csv",
+      "sha256": "6f01c173998e6940755358f1152ccd06eef817cebfe39ee55abeaa73c12cfc27"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/energy_consumption_commodity.csv",
+      "sha256": "47f8de78f7fc54d1db79770ba753901a49c446b3c07b037c6e245d89c6e440cf"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/energy_consumption_sector.csv",
+      "sha256": "de23ee0e6f901351d7a91f91251f54d5b7fde957562e175e8777064f554741be"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/source_disagreements.csv",
+      "sha256": "0abaaa7ee714f137c522d5d783595835cdfe54d369d7fe420a2b68eadd176395"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/st_annual_report_margins.csv",
+      "sha256": "fab648dea00464cad2938042e0b8efc05f977fff9bf606f04b3512960ce11c6a"
+    },
+    {
+      "path": "01-energy-dashboard/data/clean/st_regional.csv",
+      "sha256": "dec9c0fd81ea62b4c245511db380d3680d696a2302ba67d00756c48f18f82a3c"
+    },
+    {
+      "path": "02-electricity-forecast/data/clean/drivers.csv",
+      "sha256": "1d593b78aee3fd876a7e82a013470ac2fa6ee5136b1501c2df4e3b9a0676b71e"
+    },
+    {
+      "path": "02-electricity-forecast/data/clean/monthly.csv",
+      "sha256": "82e2f7d9fa2a1017b705122029dca07731c69f0d9dccf2f9b39e9ab3b523ce86"
+    }
+  ],
+  "tables": {
+    "annual": {
+      "rows": 45,
+      "sha256": "eaf9510860cc7bf03b560f177312c83c964e3866120ded220fde588ad8bffd34",
+      "columns": [
+        "Y",
+        "P",
+        "S",
+        "E",
+        "X",
+        "S_minus_E",
+        "disputed",
+        "fishery_change",
+        "rounding"
+      ]
+    },
+    "annual_changes": {
+      "rows": 44,
+      "sha256": "6e11ccfa353ab615b0df97de4f15918322a095f9d08e60a665d9f717a4c16985",
+      "columns": [
+        "dX",
+        "dY",
+        "dE",
+        "dS",
+        "touches_dispute",
+        "exclude_pandemic"
+      ]
+    },
+    "annual_origins": {
+      "rows": 20,
+      "sha256": "e20c706b44713a84bbaedac5f128945877506b0b9650cd78eebcbf85d81275bd",
+      "columns": [
+        "edition",
+        "evidence",
+        "column",
+        "forecast_pct",
+        "forecast_log",
+        "train_first",
+        "train_last",
+        "lag_X_year",
+        "lag_dX"
+      ]
+    },
+    "monthly": {
+      "rows": 84,
+      "sha256": "e89dda3cc6dfec92f3b8991365b5dde4cc5988d0c5e5eeded4b2d3cbe9663248",
+      "columns": [
+        "local",
+        "local_commercial",
+        "local_domestic",
+        "M",
+        "temperature",
+        "working_days",
+        "ramadan_share"
+      ]
+    },
+    "monthly_changes": {
+      "rows": 72,
+      "sha256": "0e5e346a5520d8f080956ef474eeeb060cfea4b58bc097768d05d635ad5cb6cf",
+      "columns": [
+        "local",
+        "local_commercial",
+        "local_domestic",
+        "M",
+        "temperature",
+        "working_days",
+        "ramadan_share",
+        "pandemic_free",
+        "no_2023_crossing"
+      ]
+    },
+    "windows": {
+      "rows": 37,
+      "sha256": "fec64f04e30e249e63dcc170acaeb421c8e267d2c26b40edc60c12b852feac13",
+      "columns": [
+        "start"
+      ]
+    },
+    "features_h1_b2": {
+      "rows": 70,
+      "sha256": "ac1271cf0754aaadced70e6125e96390bb336f7f91a1702e7c789abb27bbe005",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "features_h1_b3": {
+      "rows": 69,
+      "sha256": "7203954b7ca22eab0d2b48eca5e216a4380ba465a2ebf7859c800dae57c54fd4",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "features_h3_b2": {
+      "rows": 68,
+      "sha256": "9c94fab3dbf7598242a0456557225029d8e54e0bd11441799781f1870a3ff3ca",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "features_h3_b3": {
+      "rows": 67,
+      "sha256": "10179bee6000773e2eb7f31d31cd45627ff60554258804f2e211d0466402b0f7",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "features_h12_b2": {
+      "rows": 59,
+      "sha256": "71aafe8003710e9f24a041dbc590ba55223e3b9dd704accf65dc0e18c70694e2",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "features_h12_b3": {
+      "rows": 58,
+      "sha256": "f85df7a053b159df67186b453c39b3ab58555be6caeb57b1d879c54a7ea2ab4b",
+      "columns": [
+        "origin",
+        "cutoff",
+        "temp_date",
+        "local_0",
+        "local_1",
+        "local_2",
+        "local_11",
+        "temperature",
+        "sin",
+        "cos",
+        "M_0",
+        "M_2"
+      ]
+    },
+    "monthly_origins": {
+      "rows": 144,
+      "sha256": "7aa74f00551d024053bcbedded39fcacccff88757f47940161f79fb300017dae",
+      "columns": [
+        "train_start",
+        "train_end",
+        "n_train",
+        "season_date"
+      ]
+    },
+    "regional": {
+      "rows": 204,
+      "sha256": "a2a3b664c67b452bc2f64e6ea99e9535c49a4a63aec8c0e62c29bf4fd3315527",
+      "columns": [
+        "primary_kg_per_person",
+        "kwh_per_person",
+        "ppp_per_person",
+        "people",
+        "real_usd"
+      ]
+    }
+  }
+}
