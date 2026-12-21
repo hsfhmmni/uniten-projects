@@ -23,19 +23,32 @@ else:
     raise RuntimeError('Archive unavailable or differs from published checksum')
 z=zipfile.ZipFile(io.BytesIO(b))
 print('ARCHIVE',len(b),len(z.namelist()),z.namelist()[:8])
-for f in z.infolist():
-    if f.file_size>50000000 or not f.filename.endswith('.csv'): continue
-    stream=io.TextIOWrapper(z.open(f),encoding='utf-8-sig',errors='replace')
-    reader=csv.reader(stream)
-    head=next(reader,[])
-    match=re.search('mys|malaysia',f.filename,re.I)
-    if not match and not any(re.search('mys|malaysia',h,re.I) for h in head): continue
-    print('FILE',f.filename,head[:18])
-    dates=[]
-    for row in reader:
-        if not row: continue
-        for field in row[:2]:
-            if re.match(r'^\d{4}-\d\d-\d\d',field):
-                dates.append(date.fromisoformat(field[:10]))
-                break
-    if dates: print('DATES',len(dates),min(dates),max(dates),len(set(dates)),(max(dates)-min(dates)).days+1-len(set(dates)))
+from datetime import timedelta
+import math, json
+def read(name):
+    rows=list(csv.reader(io.TextIOWrapper(z.open('data/'+name),encoding='utf-8-sig')))
+    print('FILE',name,rows[0],len(rows)-1)
+    out={date.fromisoformat(d[:10]):v for d,v in rows[1:]}
+    assert len(out)==len(rows)-1
+    return out
+raw=read('raw/raw_MYS_demand.csv')
+daily=read('daily_aggregates/daily_agg_MYS_demand.csv')
+assert daily.keys()==raw.keys()
+expected={min(raw)+timedelta(days=i) for i in range((max(raw)-min(raw)).days+1)}
+print('DATES',min(raw),max(raw),sorted(map(str,expected-set(raw))))
+for year in range(2018,2025):
+    ds=[d for d in raw if d.year==year]
+    print('YEAR',year,len(ds),sum(math.isfinite(float(daily[d])) and float(daily[d])>0 for d in ds),sum(math.isclose(float(daily[d]),24000*float(raw[d]),rel_tol=1e-6) for d in ds))
+try:
+    meta=json.loads(get('https://zenodo.org/api/records/17175212'))['metadata']
+    print('META',meta.get('license'),meta.get('rights'))
+except Exception: print('META unavailable')
+try:
+    files=json.loads(get('https://api.github.com/repos/C4ntasaur/sasea-demand/contents/IEA'))
+    for f in files:
+        print('STRUCT',f['name'])
+        if f['name'].endswith(('.py','.R')) and f['download_url'].startswith('https://raw.githubusercontent.com/C4ntasaur/'):
+            for line in get(f['download_url']).decode().splitlines():
+                if re.search('MYS|Malaysia|24000|24 \\*|iea.org|peninsular',line,re.I):
+                    print('DATA',line[:155])
+except Exception: print('STRUCT unavailable')
