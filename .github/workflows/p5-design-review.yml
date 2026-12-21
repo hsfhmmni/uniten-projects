@@ -16,14 +16,6 @@ jobs:
           sparse-checkout: |
             framework
             05-forecast-reliability/review
-      - run: pip install -q numpy scipy
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1
       - run: python -u 05-forecast-reliability/review/design.py
-  search:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          sparse-checkout: 05-forecast-reliability/review
-      - run: python -u 05-forecast-reliability/review/search.py
+      - run: python -u 05-forecast-reliability/review/calibration.py
