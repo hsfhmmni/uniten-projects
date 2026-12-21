@@ -9,7 +9,9 @@ with sync_playwright() as p:
         if isinstance(j,dict): return {k:shape(v,depth+1) for k,v in list(j.items())[:8]}
         if isinstance(j,list): return [len(j),shape(j[0],depth+1) if j else None,shape(j[-1],depth+1) if j else None]
         return j if isinstance(j,str) and re.search(r'20\d\d|:\d\d',j) else type(j).__name__
+    weekly=[]
     def response(r):
+        if r.url.endswith('/week-ahead-load-forecast'): weekly.append(r.url)
         if '/ops-forecasting/' in r.url:
             print('OBS',r.request.method,r.url.split('/')[-1],r.status,str(shape(r.json()))[:1200])
     page.on('response',response)
@@ -45,4 +47,18 @@ with sync_playwright() as p:
     page.wait_for_timeout(3500)
     print('TEST daily date buttons',page.locator('button.sb-chart-widget__datepicker-badge:visible').count())
     export()
+    from datetime import date, timedelta, datetime
+    import math
+    assert weekly
+    for start in ['2026-12-14','2026-11-02','2026-06-01','2026-01-05','2025-01-06','2024-01-01','2020-01-06','2018-01-01']:
+        end=date.fromisoformat(start)+timedelta(days=6)
+        page.wait_for_timeout(950)
+        r=page.request.get(weekly[0]+'?startDate='+start+'&endDate='+end.isoformat(),timeout=20000)
+        if r.status in (403,429): print('TEST stop',r.status); break
+        try:
+            j=r.json()
+            d=j.get('data') or []
+            stamps=[x['dateTime'] for x in d]
+            print('TEST range',start,r.status,len(d),len(set(stamps)),stamps[:1],stamps[-1:],j.get('uploadedAt'),sum(isinstance(x.get('megawatt'),(int,float)) and x['megawatt']>0 for x in d))
+        except Exception as e: print('TEST missing',start,r.status,str(e)[:40])
     browser.close()
