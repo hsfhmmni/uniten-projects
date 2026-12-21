@@ -14,3 +14,4 @@ jobs:
           persist-credentials: false
       - run: pip install -q numpy pandas pyarrow
       - run: python -u readiness/check.py
+      - run: python -u readiness/search.py
