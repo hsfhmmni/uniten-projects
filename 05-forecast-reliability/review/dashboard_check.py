@@ -41,7 +41,7 @@ with sync_playwright() as p:
     inspect()
     for name in ['Day Ahead','Week Ahead Load Forecast']:
         try:
-            page.locator('button:visible').filter(has_text=re.compile(r'^\s*'+name+r'\s*.click()
+            page.locator('button:visible').filter(has_text=name).first.click()
             page.wait_for_timeout(2200)
             inspect()
         except Exception as e:print('ERR',str(e)[:130])

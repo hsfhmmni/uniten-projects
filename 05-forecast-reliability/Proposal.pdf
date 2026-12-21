@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F0 4 0 R /F1 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3632 >>
+stream
+0.00 0.39 0.36 rg 0 834 595 8 re f
+0.00 0.39 0.36 rg BT /F1 10 Tf 42 800 Td (PROJECT 05    /    RESEARCH PROPOSAL) Tj ET
+0.27 0.35 0.40 rg BT /F1 10 Tf 445 800 Td (21 DECEMBER 2026) Tj ET
+0.06 0.16 0.25 rg BT /F1 26 Tf 42 756 Td (When should we adjust Malaysia's) Tj ET
+0.06 0.16 0.25 rg BT /F1 26 Tf 42 725 Td (electricity forecast for growth?) Tj ET
+0.27 0.35 0.40 rg BT /F0 12 Tf 42 698 Td (Hasif Hammani Mohd Alizam    /    For discussion with the College of Computing, UNITEN) Tj ET
+0.00 0.39 0.36 rg BT /F1 15 Tf 42 662 Td (The planning decision) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 640 Td (An analyst estimating electricity use three months ahead could start with the same month) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 623 Td (last year. Should they adjust that estimate for recent growth? In earlier Malaysian data,) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 606 Td (the same adjustment had opposite effects on average absolute forecast error.) Tj ET
+0.91 0.96 0.95 rg 42 518 249 69 re f
+0.91 0.96 0.95 rg 303 518 250 69 re f
+0.27 0.35 0.40 rg BT /F1 10 Tf 55 566 Td (2020-2022    /    LARGER ERROR) Tj ET
+0.06 0.16 0.25 rg BT /F1 20 Tf 55 536 Td (365 GWh more) Tj ET
+0.27 0.35 0.40 rg BT /F1 10 Tf 316 566 Td (2023-2024    /    SMALLER ERROR) Tj ET
+0.00 0.39 0.36 rg BT /F1 20 Tf 316 536 Td (282 GWh less) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 496 Td (GWh means gigawatt-hours. These estimates assume a two-month reporting delay.) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 479 Td (Using an earlier data release reduced the later benefit to 161 GWh.) Tj ET
+0.00 0.39 0.36 rg BT /F1 15 Tf 42 440 Td (Can manufacturing output help?) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 418 Td (I will compare two forecasts that use recent errors and electricity trends. One will also) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 401 Td (use manufacturing figures available at the forecast date. A third comparison will check) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 384 Td (whether simply giving electricity trends less weight works just as well.) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 353 Td (I will report how large the errors were, when each approach helped and whether delays) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 336 Td (or revisions changed the conclusion. A small or inconsistent benefit would also be useful.) Tj ET
+0.00 0.39 0.36 rg BT /F1 15 Tf 42 296 Td (Where industry data could help) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 274 Td (The national study can use public monthly statistics. A separate Peninsular Malaysia) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 257 Td (study could compare our forecasts with those planners actually issued. Both must cover) Tj ET
+0.06 0.16 0.25 rg BT /F0 12 Tf 42 240 Td (the same grid, target month and information deadline.) Tj ET
+0.06 0.16 0.25 rg 42 98 511 119 re f
+1 1 1 rg BT /F1 14 Tf 57 193 Td (Two questions for Dr.) Tj ET
+1 1 1 rg BT /F0 11.5 Tf 57 169 Td (1.   Would this decision be useful to an electricity planning team?) Tj ET
+1 1 1 rg BT /F0 11.5 Tf 57 152 Td (2.   Could you introduce me to Single Buyer or the Grid System Operator to request) Tj ET
+1 1 1 rg BT /F0 11.5 Tf 57 135 Td (      three sample forecasts as issued, their timestamps and matching actual demand?) Tj ET
+1 1 1 rg BT /F0 11.5 Tf 57 118 Td (      Aggregate figures would be enough.) Tj ET
+0.00 0.39 0.36 rg BT /F1 10 Tf 42 71 Td (Evidence and method    /    Project 5, Stage A    /    github.com/hsfhmmni/uniten-projects) Tj ET
+0.27 0.35 0.40 rg BT /F0 8.8 Tf 42 42 Td (I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 64 550 84] /Border [0 0 0] /A << /S /URI /URI (https://github.com/hsfhmmni/uniten-projects/blob/codex/05-forecast-reliability/05-forecast-reliability/PROPOSAL.md) >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000267 00000 n 
+0000000337 00000 n 
+0000000412 00000 n 
+0000004095 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4320
+%%EOF

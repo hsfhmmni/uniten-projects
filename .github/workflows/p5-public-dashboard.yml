@@ -15,5 +15,17 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             05-forecast-reliability/review
-      - run: pip install playwright && python -m playwright install chromium --only-shell
+            05-forecast-reliability
+      - run: pip install playwright pymupdf && python -m playwright install chromium --only-shell
+      - run: |
+          python - <<'PY'
+          import pymupdf as pdf
+          doc=pdf.open('05-forecast-reliability/Proposal.pdf')
+          assert len(doc)==1 and not doc.is_repaired
+          page=doc[0]
+          assert len(page.get_links())==1 and '161 GWh' in page.get_text()
+          spans=[s for b in page.get_text('dict')['blocks'] for l in b['lines'] for s in l['spans']]
+          print('TEST PDF right edge',max(s['bbox'][2] for s in spans))
+          assert all(s['bbox'][2]<570 for s in spans)
+          PY
       - run: python -u 05-forecast-reliability/review/dashboard_check.py
