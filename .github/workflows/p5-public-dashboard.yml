@@ -16,7 +16,7 @@ jobs:
           sparse-checkout: |
             05-forecast-reliability/review
             05-forecast-reliability
-      - run: pip install playwright pymupdf && python -m playwright install chromium --only-shell
+      - run: pip install playwright pymupdf
       - run: |
           python - <<'PY'
           import pymupdf as pdf
