@@ -24,3 +24,13 @@ jobs:
           persist-credentials: false
       - run: pip install -q pandas pyarrow pymupdf
       - run: python -u 05-forecast-reliability/feasibility.py
+  supplement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install -q pymupdf beautifulsoup4
+      - run: python -u 05-forecast-reliability/supplement_search.py
+      - run: python -u 05-forecast-reliability/check_revision.py
