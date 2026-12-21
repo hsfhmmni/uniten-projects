@@ -50,7 +50,7 @@ with sync_playwright() as p:
     from datetime import date, timedelta, datetime
     import math
     assert weekly
-    for start in ['2026-12-14','2026-11-02','2026-06-01','2026-01-05','2025-01-06','2024-01-01','2020-01-06','2018-01-01']:
+    for start in ['2026-12-14','2026-11-02','2026-06-01','2026-01-05','2025-01-06','2024-12-30','2024-12-23','2024-07-01','2024-01-01','2020-01-06','2018-01-01']:
         end=date.fromisoformat(start)+timedelta(days=6)
         page.wait_for_timeout(950)
         r=page.request.get(weekly[0]+'?startDate='+start+'&endDate='+end.isoformat(),timeout=20000)
