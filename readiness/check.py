@@ -58,3 +58,23 @@ i=i[i.section=='C'].set_index('date')[['index']]
 inspect(i,'manufacturing')
 print('REVISIONS manufacturing count',(abs(i.loc[m.index,'index']-m.ipi_manufacturing)>1e-6).sum())
 print('OVERLAP after 2024',len(e.loc['2025':].index.intersection(i.loc['2025':].index)))
+from pathlib import Path
+for path in sorted(Path('.').glob('0[12]-*/data/raw/*.parquet')):
+    if path.stem in ['electricity_consumption','ipi_1d']:
+        print('ARCHIVE',path,hashlib.sha256(path.read_bytes()).hexdigest(),pd.to_datetime(pd.read_parquet(path,columns=['date']).date).max())
+print('STABILITY historical only')
+for b in [2,3,4]:
+    delta=abs(y-s)-abs(y-s*(1+g.total.shift(3+b)))
+    for a,z in [('2020','2022'),('2023','2024')]:
+        v=delta.loc[a:z].to_numpy()
+        for k in [6,12]:
+            start=rng.integers(len(v),size=(10000,len(v)//k))
+            ix=(start[:,:,None]+np.arange(k))%len(v)
+            print('CIRCULAR',b,a,k,np.round(np.quantile(v[ix].mean(axis=(1,2)),[.025,.975]),1))
+    print('EXCLUDE 2023 Jan and 2024 Jan',b,round(delta['2023':].drop(['2023-01','2024-01']).mean(),1))
+    x=g.ipi_manufacturing.shift(3+b).abs().loc['2020':]
+    w=g.total.shift(3+b).abs().loc['2020':]
+    v=delta.loc['2020':]
+    print('PARTIAL',b,round((x.corr(v)-x.corr(w)*w.corr(v))/np.sqrt((1-x.corr(w)**2)*(1-w.corr(v)**2)),3))
+    print('NO EXTREMES',b,round(x[x<20].corr(v),3),'leave year', [round(x[x.index.year!=j].corr(v),3) for j in range(2020,2025)])
+print('SHA expected', hashlib.sha256(Path('readiness/check.py').read_bytes()).hexdigest())
