@@ -1,0 +1,60 @@
+"""Pre-project diagnostics only. Report no measurements after 2024."""
+import hashlib, io, subprocess
+import pandas as pd
+import numpy as np
+
+def source(url):
+    buf = subprocess.check_output(['curl','-fsSL','--retry','2','--max-time','50','-D','headers',url])
+    print('SOURCE', url, hashlib.sha256(buf).hexdigest())
+    print([s for s in open('headers') if s.lower().startswith(('date:', 'last-modified:'))])
+    return pd.read_parquet(io.BytesIO(buf))
+
+def inspect(x, name):
+    x.index = pd.to_datetime(x.index).to_period('M')
+    x.sort_index(inplace=True)
+    assert x.index.is_unique
+    dates = pd.period_range(x.index.min(),x.index.max(),freq='M')
+    print('COVERAGE', name, dates[0], dates[-1], len(x), 'gaps',len(dates.difference(x.index)), 'invalid', (~np.isfinite(x) | (x<=0)).sum().to_dict())
+    assert len(x)==len(dates) and np.isfinite(x).all().all() and (x>0).all().all()
+
+cols=['local','local_commercial','local_domestic']
+p=pd.read_csv('01-energy-dashboard/data/clean/electricity_consumption.csv')
+assert set(p.unit)=={'MKWh'}
+p=p.pivot(index='date',columns='category',values='value')[cols].loc[:'2024-12-31']
+inspect(p,'archived')
+m=pd.read_csv('02-electricity-forecast/data/clean/monthly.csv',index_col='date').loc[:'2024-12-31'].iloc[:,:4]
+inspect(m,'model')
+np.testing.assert_allclose(p,m.iloc[:,:3],rtol=0,atol=1e-6)
+print('BALANCE max deviation',abs(p.local-p.local_commercial-p.local_domestic).max())
+assert len(m)==84
+y=m.total
+g=m.pct_change(12,fill_method=None)
+rng=np.random.default_rng(4317)
+def interval(v,k):
+    starts=rng.integers(len(v)-k+1,size=(10000,len(v)//k))
+    means=v[starts[:,:,None]+np.arange(k)].mean(axis=(1,2))
+    return np.round(np.quantile(means,[.025,.975]),1)
+for b in [2,3,4]:
+    s=y.shift(12)
+    delta=abs(y-s)-abs(y-s*(1+g.total.shift(3+b)))
+    for a,z in [('2020','2022'),('2023','2024')]:
+        v=delta.loc[a:z]
+        leave=[v[v.index.year!=i].mean() for i in v.index.year.unique()]
+        trimmed=v.drop(v.abs().idxmax()).mean()
+        print('AUDIT',b,a,len(v),'mean',round(v.mean(),2),'omit year',np.round(leave,1),'omit largest',round(trimmed,1),'block6',interval(v.to_numpy(),6),'block12',interval(v.to_numpy(),12))
+    for lag in sorted({2,b}):
+        x=g.ipi_manufacturing.shift(3+lag).abs()
+        v=delta.loc['2020':]
+        print('INDICATOR delays',b,lag,'correlations',*[round(x.corr(t),3) for t in (v,v[:'2022'],v['2023':])])
+e=source('https://storage.data.gov.my/energy/electricity_consumption.parquet')
+e=e.pivot(index='date',columns='sector',values='consumption')[cols]
+inspect(e,'electricity')
+print('REVISIONS electricity count', (abs(e.loc[p.index]-p)>1e-6).sum().to_dict())
+print('BALANCE outside tolerance count', (abs(e.local-e.local_commercial-e.local_domestic)>1e-6).sum())
+i=source('https://storage.dosm.gov.my/ipi/ipi_1d.parquet')
+print('SCHEMA',list(i.columns))
+if 'series' in i: i=i[i.series=='abs']
+i=i[i.section=='C'].set_index('date')[['index']]
+inspect(i,'manufacturing')
+print('REVISIONS manufacturing count',(abs(i.loc[m.index,'index']-m.ipi_manufacturing)>1e-6).sum())
+print('OVERLAP after 2024',len(e.loc['2025':].index.intersection(i.loc['2025':].index)))

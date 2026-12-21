@@ -1,0 +1,16 @@
+name: Electricity data readiness
+on:
+  push:
+    branches: [audit/electricity-data-readiness]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install -q numpy pandas pyarrow
+      - run: python -u readiness/check.py
