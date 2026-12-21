@@ -1,0 +1,19 @@
+name: Stage A public dashboard inspection
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/review/dashboard_check.py']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            05-forecast-reliability/review
+      - run: pip install playwright && python -m playwright install chromium --only-shell
+      - run: python -u 05-forecast-reliability/review/dashboard_check.py
