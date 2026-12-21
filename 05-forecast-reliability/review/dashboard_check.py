@@ -34,25 +34,36 @@ with sync_playwright() as p:
     page.on('response',response)
     page.goto('https://www.singlebuyer.com.my/market/market-data/demand',wait_until='domcontentloaded',timeout=60000)
     page.wait_for_timeout(4500)
-    def inspect():
-        for el in page.locator('input:not([type=hidden])').all():
-            print('CONTROL',el.evaluate("e=>[e.type,e.id,e.className,e.value,e.min,e.max,e.readOnly,e.offsetWidth]"))
-        print('BTN',page.locator('button:visible').evaluate_all("els=>els.map(e=>[e.textContent.trim(),e.title,e.className]).slice(-9)"))
-    inspect()
-    for name in ['Day Ahead','Week Ahead Load Forecast']:
+    def state():
+        print('TEST',page.locator('button:visible').evaluate_all("els=>els.slice(4,14).map(e=>[e.textContent.trim().slice(0,28),e.getAttribute('aria-label'),e.className,e.disabled])"))
+        print('TEST end',page.locator('button:visible').evaluate_all("els=>els.slice(-4).map(e=>[e.textContent.trim().slice(0,28),e.getAttribute('aria-label'),e.className,e.disabled])"))
+    page.on('download',lambda d:print('TEST download',d.suggested_filename))
+    for name in ['Daily Load Forecast','Week Ahead Load Forecast']:
+        print('TEST tab',name)
+        page.locator('button:visible').filter(has_text=name).first.click()
+        page.wait_for_timeout(700)
         try:
-            page.locator('button:visible').filter(has_text=name).first.click()
-            page.wait_for_timeout(2200)
-            inspect()
-        except Exception as e:print('ERR',str(e)[:130])
-    print('TEST',page.locator('button:visible').evaluate_all("els=>els.slice(-5).map(e=>e.outerHTML.slice(0,240))"))
-    for btn in page.locator('button.sb-chart-widget__icon-btn:visible').all():
-        label=btn.get_attribute('aria-label') or ''
-        print('TEST',label)
-        if re.search(r'prev|earlier|back',label,re.I):
-            for _ in range(2):
-                if btn.is_enabled():
-                    btn.click()
-                    page.wait_for_timeout(2000)
-    print('TEST',page.locator('input[type=date]:visible').count())
+            page.locator('[data-download]:visible').first.click(timeout=2000)
+            page.wait_for_timeout(1100)
+            state()
+            page.keyboard.press('Escape')
+            page.mouse.click(5,250)
+        except Exception as e: print('ERR',str(e)[:80])
+        try:
+            page.locator('button[aria-label="Select date range"]:visible').first.click(timeout=2000)
+            state()
+            print('TEST dates',page.locator('input[type=date]:visible').count())
+            print('TEST calendar',page.locator('body').inner_text().splitlines()[-36:])
+            for day in ['14','15']:
+                el=page.get_by_text(day,exact=True).filter(visible=True).first
+                if el.count() and el.is_enabled():
+                    el.click(timeout=1500)
+                    page.wait_for_timeout(650)
+                    break
+            el=page.get_by_text('Apply',exact=True).filter(visible=True).first
+            if el.count() and el.is_enabled():el.click(timeout=1500)
+            page.wait_for_timeout(1800)
+        except Exception as e: print('ERR',str(e)[:90])
+        page.keyboard.press('Escape')
+        page.locator('h1').first.click(timeout=2000)
     browser.close()
