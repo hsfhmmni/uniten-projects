@@ -3,7 +3,7 @@ import re,subprocess
 from urllib.parse import urlsplit
 import json, zipfile, io
 try:
-    j=json.loads(subprocess.check_output(['curl','-fsSL','https://api.iea.org/rte/list/countries?type=demand']))
+    j=json.loads(subprocess.check_output(['curl','--max-time','20','-fsSL','https://api.iea.org/rte/list/countries?type=demand']))
     def walk(item):
         if isinstance(item,list):
             for v in item: walk(v)
@@ -14,7 +14,7 @@ try:
     walk(j)
 except Exception: print('META IEA unavailable')
 try:
-    z=zipfile.ZipFile(io.BytesIO(subprocess.check_output(['curl','-fsSL','--max-filesize','25000000','https://zenodo.org/records/17175212/files/data.zip?download=1'])))
+    z=zipfile.ZipFile(io.BytesIO(subprocess.check_output(['curl','--max-time','20','-fsSL','--max-filesize','25000000','https://zenodo.org/records/17175212/files/data.zip?download=1'])))
     for f in z.namelist():
         if 'MYS' in f and not f.startswith('__') and f.endswith(('.yaml','.yml')):
             print('META',f,z.read(f).decode()[:900].replace('\n',' '))
@@ -41,7 +41,22 @@ with sync_playwright() as p:
     inspect()
     for name in ['Day Ahead','Week Ahead Load Forecast']:
         try:
-            page.get_by_role('button',name=name,exact=True).click()
+            page.locator('button:visible').filter(has_text=re.compile(r'^\s*'+name+r'\s*.click()
+            page.wait_for_timeout(2200)
+            inspect()
+        except Exception as e:print('ERR',str(e)[:130])
+    print('TEST',page.locator('button:visible').evaluate_all("els=>els.slice(-5).map(e=>e.outerHTML.slice(0,240))"))
+    for btn in page.locator('button.sb-chart-widget__icon-btn:visible').all():
+        label=btn.get_attribute('aria-label') or ''
+        print('TEST',label)
+        if re.search(r'prev|earlier|back',label,re.I):
+            for _ in range(2):
+                if btn.is_enabled():
+                    btn.click()
+                    page.wait_for_timeout(2000)
+    print('TEST',page.locator('input[type=date]:visible').count())
+    browser.close()
+)).first.click()
             page.wait_for_timeout(2200)
             inspect()
         except Exception as e:print('ERR',str(e)[:130])
