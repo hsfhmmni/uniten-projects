@@ -1,5 +1,7 @@
 # Can daily demand or original operator forecasts strengthen Project 5?
 
+[Follow-up with verified dashboard exports and source evidence](COVERAGE.md) · [Supervisor proposal](../PROPOSAL.md)
+
 Stage A feasibility review · 21 December 2026. Keep [v1.1](../METHOD_V1_1.md) intact. No competing forecasts were produced or scored. No dataset was added to the repository.
 
 ## Download verified

@@ -12,6 +12,8 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 [Stage A review and questions for discussion](review/REVIEW.md)
 
+[One-page proposal (PDF)](Proposal.pdf) · [Read on mobile](PROPOSAL.md)
+
 ### Stage A · Research foundations
 
 [01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Original registration](PREREGISTRATION.md)

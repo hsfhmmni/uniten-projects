@@ -24,6 +24,6 @@ The national study can proceed with public monthly statistics. A separate Penins
 1. Would this decision be useful to an electricity planning team?
 2. Could you introduce me to Single Buyer or the Grid System Operator to request three sample forecast issues, their timestamps and the corresponding actual demand? Aggregate figures would be enough.
 
-[Earlier evidence](README.md) · [Data assessment](review/DEMAND.md) · [Study rules](METHOD_V1_1.md)
+[Earlier evidence](README.md) · [Data assessment](review/COVERAGE.md) · [Study rules](METHOD_V1_1.md)
 
 I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.
