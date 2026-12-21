@@ -44,11 +44,13 @@ try:
     print('META',meta.get('license'),meta.get('rights'))
 except Exception: print('META unavailable')
 try:
-    files=json.loads(get('https://api.github.com/repos/C4ntasaur/sasea-demand/contents/IEA'))
-    for f in files:
-        print('STRUCT',f['name'])
-        if f['name'].endswith(('.py','.R')) and f['download_url'].startswith('https://raw.githubusercontent.com/C4ntasaur/'):
-            for line in get(f['download_url']).decode().splitlines():
-                if re.search('MYS|Malaysia|24000|24 \\*|iea.org|peninsular',line,re.I):
+    tree=json.loads(get('https://api.github.com/repos/C4ntasaur/sasea-demand/git/trees/main?recursive=1'))
+    from urllib.parse import quote
+    for f in tree['tree']:
+        name=f['path']
+        if name.endswith('.py') and re.search('iea|mys|malay',name,re.I):
+            print('STRUCT',name)
+            for line in get('https://raw.githubusercontent.com/C4ntasaur/sasea-demand/'+tree['sha']+'/'+quote(name)).decode().splitlines():
+                if re.search('MYS|Malaysia|24000|24 \\*|peninsular',line,re.I):
                     print('DATA',line[:155])
 except Exception: print('STRUCT unavailable')
