@@ -10,6 +10,8 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 [Read the plain-language guide](EXPLAINED.md) · [See the evidence](DATA_FEASIBILITY.md) · [Read the registered method](PREREGISTRATION.md)
 
+[Stage A review and questions for discussion](review/REVIEW.md)
+
 ### Stage A · Research foundations
 
 [01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Registration](PREREGISTRATION.md)

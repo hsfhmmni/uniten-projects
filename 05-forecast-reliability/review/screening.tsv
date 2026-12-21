@@ -1,0 +1,44 @@
+openalex_id	link	year	abstract	flags	disposition	reason
+W1643064630	https://openalex.org/W1643064630	2011	1	ETWF	background	Colombian monthly demand
+W2005859247	https://doi.org/10.1002/for.3980100305	1991	1	EMTWF	exclude	Reverse direction, Italian production is the target
+W2134372971	https://doi.org/10.5120/15426-3841	2014	1	LEF	background	General comparison, local keyword
+W2501879085	https://doi.org/10.37099/mtu.dc.etdr/85	2016	1	EMTF	exclude	United States retail sales
+W2539571552	https://openalex.org/W2539571552	2016	1	LEF	background	Malaysia income and consumption
+W2791083168	https://doi.org/10.3390/info9030051	2018	1	ETWF	background	Monthly neuro-fuzzy methods
+W2890261825	https://openalex.org/W2890261825	2014	1	LEF	background	Malaysian short-term fuzzy forecast
+W2891799059	https://doi.org/10.3390/su10093282	2018	1	ETWF	closer	Monthly load with economic inputs
+W2918144506	https://doi.org/10.3390/su11051272	2019	1	ETWF	closer	Adaptive monthly combinations in China
+W2942341961	https://doi.org/10.14419/ijet.v7i4.30.22124	2018	1	LETWF	closer	University campus electricity
+W2946829419	https://openalex.org/W2946829419	2017	1	LEWF	background	Hybrid demand model
+W3047583725	https://doi.org/10.6001/energetika.v66i1.4297	2020	1	ETWF	exclude	Electricity price
+W3170559724	https://doi.org/10.32479/ijeep.9716	2021	1	LEF	background	Demand management and generation
+W3216871629	https://doi.org/10.3389/fenrg.2021.792358	2021	1	ETWF	background	Monthly combination
+W4205571213	https://doi.org/10.1016/j.energy.2021.123060	2021	1	ETWF	background	Ensemble methods
+W4206116448	https://doi.org/10.12688/f1000research.74877.1	2022	1	LEF	background	Malaysian residential sector
+W4224223210	https://doi.org/10.3390/math10081329	2022	1	LETWF	closer	Seven countries including Malaysia
+W4289792762	https://doi.org/10.1109/access.2022.3196476	2022	1	LEWF	background	Short-term feature selection
+W4306377234	https://doi.org/10.3390/en15207584	2022	1	ETWF	background	Peak load target
+W4318003048	https://doi.org/10.1109/icter58063.2022.10024075	2022	1	EMTF	exclude	Reverse direction, Sri Lankan output
+W4384937324	https://doi.org/10.1016/j.eneco.2023.106875	2023	1	EMTF	background	Thailand demand drivers
+W4390447712	https://doi.org/10.11113/matematika.v39.n3.1512	2023	1	LEF	closer	Weekly peak demand
+W4392515132	https://doi.org/10.1002/for.3116	2024	1	EMTF	exclude	Reverse direction, regional production
+W4396924287	https://doi.org/10.3390/electricity5020015	2024	1	LEF	exclude	Pricing mechanism
+W4400977983	https://doi.org/10.3390/en17153666	2024	1	EMWDF	exclude	Factory-level energy management
+W4402085698	https://doi.org/10.1016/j.egyr.2024.08.078	2024	1	EMWF	background	Short-term stacking
+W4403925674	https://doi.org/10.2478/amns-2024-3142	2024	1	EMTWF	background	Within manufacturing consumption
+W4406137850	https://doi.org/10.1109/access.2025.3526735	2025	1	LEWF	background	Short-term Prophet hybrid
+W4413404067	https://doi.org/10.4236/jpee.2025.138005	2025	1	LEF	exclude	Marginal price target
+W4414885960	https://doi.org/10.3390/analytics4040027	2025	1	ETWF	background	Long-term UK demand
+W4416045500	https://doi.org/10.11591/ijece.v15i6.pp5854-5862	2025	1	LEWF	closer	Weighted forecasts in Malaysia and Thailand
+W4416640739	https://doi.org/10.5256/f1000research.78678.r143421	2022	0	LEF	exclude	Peer review report
+W7134244391	https://doi.org/10.63227/652.299.119	2025	1	ETWF	background	General prediction comparison
+W7165615469	https://doi.org/10.3389/fams.2026.1869492	2026	1	LETF	closer	Malaysian monthly grey models
+W7212232380	https://doi.org/10.21203/rs.3.rs-10706156/v1	2026	1	EMTWF	background	Urban structure and predictability
+W7213277584	https://doi.org/10.17654/0972361726051	2026	1	LETF	closer	Peninsular Malaysia and Thailand
+W7220626318	https://doi.org/10.30880/ekst.2026.06.01.061	2026	1	LETF	closer	Malaysia sector optimisation and forecasting
+W7220759185	https://openalex.org/W7220759185	2013	1	EMF	exclude	Economic growth target
+W7225032513	https://openalex.org/W7225032513	2026	1	ETWF	exclude	Net-load curves
+W7225705218	https://doi.org/10.59953/paperasia.v42i5b.1803	2026	1	LEF	closer	Peninsular short-term load
+W7241670738	https://doi.org/10.1007/s44438-026-00046-y	2026	1	LEWF	background	Governance and deployment
+W7242414170	https://doi.org/10.3390/su182312369	2026	1	EMTF	exclude	Economic activity nowcast
+W7252397161	https://doi.org/10.22452/josma.vol8no2.5	2026	1	LEF	background	Malaysia Box–Jenkins modelling

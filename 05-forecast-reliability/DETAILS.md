@@ -1,5 +1,7 @@
 # Stage A technical record
 
+[Supplementary review, simulated test performance and independent verification plan](review/REVIEW.md)
+
 **Original Phase 04 commit** [`40c32cba9f4376d8bd70c5ec4a38bee1c32ee526`](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526)
 
 [Method](PREREGISTRATION.md) · [Machine-readable settings](settings.json) · [Amendments](AMENDMENTS.md) · [Original audit scope](SCOPE.md)
