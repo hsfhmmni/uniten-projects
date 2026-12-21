@@ -4,9 +4,12 @@ import pandas as pd
 import numpy as np
 
 def source(url):
+    from pathlib import Path
+    archive = Path('01-energy-dashboard/data/raw/electricity_consumption.parquet' if 'electricity_consumption' in url else '02-electricity-forecast/data/raw/ipi_1d.parquet')
     buf = subprocess.check_output(['curl','-fsSL','--retry','2','--max-time','50','-D','headers',url])
     print('SOURCE', url, hashlib.sha256(buf).hexdigest())
     print([s for s in open('headers') if s.lower().startswith(('date:', 'last-modified:'))])
+    assert buf == archive.read_bytes(), 'Live source changed since audit. Recheck metadata before any new comparison.'
     return pd.read_parquet(io.BytesIO(buf))
 
 def inspect(x, name):
@@ -76,5 +79,15 @@ for b in [2,3,4]:
     w=g.total.shift(3+b).abs().loc['2020':]
     v=delta.loc['2020':]
     print('PARTIAL',b,round((x.corr(v)-x.corr(w)*w.corr(v))/np.sqrt((1-x.corr(w)**2)*(1-w.corr(v)**2)),3))
-    print('NO EXTREMES',b,round(x[x<20].corr(v),3),'leave year', [round(x[x.index.year!=j].corr(v),3) for j in range(2020,2025)])
+    assert x.max() < 1 and (x>=0.20).sum()==4
+    print('NO EXTREMES',b,round(x[x<0.20].corr(v),3),'leave year', [round(x[x.index.year!=j].corr(v),3) for j in range(2020,2025)])
 print('SHA expected', hashlib.sha256(Path('readiness/check.py').read_bytes()).hexdigest())
+
+# Test every possible calendar split with at least one year per side.
+v=(abs(y-s)-abs(y-s*(1+g.total.shift(5)))).loc['2020':]
+for yr in range(2020,2024):
+    print('SPLIT',yr,round(v[:str(yr)].mean(),1),round(v[str(yr+1):].mean(),1))
+print('CONCENTRATION: three largest absolute differences removed')
+for a,z in [('2020','2022'),('2023','2024')]:
+    w=v.loc[a:z]
+    print('TRIM',a,round(w.drop(w.abs().nlargest(3).index).mean(),1))
