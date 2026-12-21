@@ -1,0 +1,29 @@
+name: Stage A design review
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/review/**', '.github/workflows/p5-design-review.yml']
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            framework
+            05-forecast-reliability/review
+      - run: pip install -q numpy scipy
+      - run: python -u 05-forecast-reliability/review/design.py
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: 05-forecast-reliability/review
+      - run: python -u 05-forecast-reliability/review/search.py
