@@ -36,3 +36,7 @@ The [Phase 02 synthesis](LITERATURE.md) explains screening. DOI links can be ope
 | 04 | [Registered decision rules](PREREGISTRATION.md) | No scoring of reserved dates or prospective launch |
 
 The remaining decisions for the supervisor are whether this question is useful, what scale of error reduction would matter and whether the source discrepancy can be clarified. Nothing here changes the evidence previously reported in Projects 1–4. Phase 05 has not begun.
+
+## Formal inference follow-up
+
+[Full simulation tables and recommendation](review/INFERENCE.md) · [Finite-sample argument](review/BOUND.md) · [Pre-simulation plan](review/INFERENCE_PLAN.md). Research methods only. No change to v1.1.

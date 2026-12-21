@@ -15,3 +15,5 @@ The exploratory evidence in the [project overview](../README.md) shows that carr
 **Adopted before scoring** — [Version 1.1](../METHOD_V1_1.md) keeps the original tests as exploratory diagnostics only. The live comparison will report observed differences and whether dropping any six or twelve consecutive months changes their direction.
 
 [Review plan](PLAN.md) · [Registered method](../PREREGISTRATION.md). Phase 05 remains on hold. No reserved forecast scores were generated for this review.
+
+[Formal inference follow-up](INFERENCE.md) compares four statistical tests and a finite-sample conditional bound. Version 1.1 remains in force.
