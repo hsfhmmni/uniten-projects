@@ -32,5 +32,5 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install -q pymupdf beautifulsoup4
-      - run: python -u 05-forecast-reliability/supplement_search.py
+      - run: python -u 05-forecast-reliability/publication_dates.py
       - run: python -u 05-forecast-reliability/check_revision.py
