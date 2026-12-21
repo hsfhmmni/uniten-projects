@@ -19,3 +19,4 @@ jobs:
       - run: pip install -q numpy==2.5.5 scipy==1.18.1
       - run: python -u 05-forecast-reliability/review/design.py
       - run: python -u 05-forecast-reliability/review/calibration.py
+      - run: python -u 05-forecast-reliability/review/inference.py
