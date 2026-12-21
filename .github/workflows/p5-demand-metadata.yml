@@ -1,0 +1,18 @@
+name: Stage A public demand metadata
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/review/demand_metadata.py']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            05-forecast-reliability/review
+      - run: python -u 05-forecast-reliability/review/demand_metadata.py
