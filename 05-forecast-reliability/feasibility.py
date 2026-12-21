@@ -49,6 +49,7 @@ print('PASS 84 months consistent')
 pdf = subprocess.check_output(['curl','-fsSL','--retry','2','--max-time','90',
     'https://www.dosm.gov.my/uploads/release-content/file_20260329212420.pdf'])
 print('BULLETIN',hashlib.sha256(pdf).hexdigest())
+assert hashlib.sha256(pdf).hexdigest()=='d8c42aa1186a083fc739ca59fa45fdb82f7087a1481f3e340d44b1ff64e5e639', 'New bulletin version requires review'
 doc = pymupdf.open(stream=pdf,filetype='pdf')
 def monthly(page,n):
     data=[]
@@ -84,6 +85,8 @@ for label,history in [('archive',y.copy()),('substitution',y.copy())]:
         es = abs(a-s)
         eg = abs(a-s*(1+g.shift(3+b)))
         delta = (es-eg).loc['2020':]
+        common = delta[delta.index-3-b-12 >= pd.Period('2023-01','M')]
+        print(label,b,'all electricity dates within 2023-24',len(common),round(common.mean(),2))
         assert len(delta)==60 and delta.notna().all()
         print(label,b,'early savings, late seasonal, growth, savings, full and late r',np.round([
             delta[:'2022'].mean(),es['2023':].mean(),eg['2023':].mean(),delta['2023':].mean(),
