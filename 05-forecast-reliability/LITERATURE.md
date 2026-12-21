@@ -33,3 +33,7 @@ Supplementary searches included Malaysian journal and university sites, official
 We found no study in the reviewed set demonstrating whether manufacturing growth known at the forecast date helps choose between seasonal and growth-adjusted forecasts for Malaysian local electricity use three months ahead, once delayed electricity history and previous forecast errors are available. Testing this would be an empirical contribution. A finding of no added value would also answer the question.
 
 Source definitions are a competing explanation. If the value of an indicator depends on which official series was used, report that dependence before interpreting the pattern as economic. See [Phase 03](DATA_FEASIBILITY.md).
+
+## Follow-up
+
+[Additional OpenAlex screening and scope limits](SUPPLEMENT.md) are recorded separately from the original Crossref counts.

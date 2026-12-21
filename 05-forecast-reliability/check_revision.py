@@ -10,6 +10,7 @@ import pymupdf
 url = 'https://www.dosm.gov.my/uploads/release-content/file_20260429172420.pdf'
 pdf = subprocess.check_output(['curl','-fsSL','--max-time','90','--retry','2',url])
 print('REVISION PDF',hashlib.sha256(pdf).hexdigest())
+assert hashlib.sha256(pdf).hexdigest()=='4df092ce55e4cd1ef911decdbd2bf27ffd2c8faf020aff8cb0279239c533a6c4'
 doc = pymupdf.open(stream=pdf, filetype='pdf')
 root = Path(__file__).resolve().parents[1]/'01-energy-dashboard'/'data'/'clean'
 months = ['Jan.', 'Feb.', 'Mac', 'Apr.', 'Mei', 'Jun', 'Jul.', 'Ogos', 'Sep.', 'Okt.', 'Nov.', 'Dis.']

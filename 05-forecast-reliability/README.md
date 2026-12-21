@@ -4,7 +4,7 @@ By Hasif Hammani Mohd Alizam
 
 Suppose we expect Malaysia to use as much electricity as it did in the same month last year. When should we adjust that forecast for recent growth?
 
-**The answer changed over time.** At three months ahead, adjusting for growth added 365 gigawatt-hours to the average absolute error in 2020–22 and saved 282 in 2023–24. These figures assume a two-month reporting delay. Substituting another official source cut the later saving to 161. At a four-month delay, the two sources even disagreed on which method won.
+**The answer changed over time.** At three months ahead, adjusting for growth added 365 gigawatt-hours to the average absolute error in 2020–22 and saved 282 in 2023–24. These figures assume a two-month reporting delay. Using an earlier bulletin cut the later saving to 161. At four months’ delay the winner changed with the data version. [The revised bulletin matches OpenDOSM](SUPPLEMENT.md).
 
 **The next test** compares two forecasts that use recent errors and electricity fluctuations. One also uses manufacturing. We registered the comparison before scoring the reserved months. There are no results for the new forecasts yet.
 
