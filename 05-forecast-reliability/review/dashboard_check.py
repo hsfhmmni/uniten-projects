@@ -56,8 +56,3 @@ with sync_playwright() as p:
                     page.wait_for_timeout(2000)
     print('TEST',page.locator('input[type=date]:visible').count())
     browser.close()
-)).first.click()
-            page.wait_for_timeout(2200)
-            inspect()
-        except Exception as e:print('ERR',str(e)[:130])
-    browser.close()
