@@ -2,12 +2,18 @@
 
 By Hasif Hammani Mohd Alizam
 
-A simple forecast starts with Malaysia's electricity use in the same month last year. Should we adjust it for recent growth?
+Suppose we expect Malaysia to use as much electricity as it did in the same month last year. When should we adjust that forecast for recent growth?
 
-In a historical three-month forecast, the adjustment increased average error by **365 gigawatt-hours** in 2020–22 and reduced it by **282** in 2023–24. Both figures assume a two-month publication delay. Another official source reduces the later saving to **161**. The choice of data matters.
+**The answer changed over time.** At three months ahead, adjusting for growth added 365 gigawatt-hours to the average absolute error in 2020–22 and saved 282 in 2023–24. These figures assume a two-month reporting delay. Substituting another official source cut the later saving to 161. At a four-month delay, the two sources even disagreed on which method won.
 
-This project asks whether published manufacturing figures could help us decide when to trust that adjustment. We have checked the problem and the data. We have not tested a solution.
+**The next test** compares two forecasts that use recent errors and electricity fluctuations. One also uses manufacturing. We registered the comparison before scoring the reserved months. There are no results for the new forecasts yet.
 
-[Research brief](FOUNDATIONS.md) · [Literature review](LITERATURE.md) · [Data checks](DATA_FEASIBILITY.md) · [Technical notes](DETAILS.md) · [Beginner guide](EXPLAINED.md)
+[Read the plain-language guide](EXPLAINED.md) · [See the evidence](DATA_FEASIBILITY.md) · [Read the registered method](PREREGISTRATION.md)
+
+### Stage A · Research foundations
+
+[01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Registration](PREREGISTRATION.md)
+
+[Technical record](DETAILS.md) · [Registration v1.0](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526) · [Change log](AMENDMENTS.md)
 
 I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.

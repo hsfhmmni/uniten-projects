@@ -7,3 +7,17 @@ If actual use is 108, the first forecast misses by 8 and the second by 2. Applyi
 We want to know whether a published change in factory output helps us tell these situations apart before July. This is difficult because statistics arrive late, and a rebound can look very large when last year's starting point was unusually low.
 
 There is another complication. Two official releases give different historical electricity figures. An apparent economic change could partly reflect how the numbers were counted. That is why the first step is to check the data.
+
+## How can we tell whether factory output helps?
+
+Imagine combining the forecasts of 100 and 110. Giving each half the weight predicts 105. If recent growth has led to large mistakes, we might give it less weight. The question is whether information about factories can improve that decision.
+
+Both main forecasts consider recent mistakes. One judges how unusual the latest electricity movement is. The other shares that judgement between electricity and manufacturing. A third check simply reduces the influence of electricity fluctuations. If that does just as well, the manufacturing figures may add little.
+
+## Why does the calendar matter?
+
+Imagine issuing a January forecast at the end of October. If figures arrive two months late, August is the latest month we can use. A September reading would give the forecast information that nobody had at the time.
+
+The 2025 figures already existed when the question was chosen. We can replay the decisions on paper. Only predictions saved before actual outcomes arrive can show how the method works in a live test.
+
+[Read the rules](PREREGISTRATION.md) · [See the data limitations](DATA_FEASIBILITY.md)

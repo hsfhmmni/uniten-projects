@@ -1,11 +1,34 @@
-# Technical record
+# Stage A technical record
+
+**Original Phase 04 commit** [`40c32cba9f4376d8bd70c5ec4a38bee1c32ee526`](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526)
+
+[Method](PREREGISTRATION.md) · [Machine-readable settings](settings.json) · [Amendments](AMENDMENTS.md) · [Original audit scope](SCOPE.md)
+
+This Git commit is the timestamped study record on the Project 5 branch. It is separate from an institutional registry, supervisor approval and any future prospective launch. Evidence was already available through December 2024. The registration precedes implementation of the proposed comparisons. No claim of blind development is made.
+
+## Check the record
+
+From the repository root with the registration commit in local Git history, run `python 05-forecast-reliability/check_registration.py`. It compares both registered files with the original commit, checks calendar arithmetic and weight bounds on synthetic limits, counts screening decisions and validates relative documentation links. It reads no electricity or manufacturing measurements. The version guard intentionally rejects silent edits. Any future approved amendment should preserve the original files and add a versioned successor with its own checks.
+
+## Research trail
 
 [Scope committed first](https://github.com/hsfhmmni/uniten-projects/commit/249bc5d4bafeadca14e32d4903e2e6bdc2bd9aab) · [Historical findings and resampling diagnostics](https://github.com/hsfhmmni/uniten-projects/blob/4bfee3a5417940504e095fc45c3b2d09b3682018/readiness/REPORT.md) · [Source comparison and limitations](DATA_FEASIBILITY.md) · [Screening register](screening.tsv)
 
-The initial audit used the 2018–24 observations before this project was proposed. The manufacturing signal, three-month horizon and historical split are exploratory. Phase 01 sets out the problem. Phase 02 screens prior work. Phase 03 checks feasibility. None constitutes a registered experiment.
+The initial audit used the 2018–24 observations before this project was proposed. The manufacturing signal, three-month horizon and historical split are exploratory. Phase 01 sets out the problem. Phase 02 screens prior work. Phase 03 checks feasibility. These three phases are exploratory. Phase 04 registers the subsequent evaluation.
 
 Additional exploratory work after seeing the two publications disagree included comparing consumption and generation components, substituting 2023–24 observations temporarily, checking the weak correlation outside pandemic comparisons and restricting comparisons to dates with all electricity inputs in the overlap. These checks cannot identify which series is correct. Earlier published findings are unchanged.
 
 From the repository root, install pandas, pyarrow, numpy and PyMuPDF in a Python environment with curl available, then run `python 05-forecast-reliability/feasibility.py`. The [workflow](../.github/workflows/p5-foundations.yml) uses the archived data to calculate results. It reports whether current Parquet downloads differ, and rejects an unexpected bulletin fingerprint. If later sources change, reconcile them separately. No forecasts beyond 2024 are computed.
 
-The [Phase 02 synthesis](LITERATURE.md) explains screening. DOI links can be opened by appending the identifier in the second column of screening.tsv to https://doi.org/. No full-text screening of all 348 records is claimed. No proposed solution, private paper or dashboard is included.
+The [Phase 02 synthesis](LITERATURE.md) explains screening. DOI links can be opened by appending the identifier in the second column of screening.tsv to https://doi.org/. No full-text screening of all 348 records is claimed. The proposed method is documented only. No implementation of the new forecasts, private paper or dashboard is included.
+
+## Stage A closeout
+
+| Phase | Output | Boundary |
+|---|---|---|
+| 01 | [Problem and objectives](FOUNDATIONS.md) | No claim of supervisor approval |
+| 02 | [Evidence synthesis](LITERATURE.md) | Targeted screening, no claim of exhaustive coverage |
+| 03 | [Source comparison](DATA_FEASIBILITY.md) | [DOSM enquiry](SOURCE_REQUEST.md) remains unsent |
+| 04 | [Registered decision rules](PREREGISTRATION.md) | No scoring of reserved dates or prospective launch |
+
+The remaining decisions for the supervisor are whether this question is useful, what scale of error reduction would matter and whether the source discrepancy can be clarified. Nothing here changes the evidence previously reported in Projects 1–4. Phase 05 has not begun.

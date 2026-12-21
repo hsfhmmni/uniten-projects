@@ -25,4 +25,4 @@ The intended reader is an analyst using public data for national monthly energy 
 
 ## Decision for the supervisor
 
-The Dean asked for a measurable economic problem with a possible solution. This brief is a proposal, with no supervisor approval assumed. The decisions for discussion are whether a study conditional on one named data version is worthwhile, what size of forecasting improvement would matter, and whether the department can help clarify historical figures. Phase 04 would formalise the method after review.
+The Dean asked for a measurable economic problem with a possible solution. This brief is a proposal, with no supervisor approval assumed. The decisions for discussion are whether a study conditional on one named data version is worthwhile, what size of forecasting improvement would matter, and whether the department can help clarify historical figures. [Phase 04](PREREGISTRATION.md) records the working choices for review. No minimum worthwhile gain has been supplied. Later changes must be logged before they are used.
