@@ -17,3 +17,5 @@ The exploratory evidence in the [project overview](../README.md) shows that carr
 [Review plan](PLAN.md) · [Registered method](../PREREGISTRATION.md). Phase 05 remains on hold. No reserved forecast scores were generated for this review.
 
 [Formal inference follow-up](INFERENCE.md) compares four statistical tests and a finite-sample conditional bound. Version 1.1 remains in force.
+
+[Daily data feasibility and operator request](DEMAND.md) finds 80 complete months in 2018–24. A matched archive of original three-month forecasts remains unverified.

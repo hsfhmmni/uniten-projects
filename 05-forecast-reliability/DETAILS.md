@@ -40,3 +40,5 @@ The remaining decisions for the supervisor are whether this question is useful, 
 ## Formal inference follow-up
 
 [Full simulation tables and recommendation](review/INFERENCE.md) · [Finite-sample argument](review/BOUND.md) · [Pre-simulation plan](review/INFERENCE_PLAN.md). Research methods only. No change to v1.1.
+
+[Daily demand and historical operational forecasts](review/DEMAND.md) records the archive checks, missing dates, comparability limits and draft data request.
