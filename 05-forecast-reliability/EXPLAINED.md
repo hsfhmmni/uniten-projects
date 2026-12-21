@@ -20,4 +20,6 @@ Imagine issuing a January forecast at the end of October. If figures arrive two 
 
 The 2025 figures already existed when the question was chosen. We can replay the decisions on paper. Only predictions saved before actual outcomes arrive can show how the method works in a live test.
 
-[Read the rules](PREREGISTRATION.md) · [See the data limitations](DATA_FEASIBILITY.md)
+A few unusual months could make one forecast look better. After a complete live study we will check what happens when we leave out each possible six-month or twelve-month stretch. Even a small statistical p-value will not prove which rule works better in general.
+
+[Read the rules](METHOD_V1_1.md) · [See the data limitations](DATA_FEASIBILITY.md)

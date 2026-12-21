@@ -8,13 +8,13 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 **The next test** compares two forecasts that use recent errors and electricity fluctuations. One also uses manufacturing. We registered the comparison before scoring the reserved months. There are no results for the new forecasts yet.
 
-[Read the plain-language guide](EXPLAINED.md) · [See the evidence](DATA_FEASIBILITY.md) · [Read the registered method](PREREGISTRATION.md)
+[Read the plain-language guide](EXPLAINED.md) · [See the evidence](DATA_FEASIBILITY.md) · [Read the effective method v1.1](METHOD_V1_1.md)
 
 [Stage A review and questions for discussion](review/REVIEW.md)
 
 ### Stage A · Research foundations
 
-[01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Registration](PREREGISTRATION.md)
+[01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Original registration](PREREGISTRATION.md)
 
 [Technical record](DETAILS.md) · [Registration v1.0](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526) · [Change log](AMENDMENTS.md)
 

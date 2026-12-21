@@ -2,7 +2,7 @@
 
 [Plan recorded before simulation](PLAN.md) · [Code](design.py) · [Run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50805119199/job/156788788107)
 
-**Recommendation for review.** Keep the registered calculation visible. Before seeing any reserved scores, consider a dated amendment requiring descriptive wording even for the future live comparison if the test remains unreliable. A low p-value alone could mislead. No amendment has been adopted. The historical pilot remains descriptive.
+**Update** — [Amendment 1.1](../METHOD_V1_1.md) adopts descriptive reporting for all prospective comparisons. The original calculations remain available as diagnostics.
 
 ## What 48 monthly forecasts buy us
 

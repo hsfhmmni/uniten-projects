@@ -1,5 +1,7 @@
 # Stage A technical record
 
+[Effective v1.1](METHOD_V1_1.md) limits the prospective comparison to descriptive reporting. Run `python 05-forecast-reliability/review/check_policy.py` from the repository root with full history to check the override and synthetic examples.
+
 [Supplementary review, simulated test performance and independent verification plan](review/REVIEW.md)
 
 **Original Phase 04 commit** [`40c32cba9f4376d8bd70c5ec4a38bee1c32ee526`](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526)

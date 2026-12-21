@@ -42,3 +42,7 @@ OR "relative accuracy" OR "forecast encompassing" OR ensemble*)
 ```
 
 Repeat without geography and add ("real time" OR vintage* OR "release lag" OR "publication delay"). Search local repositories for “ramalan permintaan elektrik” and “indeks pengeluaran perindustrian”. Trace references and citing papers for the closest comparisons. Preserve search date, filters, exports and exact counts. Merge by normalised digital object identifier, then check title, authors and year manually. Have a second reader independently code target, horizon, comparator, release timing, revisions and reason for exclusion. Resolve disagreements against the paper and retain inaccessible records as uncertain.
+
+## Public repository follow-up · 21 December 2026
+
+A targeted search of Malaysian university repositories located [Hilmi and colleagues at Universiti Teknologi MARA](https://ir.uitm.edu.my/id/eprint/40645/). The abstract describes daily log sheets and regression with economic, population and climate predictors. It reinforces the precedent for economic inputs. The abstract does not establish the same monthly comparison of weighting rules under release delays. A Malay keyword search also returned official statistical publications, which are data sources. Neither search is included in the OpenAlex counts.

@@ -15,6 +15,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python 05-forecast-reliability/check_registration.py
+      - run: python 05-forecast-reliability/review/check_policy.py
   review:
     runs-on: ubuntu-latest
     timeout-minutes: 8
