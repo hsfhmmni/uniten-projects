@@ -103,3 +103,70 @@ for start,stop in [('2025-01','2025-03'),('2025-04','2025-12'),('2026-01','2026-
     x=data.loc[ts].sum()
     prev=data.loc[[t-12 for t in ts]].sum()
     print('ECON',start,[(k,round(x[k]-prev[k],4),round(100*(x[k]/prev[k]-1),4)) for k in ['local','local_commercial','local_domestic']], 'manufacturing', round(100*(sum(I[t] for t in ts)/sum(I[t-12] for t in ts)-1),4))
+
+# Verify published historical diagnostics independently of the production scripts.
+import re, pymupdf
+def bulletin(r,first,count):
+    buf=subprocess.check_output(['curl','-fsSL','--max-time','80','--retry','3',r['url']])
+    assert hashlib.sha256(buf).hexdigest()==r['sha256']
+    with pymupdf.open(stream=buf,filetype='pdf') as pdf:
+        lines=pdf[r['page']-1].get_text(sort=True).splitlines()
+        vals=[]
+        for line in lines:
+            floats=re.findall(r'(?<![\d.])\d+\.\d(?!\d)',line.replace(',',''))
+            if len(floats)==5 and re.search(r'Jan|Feb|Mac|Apr|Mei|Jun|Jul|Ogos|Sep|Okt|Nov|Dis',line):
+                assert abs(float(floats[0])-float(floats[1])-float(floats[2]))<.11
+                vals.append(float(floats[0]))
+                if len(vals)==count:break
+        assert len(vals)==count
+        return {period(first)+j:v for j,v in enumerate(vals)}
+base=Y.copy()
+early=months('2020-01','2022-12')
+common=months('2022-01','2024-12')
+def contrasts(b,d,patch):
+    global Y
+    for path in ['archive','both','inputs_only','target_only']:
+        Y=base|patch if path in ('both','inputs_only') else base
+        actual=base|patch if path in ('both','target_only') else base
+        sg={}
+        em={}
+        nm={}
+        for t in months('2020-01','2024-12'):
+            s=Y[t-12]
+            g=s*Y[t-3-b]/Y[t-15-b]
+            sg[t]=abs(actual[t]-s)-abs(actual[t]-g)
+            if t>=common[0]:
+                f,_=reconstruct(t,b,d)
+                em[t]=abs(actual[t]-f['E'])-abs(actual[t]-f['M'])
+                nm[t]=abs(actual[t]-f['N'])-abs(actual[t]-f['M'])
+        yield path,pd.Series(sg),pd.Series(em),pd.Series(nm)
+    Y=base
+jan=bulletin(dict(spec['files']['january'],page=107),'2023-01',24)
+for b,d in delays:
+    for path,sg,em,nm in contrasts(b,d,jan):
+        r=next(r for r in read('results_c/grid.csv') if (int(r['b']),int(r['d']),r['path'])==(b,d,path))
+        for k,v in dict(SG_full=sg.mean(),SG_early=sg.iloc[:36].mean(),SG_late=sg.iloc[36:].mean(),EM_common=em.mean(),EM_late=em.iloc[12:].mean(),NM_common=nm.mean(),EM_common_omitJan=em.drop([period('2023-01'),period('2024-01')]).mean(),SG_inside=sg.iloc[-(9-b):].mean()).items():
+            check(r[k],v,1e-6)
+        if (b,d,path)==(2,2,'archive'):
+            for r in read('results_c/corr.csv'):
+                ts={'early':early,'late':common[12:],'common':common,'full':list(sg.index)}[r['window']]
+                x=pd.DataFrame([[movement(I,t-5),sg[t],movement(Y,t-5)] for t in ts])
+                if r['trim']=='True':x=x[x[0]<.2]
+                c=x.corr()
+                check(r['pearson'],c[0][1],1e-6)
+                check(r['spearman'],x.rank().corr()[0][1],1e-6)
+                check(r['partial'],(c[0][1]-c[0][2]*c[1][2])/math.sqrt((1-c[0][2]**2)*(1-c[1][2]**2)),1e-6)
+            for r in read('results_c/block.csv'):
+                L=int(r['length'])
+                idx=np.random.default_rng(4317).integers(36 if r['circular']=='True' else 37-L,size=(10000,36//L))
+                means=sum(em.values[(idx+j)%36].sum(1) for j in range(L))/36
+                for k,q in [('low',.025),('high',.975)]:check(r[k],np.percentile(means,q*100),1e-6)
+print('PASS historical grid, correlations, block ranges')
+patches=[bulletin(r,r['first'],r['rows']) for r in json.loads((P/'supplement/r1.json').read_text())['issues']]
+for b,d in delays:
+    vv=[(sg.iloc[:36].mean(),em.mean(),em.iloc[:12].mean()) for patch in patches for _,sg,em,_ in contrasts(b,d,patch)]
+    for j,w in enumerate(['early','common','nested']):
+        v=[x[j] for x in vv]
+        r=next(r for r in read('results_c/R1.csv') if (int(r['b']),int(r['d']),r['window'])==(b,d,w))
+        for k,val in dict(min=min(v),max=max(v),switches=sum(np.sign(a)!=np.sign(v[0]) for a in v),max_abs_saving_change=max(abs(a-v[0]) for a in v)).items(): check(r[k],val,1e-6)
+print('PASS R1 ranges, signs and maximum shifts')
