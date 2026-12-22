@@ -1,5 +1,7 @@
 # Stage A review for discussion
 
+[Stage A closed on 22 December 2026](CLOSEOUT.md). The following notes record earlier discussion. Supervisor feedback is still pending.
+
 **Decision requested** — Is a national month-end forecast review useful enough to study, and does the revised reporting rule fit that decision?
 
 The exploratory evidence in the [project overview](../README.md) shows that carrying forward recent growth helped in one period and hurt in another. The size of the apparent benefit depends on which data release we use. An analyst choosing between forecasts needs to know when that adjustment is trustworthy.

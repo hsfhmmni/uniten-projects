@@ -42,3 +42,7 @@ The remaining decisions for the supervisor are whether this question is useful, 
 [Full simulation tables and recommendation](review/INFERENCE.md) · [Finite-sample argument](review/BOUND.md) · [Pre-simulation plan](review/INFERENCE_PLAN.md). Research methods only. No change to v1.1.
 
 [Daily demand and historical operational forecasts](review/DEMAND.md) records the archive checks, missing dates, comparability limits and draft data request.
+
+## Stage A closed · 22 December 2026
+
+[Final literature synthesis](review/CLOSEOUT.md) and [screening ledger](review/public_ledger.tsv). Run `python 05-forecast-reliability/review/check_flow.py` from the repository root. Version 1.1 remains in force. No Phase 05 work has begun.

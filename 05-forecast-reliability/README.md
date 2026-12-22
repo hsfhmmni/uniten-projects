@@ -14,7 +14,9 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 [One-page proposal (PDF)](Proposal.pdf) · [Read on mobile](PROPOSAL.md)
 
-### Stage A · Research foundations
+### Stage A · Closed on 22 December 2026
+
+[Final open-access review and screening flow](review/CLOSEOUT.md) · Phase 05 is on hold.
 
 [01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Original registration](PREREGISTRATION.md)
 
