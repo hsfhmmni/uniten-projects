@@ -141,6 +141,12 @@ def contrasts(b,d,patch):
                 nm[t]=abs(actual[t]-f['N'])-abs(actual[t]-f['M'])
         yield path,pd.Series(sg),pd.Series(em),pd.Series(nm)
     Y=base
+for r in read('results_c/score.csv'):
+    if r['window']!='common':continue
+    for pre,k in zip(('control_','candidate_'),r['pair']):
+        losses=[abs(reconstruct(t,2,2)[0][k]-Y[t]) for t in common]
+        check(r[pre+'mae'],st.mean(losses),1e-6)
+print('PASS development MAE table')
 jan=bulletin(dict(spec['files']['january'],page=107),'2023-01',24)
 for b,d in delays:
     for path,sg,em,nm in contrasts(b,d,jan):
@@ -151,7 +157,7 @@ for b,d in delays:
             for r in read('results_c/corr.csv'):
                 ts={'early':early,'late':common[12:],'common':common,'full':list(sg.index)}[r['window']]
                 x=pd.DataFrame([[movement(I,t-5),sg[t],movement(Y,t-5)] for t in ts])
-                if r['trim']=='True':x=x[x[0]<.2]
+                if r['remove_extremes']=='True':x=x[x[0]<.2]
                 c=x.corr()
                 check(r['pearson'],c[0][1],1e-6)
                 check(r['spearman'],x.rank().corr()[0][1],1e-6)
