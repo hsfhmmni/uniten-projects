@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-22",
+  "source_tree": "13d5b9fcee7ddede7b911ac63f4feb4a08c44b93",
+  "policy": "1.1",
+  "development_end": "2024-12",
+  "files": {
+    "electricity": {
+      "sha256": "911a8b623253bc71d6d8ab1fe6d39b1d0f9f74a6301936a1635ea7f226339fa9",
+      "path": "01-energy-dashboard/data/raw/electricity_consumption.parquet",
+      "url": "https://storage.data.gov.my/energy/electricity_consumption.parquet",
+      "archive_commit": "9d8e4dbf6085691b88f3eba406e603b6ebef2b23",
+      "archive_commit_date": "2026-12-17T11:17:46+08:00"
+    },
+    "clean": {
+      "sha256": "241d2ab6f21ad0df203d4ba8cda1edec2afd539261dd4c38aae9abc2fae4deae",
+      "path": "01-energy-dashboard/data/clean/electricity_consumption.csv"
+    },
+    "supply": {
+      "sha256": "6f01c173998e6940755358f1152ccd06eef817cebfe39ee55abeaa73c12cfc27",
+      "path": "01-energy-dashboard/data/clean/electricity_supply.csv"
+    },
+    "manufacturing": {
+      "sha256": "0d072017f2227c9b0a07061443dee74c757d7a532048be9a22b69146850d2195",
+      "path": "02-electricity-forecast/data/raw/ipi_1d.parquet",
+      "url": "https://storage.dosm.gov.my/ipi/ipi_1d.parquet",
+      "archive_commit": "07ecaf0546f1cb6128afcdd9225d737163f3b7f1",
+      "archive_commit_date": "2026-12-17T12:01:21+08:00"
+    },
+    "crosscheck": {
+      "sha256": "82e2f7d9fa2a1017b705122029dca07731c69f0d9dccf2f9b39e9ab3b523ce86",
+      "path": "02-electricity-forecast/data/clean/monthly.csv"
+    },
+    "dates": {
+      "sha256": "770dc4f20c2891e0ea1721c6dfe69d3d253bdb898ea7fdae9159910f7b81f17d",
+      "path": "05-forecast-reliability/release_dates.tsv"
+    },
+    "january": {
+      "url": "https://www.dosm.gov.my/uploads/release-content/file_20260329212420.pdf",
+      "sha256": "d8c42aa1186a083fc739ca59fa45fdb82f7087a1481f3e340d44b1ff64e5e639"
+    },
+    "february": {
+      "url": "https://www.dosm.gov.my/uploads/release-content/file_20260429172420.pdf",
+      "sha256": "4df092ce55e4cd1ef911decdbd2bf27ffd2c8faf020aff8cb0279239c533a6c4"
+    }
+  },
+  "partitions": {
+    "pilot": [
+      "2025-01",
+      "2025-12"
+    ],
+    "provisional": [
+      "2026-01",
+      "2026-06"
+    ],
+    "unused_manufacturing": [
+      "2026-07",
+      "2026-10"
+    ]
+  }
+}
