@@ -1,5 +1,7 @@
 # Second literature screen and institutional search record
 
+[Final public search](CLOSEOUT.md) incorporated this 77-record shortlist. The institutional queries below remain unrun.
+
 ## Scope
 
 A separate AI reviewer received the research question, broad retrieval criteria and [Crossref candidate titles](https://github.com/hsfhmmni/uniten-projects/actions/runs/50719295740/job/156507565181) and [OpenAlex candidate titles](https://github.com/hsfhmmni/uniten-projects/actions/runs/50804877311/job/156787975104) through the original logs. The reviewer had no conversation history or prior decisions. Search labels and automated flags were present in the logs. The reviewer was instructed to ignore flags. This is a second AI title screen of shortlisted candidates. Independent human review and full-text eligibility assessment remain open. The screen cannot recover papers missed by the original filters.

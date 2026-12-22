@@ -1,5 +1,7 @@
 # Phase 03 • Can we test the question?
 
+[Later checks of daily demand and operator forecasts](review/COVERAGE.md) support a possible regional extension. The national monthly target remains unchanged. [Phase 05 is on hold](WORKPLAN.md).
+
 **Later evidence.** [The February 2026 bulletin resolves the numerical discrepancy](SUPPLEMENT.md). Its revised figures match the archived download. The original comparison below remains relevant to earlier releases. The reason for the revision is still unconfirmed.
 
 **Original verdict.** The archived series is usable for a version-specific historical study. A definitive account of underlying economic changes or real-time forecasting performance requires more evidence. The two official sources disagree materially.

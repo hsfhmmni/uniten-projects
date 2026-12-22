@@ -1,0 +1,16 @@
+name: Project 5 document consistency
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/**', '.github/workflows/p5-documents.yml']
+permissions:
+  contents: read
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install pymupdf
+      - run: python 05-forecast-reliability/review/check_documents.py

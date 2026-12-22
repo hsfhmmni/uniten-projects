@@ -1,5 +1,7 @@
 # Phase 02 • What has already been studied?
 
+[Final open-access synthesis and screening flow](review/CLOSEOUT.md) · [Decision ledger](review/public_ledger.tsv). The counts below describe the initial searches only.
+
 ## Finding
 
 Forecast choice can depend on economic conditions. That principle is established. The narrower question is whether the size of the latest published manufacturing change helps assess the relative error of two simple Malaysian electricity forecasts, beyond what electricity history already tells us. We found no direct match in the sources reviewed. The claim is bounded by the search below.

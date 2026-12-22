@@ -16,16 +16,5 @@ jobs:
           sparse-checkout: |
             05-forecast-reliability/review
             05-forecast-reliability
-      - run: pip install playwright pymupdf
-      - run: |
-          python - <<'PY'
-          import pymupdf as pdf
-          doc=pdf.open('05-forecast-reliability/Proposal.pdf')
-          assert len(doc)==1 and not doc.is_repaired
-          page=doc[0]
-          assert len(page.get_links())==1 and '161 GWh' in page.get_text()
-          spans=[s for b in page.get_text('dict')['blocks'] for l in b['lines'] for s in l['spans']]
-          print('TEST PDF right edge',max(s['bbox'][2] for s in spans))
-          assert all(s['bbox'][2]<570 for s in spans)
-          PY
+      - run: pip install playwright
       - run: python -u 05-forecast-reliability/review/dashboard_check.py

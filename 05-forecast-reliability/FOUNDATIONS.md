@@ -1,5 +1,7 @@
 # Phase 01 • Research brief
 
+[Stage A is closed](WORKPLAN.md). The original research brief below records the question before registration. The [final review](review/CLOSEOUT.md) narrows the gap to a specific test under reporting delays and revisions.
+
 ## Problem statement for supervisor review
 
 Someone forecasting how much electricity Malaysia will use three months from now has a choice. They can carry forward the same month last year, or adjust it for the most recently reported annual growth in electricity use. On the public series these methods each won 30 of 60 months. The relative size of their errors changed substantially over time. A few large misses can outweigh many small wins.

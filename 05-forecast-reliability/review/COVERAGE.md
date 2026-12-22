@@ -1,6 +1,6 @@
 # Which grid does the daily series describe?
 
-Follow-up on 21 December 2026 · [Initial archive checks](DEMAND.md) · [One-page proposal](../Proposal.pdf)
+Follow-up on 21 December 2026 · [Initial archive checks](DEMAND.md) · [Proposal with references](../Proposal.pdf)
 
 **Use the series only as a candidate Peninsular demand indicator.** The evidence points to that grid. There is no verified national coverage or assurance that the series matches electricity sold to final customers.
 

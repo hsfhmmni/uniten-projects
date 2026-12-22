@@ -1,5 +1,7 @@
 # What has already been done?
 
+[Final review and screening decisions](CLOSEOUT.md). These initial search results overlap the final pool.
+
 [Earlier review](../LITERATURE.md) · [Search code](search.py) · [Search log with titles](https://github.com/hsfhmmni/uniten-projects/actions/runs/50804877311/job/156787975104) · [Screening decisions](screening.tsv)
 
 The extra OpenAlex search took the first 100 results for each of six queries. Deduplicating by work identifier left 552 records. Abstracts were available for 484. The other 68 relied on titles. These counts overlap previous searches and should never be added to them.

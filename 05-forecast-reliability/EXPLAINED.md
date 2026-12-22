@@ -1,5 +1,7 @@
 # Why can a good forecast go wrong?
 
+**Where we are.** The research design is complete. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. We still need to test whether manufacturing helps us choose how much growth to carry forward. [See the workplan](WORKPLAN.md).
+
 Suppose a country used 100 units of electricity last July. A forecast based on last July gives 100. If the latest published annual growth rate is 10%, a growth-adjusted forecast gives 110.
 
 If actual use is 108, the first forecast misses by 8 and the second by 2. Applying growth saves 6 units of error. If actual use is 99, it costs 10 extra units of error. These are invented examples.

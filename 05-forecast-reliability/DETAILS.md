@@ -26,14 +26,14 @@ From the repository root, install pandas, pyarrow, numpy and PyMuPDF in a Python
 
 The [Phase 02 synthesis](LITERATURE.md) explains screening. DOI links can be opened by appending the identifier in the second column of screening.tsv to https://doi.org/. No full-text screening of all 348 records is claimed. The proposed method is documented only. No implementation of the new forecasts, private paper or dashboard is included.
 
-## Stage A closeout
+## Stage A records
 
 | Phase | Output | Boundary |
 |---|---|---|
 | 01 | [Problem and objectives](FOUNDATIONS.md) | No claim of supervisor approval |
-| 02 | [Evidence synthesis](LITERATURE.md) | Targeted screening, no claim of exhaustive coverage |
+| 02 | [Final evidence synthesis](review/CLOSEOUT.md) | Targeted screening, no claim of exhaustive coverage |
 | 03 | [Source comparison](DATA_FEASIBILITY.md) | [DOSM enquiry](SOURCE_REQUEST.md) remains unsent |
-| 04 | [Registered decision rules](PREREGISTRATION.md) | No scoring of reserved dates or prospective launch |
+| 04 | [Effective decision rules](METHOD_V1_1.md) | No scoring of reserved dates or prospective launch |
 
 The remaining decisions for the supervisor are whether this question is useful, what scale of error reduction would matter and whether the source discrepancy can be clarified. Nothing here changes the evidence previously reported in Projects 1–4. Phase 05 has not begun.
 
@@ -46,3 +46,10 @@ The remaining decisions for the supervisor are whether this question is useful, 
 ## Stage A closed · 22 December 2026
 
 [Final literature synthesis](review/CLOSEOUT.md) and [screening ledger](review/public_ledger.tsv). Run `python 05-forecast-reliability/review/check_flow.py` from the repository root. Version 1.1 remains in force. No Phase 05 work has begun.
+
+
+## Document maintenance
+
+[Workplan](WORKPLAN.md) · [Proposal source](PROPOSAL.md) · [Word](Proposal.docx) · [PDF](Proposal.pdf)
+
+The 22 December proposal replaces the earlier draft. The main text and ten numbered sources match the editable Page at this revision. The Page is a separate copy. For later edits, reconcile the text before exporting the Word and PDF versions. With PyMuPDF installed, run `python 05-forecast-reliability/review/check_documents.py` from the repository root. The check compares the committed files and local links. It cannot inspect live Page edits.

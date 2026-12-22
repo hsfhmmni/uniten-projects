@@ -1,5 +1,7 @@
 # Who could use the forecast?
 
+[Dashboard follow-up](COVERAGE.md) verified historical weekly downloads but could not establish original issue times. [The sample request](DEMAND.md) remains unsent.
+
 **Candidate use** — A national energy analyst reviews the next quarter’s assumptions at month-end. If two forecasts disagree, the analyst can investigate whether carrying recent growth forward is reasonable. This is a proposed workflow. No operator has endorsed it.
 
 ## A real deadline
