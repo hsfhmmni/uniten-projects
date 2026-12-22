@@ -1,0 +1,19 @@
+name: Project 5 independent arithmetic
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/refinement/check.py','.github/workflows/p5-refine.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          pip install -q -r 05-forecast-reliability/stage_b/requirements.txt
+          (cd 05-forecast-reliability/results_d && sha256sum -c SHA256SUMS)
+          python -B 05-forecast-reliability/refinement/check.py
