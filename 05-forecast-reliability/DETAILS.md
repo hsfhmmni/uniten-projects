@@ -56,7 +56,7 @@ The 22 December proposal replaces the earlier draft. The main text and ten numbe
 
 ## Stage B · Phases 05–07
 
-The [preparation report](stage_b/REPORT.md) records the source differences, calendar assumptions and reproduction steps. The [verification script](stage_b/verify.py) checks the [11 frozen files](stage_b/output_hashes.json) and tests for leakage. Electricity bulletin dates cover 99 of 300 scenarios. The remaining 201 rely on assumed delays. All reserved comparisons remain locked.
+The [preparation report](stage_b/REPORT.md) records the source differences, calendar assumptions and reproduction steps. The [verification script](stage_b/verify.py) checks the [11 frozen files](stage_b/output_hashes.json) and tests for leakage. Electricity bulletin dates cover 99 of 300 scenarios. The remaining 201 rely on assumed delays. The reserved comparisons were still locked at that checkpoint.
 
 The [follow-up audit](LIMITS.md) separates 60 scenarios with scheduled dates among the 201 scenarios without verified dates. These are repeated scenarios. The original calendar remains frozen.
 
@@ -70,4 +70,10 @@ With full Git history run `python 05-forecast-reliability/supplement/check_r1.py
 
 [Report and table guide](results_c/REPORT.md) · [Scores](results_c/score.csv) · [Correlations](results_c/corr.csv) · [Block resampling](results_c/block.csv) · [Original grid](results_c/grid.csv) · [R1 ranges](results_c/R1.csv) · [Issue comparisons](results_c/edition.csv).
 
-The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/runs/51005759471) passed both calculations. The 36 common targets reuse development observations. Results are descriptive. See [file fingerprints](results_c/digests.json) and the report for artifact retention, scope and the additional inside-overlap diagnostics. No reserved observations were scored.
+The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/runs/51005759471) passed both calculations. The 36 common targets reuse development observations. Results are descriptive. See [file fingerprints](results_c/digests.json) and the report for artifact retention, scope and the additional inside-overlap diagnostics. Stage C scored no reserved observations.
+
+## Stage D · Phases 12–15
+
+[Audit and lock](stage_d/LOCK.md) · [Results and limitations](results_d/REPORT.md) · [Monthly observations and predictions](results_d/monthly.csv) · [All comparison tables](results_d/scores.csv) · [Recorded hashes](results_d/SHA256SUMS).
+
+[Lock 9b8f6306](https://github.com/hsfhmmni/uniten-projects/commit/9b8f630643fcaf755819eb2de9046fd154027dd7) preceded the [single scoring run](https://github.com/hsfhmmni/uniten-projects/actions/runs/51007724840). A pre-opening date lookup failure is documented in the lock. The original evaluation files remain unchanged. Verify them from results_d with `sha256sum -c SHA256SUMS`. The first-quarter share in the report is labelled as a post-scoring description. No methodological amendment or inferential decision was made.

@@ -1,6 +1,8 @@
 # Why can a good forecast go wrong?
 
-**Where we are.** We [checked the data and dates](stage_b/REPORT.md). For example, imagine forecasting December 2024 on 30 September. With a two-month reporting delay, the latest figures we allow are from July. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. [Our historical test](results_c/REPORT.md) found smaller errors on average with manufacturing. It was closer in 21 of 36 months, tied once and did worse in 14. The advantage came from 2023 and 2024. [See the workplan](WORKPLAN.md).
+**Where we are.** We [checked the data and dates](stage_b/REPORT.md). For example, imagine forecasting December 2024 on 30 September. With a two-month reporting delay, the latest figures we allow are from July. We have now [checked the reserved months](results_d/REPORT.md). The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. [Our historical test](results_c/REPORT.md) found smaller errors on average with manufacturing. It was closer in 21 of 36 months, tied once and did worse in 14. The advantage came from 2023 and 2024. [See the workplan](WORKPLAN.md).
+
+In 2025, using manufacturing reduced the average miss from 515.37 to 502.61 gigawatt-hours compared with using electricity alone. Simply using the same month last year did better than either. In the first six months of 2026, the manufacturing rule was further from actual use every month than the electricity-only rule. Those six figures may still be revised.
 
 Suppose a country used 100 units of electricity last July. A forecast based on last July gives 100. If the latest published annual growth rate is 10%, a growth-adjusted forecast gives 110.
 

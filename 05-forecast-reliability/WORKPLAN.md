@@ -1,6 +1,6 @@
 # Project 5 workplan · 22 December 2026
 
-**Stages A–C closed. Phase 12 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved forecasting comparisons remain unscored.
+**Stages A–D closed. Phase 16 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
 
 ## Decisions in force
 
@@ -21,10 +21,12 @@
 | 06 | [Monthly reconciliation](stage_b/REPORT.md) | 84 common development months |
 | 07 | [Information cutoffs](stage_b/timeline.py) | 2,400 future-data checks passed |
 | 08–11 | [Historical forecasts and source sensitivity](results_c/REPORT.md) | Complete, including R1 |
+| 12 | [Audit and implementation lock](stage_d/LOCK.md) | Closed before scoring |
+| 13–15 | [Reserved pilot, nested check and provisional results](results_d/REPORT.md) | Complete, single run |
 
 See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
 
-[Stage C findings](results_c/REPORT.md) include the separate [R1 analysis](supplement/R1.md). Stage D awaits authorisation.
+[Stage C findings](results_c/REPORT.md) include the separate [R1 analysis](supplement/R1.md). [Stage D](results_d/REPORT.md) is complete. Stage E awaits authorisation.
 
 ## Proposed implementation sequence
 
@@ -32,12 +34,10 @@ These phase names organise future work. The registered method controls the exper
 
 | Phase | Work remaining |
 |---|---|
-| 12 | Audit cutoffs, test masking and lock the implementation, inputs, metrics and report format before opening reserved periods. |
-| 13–15 | Score the 2025 pilot once. Report April–December as a nested check, then January–June 2026 separately as provisional evidence. |
 | 16–18 | Interpret findings, review limitations with the supervisor and prepare the private paper draft. |
 | 19–22 | Prepare the dashboard and documentation, audit outputs, then seek approval before publication. |
 | Future | Collect the required warm-up history before a separate live declaration covering 48 consecutive origins. |
 
 ## Outstanding discussion
 
-Ask whether month-end planning is useful and what improvement would matter. Seek independent human screening and mathematical review. Institutional searches remain incomplete. The [statistics enquiry](SOURCE_REQUEST.md) and [operator data request](review/DEMAND.md) remain drafts. Revisit the scope before scoring if feedback changes the question.
+Ask whether month-end planning is useful and what improvement would matter. Seek independent human screening and mathematical review. Institutional searches remain incomplete. The [statistics enquiry](SOURCE_REQUEST.md) and [operator data request](review/DEMAND.md) remain drafts. Register any future change separately and retain the original scores.
