@@ -53,4 +53,4 @@ The earliest useful joint start with the verified index is January 2015. An addi
 
 ## Additional historical coverage
 
-[Seven older bulletins](LIMITS.md) cover January 2020 through July 2022 with repeated months. The [R1 supplement](supplement/R1.md) will use each edition separately. These copies do not establish first publication dates or extend the continuous development series.
+[Seven older bulletins](LIMITS.md) cover January 2020 through July 2022 with repeated months. The [R1 supplement](supplement/R1.md) used each edition separately in the [historical comparison](results_c/REPORT.md). These copies do not establish first publication dates or extend the continuous development series.

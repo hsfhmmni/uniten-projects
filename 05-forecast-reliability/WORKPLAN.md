@@ -1,6 +1,6 @@
 # Project 5 workplan · 22 December 2026
 
-**Stages A and B closed. Phase 08 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved forecasting comparisons remain unscored.
+**Stages A–C closed. Phase 12 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved forecasting comparisons remain unscored.
 
 ## Decisions in force
 
@@ -20,10 +20,11 @@
 | 05 | [Source versions and separation](stage_b/sources.json) | 18 electricity months reserved |
 | 06 | [Monthly reconciliation](stage_b/REPORT.md) | 84 common development months |
 | 07 | [Information cutoffs](stage_b/timeline.py) | 2,400 future-data checks passed |
+| 08–11 | [Historical forecasts and source sensitivity](results_c/REPORT.md) | Complete, including R1 |
 
 See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
 
-[R1](supplement/R1.md) is registered separately. During historical sensitivity checks, report all seven editions individually after the original analysis. Keep its outputs separate. Stage C awaits authorisation.
+[Stage C findings](results_c/REPORT.md) include the separate [R1 analysis](supplement/R1.md). Stage D awaits authorisation.
 
 ## Proposed implementation sequence
 
@@ -31,7 +32,6 @@ These phase names organise future work. The registered method controls the exper
 
 | Phase | Work remaining |
 |---|---|
-| 08–11 | Implement the six rules, evaluate historical associations, compare on the common 2022–24 window and check revisions and delays. |
 | 12 | Audit cutoffs, test masking and lock the implementation, inputs, metrics and report format before opening reserved periods. |
 | 13–15 | Score the 2025 pilot once. Report April–December as a nested check, then January–June 2026 separately as provisional evidence. |
 | 16–18 | Interpret findings, review limitations with the supervisor and prepare the private paper draft. |

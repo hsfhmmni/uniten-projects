@@ -28,7 +28,7 @@ The [June 2022 bulletin, PDF page 5](https://www.dosm.gov.my/uploads/publication
 
 In March 2022 the bulletin reported February local consumption of 12,189.6 GWh. The archive gives 11,801.22 GWh. All component sums were consistent within 0.1 GWh. Eight distinct reference months had different printed totals across issues. These discrepancies predate the [2023–24 differences](SUPPLEMENT.md). Their causes may differ. Dates on covers identify issues, not the day the figures became public.
 
-Together the two checks cover 55 distinct reference months with at least one older observation. Aug–Dec 2022 remains a gap between them. Never splice these selected issues into a supposed first-release series. The registered source sensitivity analysis only tests the 2023–24 substitution. Report this limitation alongside any results. The separate [R1 protocol](supplement/R1.md) now covers the earlier issues. It was registered after these differences were known and remains unrun.
+Together the two checks cover 55 distinct reference months with at least one older observation. Aug–Dec 2022 remains a gap between them. Never splice these selected issues into a supposed first-release series. The registered source sensitivity analysis only tests the 2023–24 substitution. Report this limitation alongside any results. The separate [R1 protocol](supplement/R1.md) now covers the earlier issues. It was registered after these differences were known and has now been [evaluated separately](results_c/REPORT.md).
 
 ## Independent evidence
 

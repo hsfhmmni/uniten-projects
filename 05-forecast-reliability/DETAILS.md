@@ -1,4 +1,4 @@
-# Stage A technical record
+# Project 5 technical record
 
 [Effective v1.1](METHOD_V1_1.md) limits the prospective comparison to descriptive reporting. Run `python 05-forecast-reliability/review/check_policy.py` from the repository root with full history to check the override and synthetic examples.
 
@@ -62,6 +62,12 @@ The [follow-up audit](LIMITS.md) separates 60 scenarios with scheduled dates amo
 
 ## R1 · Registered before Stage C
 
-[R1 registration 337c8b3b](https://github.com/hsfhmmni/uniten-projects/commit/337c8b3b238c85e4f549d4b695705209ffed44e4) · [Protocol](supplement/R1.md) · [Fixed settings](supplement/r1.json). The 280 planned cells include repeated controls. The breakdown for 2022 is nested. No R1 results are available. The registration is a Git record on the research branch.
+[R1 registration 337c8b3b](https://github.com/hsfhmmni/uniten-projects/commit/337c8b3b238c85e4f549d4b695705209ffed44e4) · [Protocol](supplement/R1.md) · [Fixed settings](supplement/r1.json). The 280 planned cells include repeated controls. The breakdown for 2022 is nested. [R1 results](results_c/REPORT.md) are reported separately. The registration is a Git record on the research branch.
 
 With full Git history run `python 05-forecast-reliability/supplement/check_r1.py` from the repository root. This checks the frozen files, source fingerprints against the earlier manifest, coverage arithmetic and planned comparisons without reading observations. Run the separate [historical source check](evidence/public.py) to verify actual PDFs.
+
+## Stage C · Historical development only
+
+[Report and table guide](results_c/REPORT.md) · [Scores](results_c/score.csv) · [Correlations](results_c/corr.csv) · [Block resampling](results_c/block.csv) · [Original grid](results_c/grid.csv) · [R1 ranges](results_c/R1.csv) · [Issue comparisons](results_c/edition.csv).
+
+The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/runs/51005759471) passed both calculations. The 36 common targets reuse development observations. Results are descriptive. See [file fingerprints](results_c/digests.json) and the report for artifact retention, scope and the additional inside-overlap diagnostics. No reserved observations were scored.

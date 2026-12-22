@@ -1,6 +1,6 @@
 # Why can a good forecast go wrong?
 
-**Where we are.** We [checked the data and dates](stage_b/REPORT.md). For example, imagine forecasting December 2024 on 30 September. With a two-month reporting delay, the latest figures we allow are from July. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. We still need to test whether manufacturing helps us choose how much growth to carry forward. [See the workplan](WORKPLAN.md).
+**Where we are.** We [checked the data and dates](stage_b/REPORT.md). For example, imagine forecasting December 2024 on 30 September. With a two-month reporting delay, the latest figures we allow are from July. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. [Our historical test](results_c/REPORT.md) found smaller errors on average with manufacturing. It was closer in 21 of 36 months, tied once and did worse in 14. The advantage came from 2023 and 2024. [See the workplan](WORKPLAN.md).
 
 Suppose a country used 100 units of electricity last July. A forecast based on last July gives 100. If the latest published annual growth rate is 10%, a growth-adjusted forecast gives 110.
 
@@ -26,6 +26,6 @@ A few unusual months could make one forecast look better. After a complete live 
 
 ## What if the published numbers change?
 
-An older bulletin can give a different figure for the same month. That can change both the forecast we would make and the number we judge it against. The [R1 supplement](supplement/R1.md) will change one side at a time, then both together. Each of seven bulletins gets its own comparison. We cannot tell from these copies alone what a forecaster actually saw.
+An older bulletin can give a different figure for the same month. That can change both the forecast we would make and the number we judge it against. The [R1 supplement](supplement/R1.md) changed one side at a time, then both together. None of the seven earlier issues reversed the average result, although one separate test with later revisions did. We cannot tell from these copies alone what a forecaster actually saw.
 
 [Read the rules](METHOD_V1_1.md) · [See the data limitations](DATA_FEASIBILITY.md)

@@ -6,7 +6,7 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 **The answer changed over time.** At three months ahead, adjusting for growth added 365 gigawatt-hours to the average absolute error in 2020–22 and saved 282 in 2023–24. These figures assume a two-month reporting delay. Using an earlier bulletin cut the later saving to 161. At four months’ delay the winner changed with the data version. [The revised bulletin matches OpenDOSM](SUPPLEMENT.md).
 
-**The next test** compares two forecasts that use recent errors and electricity fluctuations. One also uses manufacturing. We registered the comparison before scoring the reserved months. There are no results for the new forecasts yet.
+**Manufacturing helped in the historical comparison.** Over 2022–24, average absolute error fell from 623.65 to 577.07 gigawatt-hours, a 7.47% reduction. The rule did worse in 2022 and one of 20 source and timing scenarios. The reserved pilot is still unscored. [Results and limits](results_c/REPORT.md)
 
 [Read the plain-language guide](EXPLAINED.md) · [See the evidence](DATA_FEASIBILITY.md) · [Read the effective method v1.1](METHOD_V1_1.md)
 
@@ -14,9 +14,9 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 [Editable Word proposal](Proposal.docx) · [PDF with references](Proposal.pdf) · [Read on mobile](PROPOSAL.md)
 
-### Stage A · Closed on 22 December 2026
+### Research record
 
-[Final open-access review and screening flow](review/CLOSEOUT.md) · [Workplan and outstanding decisions](WORKPLAN.md). [Stage B](stage_b/REPORT.md) verified 84 months of data and checked what each forecast could use. The [R1 supplement](supplement/R1.md) will check how earlier electricity figures affect the comparison. Phase 08 is on hold.
+[Final open-access review and screening flow](review/CLOSEOUT.md) · [Workplan and outstanding decisions](WORKPLAN.md). [Stage B](stage_b/REPORT.md) verified 84 months of data and checked what each forecast could use. The [R1 supplement](supplement/R1.md) tested seven earlier issues. Stage D is on hold.
 
 [01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Original registration](PREREGISTRATION.md)
 
