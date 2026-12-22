@@ -38,15 +38,28 @@ if __name__=='__main__':
     assert hashlib.sha256(src.read_bytes()).hexdigest()==spec['sha256']
     with src.open() as f:
         ref={r['date'][:7]:[float(r[c]) for c in ('total','commercial','domestic')] for r in csv.DictReader(f) if r['date'][:7]<='2024-12'}
+    ends=['2022-06','2022-07','2021-12','2022-03','2022-01','2022-04','2021-11']
+    months=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis']
+    unique=set()
+    observations={}
     with ThreadPoolExecutor(max_workers=2) as pool:
-        for key,rows in zip(files,pool.map(inspect,files)):
-            if not rows: continue
-            year=re.search(r'20\d\d',rows[0][0])
-            if not year: continue
+        for key,end,rows in zip(files,ends,pool.map(inspect,files),strict=True):
+            year,stop=map(int,end.split('-'))
+            assert rows and (len(rows)-stop)%12==0
+            first=year-(len(rows)-stop)//12
+            errors=[]
             for j,(label,x) in enumerate(rows):
-                m=f'{int(year[0])+j//12}-{j%12+1:02d}'
-                if m in ref and j%12==0: print('START',key,m,label)
-            for k in (0,2):
-                diffs=[abs(x[k+c]-ref[m][c]) for j,(_,x) in enumerate(rows)
-                       if (m:=f'{int(year[0])+j//12}-{j%12+1:02d}') in ref for c in range(3)]
-                if diffs: print('COMPARE',key,k,len(diffs),sum(v<=.050001 for v in diffs),max(diffs))
+                m=f'{first+j//12}-{j%12+1:02d}'
+                assert months[j%12] in label and (j%12 or m[:4] in label), (m,label)
+                if abs(x[0]-x[1]-x[2])>.10001: print('FLAG',key,m)
+                observations.setdefault(m,[]).append(x[0])
+                unique.add(m)
+                errors.append([abs(a-b) for a,b in zip(x[:3],ref[m],strict=True)])
+            assert m==end
+            print('CHECK',key,first,end,len(errors),[sum(x>.050001 for x in xs) for xs in zip(*errors)],max(map(max,errors)))
+    print('COVERAGE',len(unique),min(unique),max(unique))
+    assert len(unique)==31
+    for year in ('2020','2021','2022'):
+        data={m:xs for m,xs in observations.items() if m.startswith(year)}
+        gaps=[(abs(ref[m][0]-x),m,x,ref[m][0]) for m,xs in data.items() for x in xs]
+        print('TOTAL',year,len(gaps),sum(g[0]>.050001 for g in gaps),max(gaps),sum(len(set(xs))>1 for xs in data.values()))
