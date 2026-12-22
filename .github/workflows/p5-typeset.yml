@@ -1,0 +1,89 @@
+name: Typeset Stage A documents
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['.github/workflows/p5-typeset.yml']
+permissions:
+  contents: read
+jobs:
+  proposal:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python -m pip install -q reportlab python-docx pymupdf
+      - shell: bash
+        run: |
+          python - <<'PY'
+          from reportlab.pdfgen.canvas import Canvas
+          from reportlab.pdfbase import pdfmetrics as pm
+          from reportlab.pdfbase.ttfonts import TTFont
+          from reportlab.lib.pagesizes import A4
+          from reportlab.lib.utils import simpleSplit
+          from docx import Document
+          from docx.shared import Pt,Mm
+          import pymupdf as fitz, base64, pathlib, re,hashlib
+          for name,file in [('T','times'),('B','timesbd')]:
+              pm.registerFont(TTFont(name,'C:/Windows/Fonts/'+file+'.ttf'))
+          lines=pathlib.Path('05-forecast-reliability/PROPOSAL.md').read_text(encoding='utf8').replace('**','').splitlines()
+          W,H=A4
+          c=Canvas('Proposal.pdf',pagesize=A4,invariant=1)
+          c.setTitle(lines[0][2:])
+          c.setAuthor('Hasif Hammani Mohd Alizam')
+          doc=Document()
+          s=doc.sections[0]
+          s.page_width=Mm(210)
+          s.page_height=Mm(297)
+          s.left_margin=s.right_margin=Mm(20)
+          s.top_margin=s.bottom_margin=Mm(19)
+          doc.styles['Normal'].font.name='Times New Roman'
+          doc.styles['Normal'].font.size=Pt(12)
+          y=H-68
+          ref=False
+          for i,line in enumerate(lines):
+              if not line.strip():continue
+              line=line.strip()
+              head=line.startswith('#')
+              line=line.lstrip('# ')
+              if line=='References':
+                  print('CHECK body bottom',y)
+                  assert y>46
+                  ref=True
+                  c.showPage()
+                  y=H-68
+              url=line.startswith('https://')
+              size=15 if i==0 or line=='References' else 9 if url else 11 if ref else 12
+              step=size+2
+              font='B' if head else 'T'
+              gap=7 if url or head else 2 if ref else 5
+              p=doc.add_paragraph()
+              p.paragraph_format.page_break_before=line=='References'
+              p.paragraph_format.space_after=Pt(gap)
+              p.paragraph_format.line_spacing=Pt(step)
+              p.paragraph_format.keep_with_next=head or (ref and not url)
+              center=i<5 or line=='References'
+              if center:p.alignment=1
+              r=p.add_run(line)
+              r.font.name='Times New Roman'
+              r.bold=head
+              r.font.size=Pt(size)
+              c.setFont(font,size)
+              for t in simpleSplit(line,font,size,W-116):
+                  assert pm.stringWidth(t,font,size)<W-105
+                  if center:c.drawCentredString(W/2,y,t)
+                  else:c.drawString(58,y,t)
+                  y-=step
+              y-=gap
+          c.save()
+          doc.save('Proposal.docx')
+          d=fitz.open('Proposal.pdf')
+          assert len(d)==2 and y>45 and not any(p.get_links() for p in d)
+          assert all('TimesNewRoman' in s['font'] for p in d for b in p.get_text('dict')['blocks'] for l in b['lines'] for s in l['spans'])
+          assert sum(p.text.startswith('https://') for p in Document('Proposal.docx').paragraphs)==10
+          for f in ['docx','pdf']:
+              data=pathlib.Path('Proposal.'+f).read_bytes()
+              print('CHECK',f,len(data),hashlib.sha1(('blob %d\0'%len(data)).encode()+data).hexdigest())
+              v=base64.b64encode(data).decode()
+              for i in range(0,len(v),900): print('FILE',f,v[i:i+900])
+          PY
