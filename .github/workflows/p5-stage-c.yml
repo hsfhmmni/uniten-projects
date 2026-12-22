@@ -1,0 +1,79 @@
+name: Project 5 historical experiments
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/stage_c/**', '.github/workflows/p5-stage-c.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python 05-forecast-reliability/check_registration.py
+          python 05-forecast-reliability/review/check_policy.py
+          python 05-forecast-reliability/check_dates.py
+          pip install -q -r 05-forecast-reliability/stage_b/requirements.txt
+          python -u 05-forecast-reliability/stage_b/prepare.py development
+          sha256sum development/*
+      - name: Verify sealed input bundle
+        run: |
+          python - <<'PY'
+          import sys, json, pathlib
+          sys.path.insert(0,'05-forecast-reliability/stage_b')
+          import timeline
+          root=pathlib.Path('development')
+          timeline.checked(root)
+          assert timeline.hashes(root)==json.loads(pathlib.Path(sys.path[0],'output_hashes.json').read_text())['development']
+          PY
+          mkdir -p transfer
+          cp 05-forecast-reliability/stage_b/{timing.py,timeline.py,verify.py,output_hashes.json} transfer/
+          python 05-forecast-reliability/supplement/check_r1.py
+          cp 05-forecast-reliability/stage_c/*.py 05-forecast-reliability/supplement/r1.json transfer/
+          cp -r development transfer/
+          cd transfer
+          python -B extract.py
+          rm extract.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-inputs
+          path: transfer/
+          retention-days: 30
+          if-no-files-found: error
+  historical:
+    needs: archive
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-inputs
+      - run: |
+          test ! -e .git
+          test ! -e 01-energy-dashboard
+          test ! -e 02-electricity-forecast
+          python3 -m venv .env
+          .env/bin/pip install -q numpy==2.5.5
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs env -i PATH=/usr/bin:/bin bash -eu <<'OFFLINE'
+          test "$(id -u)" != 0
+          python3 -c 'import socket,sys; sys.exit({n for _,n in socket.if_nameindex()} != {"lo"})'
+          echo "Verified isolated network namespace, unprivileged process"
+          python3 -B timeline.py development audit
+          python3 -B verify.py
+          python3 -B timing.py
+          .env/bin/python -B run.py
+          .env/bin/python -B crosscheck.py
+          OFFLINE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-c-historical
+          if-no-files-found: error
+          path: results/
+          retention-days: 90
