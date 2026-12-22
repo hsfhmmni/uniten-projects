@@ -31,7 +31,7 @@ A paper comparing this same decision under realistic release delays would narrow
 
 ## Remaining coverage checks
 
-Authenticated Scopus and Web of Science searches and independent second screening remain open. Use the following expression inside TITLE-ABS-KEY(...) for Scopus or TS=(...) for Web of Science.
+A [second AI title screen and database search worksheet](SECOND_SCREEN.md) is available. Authenticated Scopus and Web of Science searches and independent human screening remain open. Use the following expression inside TITLE-ABS-KEY(...) for Scopus or TS=(...) for Web of Science.
 
 ```text
 (electric* OR "power demand" OR "load forecasting") AND forecast*
