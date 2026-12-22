@@ -22,3 +22,42 @@ jobs:
           pip install -q -r 05-forecast-reliability/stage_b/requirements.txt
           python -u 05-forecast-reliability/stage_b/prepare.py development
           sha256sum development/*
+      - name: Verify sealed input bundle
+        run: |
+          python - <<'PY'
+          import sys, json, pathlib
+          sys.path.insert(0,'05-forecast-reliability/stage_b')
+          import timeline
+          root=pathlib.Path('development')
+          timeline.checked(root)
+          assert timeline.hashes(root)==json.loads(pathlib.Path(sys.path[0],'output_hashes.json').read_text())['development']
+          PY
+          mkdir -p transfer
+          cp 05-forecast-reliability/stage_b/{timeline.py,verify.py,output_hashes.json} transfer/
+          cp -r development transfer/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-b-development
+          path: transfer/
+          retention-days: 30
+          if-no-files-found: error
+  calendar:
+    needs: archive
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-b-development
+      - run: |
+          test ! -e .git
+          test ! -e 01-energy-dashboard
+          test ! -e 02-electricity-forecast
+          python timeline.py development audit
+          python verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-b-calendar
+          path: audit/
+          retention-days: 30
+          if-no-files-found: error

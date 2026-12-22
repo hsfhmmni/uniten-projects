@@ -1,0 +1,12 @@
+{
+  "development": {
+    "dates.csv": "f71c6cba28b1a1672527016d02c50b43450e1f43b2dc955cebbb07c82b61fcf4",
+    "development.csv": "19b057eca105712a322007dad5cad5adcbbb105c35a37d572c4a99635eb5c47e",
+    "differences.csv": "91d769b3e937d1aef5e603608d573b1426808a2bb50e6b551a1e12b1c6a3f2a6",
+    "early_manufacturing.csv": "1ca1cbc554fee9cd79ae7b9909332bf2c8b8a50fd19b195481b1ac8b88361698",
+    "february.csv": "9c50370abe0e45cb5f0bd9a5e4936b2eac76eaa492e34d9d822eec83e75a85bc",
+    "january.csv": "360db0c5933a6a241606ccba0a797e8f0d1c50615c319c3d74d0b0fdcf837d3e",
+    "settings.json": "d6d56e588c89c480a80380addb983c5b66946876b5fbfca26ae61211ced8b78c",
+    "settings_v1_1.json": "30f5561e7c7c47e57877d5e8c35239ebc476b42cfc6b379d4ac50d877f013808"
+  }
+}
