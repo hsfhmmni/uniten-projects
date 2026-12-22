@@ -1,0 +1,19 @@
+name: Project 5 public bulletin evidence
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/evidence/**', '.github/workflows/p5-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          pip install -q pymupdf==2.3
+          python -u 05-forecast-reliability/evidence/public.py
