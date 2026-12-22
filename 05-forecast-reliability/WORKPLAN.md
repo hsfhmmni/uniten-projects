@@ -1,6 +1,6 @@
 # Project 5 workplan · 22 December 2026
 
-**[E1–E4 review](refinement/REVIEW.md) complete. E5 and Phase 19 are on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
+**[E1–E4 review](refinement/REVIEW.md) and E5 manuscript revision complete. E6 and Phase 19 are on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
 
 ## Decisions in force
 
@@ -23,7 +23,7 @@
 | 08–11 | [Historical forecasts and source sensitivity](results_c/REPORT.md) | Complete, including R1 |
 | 12 | [Audit and implementation lock](stage_d/LOCK.md) | Closed before scoring |
 | 13–15 | [Reserved pilot, nested check and provisional results](results_d/REPORT.md) | Complete, single run |
-| 16–18 | [Interpretation and review questions](stage_e/REPORT.md) | Private draft prepared, review outstanding |
+| 16–18 | [Interpretation and review questions](stage_e/REPORT.md) | Private draft revised, supervisor review outstanding |
 
 See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
 

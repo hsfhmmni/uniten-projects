@@ -85,3 +85,7 @@ The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/r
 ## E1–E4 · Before supervisor discussion
 
 [Computational checks, closest precedents and economic context](refinement/REVIEW.md). The additional analysis uses post-scoring observations. No forecast settings changed. The rehearsal guide is private.
+
+## E5 · Private manuscript revision
+
+The revised author-review draft incorporates the E1–E4 checks, separates registered findings from exploratory explanations, and preserves the original draft. Seven editable tables were checked against the prepared values. Both Word and PDF exports succeeded. No paper, private document links or evaluation changes are included here. Author declarations, supervisor feedback, independent review and venue-specific formatting remain pending. Publication figures are deferred to E6.
