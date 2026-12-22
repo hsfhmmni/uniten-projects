@@ -1,0 +1,31 @@
+name: Project 5 one-time reserved evaluation
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/stage_d/OPEN']
+permissions:
+  contents: read
+jobs:
+  score:
+    if: github.run_attempt == 1 && github.event.created == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          P=05-forecast-reliability
+          python "$P/check_registration.py"
+          python "$P/review/check_policy.py"
+          python "$P/check_dates.py"
+          python "$P/supplement/check_r1.py"
+          pip install -q -r "$P/stage_b/requirements.txt"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs env -i PATH="$PATH" "$(command -v python)" -B -u "$P/stage_d/evaluate.py" score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-d-locked
+          path: results/
+          retention-days: 90
+          if-no-files-found: error
