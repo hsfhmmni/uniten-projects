@@ -31,3 +31,7 @@ A few unusual months could make one forecast look better. After a complete live 
 An older bulletin can give a different figure for the same month. That can change both the forecast we would make and the number we judge it against. The [R1 supplement](supplement/R1.md) changed one side at a time, then both together. None of the seven earlier issues reversed the average result, although one separate test with later revisions did. We cannot tell from these copies alone what a forecaster actually saw.
 
 [Read the rules](METHOD_V1_1.md) · [See the data limitations](DATA_FEASIBILITY.md)
+
+## What if both starting forecasts miss?
+
+If the two starting estimates are 100 and 110, any blend between them gives at most 110. If demand reaches 120, even a perfect choice between those limits misses by at least 10. That happened in three of the six provisional months at the main delay. [See the monthly picture](stage_e/REPORT.md).

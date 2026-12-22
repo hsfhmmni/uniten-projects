@@ -1,6 +1,6 @@
 # Project 5 workplan · 22 December 2026
 
-**Stages A–D closed. Phase 16 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
+**Stage E prepared for review. Phase 19 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
 
 ## Decisions in force
 
@@ -23,10 +23,11 @@
 | 08–11 | [Historical forecasts and source sensitivity](results_c/REPORT.md) | Complete, including R1 |
 | 12 | [Audit and implementation lock](stage_d/LOCK.md) | Closed before scoring |
 | 13–15 | [Reserved pilot, nested check and provisional results](results_d/REPORT.md) | Complete, single run |
+| 16–18 | [Interpretation and review questions](stage_e/REPORT.md) | Private draft prepared, review outstanding |
 
 See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
 
-[Stage C findings](results_c/REPORT.md) include the separate [R1 analysis](supplement/R1.md). [Stage D](results_d/REPORT.md) is complete. Stage E awaits authorisation.
+[Stage C findings](results_c/REPORT.md) include the separate [R1 analysis](supplement/R1.md). [Stage D](results_d/REPORT.md) is complete. [Stage E diagnostics](stage_e/REPORT.md) are complete. The private draft awaits supervisor feedback.
 
 ## Proposed implementation sequence
 
@@ -34,7 +35,6 @@ These phase names organise future work. The registered method controls the exper
 
 | Phase | Work remaining |
 |---|---|
-| 16–18 | Interpret findings, review limitations with the supervisor and prepare the private paper draft. |
 | 19–22 | Prepare the dashboard and documentation, audit outputs, then seek approval before publication. |
 | Future | Collect the required warm-up history before a separate live declaration covering 48 consecutive origins. |
 

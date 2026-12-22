@@ -77,3 +77,7 @@ The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/r
 [Audit and lock](stage_d/LOCK.md) · [Results and limitations](results_d/REPORT.md) · [Monthly observations and predictions](results_d/monthly.csv) · [All comparison tables](results_d/scores.csv) · [Recorded hashes](results_d/SHA256SUMS).
 
 [Lock 9b8f6306](https://github.com/hsfhmmni/uniten-projects/commit/9b8f630643fcaf755819eb2de9046fd154027dd7) preceded the [single scoring run](https://github.com/hsfhmmni/uniten-projects/actions/runs/51007724840). A pre-opening date lookup failure is documented in the lock. The original evaluation files remain unchanged. Verify them from results_d with `sha256sum -c SHA256SUMS`. The first-quarter share in the report is labelled as a post-scoring description. No methodological amendment or inferential decision was made.
+
+## Stage E · Post-scoring explanation
+
+[Report, figure and sources](stage_e/REPORT.md) · [Monthly decomposition](stage_e/months.csv) · [All delays](stage_e/summary.csv). Derived from existing Stage D outputs. The interval bound uses realised demand and cannot be deployed. The manuscript and supervisor briefing are private. No new evaluation or amendment.
