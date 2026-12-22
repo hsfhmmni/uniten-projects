@@ -1,0 +1,22 @@
+name: Project 5 data preparation
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/stage_b/**', '.github/workflows/p5-stage-b.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git log -1 --format="%H %cI" -- 01-energy-dashboard/data/raw/electricity_consumption.parquet
+          git log -1 --format="%H %cI" -- 02-electricity-forecast/data/raw/ipi_1d.parquet
+          sha256sum 01-energy-dashboard/data/{raw/electricity_consumption.parquet,clean/electricity_{consumption,supply}.csv} 02-electricity-forecast/data/{raw/ipi_1d.parquet,clean/monthly.csv} 05-forecast-reliability/release_dates.tsv
+          python --version
+          pip install -q pandas pyarrow pymupdf
+          pip freeze | grep -Ei '^(pandas|pyarrow|pymupdf|numpy)=='

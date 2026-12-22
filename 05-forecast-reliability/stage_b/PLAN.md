@@ -1,0 +1,8 @@
+# Stage B boundaries · 22 December 2026
+
+Follow [registration](../PREREGISTRATION.md) sections 3–7 and [v1.1](../METHOD_V1_1.md). Source tree frozen at 13d5b9fcee7ddede7b911ac63f4feb4a08c44b93. No change to research rules.
+
+1. Verify the registered hashes and archive shapes before releasing any development data. Use Project 1 clean national local consumption, cross-check the raw series and Project 2, and retain only unadjusted section C manufacturing. Keep separate calendar partitions for the 2025 pilot and provisional first half of 2026. Reserved values stay in the existing archives. Never export or log them. Ignore the four extra manufacturing months for research.
+2. Match 84 common development months through December 2024. Retain the earlier manufacturing history separately. Check both official bulletins against fixed fingerprints and preserve separate 2023–24 extracts. Keep all discrepancies visible. Never edit raw sources.
+3. Prepare dates and origin-limited inputs for every registered delay and historical source path. Separate scoring labels from inputs. Verify all rank histories and past-error cutoffs by calendar month, with no fitted values, forecast weights, errors or evaluation. Test missing data and future masking. Document release evidence separately. A bulletin date cannot identify a first-release value.
+4. Freeze reproducible output hashes after the first successful build. On drift, fail verification. Stop before Phase 08.
