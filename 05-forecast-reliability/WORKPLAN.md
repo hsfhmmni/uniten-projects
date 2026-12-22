@@ -23,6 +23,8 @@
 
 See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
 
+[R1](supplement/R1.md) is registered separately. During historical sensitivity checks, report all seven editions individually after the original analysis. Keep its outputs separate. Stage C awaits authorisation.
+
 ## Proposed implementation sequence
 
 These phase names organise future work. The registered method controls the experiment.

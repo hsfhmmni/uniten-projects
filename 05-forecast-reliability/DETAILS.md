@@ -59,3 +59,9 @@ The 22 December proposal replaces the earlier draft. The main text and ten numbe
 The [preparation report](stage_b/REPORT.md) records the source differences, calendar assumptions and reproduction steps. The [verification script](stage_b/verify.py) checks the [11 frozen files](stage_b/output_hashes.json) and tests for leakage. Electricity bulletin dates cover 99 of 300 scenarios. The remaining 201 rely on assumed delays. All reserved comparisons remain locked.
 
 The [follow-up audit](LIMITS.md) separates 60 scenarios with scheduled dates among the 201 scenarios without verified dates. These are repeated scenarios. The original calendar remains frozen.
+
+## R1 · Registered before Stage C
+
+[R1 registration 337c8b3b](https://github.com/hsfhmmni/uniten-projects/commit/337c8b3b238c85e4f549d4b695705209ffed44e4) · [Protocol](supplement/R1.md) · [Fixed settings](supplement/r1.json). The 280 planned cells include repeated controls. The breakdown for 2022 is nested. No R1 results are available. The registration is a Git record on the research branch.
+
+With full Git history run `python 05-forecast-reliability/supplement/check_r1.py` from the repository root. This checks the frozen files, source fingerprints against the earlier manifest, coverage arithmetic and planned comparisons without reading observations. Run the separate [historical source check](evidence/public.py) to verify actual PDFs.

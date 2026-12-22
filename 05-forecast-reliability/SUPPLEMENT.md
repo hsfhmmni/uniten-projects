@@ -49,3 +49,7 @@ All 150 publications fall in the second following calendar month. This supports 
 - No matched 2015–17 monthly local consumption series or full history of first-release electricity values was established. The earlier annual observations cannot stand in for missing months. Only the data provider can resolve the remaining definition and historical version questions definitively. [Updated unsent enquiry](SOURCE_REQUEST.md).
 - Public tables and search snippets can display later values. The 264 checks use 2023–24 only. No later error calculations or model comparisons were made. Retain the retrospective designation.
 - No changes to [the registration](PREREGISTRATION.md) or the registered January stress test. A change in the analysis following this addendum would require an amendment.
+
+## Later registration
+
+The [R1 historical revision supplement](supplement/R1.md) concerns seven earlier editions. Keep the January and February 2026 audit above and the original source grid unchanged.

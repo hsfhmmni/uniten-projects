@@ -50,3 +50,7 @@ The same-month manufacturing versus commercial growth correlation changes from +
 The [2011–21 grey-model study](https://doi.org/10.3389/fams.2026.1869492) supplies an incompatible candidate. The [overlap audit](https://github.com/hsfhmmni/uniten-projects/blob/4bfee3a5417940504e095fc45c3b2d09b3682018/readiness/REPORT.md) found all 48 overlapping observations higher, with mean absolute numerical gap 1,670.06. The [older DOSM table](https://www.dosm.gov.my/uploads/publications/20221018172104.pdf#page=73) agrees in eight checked 2020 months, but its 2019 annual value differs from the current monthly sum. Do not interpolate annual totals or splice versions.
 
 The earliest useful joint start with the verified index is January 2015. An additional 36 matched months would bring coverage to 138. No verified continuous 2015–17 backfill was found. [DOSM's official request route](https://www.dosm.gov.my/portal-main/article/data-request) is eStatistik. A request is drafted in [SOURCE_REQUEST.md](SOURCE_REQUEST.md). None has been sent. No raw file was modified.
+
+## Additional historical coverage
+
+[Seven older bulletins](LIMITS.md) cover January 2020 through July 2022 with repeated months. The [R1 supplement](supplement/R1.md) will use each edition separately. These copies do not establish first publication dates or extend the continuous development series.

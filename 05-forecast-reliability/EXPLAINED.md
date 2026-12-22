@@ -24,4 +24,8 @@ The 2025 figures already existed when the question was chosen. We can replay the
 
 A few unusual months could make one forecast look better. After a complete live study we will check what happens when we leave out each possible six-month or twelve-month stretch. Even a small statistical p-value will not prove which rule works better in general.
 
+## What if the published numbers change?
+
+An older bulletin can give a different figure for the same month. That can change both the forecast we would make and the number we judge it against. The [R1 supplement](supplement/R1.md) will change one side at a time, then both together. Each of seven bulletins gets its own comparison. We cannot tell from these copies alone what a forecaster actually saw.
+
 [Read the rules](METHOD_V1_1.md) · [See the data limitations](DATA_FEASIBILITY.md)
