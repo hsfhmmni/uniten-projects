@@ -12,4 +12,8 @@ For January 2023, local consumption is approximately 13,054.93 million kilowatt-
 
 If available, could you provide monthly national local consumption, commercial and domestic components and public and private generation for 2015–2017, with overlapping records for 2018–2024? I would also appreciate a description of revisions, first publication dates and archived releases for electricity and the manufacturing production index, and any conditions on reuse.
 
+We also found that Table 5.5 in March 2022 gives February 2022 local consumption of 12,189.6 million kilowatt-hours, compared with approximately 11,801.22 in our downloaded series. Could you clarify the revisions affecting 2021 and 2022 and whether their causes were different from the 2023–24 revision?
+
+For June 2019 through October 2022, could you share the actual release dates of the Monthly Statistical Bulletins, including any postponements? For June 2019 through July 2024, could you confirm the first publication date of each monthly local consumption figure, whether the first estimate appeared in the bulletin or elsewhere, and the dates and values of later revisions? An export containing the reference month, publication timestamp, original figure, revised figure and revision note would be especially helpful.
+
 Thank you for your guidance.

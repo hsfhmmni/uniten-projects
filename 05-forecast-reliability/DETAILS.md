@@ -57,3 +57,5 @@ The 22 December proposal replaces the earlier draft. The main text and ten numbe
 ## Stage B · Phases 05–07
 
 The [preparation report](stage_b/REPORT.md) records the source differences, calendar assumptions and reproduction steps. The [verification script](stage_b/verify.py) checks the [11 frozen files](stage_b/output_hashes.json) and tests for leakage. Electricity bulletin dates cover 99 of 300 scenarios. The remaining 201 rely on assumed delays. All reserved comparisons remain locked.
+
+The [follow-up audit](LIMITS.md) separates 60 scenarios with scheduled dates among the 201 scenarios without verified dates. These are repeated scenarios. The original calendar remains frozen.

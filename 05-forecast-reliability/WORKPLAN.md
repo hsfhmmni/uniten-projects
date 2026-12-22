@@ -21,6 +21,8 @@
 | 06 | [Monthly reconciliation](stage_b/REPORT.md) | 84 common development months |
 | 07 | [Information cutoffs](stage_b/timeline.py) | 2,400 future-data checks passed |
 
+See the [Stage B follow-up](LIMITS.md) for evidence on publication timing, historical revisions and the offline replay.
+
 ## Proposed implementation sequence
 
 These phase names organise future work. The registered method controls the experiment.
