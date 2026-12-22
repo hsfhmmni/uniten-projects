@@ -1,0 +1,27 @@
+name: Verify preserved Stage D files
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/results_d/**','.github/workflows/p5-d-record.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          P=05-forecast-reliability
+          lock=9b8f630643fcaf755819eb2de9046fd154027dd7
+          opening=eaebb0ed135d0c10c931653f5113594b95c9ca6e
+          test "$(cat "$P/stage_d/OPEN")" = "$lock"
+          test "$(git rev-parse "$opening^")" = "$lock"
+          test "$(git diff --name-only "$lock" "$opening")" = "$P/stage_d/OPEN"
+          git diff --exit-code "$opening" HEAD -- "$P/stage_d" "$P/stage_c" "$P/stage_b" "$P/supplement" ".github/workflows/p5-score-d.yml" "$P/settings.json" "$P/settings_v1_1.json"
+          cd "$P/results_d"
+          sha256sum -c SHA256SUMS
+          test "$(wc -l < monthly.csv)" = 91
+          test "$(wc -l < scores.csv)" = 106
