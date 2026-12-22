@@ -33,7 +33,7 @@ jobs:
           assert timeline.hashes(root)==json.loads(pathlib.Path(sys.path[0],'output_hashes.json').read_text())['development']
           PY
           mkdir -p transfer
-          cp 05-forecast-reliability/stage_b/{timeline.py,verify.py,output_hashes.json} transfer/
+          cp 05-forecast-reliability/stage_b/{timing.py,timeline.py,verify.py,output_hashes.json} transfer/
           cp -r development transfer/
       - uses: actions/upload-artifact@v4
         with:
@@ -53,8 +53,14 @@ jobs:
           test ! -e .git
           test ! -e 01-energy-dashboard
           test ! -e 02-electricity-forecast
-          python timeline.py development audit
-          python verify.py
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs env -i PATH=/usr/bin:/bin bash -eu <<'OFFLINE'
+          test "$(id -u)" != 0
+          python3 -c 'import socket,sys; sys.exit({n for _,n in socket.if_nameindex()} != {"lo"})'
+          echo "Verified isolated network namespace, unprivileged process"
+          python3 -B timeline.py development audit
+          python3 -B verify.py
+          python3 -B timing.py
+          OFFLINE
       - uses: actions/upload-artifact@v4
         with:
           name: stage-b-calendar
