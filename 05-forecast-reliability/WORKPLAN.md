@@ -1,6 +1,6 @@
 # Project 5 workplan · 22 December 2026
 
-**Stage E prepared for review. Phase 19 is on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
+**[E1–E4 review](refinement/REVIEW.md) complete. E5 and Phase 19 are on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
 
 ## Decisions in force
 

@@ -81,3 +81,7 @@ The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/r
 ## Stage E · Post-scoring explanation
 
 [Report, figure and sources](stage_e/REPORT.md) · [Monthly decomposition](stage_e/months.csv) · [All delays](stage_e/summary.csv). Derived from existing Stage D outputs. The interval bound uses realised demand and cannot be deployed. The manuscript and supervisor briefing are private. No new evaluation or amendment.
+
+## E1–E4 · Before supervisor discussion
+
+[Computational checks, closest precedents and economic context](refinement/REVIEW.md). The additional analysis uses post-scoring observations. No forecast settings changed. The rehearsal guide is private.
