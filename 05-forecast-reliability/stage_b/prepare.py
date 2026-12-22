@@ -114,6 +114,8 @@ def write_stage(out):
     annual=gap.local.groupby(gap.index.year).sum()
     require(max(abs(annual.values-[3895.89,4003.03]))<=.01,'Annual revision mismatch')
     require(jan.generation_flag.sum()==12,'Unexpected generation flag count')
+    require(max(abs(gap.local-gap.local_private))<=.19,'Private generation difference')
+    require(max(abs(gap.local_domestic))<=.050001 and max(abs(gap.local_public))<=.050001,'Rounding check')
     print('RECONCILE',annual.round(2).to_dict(),'generation flags',int(jan.generation_flag.sum()))
     print('RANGES',[(k,round(gap[k].min(),3),round(gap[k].max(),3)) for k in gap])
     for name,df in [('development',merged),('early_manufacturing',early),('january',jan),('february',feb),('differences',gap.round(6))]:

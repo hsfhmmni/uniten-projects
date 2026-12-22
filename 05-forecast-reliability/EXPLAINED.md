@@ -1,6 +1,6 @@
 # Why can a good forecast go wrong?
 
-**Where we are.** The research design is complete. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. We still need to test whether manufacturing helps us choose how much growth to carry forward. [See the workplan](WORKPLAN.md).
+**Where we are.** We [checked the data and dates](stage_b/REPORT.md). For example, imagine forecasting December 2024 on 30 September. With a two-month reporting delay, the latest figures we allow are from July. We have not scored the reserved forecasts. The [review](review/CLOSEOUT.md) found studies using economic data and studies combining forecasts. We still need to test whether manufacturing helps us choose how much growth to carry forward. [See the workplan](WORKPLAN.md).
 
 Suppose a country used 100 units of electricity last July. A forecast based on last July gives 100. If the latest published annual growth rate is 10%, a growth-adjusted forecast gives 110.
 

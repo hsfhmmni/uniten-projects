@@ -1,6 +1,6 @@
 # Stage A closeout · 22 December 2026
 
-**Decision:** Close the public research review under [method v1.1](../METHOD_V1_1.md). Phase 05 remains paused. No new forecasts, scoring, tuning or changes to the research rules.
+**Decision:** Close the public research review under [method v1.1](../METHOD_V1_1.md). Phase 05 was paused at this checkpoint. No new forecasts, scoring, tuning or changes to the research rules.
 
 **Research question.** For a Malaysian analyst forecasting three months ahead, does the latest published change in manufacturing output help decide how much recent electricity growth to carry forward, beyond the information in electricity movements and observable past forecast errors?
 
@@ -103,4 +103,4 @@ Restricted populations comprise 10, 16, 27 and 442. Weekly peaks comprise 22 and
 
 ## Handover
 
-The registered scope remains a national descriptive comparison. Supervisor feedback, a meaningful improvement threshold, institutional database coverage and operator access are unresolved. These limitations should accompany any manuscript. If the scope changes, record the change before evaluating outcomes. On separate authorisation, Phase 05 would version and isolate the data. The reserved evaluation stays locked.
+The registered scope remains a national descriptive comparison. Supervisor feedback, a meaningful improvement threshold, institutional database coverage and operator access are unresolved. These limitations should accompany any manuscript. If the scope changes, record the change before evaluating outcomes. Subsequently, [Stage B](../stage_b/REPORT.md) versioned and isolated the data. The reserved evaluation stays locked.

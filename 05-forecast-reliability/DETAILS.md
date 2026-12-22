@@ -35,7 +35,7 @@ The [Phase 02 synthesis](LITERATURE.md) explains screening. DOI links can be ope
 | 03 | [Source comparison](DATA_FEASIBILITY.md) | [DOSM enquiry](SOURCE_REQUEST.md) remains unsent |
 | 04 | [Effective decision rules](METHOD_V1_1.md) | No scoring of reserved dates or prospective launch |
 
-The remaining decisions for the supervisor are whether this question is useful, what scale of error reduction would matter and whether the source discrepancy can be clarified. Nothing here changes the evidence previously reported in Projects 1–4. Phase 05 has not begun.
+The remaining decisions for the supervisor are whether this question is useful, what scale of error reduction would matter and whether the source discrepancy can be clarified. Nothing here changes the evidence previously reported in Projects 1–4. Phase 05 was pending at that checkpoint.
 
 ## Formal inference follow-up
 
@@ -45,7 +45,7 @@ The remaining decisions for the supervisor are whether this question is useful, 
 
 ## Stage A closed · 22 December 2026
 
-[Final literature synthesis](review/CLOSEOUT.md) and [screening ledger](review/public_ledger.tsv). Run `python 05-forecast-reliability/review/check_flow.py` from the repository root. Version 1.1 remains in force. No Phase 05 work has begun.
+[Final literature synthesis](review/CLOSEOUT.md) and [screening ledger](review/public_ledger.tsv). Run `python 05-forecast-reliability/review/check_flow.py` from the repository root. Version 1.1 remains in force. Phase 05 was pending at that checkpoint.
 
 
 ## Document maintenance
@@ -53,3 +53,7 @@ The remaining decisions for the supervisor are whether this question is useful, 
 [Workplan](WORKPLAN.md) · [Proposal source](PROPOSAL.md) · [Word](Proposal.docx) · [PDF](Proposal.pdf)
 
 The 22 December proposal replaces the earlier draft. The main text and ten numbered sources match the editable Page at this revision. The Page is a separate copy. For later edits, reconcile the text before exporting the Word and PDF versions. With PyMuPDF installed, run `python 05-forecast-reliability/review/check_documents.py` from the repository root. The check compares the committed files and local links. It cannot inspect live Page edits.
+
+## Stage B · Phases 05–07
+
+The [preparation report](stage_b/REPORT.md) records the source differences, calendar assumptions and reproduction steps. The [verification script](stage_b/verify.py) checks the [11 frozen files](stage_b/output_hashes.json) and tests for leakage. Electricity bulletin dates cover 99 of 300 scenarios. The remaining 201 rely on assumed delays. All reserved comparisons remain locked.

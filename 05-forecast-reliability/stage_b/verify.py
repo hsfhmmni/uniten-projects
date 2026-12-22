@@ -10,7 +10,7 @@ root=Path('development')
 out=Path('audit')
 if not __debug__:
     raise RuntimeError('Validation requires assertions')
-locked=json.loads(Path('output_hashes.json').read_text())
+locked=json.loads(Path(__file__).with_name('output_hashes.json').read_text())
 assert hashes(root)==locked['development']
 rules=checked(root)
 routes,m=paths(root,rules)
@@ -29,6 +29,11 @@ def rejects(action):
 with tempfile.TemporaryDirectory() as tmp:
     mock=Path(tmp)/'copy'
     shutil.copytree(root,mock)
+    tampered=mock/'development.csv'
+    original=tampered.read_bytes()
+    tampered.write_bytes(original+b'\n')
+    assert hashes(mock)!=locked['development']
+    tampered.write_bytes(original)
     bad=mock/'pilot.csv'
     bad.write_text('month,local\n2025-01,1\n')
     rejects(lambda:checked(mock))
@@ -60,7 +65,15 @@ def read(name):
 windows=read('calendar.csv')
 assert len(windows)==300 and sum(r['scope']=='all' for r in windows)==180
 assert sum(int(r['omit_score_diagnostic']) for r in windows)==10
-assert len(read('history.csv'))==2160
+prior=read('history.csv')
+assert len(prior)==2160 and len({tuple(r.values()) for r in prior})==2160
+for r in prior:
+    t,j,b=month(r['target']),month(r['prior_target']),int(r['b'])
+    assert t-3-b-11<=j<=t-3-b
+    assert month(r['prior_origin'])==j-3 and month(r['prior_anchor'])==j-12
+    assert month(r['prior_e'])==j-3-b and month(r['prior_base'])==j-3-b-12
+assert sum(bool(r['msb_publication']) for r in windows)==99
+assert all(r['ipi_publication'] for r in windows)
 index=read('input_index.csv')
 assert len(index)==1200
 assert len({(r['target'],r['b'],r['d'],r['route']) for r in index})==1200
@@ -99,5 +112,5 @@ for r in windows:
 print('PASS 1200 views, 2400 future masks, 2160 prior origins, distinct substituted inputs',changed)
 print('EVIDENCE',sum(bool(r['msb_publication']) for r in windows),sum(bool(r['ipi_publication']) for r in windows))
 print('AUDIT',json.dumps(hashes(out),sort_keys=True))
-if 'audit' in locked:
-    assert hashes(out)==locked['audit']
+assert hashes(out)==locked['audit']
+print('PASS all 11 frozen file digests and publication evidence counts')

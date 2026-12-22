@@ -16,7 +16,7 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 ### Stage A · Closed on 22 December 2026
 
-[Final open-access review and screening flow](review/CLOSEOUT.md) · [Workplan and outstanding decisions](WORKPLAN.md). Phase 05 is on hold.
+[Final open-access review and screening flow](review/CLOSEOUT.md) · [Workplan and outstanding decisions](WORKPLAN.md). [Stage B](stage_b/REPORT.md) verified 84 months of data and checked what each forecast could use. Phase 08 is on hold.
 
 [01 Research brief](FOUNDATIONS.md) · [02 Literature review](LITERATURE.md) · [03 Data feasibility](DATA_FEASIBILITY.md) · [04 Original registration](PREREGISTRATION.md)
 

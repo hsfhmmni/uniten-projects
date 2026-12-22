@@ -8,5 +8,10 @@
     "january.csv": "360db0c5933a6a241606ccba0a797e8f0d1c50615c319c3d74d0b0fdcf837d3e",
     "settings.json": "d6d56e588c89c480a80380addb983c5b66946876b5fbfca26ae61211ced8b78c",
     "settings_v1_1.json": "30f5561e7c7c47e57877d5e8c35239ebc476b42cfc6b379d4ac50d877f013808"
+  },
+  "audit": {
+    "calendar.csv": "6c8094a01b847f4eb40b421a48f3a0a54d7964428d3b5ae1239cb603d47ea731",
+    "history.csv": "6e1afce0dce1ef1b93b819d2452b65df04cb25b245baa1918c9c302be58a361a",
+    "input_index.csv": "6b1225a63b933f8cce75f427a58bfaa42c99986f207437015c64c6c8a90c6cf9"
   }
 }
