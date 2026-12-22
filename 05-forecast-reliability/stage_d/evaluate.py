@@ -56,8 +56,11 @@ def predict(t,b,d,y,m):
         assert v==u and forecast(t,b,d,u)==(f,info)
     assert all(math.isfinite(x) and x>0 for x in f.values())
     assert all(k<=t-3-b for k in v[0]) and all(k<=t-3-d for k in v[1])
-    return dict(b=b,d=d,**info,**f,
-                bulletin=dates['MSB',info['last_y']],ipi=dates['IPI',info['last_m']])
+    bulletin=dates.get(('MSB',info['last_y']),'')
+    ipi=dates['IPI',info['last_m']]
+    if t>=start: assert bulletin and ipi
+    assert max(bulletin,ipi)<=info['origin'][:10]
+    return dict(b=b,d=d,**info,**f,bulletin=bulletin,ipi=ipi)
 
 def score(r,actual):
     x=dict(r,actual=actual)
