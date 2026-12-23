@@ -88,4 +88,20 @@ The [first historical run](https://github.com/hsfhmmni/uniten-projects/actions/r
 
 ## E5 · Private manuscript revision
 
-The revised author-review draft incorporates the E1–E4 checks, separates registered findings from exploratory explanations, and preserves the original draft. Seven editable tables were checked against the prepared values. Both Word and PDF exports succeeded. No paper, private document links or evaluation changes are included here. Author declarations, supervisor feedback, independent review and venue-specific formatting remain pending. Publication figures are deferred to E6.
+The revised author-review draft incorporates the E1–E4 checks, separates registered findings from exploratory explanations, and preserves the original draft. Seven editable tables were checked against the prepared values. Both Word and PDF exports succeeded. No paper, private document links or evaluation changes are included here. Author declarations, supervisor feedback, independent review and venue-specific formatting remain pending. E6 subsequently integrated eight figures into the private LaTeX draft. E7 reviewed venues without submitting anything.
+
+## Stage F · Dashboard and audit
+
+[Final audit](FINAL_AUDIT.md) · [Dashboard](output/dashboard.html) · [Viewer guide](EXPLAINED.md)
+
+From this directory run `python site/build.py`, then `python site/audit.py` and `node stage_e/diagnose.mjs`. Run `python review/check_documents.py` with PyMuPDF installed to verify local links and the earlier proposal. The build reads the saved tables, shared texture and Project 1 Public Sans font. The HTML embeds the font, source licences and charts. Open it directly. No server is required.
+
+Browser checks use Node.js with Playwright 1.66.1 and axe-core 4.14.1. Install them outside the project and point NODE_PATH at that node_modules directory. Run `node site/check.cjs` here with Chrome installed. Set CHANNEL to msedge to repeat with Edge. Set SNAP to an existing directory for screenshots.
+
+### Download columns
+
+The selected comma-separated values (CSV) file preserves the [monthly record](results_d/monthly.csv) and adds the selected period. b and d are input delays in months for electricity and manufacturing. target is the consumption month, origin is the simulated decision time, and last_y and last_m are the final eligible observations. bulletin and ipi identify publication dates. The Industrial Production Index provides the manufacturing series.
+
+S repeats last year, G applies full growth, A averages them and P weights them by recent performance. E adds the electricity signal, M shares it with manufacturing and N halves it without using manufacturing. N is a diagnostic. actual and all forecasts use gigawatt-hours. loss_ is absolute error. Two-letter columns subtract the second error from the first. weight_ gives the fraction on growth. abs_y and abs_m are absolute annual movements, Ls and Lg are past loss sums, B compares these sums and Zy and Zi are rank signals. See the [registered formulas](PREREGISTRATION.md) and [amendment](METHOD_V1_1.md).
+
+Charts round only for display. Axis limits change with the selected data. The historical panel follows the delay selector only. No data are fetched on page load. External evidence links point to the preserved source version.

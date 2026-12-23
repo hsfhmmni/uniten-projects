@@ -1,6 +1,6 @@
-# Project 5 workplan · 22 December 2026
+# Project 5 workplan
 
-**[E1–E4 review](refinement/REVIEW.md) and E5 manuscript revision complete. E6 and Phase 19 are on hold.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
+**[E1–E4 review](refinement/REVIEW.md) and E5–E7 manuscript, visualisation and venue work complete privately. Stage F is ready for pull request review. The Pages link requires deployment from main.** The [proposal](PROPOSAL.md) is ready for discussion. No supervisor endorsement, operational data agreement or prospective launch has been recorded. The reserved evaluations are complete. Preserve the single-run record.
 
 ## Decisions in force
 
@@ -35,7 +35,10 @@ These phase names organise future work. The registered method controls the exper
 
 | Phase | Work remaining |
 |---|---|
-| 19–22 | Prepare the dashboard and documentation, audit outputs, then seek approval before publication. |
+| 19 | [Interactive dashboard](output/dashboard.html) complete. |
+| 20 | [Guide](EXPLAINED.md), [technical record](DETAILS.md) and repository navigation updated. |
+| 21 | [Local audit](FINAL_AUDIT.md) complete. |
+| 22 | Review the proposed release. Verify the live page and download after an approved merge. |
 | Future | Collect the required warm-up history before a separate live declaration covering 48 consecutive origins. |
 
 ## Outstanding discussion

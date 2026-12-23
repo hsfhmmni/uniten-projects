@@ -2,6 +2,10 @@
 
 By Hasif Hammani Mohd Alizam
 
+[Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/) · [Offline dashboard](output/dashboard.html) · [Read the final audit](FINAL_AUDIT.md)
+
+Download the HTML file and open it in a browser. The figures and controls work without internet access.
+
 Suppose we expect Malaysia to use as much electricity as it did in the same month last year. When should we adjust that forecast for recent growth?
 
 **The answer changed over time.** At three months ahead, adjusting for growth added 365 gigawatt-hours to the average absolute error in 2020–22 and saved 282 in 2023–24. These figures assume a two-month reporting delay. Using an earlier bulletin cut the later saving to 161. At four months’ delay the winner changed with the data version. [The revised bulletin matches OpenDOSM](SUPPLEMENT.md).

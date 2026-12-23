@@ -35,3 +35,13 @@ An older bulletin can give a different figure for the same month. That can chang
 ## What if both starting forecasts miss?
 
 If the two starting estimates are 100 and 110, any blend between them gives at most 110. If demand reaches 120, even a perfect choice between those limits misses by at least 10. That happened in three of the six provisional months at the main delay. [See the monthly picture](stage_e/REPORT.md).
+
+## Try it yourself
+
+1. Open the [dashboard](output/dashboard.html). Leave both reporting delays at two months. The first number is the electricity delay and the second is the manufacturing delay.
+2. Compare the 2025 bars. The manufacturing rule beats electricity alone, but repeating the same month last year gives a shorter bar. The percentages measure forecast error, not changes in consumption.
+3. Select April–December to remove the first three targets. These nine months already belong to the pilot.
+4. Select provisional 2026. Tap January, then March. January's actual use was above both starting forecasts. March's actual use was between them. A better weight could have reached March in hindsight. A planner would have had to choose it in advance.
+5. Set both delays to four months. In the historical panel compare growth in the archive with the earlier inputs and targets. The sign changes. That is why someone repeating the study needs to know which edition was used.
+
+Use the Tab and Enter keys to explore months without a mouse. Download the selected records to check the figures. The [column guide](DETAILS.md) explains the file.
