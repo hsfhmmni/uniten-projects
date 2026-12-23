@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malaysia’s electricity forecast | Project 5</title>
+<style>
+@@STYLE@@
+@font-face{font-family:Public;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}body{--ink:#102c26;--muted:#425d56;--accent:#1f6f5f;--bg:#f6f3ec;--surface:#fff;--red:#a3381b;--line:#d4ded9;margin:0;font:16px/1.55 Public,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,91%);margin:auto}.split,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow,th{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:750}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,54px);line-height:1.09;letter-spacing:-.047em;max-width:830px;margin:14px 0}h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.035em}h3{font-size:19px;line-height:1.3}
+.good{color:var(--accent)}.bad{color:var(--red)}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #718887;border-radius:7px;min-height:44px;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover,select:hover{background:#ecf5f2}button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}:focus-visible{outline:3px solid #bd5010;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:7px}label{font-size:14px;font-weight:600}select{margin-left:7px}.small,figcaption,footer{color:var(--muted);font-size:14px}
+#context{margin:12px 0 16px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(17px,3vw,32px);margin:14px 0 29px}
+.columns{display:grid;grid-template-columns:1fr 315px;gap:30px}.dark{background:var(--ink);color:white;padding:26px;border-radius:11px}.dark strong{display:block;font-size:44px;letter-spacing:-.04em;line-height:1.25;margin:17px 0 4px;color:#91e4cf}.dark hr{border:0;border-top:1px solid #53717a;margin:20px 0}.dark p{font-size:15px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:14px;margin-top:16px}.bar b{text-align:right}.track{background:#eff3f2;border-radius:3px}.fill{background:#849ba6;height:17px;border-radius:3px}.E{background:#265775}.M{background:#007667}.S{background:#b57921}
+h2+p,h3+p,p+p,summary+p{margin-top:9px}summary{font-weight:650;cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);padding:6px 0}details p{padding-bottom:10px}
+#plot{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:16px 0;background:linear-gradient(transparent 99px,#91a7ae 99px 101px,transparent 101px)}
+#plot button{height:241px;border:0;position:relative;min-width:0;padding:0;border-radius:5px;background:transparent;color:var(--ink)}
+#plot button:hover,#plot [aria-pressed=true]{background:#214e6312}
+#plot button span{position:absolute;bottom:5px;left:0;width:100%;font-size:13px}#plot i{position:absolute;left:18%;width:64%;border-radius:3px}#plot [aria-pressed=true] span{text-decoration:underline 3px;text-underline-offset:4px}
+.legend{justify-content:flex-start;font-size:14px}.readout{background:#eff5f3;padding:20px;border-radius:9px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stats b{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:15px 0}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{letter-spacing:0}.active{background:#edf6f4;font-weight:bold}footer{padding:24px 0 46px;border-top:1px solid var(--line)}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:5px;background:white;z-index:4}
+@media(max-width:880px){.columns{grid-template-columns:1fr}.dark strong{font-size:35px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:93%}.controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.controls button{padding:6px 3px}.bar{grid-template-columns:1fr auto;gap:4px}.track{grid-row:2;grid-column:1/3}.fill{height:11px}.columns{gap:19px}.dark,.readout{padding:16px}.panel{padding:14px}.small,table,th{font-size:13px}table{table-layout:fixed;overflow-wrap:anywhere}#table table{font-size:clamp(10px,3vw,13px)}td,th{padding:8px 3px}#plot{gap:0;margin-inline:-12px}#plot button{min-width:24px}#plot{overflow-x:auto}.controls button:first-child{grid-column:span 2}#plot button span{font-size:12px}#links a{display:inline-block;padding:6px}.stats b{font-size:17px}select{margin:5px 0;max-width:100%}label{display:flex;flex-direction:column;width:100%}.legend{gap:8px}}
+@media print{*{print-color-adjust:exact}nav,.skip,#download,.gr-canvas{display:none}.panel,.readout,table{break-inside:avoid}.wrap{width:100%}.columns{grid-template-columns:1fr 275px}}
+
+header.mast{--bg:#0e3a32;--surface:#164a40;--ink:#c9d6d1;--accent:#e8c477;margin:12px;border-radius:24px;overflow:hidden;text-align:center;color:#f6f3ec;background-color:#0e3a32;padding:72px 26px 56px}
+.mast h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;letter-spacing:-.035em;margin:0 auto;max-width:17ch;text-wrap:balance;overflow-wrap:break-word}
+.mast .byline{margin:24px auto 0;font-size:17px;font-weight:600;color:#e8c477}.mast .lede{max-width:58ch;margin:12px auto 0;font-size:1.1875rem;color:#c9d6d1}
+.wrap{width:100%;max-width:1110px;margin:auto;padding-inline:26px}
+h2{font-size:clamp(27px,4vw,39px);line-height:1.08;letter-spacing:-.044em;margin-bottom:14px}p{max-width:76ch}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#1f6f5f}
+a{color:#1f6f5f;text-underline-offset:4px}nav{background:#fff;border-bottom:1px solid #cbd8d5;position:sticky;top:0;z-index:4}nav .wrap{padding-block:9px}.row{gap:14px}
+button,select{font-size:15px;font-weight:400;border-color:#71928c;padding:9px 12px;border-radius:6px;color:#0e3a32;max-width:100%}nav select{width:min(52vw,370px);margin:0}
+section{padding:38px 0;border-bottom:1px solid #bfd1cb;scroll-margin-top:0}section:first-of-type{padding-top:28px}
+html{scroll-padding-top:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0}.tile,.panel,details{background:white;border:1px solid #ccd9d2;border-radius:10px;padding:19px;min-width:0}.tile{border-top:4px solid #1f6f5f}.tile strong{display:block;font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;color:#0e3a32}.tile p{font-size:15px}
+.panel{margin:18px 0 0}.dark{background:#0e3a32}.controls{gap:9px}details{margin-top:12px;padding-block:8px}footer{border:none}
+@media(max-width:600px){.wrap{padding-inline:15px}header.mast{margin:8px;border-radius:18px;padding:48px 18px 32px}.mast h1{font-size:clamp(32px,9vw,42px)}.mast .lede{font-size:16px}section{padding:26px 0}.tile,.panel,details{padding:12px}.row,nav .wrap{gap:6px}nav button{padding:6px 9px}nav select{flex:1;min-width:0;font-size:14px;padding-inline:5px}#plot{margin-inline:-13px}section:focus{outline-offset:0}}
+@media print{header.mast,.mast .byline,.mast .lede{background:white;color:#102c26}header.mast{padding:0}.mast h1{font-size:32pt}section{padding:14px 0}.grid{grid-template-columns:repeat(3,1fr)}.tile{padding:10px}.controls button[aria-pressed=false],#summary a{display:none}}
+</style></head>
+<body><a href="#main" class="skip">Skip to results</a>
+<header class="mast ground" data-ground="topo" data-quiet="center" data-seed="4">
+<h1>Electricity forecast reliability</h1>
+<p class="byline">By Hasif Hammani Mohd Alizam</p>
+<p class="lede">Does factory output help us forecast how much electricity Malaysia will use three months from now? Explore the evidence from 2022 to June 2026.</p>
+</header>
+<nav aria-label="Dashboard"><div class="wrap split"><select id="jump" aria-label="Jump to section"></select><div class="row"><button id="reset">Reset</button><button id="print">Print</button></div></div></nav>
+<main id="main" class="wrap"><noscript>Enable JavaScript to explore the saved results. The default comparison uses two-month delays for both inputs.</noscript>
+<section id="summary"><h2>Executive summary</h2>
+<div class="grid">
+<div class="tile"><span class="tag">2025 pilot</span><strong>2.47%</strong><p>Lower average error when manufacturing was added to the electricity-only rule.</p></div>
+<div class="tile"><span class="tag">April–December 2025</span><strong>0.40%</strong><p>Lower error in the last nine months of the same pilot.</p></div>
+<div class="tile"><span class="tag">January–June 2026</span><strong>3.80%</strong><p>Higher error with manufacturing in the six provisional months.</p></div>
+</div>
+<p>In 2025, using manufacturing data helped, but repeating last year’s consumption worked better. In early 2026, manufacturing made every monthly miss larger. Both inputs have a two-month reporting delay in this summary.</p>
+<p><a href="#compare">Compare the six forecasting rules ↓</a></p></section>
+<section id="compare" aria-label="Forecast comparison"><h2>Forecast comparison</h2>
+<div class="split"><div class="controls" role="group" aria-label="Evaluation period"><button data-p="pilot">2025 pilot</button><button data-p="later_origins">Apr–Dec 2025</button><button data-p="provisional">2026 provisional</button></div>
+<label>Reporting delays <select id="delay" aria-label="Electricity and manufacturing reporting delays in months"></select></label></div>
+<p class="small" id="context"></p>
+<div class="panel columns"><div><h3>Average absolute error</h3><p class="small">Gigawatt-hours (GWh) per month · Shorter bars are better.</p><div id="bars"></div><p class="small" style="margin-top:16px" id="best"></p></div>
+<aside class="dark" aria-live="polite" id="take"></aside></div></section>
+<section id="months"><div class="split"><h2>When did manufacturing help?</h2><button id="download">Download selected data ↓</button></div>
+<p id="monthlyLabel"></p>
+<div class="panel"><div class="legend"><b class="good">↑ Smaller miss</b><b class="bad">↓ Larger miss</b><span>Change in absolute error (GWh)</span></div>
+<div id="plot" role="group" aria-label="Select a month to inspect its forecast"></div>
+<div id="detail" class="readout" aria-live="polite"></div>
+<details><summary>All selected months in GWh</summary><div id="table"></div></details>
+</div></section>
+<section id="history"><h2>Would a different data edition change the answer?</h2><p>Historical checks use earlier electricity bulletins. They are separate from the 2025 pilot and use the reporting delays selected above.</p>
+<div class="panel"><h3>What changed in the historical replay?</h3><p class="small" id="delays"></p><div id="changes"></div><p id="historyText"></p>
+<details><summary>Separate check of seven earlier issues (R1)</summary><p id="r1"></p></details></div></section>
+<section id="guide"><h2>How to read the study</h2>
+<details open data-default><summary>What is being compared?</summary><p>The seasonal rule repeats consumption from the same month one year earlier. The growth rule multiplies that amount by the latest available annual electricity ratio. The equal blend takes their midpoint. The recent-errors rule gives more weight to the rule with smaller errors across 12 observable months.</p>
+<p>The electricity-only rule also considers the size of the latest annual change relative to 24 past changes. The manufacturing rule shares this adjustment equally between electricity and manufacturing. A separate diagnostic halves the electricity signal without adding manufacturing.</p><p id="development"></p><p id="diagnostic"></p></details>
+<details><summary>How do timing and uncertainty affect the result?</summary><p>Every forecast simulates a decision three months before the target. Reporting delays determine which inputs were available in that simulation. A June 2026 forecast made at the end of March uses data through January at two months’ delay.</p><p>The 2022–24 development comparison showed a 7.47% reduction at the main delays. Longer resampling blocks included zero in the range of estimated gains. The later pilot is retrospective, with some prior exposure to the data. The short windows overlap or cover different conditions. These results cannot establish lasting superiority, economic savings or causation.</p></details>
+<details><summary>Data sources and study record</summary><p>Department of Statistics Malaysia · Monthly Statistical Bulletin Malaysia, Table 5.5 and the manufacturing component of the Industrial Production Index. National monthly electricity consumption differs from regional peak demand. Archived figures can include revisions. The January 2023 recording change remains uncertain.</p>
+<p>The charts use the preserved study results from 22 December 2026. No live utility forecasts were used. The files below are in the online research record and require internet access.</p><p id="links"></p></details></section>
+</main><footer class="wrap"><p>Hasif Hammani Mohd Alizam · Malaysia · Retrospective study</p><p>I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.</p></footer>
+<script>const data=@@DATA@@;
+@@APP@@</script><script>@@TEXTURE@@</script><!--
+@@LICENSE@@
+--></body></html>

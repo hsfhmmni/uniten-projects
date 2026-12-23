@@ -1,0 +1,69 @@
+name: Project 5 data preparation
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/stage_b/**', '.github/workflows/p5-stage-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python 05-forecast-reliability/check_registration.py
+          python 05-forecast-reliability/review/check_policy.py
+          python 05-forecast-reliability/check_dates.py
+          pip install -q -r 05-forecast-reliability/stage_b/requirements.txt
+          python -u 05-forecast-reliability/stage_b/prepare.py development
+          sha256sum development/*
+      - name: Verify sealed input bundle
+        run: |
+          python - <<'PY'
+          import sys, json, pathlib
+          sys.path.insert(0,'05-forecast-reliability/stage_b')
+          import timeline
+          root=pathlib.Path('development')
+          timeline.checked(root)
+          assert timeline.hashes(root)==json.loads(pathlib.Path(sys.path[0],'output_hashes.json').read_text())['development']
+          PY
+          mkdir -p transfer
+          cp 05-forecast-reliability/stage_b/{timing.py,timeline.py,verify.py,output_hashes.json} transfer/
+          cp -r development transfer/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-b-development
+          path: transfer/
+          retention-days: 30
+          if-no-files-found: error
+  calendar:
+    needs: archive
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-b-development
+      - run: |
+          test ! -e .git
+          test ! -e 01-energy-dashboard
+          test ! -e 02-electricity-forecast
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs env -i PATH=/usr/bin:/bin bash -eu <<'OFFLINE'
+          test "$(id -u)" != 0
+          python3 -c 'import socket,sys; sys.exit({n for _,n in socket.if_nameindex()} != {"lo"})'
+          echo "Verified isolated network namespace, unprivileged process"
+          python3 -B timeline.py development audit
+          python3 -B verify.py
+          python3 -B timing.py
+          OFFLINE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-b-calendar
+          path: audit/
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+name: Project 5 foundation checks
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/**', '.github/workflows/p5-foundations.yml']
+permissions:
+  contents: read
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python 05-forecast-reliability/check_registration.py
+      - run: python 05-forecast-reliability/review/check_policy.py
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install -q pandas pyarrow pymupdf
+      - run: python -u 05-forecast-reliability/feasibility.py
+  supplement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install -q pymupdf
+      - run: python -u 05-forecast-reliability/check_dates.py
+      - run: python -u 05-forecast-reliability/check_revision.py

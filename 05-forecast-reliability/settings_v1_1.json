@@ -1,0 +1,19 @@
+{
+  "version": "1.1",
+  "base": "40c32cba9f4376d8bd70c5ec4a38bee1c32ee526",
+  "authority": "supersedes section 8 inference only",
+  "live_pairs": 48,
+  "decision": "descriptive_only",
+  "confirmatory_alpha": null,
+  "diagnostics_only": [
+    "diebold_mariano",
+    "holm"
+  ],
+  "omit_consecutive_months": [
+    6,
+    12
+  ],
+  "wrap": false,
+  "allow_incomplete_diagnostics": false,
+  "pilot_tests": false
+}

@@ -1,0 +1,897 @@
+id	url	sources	prior	decision	reason
+1	https://openalex.org/W1643064630	prior	B	screen_out	Prior B or C
+2	https://doi.org/10.1002/for.3980100305	prior	C	screen_out	Prior B or C
+3	https://doi.org/10.5120/15426-3841	prior|B2	B	screen_out	Prior B or C
+4	https://doi.org/10.37099/mtu.dc.etdr/85	prior	B	screen_out	Prior B or C
+5	https://openalex.org/W2539571552	prior|Q0	A	include	Malaysia, 1980–2014. Economic activity and electricity enter an error-correction framework. Forecast diagnostics differ from a forward comparison of growth weights.
+6	https://doi.org/10.3390/info9030051	prior|Q1	B	screen_out	Prior B or C
+7	https://openalex.org/W2890261825	prior	A	unverified	Usable matching open report not established
+8	https://doi.org/10.3390/su10093282	prior	A	include	Chinese monthly load. Section 3 uses earlier economic and weather inputs at six months. Lagging predictors has precedent. Actual historical releases still matter.
+9	https://doi.org/10.3390/su11051272	prior	A	include	Sichuan industry series. Inverse forecast errors affect weights. Industry-specific performance varied. Our distinguishing question is the added manufacturing signal.
+10	https://doi.org/10.14419/ijet.v7i4.30.22124	prior|Q0	A	full_exclude	Campus consumption at Universiti Tun Hussein Onn Malaysia. Institutional target.
+11	https://openalex.org/W2946829419	prior	B	screen_out	Prior B or C
+12	https://doi.org/10.6001/energetika.v66i1.4297	prior	C	screen_out	Prior B or C
+13	https://doi.org/10.32479/ijeep.9716	prior	B	screen_out	Prior B or C
+14	https://doi.org/10.3389/fenrg.2021.792358	prior	A	include	Chinese monthly consumption. Component forecasts after seasonal and trend decomposition illustrate another route to combining predictions.
+15	https://doi.org/10.1016/j.energy.2021.123060	prior	A	include	Algerian customers. Section 3.2 combines neural forecasts for next-month consumption. Different unit and decision horizon.
+16	https://doi.org/10.12688/f1000research.74877.1	prior	A	full_exclude	Residential sector only. Long-term household smoothing.
+17	https://doi.org/10.3390/math10081329	prior|B4|Q0	A	include	Seven economies including Malaysia. Section 3 and Table 7 compare forecasting methods using 2007–16 monthly series. Monthly benchmarking is established.
+18	https://doi.org/10.1109/access.2022.3196476	prior	B	screen_out	Prior B or C
+19	https://doi.org/10.3390/en15207584	prior	B	screen_out	Prior B or C
+20	https://doi.org/10.1109/icter58063.2022.10024075	prior	C	screen_out	Prior B or C
+21	https://doi.org/10.1016/j.eneco.2023.106875	prior	B	screen_out	Prior B or C
+22	https://doi.org/10.11113/matematika.v39.n3.1512	prior|F2	A	full_exclude	Weekly maximum load in megawatts. Peak target.
+23	https://doi.org/10.1002/for.3116	prior|Q2	C	screen_out	Prior B or C
+24	https://doi.org/10.3390/electricity5020015	prior|F2	C	screen_out	Prior B or C
+25	https://doi.org/10.3390/en17153666	prior	B	screen_out	Prior B or C
+26	https://doi.org/10.1016/j.egyr.2024.08.078	prior	A	unverified	Usable matching open report not established
+27	https://doi.org/10.2478/amns-2024-3142	prior|F2|Q0	A	full_exclude	Manufacturing customers are the consumption target. No grid-level manufacturing signal contrast.
+28	https://doi.org/10.1109/access.2025.3526735	prior	B	screen_out	Prior B or C
+29	https://doi.org/10.4236/jpee.2025.138005	prior	C	screen_out	Prior B or C
+30	https://doi.org/10.3390/analytics4040027	prior	B	screen_out	Prior B or C
+31	https://doi.org/10.11591/ijece.v15i6.pp5854-5862	prior	A	include	Malaysia and Thailand. Bee-colony optimisation of forecasting weights and a 2021 test period. Reported 2011–21 dates imply 132 months, inconsistent with 144 stated. Do not reuse the count.
+32	https://doi.org/10.5256/f1000research.78678.r143421	prior	C	screen_out	Prior B or C
+33	https://doi.org/10.63227/652.299.119	prior	B	screen_out	Prior B or C
+34	https://doi.org/10.3389/fams.2026.1869492	prior	A	include	Malaysia, 2011–21. Seasonal grey-model variants compete on monthly consumption. Allow for seasonality before attributing gains to economic information.
+35	https://doi.org/10.21203/rs.3.rs-10706156/v1	prior	B	screen_out	Prior B or C
+36	https://doi.org/10.17654/0972361726051	prior	A	include	Peninsular Malaysia, 2011–22, and Thailand. Hybrid decomposition models compare monthly energy. The regional boundary matters.
+37	https://doi.org/10.30880/ekst.2026.06.01.061	prior|F4	A	include	Official Malaysian monthly series, January 2018 to May 2025. Optimisation and seasonal forecasting overlap our data. The paper cannot supply an independent test sample.
+38	https://openalex.org/W7220759185	prior	C	screen_out	Prior B or C
+39	https://openalex.org/W7225032513	prior	B	screen_out	Prior B or C
+40	https://doi.org/10.59953/paperasia.v42i5b.1803	prior	A	unverified	Usable matching open report not established
+41	https://doi.org/10.1007/s44438-026-00046-y	prior|F2|F4	B	screen_out	Prior B or C
+42	https://doi.org/10.3390/su182312369	prior|Q2	C	screen_out	Prior B or C
+43	https://doi.org/10.22452/josma.vol8no2.5	prior|F2|Q0	B	screen_out	Prior B or C
+44	https://doi.org/10.1002/for.3980080316	prior	A	unverified	Usable matching open report not established
+45	https://doi.org/10.1016/0040-1625(95)00055-f	prior	B	screen_out	Prior B or C
+46	https://doi.org/10.1016/j.enpol.2009.06.046	prior|B1	B	screen_out	Prior B or C
+47	https://doi.org/10.1016/j.enpol.2014.11.036	prior|Q0	B	screen_out	Prior B or C
+48	https://doi.org/10.1016/j.enpol.2015.12.019	prior	A	unverified	Usable matching open report not established
+49	https://doi.org/10.1016/j.epsr.2017.03.016	prior|B1	A	unverified	Usable matching open report not established
+50	https://doi.org/10.1016/j.ijforecast.2015.11.005	prior	A	unverified	Usable matching open report not established
+51	https://doi.org/10.1016/j.ijforecast.2019.02.004	prior	A	unverified	Usable matching open report not established
+52	https://doi.org/10.1016/j.jclepro.2018.09.260	prior	C	screen_out	Prior B or C
+53	https://doi.org/10.1108/jm2-11-2017-0117	prior	A	unverified	Usable matching open report not established
+54	https://doi.org/10.1109/cgee62671.2024.10955928	prior	B	screen_out	Prior B or C
+55	https://doi.org/10.1109/ical.2008.4636346	prior	A	unverified	Usable matching open report not established
+56	https://doi.org/10.1109/icwapr.2007.4420742	prior	A	unverified	Usable matching open report not established
+57	https://doi.org/10.1109/nesp70395.2026.11622048	prior	A	unverified	Usable matching open report not established
+58	https://doi.org/10.1109/pecon.2006.346658	prior	A	unverified	Usable matching open report not established
+59	https://doi.org/10.11113/jurnalteknologi.v87.21867	prior	A	full_exclude	Weekly Malaysian peak power. Different target and time scale.
+60	https://doi.org/10.1117/12.3005085	prior	B	screen_out	Prior B or C
+61	https://doi.org/10.14254/2071-8330.2008/2-1/8	prior	C	screen_out	Prior B or C
+62	https://doi.org/10.15826/vestnik.2024.23.4.042	prior	B	screen_out	Prior B or C
+63	https://doi.org/10.17576/jem-2018-5201-17	prior	B	screen_out	Prior B or C
+64	https://doi.org/10.21203/rs.3.rs-4383744/v1	prior	A	unverified	Usable matching open report not established
+65	https://doi.org/10.2139/ssrn.4215036	prior	C	screen_out	Prior B or C
+66	https://doi.org/10.2139/ssrn.4327175	prior	A	unverified	Usable matching open report not established
+67	https://doi.org/10.2139/ssrn.5032774	prior	C	screen_out	Prior B or C
+68	https://doi.org/10.2139/ssrn.6381646	prior	B	screen_out	Prior B or C
+69	https://doi.org/10.21528/cbic2013-269	prior	A	unverified	Usable matching open report not established
+70	https://doi.org/10.2172/6784279	prior	B	screen_out	Prior B or C
+71	https://doi.org/10.2316/p.2012.768-033	prior	A	unverified	Usable matching open report not established
+72	https://doi.org/10.30880/ekst.2026.06.01.063	prior	A	unverified	Usable matching open report not established
+73	https://doi.org/10.3233/atde260719	prior	B	screen_out	Prior B or C
+74	https://doi.org/10.3390/en16186675	prior	A	unverified	Usable matching open report not established
+75	https://doi.org/10.35774/econa2018.03.037	prior	A	unverified	Usable matching open report not established
+76	https://doi.org/10.38032/jea.2023.03.002	prior	A	full_exclude	Rajshahi city planning with weather variables. No comparable monthly weighting decision.
+77	https://doi.org/10.7813/2075-4124.2013/5-3/b.39	prior	B	screen_out	Prior B or C
+78	https://doi.org/10.3390/en17215304	version	-	include	Short-term electricity forecasting. Error-based weighting combines neural models. Past-error weighting is already established.
+79	https://doi.org/10.1007/978-3-031-59711-4_24	version	-	unverified	Usable matching open report not established
+80	https://doi.org/10.3390/en15238919	F0	-	screen_out	Outside title filter
+81	https://doi.org/10.1016/j.energy.2019.115940	F0	-	screen_out	Outside title filter
+82	https://doi.org/10.3390/su12155931	F0|Q0	-	screen_out	Outside title filter
+83	https://doi.org/10.1109/access.2020.3023143	F0	-	screen_out	Outside title filter
+84	https://doi.org/10.1186/s42162-025-00596-4	F0	-	screen_out	Outside title filter
+85	https://doi.org/10.1007/s11356-019-06339-9	F0	-	screen_out	Outside title filter
+86	https://doi.org/10.3390/en17235860	F0	-	include	South Korean monthly regression. Factory registrations, weather and working days help represent activity. Factory counts differ from monthly output and enter the forecast directly.
+87	https://doi.org/10.3390/en15051852	F0	-	screen_out	Outside title filter
+88	https://doi.org/10.3390/en18205385	F0	-	screen_out	Outside title filter
+89	https://doi.org/10.1007/s40866-020-00091-7	F0	-	screen_out	Outside title filter
+90	https://doi.org/10.1111/opec.12295	F0	-	screen_out	Outside title filter
+91	https://doi.org/10.1080/21642583.2019.1627597	F0	-	screen_out	Outside title filter
+92	https://doi.org/10.20527/jg.v8i2.14358	F0	-	screen_out	Outside title filter
+93	https://doi.org/10.13052/spee1048-5236.4141	F0	-	screen_out	Outside title filter
+94	https://doi.org/10.53469/jgebf.2023.05(08).21	F0	-	screen_out	Outside title filter
+95	https://doi.org/10.2139/ssrn.4791831	F0	-	screen_out	Outside title filter
+96	https://doi.org/10.1016/j.egyr.2026.109308	F0	-	screen_out	Outside title filter
+97	https://doi.org/10.2139/ssrn.7548372	F0	-	unverified	Usable matching open report not established
+98	https://openalex.org/W7240005280	F0	-	screen_out	Outside title filter
+99	https://doi.org/10.1080/07350015.1995.10524599	B0	-	screen_out	Outside title filter
+100	https://doi.org/10.1016/j.renene.2016.12.095	B0	-	screen_out	Outside title filter
+101	https://doi.org/10.1016/j.renene.2011.05.033	B0	-	screen_out	Outside title filter
+102	https://doi.org/10.1016/j.rser.2014.01.069	B0	-	screen_out	Outside title filter
+103	https://doi.org/10.1016/j.rser.2013.06.042	B0	-	screen_out	Outside title filter
+104	https://doi.org/10.1016/j.rser.2014.07.098	B0	-	screen_out	Outside title filter
+105	https://doi.org/10.1016/j.enbuild.2018.04.008	B0	-	screen_out	Outside title filter
+106	https://doi.org/10.1016/j.renene.2016.03.103	B0	-	screen_out	Outside title filter
+107	https://doi.org/10.1016/j.rser.2017.02.023	B0	-	screen_out	Outside title filter
+108	https://doi.org/10.1016/j.rser.2015.10.117	B0	-	screen_out	Outside title filter
+109	https://doi.org/10.1016/j.renene.2017.03.064	B0	-	screen_out	Outside title filter
+110	https://doi.org/10.1016/j.asoc.2017.01.015	B0	-	screen_out	Outside title filter
+111	https://doi.org/10.1016/j.rser.2018.02.002	B0|Q0	-	screen_out	Outside title filter
+112	https://doi.org/10.1016/j.enconman.2015.07.041	B0	-	screen_out	Outside title filter
+113	https://doi.org/10.1016/j.energy.2017.07.150	B0	-	screen_out	Outside title filter
+114	https://doi.org/10.1016/j.enconman.2017.01.022	B0	-	screen_out	Outside title filter
+115	https://doi.org/10.1016/j.energy.2016.07.090	B0	-	screen_out	Outside title filter
+116	https://doi.org/10.1016/j.rser.2016.09.063	B0	-	screen_out	Outside title filter
+117	https://doi.org/10.1016/j.apenergy.2018.02.131	B0	-	screen_out	Outside title filter
+118	https://doi.org/10.1016/j.energy.2017.12.156	B0	-	screen_out	Outside title filter
+119	https://doi.org/10.1007/s00477-016-1265-z	B0	-	screen_out	Outside title filter
+120	https://doi.org/10.1016/j.egypro.2012.01.229	B0	-	screen_out	Outside title filter
+121	https://doi.org/10.1016/j.energy.2014.05.065	B0	-	screen_out	Outside title filter
+122	https://doi.org/10.1016/j.neucom.2015.12.004	B0	-	screen_out	Outside title filter
+123	https://doi.org/10.1016/j.rser.2018.06.034	B0	-	screen_out	Outside title filter
+124	https://doi.org/10.1016/j.resconrec.2016.01.016	B0|B1	-	screen_out	Outside title filter
+125	https://doi.org/10.1016/j.ijepes.2014.08.006	B0	-	screen_out	Outside title filter
+126	https://doi.org/10.1016/j.fuel.2018.03.005	B0	-	screen_out	Outside title filter
+127	https://doi.org/10.1016/j.renene.2015.01.022	B0	-	screen_out	Outside title filter
+128	https://doi.org/10.1016/j.ijar.2017.01.006	B0	-	screen_out	Outside title filter
+129	https://doi.org/10.2166/hydro.2017.010	B0	-	screen_out	Outside title filter
+130	https://doi.org/10.3390/en6041887	B0	-	screen_out	Outside title filter
+131	https://doi.org/10.1016/j.eswa.2011.07.072	B0	-	screen_out	Outside title filter
+132	https://openalex.org/W3183526290	B0	-	screen_out	Outside title filter
+133	https://doi.org/10.1016/j.ijepes.2017.09.011	B0|B1	-	unverified	Usable matching open report not established
+134	https://doi.org/10.1016/j.rser.2017.09.016	B0	-	screen_out	Outside title filter
+135	https://doi.org/10.1016/j.jesit.2017.05.008	B0	-	screen_out	Outside title filter
+136	https://doi.org/10.3390/su9071188	B0	-	screen_out	Outside title filter
+137	https://doi.org/10.1049/iet-rpg.2017.0090	B0	-	screen_out	Outside title filter
+138	https://doi.org/10.1631/jzus.a0820042	B0	-	screen_out	Outside title filter
+139	https://doi.org/10.1007/s00704-025-05696-5	F1	-	screen_out	Outside title filter
+140	https://doi.org/10.3390/en14237859	F1	-	screen_out	Outside title filter
+141	https://doi.org/10.3390/app9071397	F1	-	screen_out	Outside title filter
+142	https://doi.org/10.3390/su151411299	F1	-	screen_out	Outside title filter
+143	https://doi.org/10.3390/su12041417	F1	-	screen_out	Outside title filter
+144	https://doi.org/10.3390/en17194910	F1|F2|Q0	-	screen_out	Outside title filter
+145	https://doi.org/10.1016/j.jenvman.2025.127976	F1	-	screen_out	Outside title filter
+146	https://doi.org/10.1063/5.0150186	F1	-	screen_out	Outside title filter
+147	https://doi.org/10.1002/2050-7038.12146	F1	-	screen_out	Outside title filter
+148	https://doi.org/10.1109/access.2019.2922777	F1	-	screen_out	Outside title filter
+149	https://doi.org/10.1109/access.2020.3044052	F1	-	screen_out	Outside title filter
+150	https://doi.org/10.35447/jitekh.v11i2.783	F1	-	screen_out	Outside title filter
+151	https://doi.org/10.3390/computers11080119	F1	-	screen_out	Outside title filter
+152	https://doi.org/10.3389/fenrg.2023.1331076	F1	-	screen_out	Outside title filter
+153	https://doi.org/10.15598/aeee.v20i4.4561	F1	-	screen_out	Outside title filter
+154	https://doi.org/10.1080/01621459.1975.10480264	B1	-	screen_out	Outside title filter
+155	https://doi.org/10.1016/0169-2070(89)90012-5	B1	-	screen_out	Outside title filter
+156	https://doi.org/10.1016/j.ijforecast.2006.01.001	B1	-	screen_out	Outside title filter
+157	https://doi.org/10.1016/s0076-5392(08)60869-3	B1	-	screen_out	Outside title filter
+158	https://doi.org/10.1016/j.energy.2009.12.021	B1	-	screen_out	Outside title filter
+159	https://doi.org/10.1002/for.1125	B1	-	screen_out	Outside title filter
+160	https://doi.org/10.1016/j.energy.2018.06.012	B1	-	screen_out	Outside title filter
+161	https://doi.org/10.1016/j.apenergy.2014.05.062	B1	-	screen_out	Outside title filter
+162	https://doi.org/10.1016/j.apenergy.2016.02.114	B1	-	screen_out	Outside title filter
+163	https://doi.org/10.1016/j.enpol.2006.03.014	B1	-	screen_out	Outside title filter
+164	https://doi.org/10.1016/j.apenergy.2014.07.064	B1	-	unverified	Usable matching open report not established
+165	https://doi.org/10.1109/59.466468	B1	-	screen_out	Outside title filter
+166	https://doi.org/10.1016/j.enpol.2015.11.028	B1	-	screen_out	Outside title filter
+167	https://doi.org/10.1016/j.energy.2018.10.113	B1	-	screen_out	Outside title filter
+168	https://doi.org/10.1016/j.apenergy.2017.12.104	B1	-	screen_out	Outside title filter
+169	https://doi.org/10.1016/j.rser.2016.10.056	B1	-	screen_out	Outside title filter
+170	https://doi.org/10.1016/j.chaos.2015.11.008	B1	-	screen_out	Outside title filter
+171	https://doi.org/10.1016/j.energy.2016.11.035	B1	-	unverified	Usable matching open report not established
+172	https://doi.org/10.1016/j.enpol.2012.02.064	B1	-	unverified	Usable matching open report not established
+173	https://doi.org/10.1016/j.enbuild.2015.10.019	B1	-	screen_out	Outside title filter
+174	https://doi.org/10.3390/en10010044	B1	-	screen_out	Outside title filter
+175	https://doi.org/10.3808/jei.201500326	B1	-	screen_out	Outside title filter
+176	https://doi.org/10.12988/ams.2013.33149	B1	-	screen_out	Outside title filter
+177	https://doi.org/10.3808/jei.201800393	B1	-	screen_out	Outside title filter
+178	https://doi.org/10.1016/j.asr.2015.05.025	B1	-	screen_out	Outside title filter
+179	https://doi.org/10.1007/978-1-4419-1153-7_317	B1	-	screen_out	Outside title filter
+180	https://doi.org/10.51594/estj.v4i6.636	F2	-	screen_out	Outside title filter
+181	https://doi.org/10.1016/j.compeleceng.2023.109059	F2	-	screen_out	Outside title filter
+182	https://doi.org/10.1016/j.apenergy.2026.127658	F2	-	screen_out	Outside title filter
+183	https://doi.org/10.1016/j.iot.2024.101322	F2	-	screen_out	Outside title filter
+184	https://doi.org/10.3390/en18061365	F2	-	screen_out	Outside title filter
+185	https://doi.org/10.1016/j.seta.2022.102697	F2	-	screen_out	Outside title filter
+186	https://doi.org/10.1016/j.rineng.2025.106683	F2	-	screen_out	Outside title filter
+187	https://doi.org/10.1016/j.esr.2025.101769	F2	-	screen_out	Outside title filter
+188	https://doi.org/10.48137/26870703_2025_32_4_52	F2	-	screen_out	Outside title filter
+189	https://doi.org/10.1515/spp-2025-0042	F2	-	screen_out	Outside title filter
+190	https://doi.org/10.1016/j.egyai.2026.100826	F2|Q0	-	screen_out	Outside title filter
+191	https://doi.org/10.1016/j.energy.2023.129435	F2	-	screen_out	Outside title filter
+192	https://doi.org/10.1016/j.prime.2023.100392	F2	-	screen_out	Outside title filter
+193	https://doi.org/10.1038/s41598-025-05083-0	F2	-	screen_out	Outside title filter
+194	https://doi.org/10.1007/s42452-025-07681-z	F2	-	screen_out	Outside title filter
+195	https://doi.org/10.1002/bte2.70079	F2	-	screen_out	Outside title filter
+196	https://doi.org/10.3390/su18052246	F2	-	screen_out	Outside title filter
+197	https://doi.org/10.17576/jqma.2202.2026.06	F2	-	screen_out	Outside title filter
+198	https://doi.org/10.3390/electronics11101524	F2	-	screen_out	Outside title filter
+199	https://doi.org/10.3390/en16010506	F2	-	screen_out	Outside title filter
+200	https://doi.org/10.1109/tii.2023.3330299	F2	-	screen_out	Outside title filter
+201	https://doi.org/10.1016/j.procs.2025.01.011	F2	-	screen_out	Outside title filter
+202	https://doi.org/10.3390/su17219829	F2	-	screen_out	Outside title filter
+203	https://doi.org/10.1016/j.asoc.2023.111099	F2	-	screen_out	Outside title filter
+204	https://doi.org/10.36922/ijps.4879	F2	-	screen_out	Outside title filter
+205	https://doi.org/10.3390/s23031490	F2	-	screen_out	Outside title filter
+206	https://doi.org/10.1016/j.energy.2023.128888	F2	-	screen_out	Outside title filter
+207	https://doi.org/10.1186/s43067-023-00104-2	F2	-	screen_out	Outside title filter
+208	https://doi.org/10.1080/09540091.2024.2313852	F2	-	screen_out	Outside title filter
+209	https://doi.org/10.38088/jise.1619782	F2	-	screen_out	Outside title filter
+210	https://doi.org/10.3390/bdcc8030023	F2	-	screen_out	Outside title filter
+211	https://doi.org/10.51583/ijltemas.2025.1413sp029	F2	-	screen_out	Outside title filter
+212	https://doi.org/10.3390/math10111791	F2	-	screen_out	Outside title filter
+213	https://doi.org/10.15405/epfe.23081.28	F2	-	screen_out	Outside title filter
+214	https://doi.org/10.47264/idea.nasij/4.1.11	F2	-	screen_out	Outside title filter
+215	https://doi.org/10.3390/math10244710	F2	-	screen_out	Outside title filter
+216	https://doi.org/10.1007/978-3-031-76459-2_24	F2	-	screen_out	Outside title filter
+217	https://doi.org/10.1007/978-3-032-01697-3_8	F2	-	screen_out	Outside title filter
+218	https://doi.org/10.31154/cogito.v11i2.930.462-477	F2	-	screen_out	Outside title filter
+219	https://doi.org/10.5281/zenodo.15836494	F2	-	screen_out	Outside title filter
+220	https://doi.org/10.1109/imsa58542.2023.10217765	F2	-	screen_out	Outside title filter
+221	https://doi.org/10.3390/pr12092023	F2	-	screen_out	Outside title filter
+222	https://doi.org/10.1109/isap63260.2024.10744261	F2	-	screen_out	Outside title filter
+223	https://doi.org/10.3992/jgb.19.4.137	F2	-	screen_out	Outside title filter
+224	https://doi.org/10.19275/rsep185	F2	-	screen_out	Outside title filter
+225	https://doi.org/10.1109/itc-egypt58155.2023.10206214	F2	-	screen_out	Outside title filter
+226	https://doi.org/10.32782/2524-0072/2024-70-102	F2	-	screen_out	Outside title filter
+227	https://doi.org/10.1109/rusautocon58002.2023.10272816	F2	-	screen_out	Outside title filter
+228	https://doi.org/10.1080/15567249.2022.2160523	F2	-	screen_out	Outside title filter
+229	https://doi.org/10.3844/jcssp.2023.1098.1106	F2	-	screen_out	Outside title filter
+230	https://doi.org/10.21923/jesd.1308899	F2	-	screen_out	Outside title filter
+231	https://doi.org/10.2139/ssrn.4634918	F2	-	screen_out	Outside title filter
+232	https://doi.org/10.38116/td2955-port	F2	-	screen_out	Outside title filter
+233	https://doi.org/10.1007/978-3-031-65392-6_8	F2	-	screen_out	Outside title filter
+234	https://doi.org/10.54216/ijns.270107	F2	-	screen_out	Outside title filter
+235	https://openalex.org/W7112097100	F2	-	screen_out	Outside title filter
+236	https://doi.org/10.1371/journal.pone.0340268	F2	-	screen_out	Outside title filter
+237	https://doi.org/10.17694/bajece.1763936	F2	-	full_exclude	Czech consumption modelling. No matched regional or economic weighting contrast identified.
+238	https://doi.org/10.70675/1e5d5d68zba3fz4ceez8fbez1a741b5d416b	F2	-	screen_out	Outside title filter
+239	https://openalex.org/W7164454382	F2	-	screen_out	Outside title filter
+240	https://openalex.org/W7165275971	F2	-	screen_out	Outside title filter
+241	https://doi.org/10.3390/pr14132080	F2	-	screen_out	Outside title filter
+242	https://doi.org/10.35330/1991-6639-2026-28-3-49-70	F2	-	screen_out	Outside title filter
+243	https://doi.org/10.1155/er/1483915	F2	-	screen_out	Outside title filter
+244	https://doi.org/10.1007/s44163-026-02356-z	F2	-	screen_out	Outside title filter
+245	https://doi.org/10.1109/iccubea69821.2026.11702347	F2	-	screen_out	Outside title filter
+246	https://openalex.org/W7216768310	F2	-	screen_out	Outside title filter
+247	https://openalex.org/W7236874934	F2	-	screen_out	Outside title filter
+248	https://openalex.org/W7236927450	F2	-	screen_out	Outside title filter
+249	https://doi.org/10.1038/s41598-026-75028-8	F2	-	unverified	Usable matching open report not established
+250	https://openalex.org/W7241125816	F2	-	screen_out	Outside title filter
+251	https://doi.org/10.1016/j.ebesb.2026.100015	F2	-	screen_out	Outside title filter
+252	https://doi.org/10.2991/978-94-6239-891-7_8	F2	-	screen_out	Outside title filter
+253	https://doi.org/10.1016/s0019-9958(65)90241-x	B2	-	screen_out	Outside title filter
+254	https://doi.org/10.1109/21.256541	B2	-	screen_out	Outside title filter
+255	https://doi.org/10.1023/a:1018628609742	B2	-	screen_out	Outside title filter
+256	https://doi.org/10.1016/s0925-2312(01)00702-0	B2	-	screen_out	Outside title filter
+257	https://doi.org/10.1016/0165-0114(93)90355-l	B2	-	screen_out	Outside title filter
+258	https://doi.org/10.1016/0165-0114(95)00220-0	B2	-	screen_out	Outside title filter
+259	https://doi.org/10.1016/0165-0114(93)90372-o	B2	-	screen_out	Outside title filter
+260	https://doi.org/10.1016/s0925-2312(01)00644-0	B2	-	screen_out	Outside title filter
+261	https://doi.org/10.1016/s0092-8240(05)80006-0	B2	-	screen_out	Outside title filter
+262	https://doi.org/10.1155/2014/614342	B2	-	screen_out	Outside title filter
+263	https://doi.org/10.1016/j.asoc.2014.05.028	B2	-	screen_out	Outside title filter
+264	https://doi.org/10.1016/j.ijepes.2014.12.036	B2	-	screen_out	Outside title filter
+265	https://doi.org/10.1016/j.physa.2004.11.006	B2	-	screen_out	Outside title filter
+266	https://doi.org/10.1016/j.eswa.2015.09.029	B2	-	screen_out	Outside title filter
+267	https://doi.org/10.1016/j.jhydrol.2015.12.014	B2	-	screen_out	Outside title filter
+268	https://doi.org/10.1016/j.procs.2015.04.167	B2	-	screen_out	Outside title filter
+269	https://doi.org/10.1016/j.renene.2014.11.084	B2	-	screen_out	Outside title filter
+270	https://doi.org/10.1016/j.atmosres.2016.10.004	B2	-	screen_out	Outside title filter
+271	https://doi.org/10.1016/j.ins.2014.09.038	B2	-	screen_out	Outside title filter
+272	https://doi.org/10.1016/j.eswa.2008.07.019	B2	-	screen_out	Outside title filter
+273	https://doi.org/10.1016/j.enconman.2007.06.015	B2	-	screen_out	Outside title filter
+274	https://doi.org/10.1016/j.energy.2017.04.094	B2	-	screen_out	Outside title filter
+275	https://doi.org/10.1016/j.amc.2006.07.128	B2	-	screen_out	Outside title filter
+276	https://doi.org/10.1016/j.asoc.2015.06.005	B2	-	screen_out	Outside title filter
+277	https://doi.org/10.1016/j.energy.2013.12.031	B2	-	screen_out	Outside title filter
+278	https://doi.org/10.1007/s00521-014-1809-4	B2	-	screen_out	Outside title filter
+279	https://doi.org/10.1007/s10706-016-9990-0	B2	-	screen_out	Outside title filter
+280	https://doi.org/10.1016/j.fuel.2013.09.071	B2	-	screen_out	Outside title filter
+281	https://doi.org/10.1007/s10489-016-0810-2	B2	-	screen_out	Outside title filter
+282	https://doi.org/10.17775/cseejpes.2016.01920	B2	-	screen_out	Outside title filter
+283	https://doi.org/10.1016/j.scs.2020.102320	B2	-	screen_out	Outside title filter
+284	https://doi.org/10.1016/j.future.2013.09.025	B2	-	screen_out	Outside title filter
+285	https://doi.org/10.1016/j.ecoinf.2017.12.001	B2	-	screen_out	Outside title filter
+286	https://doi.org/10.1016/j.enbuild.2014.12.029	B2	-	screen_out	Outside title filter
+287	https://doi.org/10.1016/j.ijepes.2013.09.004	B2	-	screen_out	Outside title filter
+288	https://doi.org/10.1016/j.asoc.2014.11.043	B2	-	full_exclude	Daily Malaysian fuzzy load forecasting. No monthly economic or weighting contrast identified.
+289	https://doi.org/10.1016/j.neucom.2014.09.018	B2	-	screen_out	Outside title filter
+290	https://doi.org/10.1007/s11135-014-0132-6	B2	-	screen_out	Outside title filter
+291	https://doi.org/10.1016/j.scs.2021.103426	B2	-	screen_out	Outside title filter
+292	https://doi.org/10.1080/15567249.2011.559520	B2	-	screen_out	Outside title filter
+293	https://doi.org/10.1007/978-3-319-57618-3_6	B2	-	screen_out	Outside title filter
+294	https://doi.org/10.1016/j.energy.2019.116524	B2	-	screen_out	Outside title filter
+295	https://doi.org/10.3390/en7053304	B2	-	screen_out	Outside title filter
+296	https://doi.org/10.1080/00207543.2013.857057	B2	-	screen_out	Outside title filter
+297	https://doi.org/10.1016/j.jtice.2014.12.005	B2	-	screen_out	Outside title filter
+298	https://doi.org/10.1142/s1793005715500076	B2	-	screen_out	Outside title filter
+299	https://doi.org/10.1080/02664763.2020.1823947	B2	-	screen_out	Outside title filter
+300	https://doi.org/10.1080/25765299.2019.1565464	B2	-	screen_out	Outside title filter
+301	https://doi.org/10.1109/sege.2018.8499514	B2	-	screen_out	Outside title filter
+302	https://doi.org/10.13189/ujeee.2019.061606	B2	-	screen_out	Outside title filter
+303	https://doi.org/10.1109/ecai.2014.7090206	B2	-	screen_out	Outside title filter
+304	https://doi.org/10.1109/yac.2017.7967525	B2	-	screen_out	Outside title filter
+305	https://doi.org/10.1504/ijpqm.2015.065983	B2	-	screen_out	Outside title filter
+306	https://doi.org/10.14257/ijca.2014.7.8.09	B2	-	screen_out	Outside title filter
+307	https://doi.org/10.1109/drpt.2008.4523499	B2	-	screen_out	Outside title filter
+308	https://doi.org/10.11591/ijece.v16i6.pp3239-3252	F3	-	screen_out	Outside title filter
+309	https://doi.org/10.1023/b:stco.0000035301.49549.88	B3	-	screen_out	Outside title filter
+310	https://doi.org/10.1007/978-1-4757-3264-1	B3	-	screen_out	Outside title filter
+311	https://doi.org/10.1093/biomet/65.2.297	B3	-	screen_out	Outside title filter
+312	https://doi.org/10.1007/s10898-007-9149-x	B3	-	screen_out	Outside title filter
+313	https://doi.org/10.1016/s0169-2070(97)00044-7	B3	-	screen_out	Outside title filter
+314	https://doi.org/10.1016/s0893-6080(03)00169-2	B3	-	screen_out	Outside title filter
+315	https://doi.org/10.1016/j.ijforecast.2015.11.011	B3	-	screen_out	Outside title filter
+316	https://doi.org/10.1016/s1574-0706(05)01004-9	B3	-	screen_out	Outside title filter
+317	https://doi.org/10.1002/for.928	B3	-	screen_out	Outside title filter
+318	https://doi.org/10.1016/j.ijforecast.2018.06.001	B3	-	screen_out	Outside title filter
+319	https://doi.org/10.1111/j.1467-985x.2010.00646_6.x	B3	-	screen_out	Outside title filter
+320	https://doi.org/10.1186/s43067-020-00021-8	B3	-	screen_out	Outside title filter
+321	https://doi.org/10.3390/en16052283	B3	-	screen_out	Outside title filter
+322	https://doi.org/10.1016/j.ijforecast.2019.02.011	B3	-	screen_out	Outside title filter
+323	https://doi.org/10.1080/07350015.1986.10509492	B3	-	screen_out	Outside title filter
+324	https://doi.org/10.1016/j.energy.2018.04.155	B3	-	unverified	Usable matching open report not established
+325	https://doi.org/10.1016/j.energy.2024.131546	B3	-	screen_out	Outside title filter
+326	https://doi.org/10.1002/sam.11461	B3	-	screen_out	Outside title filter
+327	https://doi.org/10.1287/mnsc.2015.2389	B3	-	screen_out	Outside title filter
+328	https://doi.org/10.1016/j.ejor.2013.08.045	B3	-	screen_out	Outside title filter
+329	https://doi.org/10.1109/access.2021.3114809	B3	-	screen_out	Outside title filter
+330	https://doi.org/10.1108/gs.2011.1.3.274.1	B3	-	screen_out	Outside title filter
+331	https://doi.org/10.1002/for.2978	B3	-	screen_out	Outside title filter
+332	https://doi.org/10.3390/su15043521	B3	-	screen_out	Outside title filter
+333	https://doi.org/10.1080/13683500.2022.2120797	B3	-	screen_out	Outside title filter
+334	https://doi.org/10.63040/25827510.2025.02.007	F4	-	screen_out	Outside title filter
+335	https://doi.org/10.19139/soic-2310-5070-2883	F4	-	screen_out	Outside title filter
+336	https://doi.org/10.5351/kjas.2025.38.6.805	F4	-	screen_out	Outside title filter
+337	https://doi.org/10.5194/essd-2026-76	F4	-	screen_out	Outside title filter
+338	https://doi.org/10.34118/djei.v17i2.4666	F4	-	screen_out	Outside title filter
+339	https://doi.org/10.1109/tac.1974.1100705	B4	-	screen_out	Outside title filter
+340	https://doi.org/10.1214/aos/1176344136	B4	-	screen_out	Outside title filter
+341	https://doi.org/10.1016/j.esr.2016.06.005	B4	-	screen_out	Outside title filter
+342	https://doi.org/10.1155/2022/3581037	B4	-	screen_out	Outside title filter
+343	https://doi.org/10.1016/j.neucom.2011.12.013	B4	-	screen_out	Outside title filter
+344	https://openalex.org/W576574031	B4	-	screen_out	Outside title filter
+345	https://doi.org/10.1109/compe49325.2020.9200031	B4	-	screen_out	Outside title filter
+346	https://doi.org/10.1016/j.eneco.2011.02.013	B4	-	screen_out	Outside title filter
+347	https://openalex.org/W2988342790	B4	-	screen_out	Outside title filter
+348	https://openalex.org/W3146755480	B4	-	screen_out	Outside title filter
+349	https://doi.org/10.3390/app15052435	F5	-	screen_out	Outside title filter
+350	https://doi.org/10.3390/s25237294	F5	-	screen_out	Outside title filter
+351	https://doi.org/10.1016/j.egyr.2024.11.057	F5	-	screen_out	Outside title filter
+352	https://doi.org/10.1016/j.energy.2025.135107	F5	-	screen_out	Outside title filter
+353	https://doi.org/10.1016/j.egyr.2025.01.058	F5	-	screen_out	Outside title filter
+354	https://doi.org/10.1609/aaai.v40i46.41307	F5	-	screen_out	Outside title filter
+355	https://doi.org/10.1016/j.enbuild.2026.117219	F5	-	screen_out	Outside title filter
+356	https://doi.org/10.1016/j.csag.2026.100114	F5	-	screen_out	Outside title filter
+357	https://doi.org/10.1007/s44288-026-00517-2	F5	-	screen_out	Outside title filter
+358	https://doi.org/10.3390/en18123068	F5	-	screen_out	Outside title filter
+359	https://doi.org/10.1016/j.ejrh.2025.102443	F5	-	screen_out	Outside title filter
+360	https://doi.org/10.1016/j.enbuild.2025.116589	F5	-	screen_out	Outside title filter
+361	https://doi.org/10.1007/s11869-026-01954-1	F5	-	screen_out	Outside title filter
+362	https://doi.org/10.1186/s43020-026-00192-1	F5	-	screen_out	Outside title filter
+363	https://doi.org/10.1002/for.70147	F5	-	screen_out	Outside title filter
+364	https://doi.org/10.3390/forecast8020032	F5	-	screen_out	Outside title filter
+365	https://doi.org/10.1016/j.ecmx.2026.101821	F5	-	screen_out	Outside title filter
+366	https://doi.org/10.3390/electronics15122507	F5	-	screen_out	Outside title filter
+367	https://doi.org/10.1016/j.asoc.2026.115019	F5	-	screen_out	Outside title filter
+368	https://doi.org/10.3390/en19061473	F5	-	screen_out	Outside title filter
+369	https://doi.org/10.3390/en18236097	F5	-	screen_out	Outside title filter
+370	https://doi.org/10.1016/j.asej.2025.103478	F5	-	screen_out	Outside title filter
+371	https://doi.org/10.1080/15435075.2026.2638988	F5	-	screen_out	Outside title filter
+372	https://doi.org/10.23919/cjee.2026.000022	F5	-	screen_out	Outside title filter
+373	https://doi.org/10.1109/tce.2026.3688549	F5	-	screen_out	Outside title filter
+374	https://doi.org/10.1049/esi2.70048	F5	-	screen_out	Outside title filter
+375	https://doi.org/10.1007/s10791-026-10196-9	F5	-	screen_out	Outside title filter
+376	https://doi.org/10.55124/jbid.v2i3.256	F5	-	screen_out	Outside title filter
+377	https://doi.org/10.1016/j.ecoinf.2025.103546	F5	-	screen_out	Outside title filter
+378	https://doi.org/10.1038/s41598-025-94000-6	F5	-	screen_out	Outside title filter
+379	https://doi.org/10.3390/en18092358	F5	-	screen_out	Outside title filter
+380	https://doi.org/10.3390/app15095214	F5	-	screen_out	Wrong outcome
+381	https://doi.org/10.1016/j.oceaneng.2025.122394	F5	-	screen_out	Outside title filter
+382	https://doi.org/10.1016/j.eswa.2024.125567	F5	-	screen_out	Outside title filter
+383	https://doi.org/10.3390/electronics14112287	F5	-	screen_out	Outside title filter
+384	https://doi.org/10.1016/j.jwpe.2025.108341	F5	-	screen_out	Outside title filter
+385	https://doi.org/10.3390/en18061342	F5	-	screen_out	Outside title filter
+386	https://doi.org/10.3390/app15094920	F5	-	screen_out	Outside title filter
+387	https://doi.org/10.1007/978-3-032-07785-1_55	F5	-	screen_out	Outside title filter
+388	https://doi.org/10.3390/cryst16010057	F5	-	screen_out	Outside title filter
+389	https://doi.org/10.1016/j.ijepes.2026.111691	F5	-	screen_out	Outside title filter
+390	https://doi.org/10.1049/pel2.70207	F5	-	screen_out	Outside title filter
+391	https://doi.org/10.1007/s12155-026-10982-9	F5	-	screen_out	Outside title filter
+392	https://doi.org/10.1177/14750902261431787	F5	-	screen_out	Outside title filter
+393	https://doi.org/10.1016/j.energy.2026.141347	F5	-	screen_out	Outside title filter
+394	https://doi.org/10.1016/j.dsp.2026.106287	F5	-	unverified	Usable matching open report not established
+395	https://doi.org/10.1016/j.ecmx.2026.102065	F5	-	screen_out	Outside title filter
+396	https://doi.org/10.1038/s41598-026-58980-3	F5	-	screen_out	Outside title filter
+397	https://doi.org/10.1109/ibaaids66771.2026.11567381	F5	-	screen_out	Outside title filter
+398	https://doi.org/10.1016/j.jfoodeng.2026.113265	F5	-	screen_out	Outside title filter
+399	https://doi.org/10.1016/j.array.2026.101109	F5	-	screen_out	Outside title filter
+400	https://doi.org/10.1177/1088467x261477887	F5	-	screen_out	Outside title filter
+401	https://doi.org/10.1109/access.2024.3519132	F5	-	screen_out	Outside title filter
+402	https://doi.org/10.1371/journal.pone.0321529	F5	-	screen_out	Outside title filter
+403	https://doi.org/10.3390/rs17142383	F5	-	screen_out	Outside title filter
+404	https://doi.org/10.1109/access.2025.3555737	F5	-	screen_out	Outside title filter
+405	https://doi.org/10.32604/cmc.2025.064509	F5	-	screen_out	Outside title filter
+406	https://doi.org/10.1016/j.engappai.2025.111198	F5	-	screen_out	Outside title filter
+407	https://doi.org/10.1177/14727978251352157	F5	-	screen_out	Outside title filter
+408	https://doi.org/10.1016/j.knosys.2025.114654	F5	-	screen_out	Outside title filter
+409	https://doi.org/10.1016/j.energy.2025.139199	F5	-	screen_out	Outside title filter
+410	https://doi.org/10.3724/2096-7004.di.2025.0002	F5	-	screen_out	Outside title filter
+411	https://doi.org/10.3390/rs17061047	F5	-	screen_out	Outside title filter
+412	https://doi.org/10.3390/pr13123865	F5	-	screen_out	Outside title filter
+413	https://doi.org/10.1016/j.istruc.2025.110928	F5	-	screen_out	Outside title filter
+414	https://doi.org/10.1115/1.4068056	F5	-	screen_out	Outside title filter
+415	https://doi.org/10.1016/j.engfailanal.2025.109936	F5	-	screen_out	Outside title filter
+416	https://doi.org/10.3390/a18100659	F5	-	screen_out	Outside title filter
+417	https://doi.org/10.1007/s10614-025-11127-4	F5	-	screen_out	Outside title filter
+418	https://doi.org/10.61356/j.aics.2025.2459	F5	-	screen_out	Outside title filter
+419	https://doi.org/10.3390/electronics14030403	F5	-	screen_out	Outside title filter
+420	https://doi.org/10.32604/ee.2025.064175	F5	-	screen_out	Outside title filter
+421	https://doi.org/10.52465/joiser.v3i2.593	F5	-	screen_out	Outside title filter
+422	https://doi.org/10.3390/machines13030248	F5	-	screen_out	Outside title filter
+423	https://doi.org/10.5152/tepes.2025.25029	F5	-	screen_out	Outside title filter
+424	https://doi.org/10.1016/j.jrmge.2025.10.001	F5	-	screen_out	Outside title filter
+425	https://doi.org/10.1109/niss66502.2025.00030	F5	-	screen_out	Outside title filter
+426	https://doi.org/10.3390/en18112760	F5	-	screen_out	Outside title filter
+427	https://doi.org/10.1109/isas66241.2025.11101732	F5	-	screen_out	Outside title filter
+428	https://doi.org/10.1109/cieec64805.2025.11116199	F5	-	screen_out	Outside title filter
+429	https://doi.org/10.3390/app15179569	F5	-	screen_out	Outside title filter
+430	https://doi.org/10.1109/icipca65645.2025.11138639	F5	-	screen_out	Outside title filter
+431	https://doi.org/10.1088/2631-8695/ae127e	F5	-	screen_out	Outside title filter
+432	https://doi.org/10.1088/2631-8695/ae13d7	F5	-	screen_out	Outside title filter
+433	https://doi.org/10.1109/iecon58223.2025.11221371	F5	-	screen_out	Outside title filter
+434	https://doi.org/10.1016/j.rsma.2025.104660	F5	-	screen_out	Outside title filter
+435	https://doi.org/10.1088/2631-8695/ae1f62	F5	-	screen_out	Outside title filter
+436	https://doi.org/10.61453/jods.v2024no46	F5	-	screen_out	Outside title filter
+437	https://doi.org/10.1109/ei264398.2024.10991806	F5	-	screen_out	Outside title filter
+438	https://doi.org/10.1109/icnepe64067.2024.10860498	F5	-	screen_out	Outside title filter
+439	https://doi.org/10.1117/12.3060025	F5	-	unverified	Usable matching open report not established
+440	https://doi.org/10.14210/cotb.v16.p154-159	F5	-	screen_out	Outside title filter
+441	https://doi.org/10.1016/j.energy.2025.136938	F5	-	screen_out	Outside title filter
+442	https://doi.org/10.1371/journal.pone.0329630	F5	-	full_exclude	Industrial load architecture. Sector load is the outcome rather than an economy-wide weighting signal.
+443	https://doi.org/10.1109/iaecst64597.2024.11117313	F5	-	screen_out	Outside title filter
+444	https://doi.org/10.1007/978-3-031-92681-5_9	F5	-	screen_out	Outside title filter
+445	https://doi.org/10.1109/acctcs66275.2025.00088	F5	-	screen_out	Outside title filter
+446	https://doi.org/10.2991/978-94-6463-864-6_78	F5	-	screen_out	Outside title filter
+447	https://doi.org/10.4018/979-8-3373-5302-9.ch011	F5	-	screen_out	Outside title filter
+448	https://doi.org/10.2139/ssrn.5744552	F5	-	screen_out	Outside title filter
+449	https://doi.org/10.1177/20414196251403029	F5	-	screen_out	Outside title filter
+450	https://doi.org/10.2139/ssrn.5935902	F5	-	screen_out	Outside title filter
+451	https://doi.org/10.1109/iccs67844.2025.11292519	F5	-	screen_out	Outside title filter
+452	https://doi.org/10.21203/rs.3.rs-7322013/v1	F5	-	screen_out	Outside title filter
+453	https://doi.org/10.1109/ficac65757.2025.11341841	F5	-	screen_out	Outside title filter
+454	https://doi.org/10.4018/ijswis.401495	F5	-	screen_out	Outside title filter
+455	https://doi.org/10.1109/ic-c68228.2025.00025	F5	-	screen_out	Outside title filter
+456	https://doi.org/10.1109/sgee68429.2025.11385340	F5	-	screen_out	Outside title filter
+457	https://doi.org/10.1007/s12065-026-01181-8	F5	-	screen_out	Outside title filter
+458	https://doi.org/10.1002/hpm.70073	F5	-	screen_out	Outside title filter
+459	https://doi.org/10.1007/s00521-025-11780-8	F5	-	screen_out	Outside title filter
+460	https://doi.org/10.2991/978-94-6239-622-7_9	F5	-	screen_out	Outside title filter
+461	https://doi.org/10.1155/etep/4831304	F5	-	screen_out	Outside title filter
+462	https://doi.org/10.1016/j.oceaneng.2026.125702	F5	-	screen_out	Outside title filter
+463	https://doi.org/10.1109/cac67268.2025.11487675	F5	-	screen_out	Outside title filter
+464	https://doi.org/10.1504/ijep.2026.156117	F5	-	screen_out	Outside title filter
+465	https://doi.org/10.1016/j.epsr.2026.113040	F5	-	screen_out	Outside title filter
+466	https://doi.org/10.1117/12.3111658	F5	-	screen_out	Outside title filter
+467	https://doi.org/10.1109/access.2026.3697124	F5	-	screen_out	Outside title filter
+468	https://doi.org/10.1088/1742-6596/3229/1/012075	F5	-	screen_out	Outside title filter
+469	https://doi.org/10.1088/1742-6596/3229/1/012077	F5	-	screen_out	Outside title filter
+470	https://doi.org/10.1016/j.compag.2026.111891	F5	-	screen_out	Outside title filter
+471	https://doi.org/10.1109/ccdc69976.2026.11559747	F5	-	screen_out	Outside title filter
+472	https://doi.org/10.25258/ijddt.16.59s.95	F5	-	screen_out	Outside title filter
+473	https://doi.org/10.1007/s13369-026-11460-2	F5	-	screen_out	Outside title filter
+474	https://doi.org/10.1117/12.3117341	F5	-	screen_out	Outside title filter
+475	https://doi.org/10.1109/icetci68937.2026.11610837	F5	-	screen_out	Outside title filter
+476	https://doi.org/10.1109/jiot.2026.3718852	F5	-	screen_out	Outside title filter
+477	https://doi.org/10.1109/icetac70565.2026.11636143	F5	-	screen_out	Outside title filter
+478	https://doi.org/10.7716/aem.v15i3.3171	F5	-	screen_out	Outside title filter
+479	https://doi.org/10.1016/b978-0-443-45298-7.00020-3	F5	-	screen_out	Outside title filter
+480	https://doi.org/10.1364/ao.605984	F5	-	screen_out	Outside title filter
+481	https://doi.org/10.1134/s0040601525600671	F5	-	screen_out	Outside title filter
+482	https://doi.org/10.1016/j.compeleceng.2026.111543	F5	-	screen_out	Outside title filter
+483	https://doi.org/10.1007/978-981-92-4349-5_42	F5	-	screen_out	Outside title filter
+484	https://doi.org/10.1109/aiotc71250.2026.11688334	F5	-	screen_out	Outside title filter
+485	https://doi.org/10.1186/s12903-026-09898-9	F5	-	screen_out	Outside title filter
+486	https://doi.org/10.3390/math14193519	F5	-	screen_out	Outside title filter
+487	https://doi.org/10.1016/j.egyr.2026.109770	F5	-	screen_out	Outside title filter
+488	https://doi.org/10.1007/s43236-026-01416-y	F5	-	screen_out	Outside title filter
+489	https://doi.org/10.1049/rpg2.70378	F5	-	screen_out	Outside title filter
+490	https://doi.org/10.1063/5.0332864	F5	-	screen_out	Outside title filter
+491	https://doi.org/10.1109/itnec67763.2026.11750568	F5	-	screen_out	Outside title filter
+492	https://doi.org/10.3390/electronics15215165	F5	-	screen_out	Outside title filter
+493	https://doi.org/10.1093/logcom/exag057	F5	-	screen_out	Outside title filter
+494	https://doi.org/10.30606/rjti.v5i3.4942	F5	-	screen_out	Outside title filter
+495	https://doi.org/10.1145/3065386	B5	-	screen_out	Outside title filter
+496	https://doi.org/10.1145/2939672.2939785	B5	-	screen_out	Outside title filter
+497	https://doi.org/10.1016/s0893-6080(05)80023-1	B5	-	screen_out	Outside title filter
+498	https://doi.org/10.1109/tnnls.2016.2582924	B5	-	screen_out	Outside title filter
+499	https://doi.org/10.1016/j.neucom.2021.03.091	B5	-	screen_out	Outside title filter
+500	https://doi.org/10.1007/978-3-642-24797-2_4	B5	-	screen_out	Outside title filter
+501	https://doi.org/10.1016/j.neucom.2018.09.082	B5	-	screen_out	Outside title filter
+502	https://doi.org/10.1016/j.gsf.2020.03.007	B5	-	screen_out	Outside title filter
+503	https://doi.org/10.1155/2020/6622927	B5	-	screen_out	Outside title filter
+504	https://doi.org/10.3390/info9070149	B5	-	screen_out	Outside title filter
+505	https://doi.org/10.1016/j.energy.2019.03.059	B5	-	screen_out	Outside title filter
+506	https://doi.org/10.1016/j.renene.2019.07.081	B5	-	screen_out	Outside title filter
+507	https://doi.org/10.1016/j.neucom.2020.04.110	B5	-	screen_out	Outside title filter
+508	https://doi.org/10.1109/access.2020.3010702	B5	-	screen_out	Outside title filter
+509	https://doi.org/10.1061/(asce)cp.1943-5487.0000553	B5	-	screen_out	Outside title filter
+510	https://doi.org/10.1016/j.energy.2020.118874	B5	-	screen_out	Outside title filter
+511	https://doi.org/10.1016/j.ijepes.2021.107818	B5	-	screen_out	Outside title filter
+512	https://doi.org/10.1007/s10614-020-10054-w	B5	-	screen_out	Outside title filter
+513	https://doi.org/10.3390/en11040949	B5	-	screen_out	Outside title filter
+514	https://doi.org/10.1016/j.ssci.2019.05.046	B5	-	screen_out	Outside title filter
+515	https://doi.org/10.1109/access.2020.3042848	B5	-	screen_out	Outside title filter
+516	https://doi.org/10.3390/app9183715	B5	-	screen_out	Outside title filter
+517	https://doi.org/10.1007/s11053-019-09470-z	B5	-	screen_out	Outside title filter
+518	https://doi.org/10.1007/s11069-015-1842-3	B5	-	screen_out	Outside title filter
+519	https://doi.org/10.3390/app9132714	B5	-	screen_out	Outside title filter
+520	https://doi.org/10.1016/j.enbuild.2020.109921	B5	-	unverified	Usable matching open report not established
+521	https://doi.org/10.1016/s1003-6326(11)61195-3	B5	-	screen_out	Outside title filter
+522	https://doi.org/10.1061/(asce)cf.1943-5509.0001292	B5	-	screen_out	Outside title filter
+523	https://doi.org/10.1016/j.undsp.2020.03.001	B5	-	screen_out	Outside title filter
+524	https://doi.org/10.1109/tpwrs.2020.3018623	B5	-	screen_out	Outside title filter
+525	https://doi.org/10.1016/j.energy.2021.122245	B5	-	screen_out	Outside title filter
+526	https://doi.org/10.1007/s11053-019-09548-8	B5	-	screen_out	Outside title filter
+527	https://doi.org/10.1016/j.aei.2022.101542	B5	-	screen_out	Outside title filter
+528	https://doi.org/10.1016/j.epsr.2022.108066	B5	-	screen_out	Outside title filter
+529	https://doi.org/10.1016/j.apenergy.2019.114368	B5	-	screen_out	Outside title filter
+530	https://doi.org/10.1088/1755-1315/440/3/032115	B5	-	screen_out	Outside title filter
+531	https://doi.org/10.1016/j.compeleceng.2021.107663	B5	-	screen_out	Outside title filter
+532	https://doi.org/10.3390/su14095669	B5	-	screen_out	Outside title filter
+533	https://doi.org/10.1016/j.energy.2022.124468	B5	-	screen_out	Outside title filter
+534	https://doi.org/10.1016/j.ijepes.2023.109013	B5	-	screen_out	Outside title filter
+535	https://doi.org/10.1109/tnnls.2021.3106968	B5	-	unverified	Usable matching open report not established
+536	https://doi.org/10.3390/jmse12030414	B5	-	screen_out	Outside title filter
+537	https://doi.org/10.1016/j.epsr.2020.106841	B5	-	screen_out	Outside title filter
+538	https://doi.org/10.1016/j.egyr.2021.11.172	B5	-	screen_out	Outside title filter
+539	https://doi.org/10.1109/icjece.2021.3076124	B5	-	screen_out	Outside title filter
+540	https://doi.org/10.32604/cmc.2022.027415	B5	-	screen_out	Outside title filter
+541	https://doi.org/10.1088/1742-6596/1631/1/012141	B5	-	screen_out	Outside title filter
+542	https://doi.org/10.1109/cencon.2015.7409585	B5	-	screen_out	Outside title filter
+543	https://doi.org/10.1371/journal.pone.0300229	B5	-	screen_out	Outside title filter
+544	https://doi.org/10.1109/access.2022.3221454	B5	-	screen_out	Outside title filter
+545	https://doi.org/10.1109/dasc-picom-cbdcom-cyberscitech49142.2020.00113	B5	-	screen_out	Outside title filter
+546	https://doi.org/10.3389/fenrg.2015.00018	Q0	-	screen_out	Outside title filter
+547	https://doi.org/10.32479/ijeep.16059	Q0	-	screen_out	Outside title filter
+548	https://doi.org/10.5539/ijef.v6n8p78	Q0	-	screen_out	Outside title filter
+549	https://doi.org/10.3390/info9080204	Q0	-	screen_out	Outside title filter
+550	https://openalex.org/W2300454385	Q0	-	screen_out	Outside title filter
+551	https://doi.org/10.1057/s41274-016-0150-y	Q0	-	screen_out	Outside title filter
+552	https://doi.org/10.5539/ijef.v3n1p208	Q0	-	screen_out	Outside title filter
+553	https://doi.org/10.3934/energy.2021003	Q0	-	screen_out	Outside title filter
+554	https://doi.org/10.1016/j.energy.2016.02.027	Q0	-	screen_out	Outside title filter
+555	https://doi.org/10.11113/ijbes.v12.n1.1254	Q0	-	include	Malaysian annual consumption. Stacked regression on limited data provides local ensemble precedent. Annual observations cannot validate monthly timing.
+556	https://openalex.org/W2795634588	Q0	-	screen_out	Outside title filter
+557	https://doi.org/10.1109/access.2025.3582625	Q0	-	unverified	Usable matching open report not established
+558	https://openalex.org/W198298084	Q0	-	screen_out	Outside title filter
+559	https://doi.org/10.1016/s2212-5671(16)00023-x	Q0	-	screen_out	Outside title filter
+560	https://doi.org/10.1186/s40807-025-00149-z	Q0	-	screen_out	Outside title filter
+561	https://doi.org/10.1007/s10614-025-11070-4	Q0	-	screen_out	Wrong outcome
+562	https://openalex.org/W1583541192	Q0	-	screen_out	Outside title filter
+563	https://doi.org/10.9734/ajeba/2023/v23i211127	Q0	-	screen_out	Outside title filter
+564	https://doi.org/10.1142/s0116110511500119	Q0	-	screen_out	Outside title filter
+565	https://doi.org/10.1051/matecconf/202133502003	Q0	-	unverified	Usable matching open report not established
+566	https://doi.org/10.56557/ajefm/2025/v7i1264	Q0	-	screen_out	Outside title filter
+567	https://doi.org/10.22109/jemt.2018.125839.1075	Q0	-	screen_out	Outside title filter
+568	https://doi.org/10.1016/j.egyr.2019.09.041	Q0	-	screen_out	Outside title filter
+569	https://doi.org/10.3390/su13169244	Q0	-	screen_out	Outside title filter
+570	https://doi.org/10.32479/ijeep.8007	Q0	-	screen_out	Outside title filter
+571	https://openalex.org/W2943578158	Q0	-	screen_out	Outside title filter
+572	https://doi.org/10.18178/ijesd.2025.16.6.1556	Q0	-	screen_out	Outside title filter
+573	https://openalex.org/W1868355792	Q0	-	screen_out	Outside title filter
+574	https://doi.org/10.11113/mjfas.v13n4-1.877	Q0	-	screen_out	Outside title filter
+575	https://doi.org/10.58830/ozgur.pub862.c3496	Q0	-	screen_out	Outside title filter
+576	https://doi.org/10.3390/su14031816	Q0	-	screen_out	Outside title filter
+577	https://doi.org/10.35934/segi.v7i1.35	Q0	-	screen_out	Outside title filter
+578	https://doi.org/10.1016/j.egypro.2015.03.249	Q0	-	screen_out	Outside title filter
+579	https://doi.org/10.2139/ssrn.4926068	Q0	-	screen_out	Outside title filter
+580	https://doi.org/10.3390/en17122900	Q0	-	screen_out	Outside title filter
+581	https://doi.org/10.1109/access.2024.3420941	Q0	-	screen_out	Outside title filter
+582	https://openalex.org/W2105541615	Q0	-	screen_out	Outside title filter
+583	https://doi.org/10.3390/en18123097	Q0|Q1	-	screen_out	Outside title filter
+584	https://doi.org/10.18280/ijdne.190315	Q0	-	screen_out	Outside title filter
+585	https://doi.org/10.4324/9781003367093	Q0	-	screen_out	Outside title filter
+586	https://doi.org/10.3390/en18246585	Q0	-	screen_out	Outside title filter
+587	https://doi.org/10.3390/en10070971	Q0	-	screen_out	Outside title filter
+588	https://doi.org/10.36877/aafrj.a0000206	Q0	-	screen_out	Outside title filter
+589	https://doi.org/10.9770/jssi.2019.9.2(10)	Q0	-	screen_out	Outside title filter
+590	https://doi.org/10.55164/ajstr.v28i3.257539	Q0	-	screen_out	Outside title filter
+591	https://doi.org/10.3390/en14102899	Q0	-	screen_out	Outside title filter
+592	https://openalex.org/W2986829880	Q0	-	screen_out	Outside title filter
+593	https://doi.org/10.34248/bsengineering.1758772	Q0	-	screen_out	Outside title filter
+594	https://doi.org/10.1016/j.jclepro.2025.144843	Q0	-	screen_out	Outside title filter
+595	https://openalex.org/W2766930407	Q0	-	screen_out	Outside title filter
+596	https://doi.org/10.1002/for.3289	Q0	-	screen_out	Outside title filter
+597	https://doi.org/10.12928/telkomnika.v21i1.24260	Q0	-	screen_out	Outside title filter
+598	https://doi.org/10.1080/00036846.2021.1925080	Q0	-	screen_out	Outside title filter
+599	https://openalex.org/W3014676923	Q0	-	screen_out	Outside title filter
+600	https://doi.org/10.1016/j.eneco.2020.104800	Q0	-	screen_out	Outside title filter
+601	https://doi.org/10.37865/jafe.2020.0017	Q0	-	screen_out	Outside title filter
+602	https://doi.org/10.5539/ibr.v2n3p152	Q0	-	screen_out	Outside title filter
+603	https://openalex.org/W2765378660	Q0	-	screen_out	Outside title filter
+604	https://doi.org/10.1016/j.clet.2023.100657	Q0	-	screen_out	Outside title filter
+605	https://doi.org/10.46754/jbsd.2021.03.001	Q0	-	screen_out	Outside title filter
+606	https://doi.org/10.5897/ajbm11.2800	Q0	-	screen_out	Outside title filter
+607	https://doi.org/10.1007/s11356-022-20431-7	Q0	-	screen_out	Outside title filter
+608	https://doi.org/10.1111/1467-8489.12345	Q0	-	screen_out	Outside title filter
+609	https://doi.org/10.5539/jsd.v9n6p132	Q0	-	screen_out	Outside title filter
+610	https://doi.org/10.3390/en15082835	Q0	-	screen_out	Outside title filter
+611	https://doi.org/10.35631/jthem.833003	Q0	-	screen_out	Outside title filter
+612	https://doi.org/10.4324/9781003399100	Q0	-	screen_out	Outside title filter
+613	https://doi.org/10.23917/emitor.v25i1.8676	Q0	-	screen_out	Outside title filter
+614	https://doi.org/10.2139/ssrn.7214042	Q0	-	screen_out	Outside title filter
+615	https://doi.org/10.5089/9781513574202.002	Q0	-	screen_out	Outside title filter
+616	https://openalex.org/W2516042505	Q0	-	screen_out	Outside title filter
+617	https://doi.org/10.30880/ijie.2024.16.02.026	Q0	-	screen_out	Outside title filter
+618	https://doi.org/10.11591/eei.v10i4.2979	Q0	-	screen_out	Outside title filter
+619	https://doi.org/10.3390/su17188125	Q0	-	screen_out	Outside title filter
+620	https://openalex.org/W2540595856	Q0	-	screen_out	Outside title filter
+621	https://openalex.org/W2464663028	Q0	-	screen_out	Outside title filter
+622	https://doi.org/10.15126/thesis.00850794	Q0	-	screen_out	Outside title filter
+623	https://doi.org/10.3390/en17164145	Q0	-	screen_out	Outside title filter
+624	https://doi.org/10.1007/s42452-023-05406-8	Q0	-	screen_out	Outside title filter
+625	https://doi.org/10.3390/en16114338	Q0	-	screen_out	Outside title filter
+626	https://openalex.org/W2726581552	Q0	-	screen_out	Outside title filter
+627	https://doi.org/10.11591/eei.v13i5.7561	Q0	-	screen_out	Outside title filter
+628	https://doi.org/10.20937/atm.52732	Q0	-	screen_out	Outside title filter
+629	https://doi.org/10.3390/su16051969	Q0	-	screen_out	Outside title filter
+630	https://doi.org/10.35631/aijbaf.38004	Q0	-	screen_out	Outside title filter
+631	https://doi.org/10.14288/1.0101539	Q0	-	screen_out	Outside title filter
+632	https://doi.org/10.4018/jgim.2021010109	Q0	-	screen_out	Outside title filter
+633	https://openalex.org/W2594542097	Q0	-	screen_out	Outside title filter
+634	https://doi.org/10.14505/jemt.v13.1(57).07	Q0	-	screen_out	Outside title filter
+635	https://doi.org/10.32479/ijeep.11817	Q0	-	screen_out	Outside title filter
+636	https://openalex.org/W1490025342	Q1	-	screen_out	Outside title filter
+637	https://doi.org/10.1080/01621459.2020.1736081	Q1	-	screen_out	Outside title filter
+638	https://doi.org/10.48550/arxiv.2610.23119	Q1	-	screen_out	Outside title filter
+639	https://doi.org/10.5547/01956574.39.si1.mbar	Q1	-	include	United Kingdom. Six weighting schemes cover multiple energy sources, including a simple average. Keep a fixed-weight comparator.
+640	https://doi.org/10.1016/j.eneco.2014.10.012	Q1	-	screen_out	Outside title filter
+641	https://doi.org/10.1016/j.ijforecast.2014.08.008	Q1	-	screen_out	Outside title filter
+642	https://doi.org/10.1109/tpwrs.2023.3310280	Q1	-	screen_out	Outside title filter
+643	https://doi.org/10.1016/j.energy.2007.12.008	Q1	-	screen_out	Outside title filter
+644	https://doi.org/10.1093/acrefore/9780190625979.013.667	Q1	-	screen_out	Outside title filter
+645	https://openalex.org/W1605784722	Q1	-	screen_out	Outside title filter
+646	https://openalex.org/W2157536699	Q1	-	screen_out	Outside title filter
+647	https://doi.org/10.1109/tpwrs.2025.3585965	Q1	-	unverified	Repository and article titles differ. Version not verified.
+648	https://doi.org/10.1016/j.asoc.2025.113575	Q1	-	screen_out	Outside title filter
+649	https://doi.org/10.17159/2413-3051/2017/v28i4a2428	Q1	-	screen_out	Outside title filter
+650	https://doi.org/10.1016/j.eneco.2015.05.014	Q1	-	screen_out	Outside title filter
+651	https://doi.org/10.2307/1924252	Q1	-	screen_out	Outside title filter
+652	https://doi.org/10.1016/j.apenergy.2023.122249	Q1	-	screen_out	Outside title filter
+653	https://doi.org/10.3390/en19246048	Q1	-	include	Hourly load, including southern Poland. Combining regression depends on estimation history and differences in component accuracy. A simple mean is a serious benchmark.
+654	https://openalex.org/W2918716569	Q1	-	screen_out	Outside title filter
+655	https://doi.org/10.1016/j.rser.2018.05.038	Q1	-	screen_out	Outside title filter
+656	https://doi.org/10.3390/en11040818	Q1	-	screen_out	Outside title filter
+657	https://doi.org/10.1109/access.2019.2937222	Q1	-	screen_out	Outside title filter
+658	https://doi.org/10.3390/en11051120	Q1	-	screen_out	Outside title filter
+659	https://doi.org/10.1007/s00180-014-0523-0	Q1	-	screen_out	Outside title filter
+660	https://doi.org/10.1016/j.apenergy.2021.116918	Q1	-	screen_out	Outside title filter
+661	https://doi.org/10.3390/forecast6010007	Q1	-	screen_out	Wrong outcome
+662	https://doi.org/10.1155/2018/4671850	Q1	-	screen_out	Outside title filter
+663	https://doi.org/10.3390/en17225797	Q1	-	screen_out	Outside title filter
+664	https://openalex.org/W2590131748	Q1	-	screen_out	Outside title filter
+665	https://doi.org/10.11575/prism/15353	Q1|Q2	-	screen_out	Outside title filter
+666	https://doi.org/10.1016/j.apenergy.2023.122109	Q1	-	screen_out	Outside title filter
+667	https://openalex.org/W2579240495	Q1	-	screen_out	Outside title filter
+668	https://doi.org/10.1016/j.apenergy.2018.03.155	Q1	-	screen_out	Outside title filter
+669	https://doi.org/10.1016/j.engappai.2025.110980	Q1	-	screen_out	Outside title filter
+670	https://doi.org/10.3390/en9080600	Q1	-	screen_out	Outside title filter
+671	https://doi.org/10.3390/en14206704	Q1	-	screen_out	Outside title filter
+672	https://doi.org/10.24251/hicss.2022.267	Q1	-	screen_out	Outside title filter
+673	https://doi.org/10.1111/joes.12033	Q1	-	screen_out	Outside title filter
+674	https://openalex.org/W2120475165	Q1	-	screen_out	Outside title filter
+675	https://doi.org/10.1016/j.eneco.2017.12.016	Q1	-	screen_out	Outside title filter
+676	https://doi.org/10.1016/j.ejor.2024.01.032	Q1	-	screen_out	Outside title filter
+677	https://doi.org/10.47852/bonviewglce42022327	Q1	-	screen_out	Outside title filter
+678	https://doi.org/10.1016/j.rser.2014.11.084	Q1	-	screen_out	Outside title filter
+679	https://doi.org/10.1108/ijesm-12-2020-0017	Q1	-	screen_out	Outside title filter
+680	https://doi.org/10.1111/1475-4932.12072	Q1	-	screen_out	Outside title filter
+681	https://doi.org/10.1016/j.eneco.2017.08.002	Q1	-	screen_out	Outside title filter
+682	https://doi.org/10.70470/khwarizmia/2026/004	Q1	-	screen_out	Outside title filter
+683	https://doi.org/10.1049/iet-stg.2019.0258	Q1	-	screen_out	Outside title filter
+684	https://doi.org/10.4102/sajems.v21i1.1757	Q1	-	screen_out	Outside title filter
+685	https://doi.org/10.1016/j.enbuild.2025.116452	Q1	-	unverified	Usable matching open report not established
+686	https://doi.org/10.3390/en13071667	Q1	-	screen_out	Wrong outcome
+687	https://doi.org/10.1002/etep.1905	Q1	-	unverified	Usable matching open report not established
+688	https://doi.org/10.1109/access.2019.2938842	Q1	-	screen_out	Outside title filter
+689	https://doi.org/10.1016/j.knosys.2026.117131	Q1	-	screen_out	Outside title filter
+690	https://doi.org/10.3390/en10010077	Q1	-	screen_out	Outside title filter
+691	https://doi.org/10.1016/j.energy.2021.122366	Q1	-	screen_out	Outside title filter
+692	https://doi.org/10.62870/jiss.v11i2.31945	Q1	-	screen_out	Outside title filter
+693	https://doi.org/10.1016/j.apenergy.2021.118049	Q1	-	screen_out	Outside title filter
+694	https://doi.org/10.1371/journal.pone.0174098	Q1	-	screen_out	Outside title filter
+695	https://doi.org/10.54694/stat.2025.62	Q1	-	screen_out	Outside title filter
+696	https://doi.org/10.3390/books978-3-03842-414-7	Q1	-	screen_out	Outside title filter
+697	https://doi.org/10.3390/en14227473	Q1	-	screen_out	Outside title filter
+698	https://doi.org/10.1109/access.2025.3574137	Q1	-	unverified	Usable matching open report not established
+699	https://doi.org/10.1109/access.2022.3213081	Q1	-	screen_out	Outside title filter
+700	https://doi.org/10.1016/j.eneco.2026.109233	Q1	-	unverified	Usable matching open report not established
+701	https://openalex.org/W2583487101	Q1	-	screen_out	Outside title filter
+702	https://doi.org/10.1016/j.energy.2017.08.113	Q1	-	unverified	Usable matching open report not established
+703	https://doi.org/10.17863/cam.21895	Q1	-	screen_out	Outside title filter
+704	https://openalex.org/W3009130449	Q1	-	screen_out	Outside title filter
+705	https://doi.org/10.1016/j.eneco.2024.108008	Q1	-	screen_out	Outside title filter
+706	https://doi.org/10.3390/app14135846	Q1	-	include	Brazilian monthly energy demand. Economic, industrial and weather inputs are compared across training windows and models. External predictors and weighting decisions are separate tests.
+707	https://doi.org/10.1016/j.apenergy.2019.114339	Q1	-	screen_out	Outside title filter
+708	https://doi.org/10.2202/1558-3708.1362	Q1	-	screen_out	Outside title filter
+709	https://openalex.org/W7253787672	Q1	-	screen_out	Outside title filter
+710	https://openalex.org/W7169957148	Q1	-	screen_out	Outside title filter
+711	https://doi.org/10.3390/en13164132	Q1	-	screen_out	Outside title filter
+712	https://doi.org/10.1016/j.energy.2021.121009	Q1	-	screen_out	Outside title filter
+713	https://doi.org/10.1016/j.heliyon.2024.e36001	Q1	-	screen_out	Outside title filter
+714	https://openalex.org/W2250666603	Q1|Q2	-	screen_out	Outside title filter
+715	https://openalex.org/W2248842062	Q1	-	screen_out	Outside title filter
+716	https://doi.org/10.4324/9781315162775-2	Q1	-	screen_out	Outside title filter
+717	https://doi.org/10.1016/j.inffus.2025.103637	Q1	-	screen_out	Outside title filter
+718	https://doi.org/10.1016/j.epsr.2024.110541	Q1	-	screen_out	Outside title filter
+719	https://doi.org/10.3390/s23031467	Q1	-	screen_out	Outside title filter
+720	https://doi.org/10.3390/forecast8060109	Q1|Q2	-	screen_out	Outside title filter
+721	https://doi.org/10.1016/j.apenergy.2019.05.068	Q1	-	screen_out	Outside title filter
+722	https://doi.org/10.1016/j.erss.2020.101654	Q1	-	screen_out	Outside title filter
+723	https://openalex.org/W24516285	Q1	-	screen_out	Outside title filter
+724	https://doi.org/10.15781/t2fq9qp7s	Q1	-	screen_out	Outside title filter
+725	https://doi.org/10.4236/jpee.2015.39001	Q1	-	screen_out	Outside title filter
+726	https://doi.org/10.1080/16258312.2021.1967081	Q1	-	screen_out	Outside title filter
+727	https://doi.org/10.31449/inf.v49i18.7737	Q1	-	screen_out	Outside title filter
+728	https://doi.org/10.1016/j.eneco.2022.106125	Q1	-	screen_out	Outside title filter
+729	https://doi.org/10.11591/ijape.v13.i1.pp81-90	Q1	-	screen_out	Outside title filter
+730	https://doi.org/10.1007/978-3-032-25308-8_22	Q1	-	screen_out	Outside title filter
+731	https://doi.org/10.13121/polito/porto/3000619	Q1	-	screen_out	Outside title filter
+732	https://doi.org/10.48550/arxiv.2608.08790	Q1	-	screen_out	Outside title filter
+733	https://doi.org/10.11575/prism/51425	Q1	-	screen_out	Outside title filter
+734	https://doi.org/10.22004/ag.econ.386191	Q2	-	screen_out	Outside title filter
+735	https://doi.org/10.1016/j.ijforecast.2026.11.004	Q2	-	screen_out	Outside title filter
+736	https://doi.org/10.3386/w33156	Q2	-	screen_out	Outside title filter
+737	https://doi.org/10.1002/jae.70018	Q2	-	screen_out	Outside title filter
+738	https://doi.org/10.1088/2631-8695/aeb0f3	Q2	-	screen_out	Outside title filter
+739	https://doi.org/10.1515/jbnst-2012-0404	Q2	-	screen_out	Outside title filter
+740	https://doi.org/10.2139/ssrn.7441879	Q2	-	screen_out	Outside title filter
+741	https://doi.org/10.21203/rs.3.rs-11622968/v1	Q2	-	screen_out	Outside title filter
+742	https://openalex.org/W2895697638	Q2	-	screen_out	Outside title filter
+743	https://doi.org/10.1016/j.egyai.2026.100975	Q2	-	screen_out	Outside title filter
+744	https://openalex.org/W4389601794	Q2	-	screen_out	Outside title filter
+745	https://doi.org/10.48550/arxiv.2610.25389	Q2	-	screen_out	Outside title filter
+746	https://doi.org/10.5282/edoc.9681	Q2	-	screen_out	Outside title filter
+747	https://doi.org/10.1016/j.ijforecast.2017.05.002	Q2	-	screen_out	Outside title filter
+748	https://doi.org/10.1016/j.egyr.2026.109223	Q2	-	screen_out	Outside title filter
+749	https://doi.org/10.64972/jaat.2023v1.315p28e:375-388	Q2	-	screen_out	Outside title filter
+750	https://doi.org/10.1787/6b9c7518-en	Q2	-	screen_out	Outside title filter
+751	https://doi.org/10.1016/j.enpol.2011.01.037	Q2	-	screen_out	Outside title filter
+752	https://doi.org/10.48550/arxiv.2607.22299	Q2	-	screen_out	Outside title filter
+753	https://doi.org/10.1016/j.apenergy.2021.116452	Q2	-	screen_out	Outside title filter
+754	https://doi.org/10.2172/7036484	Q2	-	screen_out	Outside title filter
+755	https://doi.org/10.1002/jae.3054	Q2	-	screen_out	Outside title filter
+756	https://openalex.org/W2278375913	Q2	-	screen_out	Outside title filter
+757	https://doi.org/10.1007/s00181-022-02356-9	Q2	-	screen_out	Outside title filter
+758	https://doi.org/10.4225/03/5938f6962a1a2	Q2	-	screen_out	Outside title filter
+759	https://doi.org/10.1007/s42979-026-05475-7	Q2	-	screen_out	Outside title filter
+760	https://doi.org/10.3390/forecast7040062	Q2	-	screen_out	Outside title filter
+761	https://doi.org/10.1007/s13209-011-0078-z	Q2	-	screen_out	Outside title filter
+762	https://doi.org/10.3390/make7040135	Q2	-	screen_out	Outside title filter
+763	https://openalex.org/W7236901810	Q2	-	screen_out	Outside title filter
+764	https://doi.org/10.13140/rg.2.2.24936.16645	Q2	-	screen_out	Outside title filter
+765	https://doi.org/10.2172/1374119	Q2	-	screen_out	Outside title filter
+766	https://doi.org/10.34989/swp-2011-11	Q2	-	screen_out	Outside title filter
+767	https://doi.org/10.14279/depositonce-3850	Q2	-	screen_out	Outside title filter
+768	https://doi.org/10.2172/5013278	Q2	-	screen_out	Outside title filter
+769	https://openalex.org/W1487081319	Q2	-	screen_out	Outside title filter
+770	https://doi.org/10.17863/cam.62843	Q2	-	screen_out	Outside title filter
+771	https://doi.org/10.2172/6000366	Q2	-	screen_out	Outside title filter
+772	https://openalex.org/W2580166129	Q2	-	screen_out	Outside title filter
+773	https://doi.org/10.53465/er.2644-7185.2025.2.132-163	Q2	-	screen_out	Outside title filter
+774	https://openalex.org/W2262386932	Q2	-	screen_out	Outside title filter
+775	https://openalex.org/W3124099017	Q2	-	screen_out	Outside title filter
+776	https://doi.org/10.63468/ijbms.7.8.15	Q2	-	screen_out	Wrong outcome
+777	https://doi.org/10.22364/ncebd.2014.01	Q2	-	screen_out	Outside title filter
+778	https://doi.org/10.1016/j.egyai.2026.100999	Q2	-	screen_out	Outside title filter
+779	https://doi.org/10.35188/unu-wider/2026/676-6	Q2	-	screen_out	Outside title filter
+780	https://doi.org/10.48550/arxiv.2609.29096	Q2	-	screen_out	Outside title filter
+781	https://doi.org/10.70176/3106-7557.1008	Q2	-	screen_out	Outside title filter
+782	https://doi.org/10.32057/0.td.2012.847	Q2	-	screen_out	Outside title filter
+783	https://doi.org/10.3390/app16189063	Q2	-	screen_out	Outside title filter
+784	https://doi.org/10.65864/xnul8j3cg7	Q2	-	screen_out	Outside title filter
+785	https://doi.org/10.3929/ethz-a-010399937	Q2	-	screen_out	Outside title filter
+786	https://doi.org/10.2172/5579363	Q2	-	screen_out	Outside title filter
+787	https://doi.org/10.48550/arxiv.2610.38225	Q2	-	screen_out	Outside title filter
+788	https://doi.org/10.3389/fenvs.2026.1939591	Q2	-	screen_out	Outside title filter
+789	https://openalex.org/W1513506040	Q2	-	screen_out	Outside title filter
+790	https://doi.org/10.48550/arxiv.2610.08337	Q2	-	screen_out	Outside title filter
+791	https://doi.org/10.5281/zenodo.23468492	Q2	-	screen_out	Outside title filter
+792	https://doi.org/10.3390/su172210230	Q2	-	screen_out	Outside title filter
+793	https://doi.org/10.1016/j.egyai.2026.100950	Q2	-	screen_out	Outside title filter
+794	https://openalex.org/W2150892719	Q2	-	screen_out	Outside title filter
+795	https://openalex.org/W2898337237	Q2	-	screen_out	Outside title filter
+796	https://doi.org/10.1016/j.nxener.2026.100998	Q2	-	screen_out	Outside title filter
+797	https://openalex.org/W3102280279	Q2	-	screen_out	Outside title filter
+798	https://doi.org/10.1016/j.rser.2026.116941	Q2	-	screen_out	Outside title filter
+799	https://doi.org/10.26686/wgtn.16968187	Q2	-	screen_out	Outside title filter
+800	https://doi.org/10.1017/eso.2024.10	Q2	-	screen_out	Outside title filter
+801	https://doi.org/10.5282/edoc.16323	Q2	-	screen_out	Outside title filter
+802	https://doi.org/10.1016/j.egyr.2026.109996	Q2	-	screen_out	Outside title filter
+803	https://doi.org/10.62311/nesx/rb8jy-978-81-689097-2-4	Q2	-	screen_out	Outside title filter
+804	https://openalex.org/W1566957497	Q2	-	screen_out	Outside title filter
+805	https://doi.org/10.3390/computers15110845	Q2	-	screen_out	Outside title filter
+806	https://doi.org/10.3390/en18040843	Q2	-	screen_out	Outside title filter
+807	https://doi.org/10.18743/pub.00040263	Q2	-	screen_out	Outside title filter
+808	https://doi.org/10.1016/j.egyai.2026.100959	Q2	-	screen_out	Outside title filter
+809	https://openalex.org/W7233517191	Q2	-	screen_out	Outside title filter
+810	https://openalex.org/W1677493951	Q2	-	screen_out	Outside title filter
+811	https://doi.org/10.5283/epub.78349	Q2	-	screen_out	Outside title filter
+812	https://doi.org/10.5089/9798400219627.002	Q2	-	screen_out	Outside title filter
+813	https://doi.org/10.21203/rs.3.rs-9995316/v1	Q2	-	screen_out	Outside title filter
+814	https://doi.org/10.1007/s11222-023-10378-1	Q2	-	screen_out	Outside title filter
+815	https://doi.org/10.1016/j.ijforecast.2023.10.002	Q2	-	screen_out	Outside title filter
+816	https://doi.org/10.5281/zenodo.23799415	Q2	-	screen_out	Outside title filter
+817	https://openalex.org/W838174919	Q2	-	screen_out	Outside title filter
+818	https://doi.org/10.52903/wp2026374	Q2	-	screen_out	Outside title filter
+819	https://openalex.org/W2753168040	Q2	-	screen_out	Outside title filter
+820	https://openalex.org/W2992681873	Q2	-	screen_out	Outside title filter
+821	https://openalex.org/W2196261125	Q2	-	screen_out	Outside title filter
+822	https://doi.org/10.2139/ssrn.2430969	Q2	-	screen_out	Outside title filter
+823	https://doi.org/10.1002/for.2858	Q2	-	screen_out	Outside title filter
+824	https://doi.org/10.1016/j.ijforecast.2021.10.010	Q2	-	screen_out	Outside title filter
+825	https://openalex.org/W2963378021	Q2	-	screen_out	Outside title filter
+826	https://doi.org/10.1016/j.egyr.2026.109457	Q2	-	screen_out	Outside title filter
+827	https://doi.org/10.2172/1882594	Q2	-	screen_out	Outside title filter
+828	https://doi.org/10.3386/w31419	Q2	-	screen_out	Outside title filter
+829	https://doi.org/10.33102/jcicom.vol3no1.72	Q3	-	screen_out	Outside title filter
+830	https://doi.org/10.37934/progee.31.2.117	Q3	-	screen_out	Outside title filter
+831	https://doi.org/10.37134/ejoss.vol11.1.9.2025	Q3	-	screen_out	Outside title filter
+832	https://openalex.org/W7237397606	Q3	-	screen_out	Outside title filter
+833	https://openalex.org/W7217791629	Q3	-	screen_out	Outside title filter
+834	https://doi.org/10.32890/ijms.28.1.2021.11005	Q3	-	screen_out	Outside title filter
+835	https://openalex.org/W7215459024	Q3	-	screen_out	Outside title filter
+836	https://doi.org/10.17576/jkukm-2015-25-03	Q3	-	screen_out	Outside title filter
+837	https://doi.org/10.35631/ijlgc.626003	Q3	-	screen_out	Outside title filter
+838	https://openalex.org/W7225521742	Q3	-	screen_out	Outside title filter
+839	https://openalex.org/W60384060	Q3	-	screen_out	Outside title filter
+840	https://doi.org/10.5281/zenodo.8383459	Q3	-	screen_out	Outside title filter
+841	https://openalex.org/W7252522637	Q3	-	screen_out	Outside title filter
+842	https://doi.org/10.21315/km2025.43.1.12	Q3	-	screen_out	Outside title filter
+843	https://openalex.org/W3207677605	Q3	-	screen_out	Outside title filter
+844	https://openalex.org/W2271386811	Q3	-	screen_out	Outside title filter
+845	https://openalex.org/W7225962559	Q3	-	screen_out	Outside title filter
+846	https://openalex.org/W7249325913	Q3	-	screen_out	Outside title filter
+847	https://openalex.org/W2275158202	Q3	-	screen_out	Outside title filter
+848	https://openalex.org/W3047696108	Q3	-	screen_out	Outside title filter
+849	https://openalex.org/W2587904152	Q3	-	screen_out	Outside title filter
+850	https://doi.org/10.21315/km2021.39.2.8	Q3	-	screen_out	Outside title filter
+851	https://openalex.org/W7197995823	Q3	-	screen_out	Outside title filter
+852	https://doi.org/10.53840/e-jpi.v13i3.448	Q3	-	screen_out	Outside title filter
+853	https://openalex.org/W2984117427	Q3	-	screen_out	Outside title filter
+854	https://doi.org/10.17576/ebangi.2024.2104.41	Q3	-	screen_out	Outside title filter
+855	https://doi.org/10.35631/jistm.832006	Q3	-	screen_out	Outside title filter
+856	https://doi.org/10.17576/jsm-2025-5408-06	Q3	-	screen_out	Outside title filter
+857	https://openalex.org/W2463851247	Q3	-	screen_out	Outside title filter
+858	https://openalex.org/W7217917351	Q3	-	screen_out	Outside title filter
+859	https://openalex.org/W2807842417	Q3	-	screen_out	Outside title filter
+860	https://openalex.org/W2803315983	Q3	-	screen_out	Outside title filter
+861	https://openalex.org/W7209462356	Q3	-	screen_out	Outside title filter
+862	https://openalex.org/W78481688	Q3	-	screen_out	Outside title filter
+863	https://openalex.org/W7208891208	Q3	-	screen_out	Outside title filter
+864	https://doi.org/10.35631/jthem.626007	Q3	-	screen_out	Outside title filter
+865	https://doi.org/10.15282/rb.lean.2021	Q3	-	screen_out	Outside title filter
+866	https://openalex.org/W2728516610	Q3	-	screen_out	Outside title filter
+867	https://doi.org/10.17576/jsm-2017-4607-06	Q3	-	screen_out	Outside title filter
+868	https://openalex.org/W2791621899	Q3	-	screen_out	Outside title filter
+869	https://openalex.org/W3185473316	Q3	-	screen_out	Outside title filter
+870	https://openalex.org/W7094011540	Q3	-	screen_out	Outside title filter
+871	https://openalex.org/W7240696013	Q3	-	screen_out	Outside title filter
+872	https://openalex.org/W7217204004	Q3	-	screen_out	Outside title filter
+873	https://openalex.org/W7216640298	Q3	-	screen_out	Outside title filter
+874	https://openalex.org/W7219993969	Q3	-	screen_out	Outside title filter
+875	https://openalex.org/W7222766229	Q3	-	screen_out	Outside title filter
+876	https://openalex.org/W2519614249	Q3	-	screen_out	Outside title filter
+877	https://doi.org/10.17576/jem-2023-5702-15	Q3	-	screen_out	Outside title filter
+878	https://openalex.org/W2234869671	Q3	-	screen_out	Outside title filter
+879	https://doi.org/10.11113/jurnalteknologi.v84.17709	Q3	-	screen_out	Outside title filter
+880	https://openalex.org/W1949531187	Q3	-	screen_out	Outside title filter
+881	https://doi.org/10.35631/aijbes.620025	Q3	-	screen_out	Outside title filter
+882	https://doi.org/10.17576/jkukm-2018-si1(2)-05	Q3	-	screen_out	Outside title filter
+883	https://openalex.org/W3156432493	Q3	-	screen_out	Outside title filter
+884	https://openalex.org/W7217681452	Q3	-	screen_out	Outside title filter
+885	https://openalex.org/W7216903595	Q3	-	screen_out	Outside title filter
+886	https://doi.org/10.17576/jsm-2026-5503-07	Q3	-	screen_out	Outside title filter
+887	https://openalex.org/W2296919445	Q3	-	screen_out	Outside title filter
+888	https://openalex.org/W7167750884	Q3	-	screen_out	Outside title filter
+889	https://doi.org/10.2305/iucn.ch.2019.ssc-op.65.ms	Q3	-	screen_out	Outside title filter
+890	https://openalex.org/W7221294633	Q3	-	screen_out	Outside title filter
+891	https://openalex.org/W7237317922	Q3	-	screen_out	Outside title filter
+892	https://openalex.org/W2996764444	Q3	-	screen_out	Outside title filter
+893	https://openalex.org/W7221287508	Q3	-	screen_out	Outside title filter
+894	https://openalex.org/W2610728576	Q3	-	screen_out	Outside title filter
+895	https://openalex.org/W7221257425	Q3	-	screen_out	Outside title filter
+896	https://openalex.org/W7197119616	Q3	-	screen_out	Outside title filter

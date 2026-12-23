@@ -10,9 +10,11 @@ By Hasif Hammani Mohd Alizam
 
 ## ▶ [Open project 4: electricity and the economy](https://hsfhmmni.github.io/uniten-projects/04-energy-economy/)
 
+## ▶ [Open project 5: electricity forecast reliability](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/)
+
 They open in your browser, on a phone or a computer. Nothing to download.
 
-## Four projects on energy, economics and forecasting
+## Five projects on energy, economics and forecasting
 
 **The forecasting question for Projects 2 and 3** is whether machine learning (ML) can beat simple methods in a fair test.
 ML programs learn patterns from past examples. Simple methods are ones anyone could do by hand.
@@ -23,6 +25,7 @@ ML programs learn patterns from past examples. Simple methods are ones anyone co
 | 2 | [Can ML forecast Malaysia's electricity use?](https://hsfhmmni.github.io/uniten-projects/02-electricity-forecast/) | Case study 1 | Not better than a one-line formula |
 | 3 | [Can ML predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Case study 2 | No |
 | 4 | [How does electricity use move with Malaysia’s economy?](04-energy-economy/README.md) | Economic relationships and forecasts | Manufacturing improved a three-month forecast, but a simple growth rule still had lower error |
+| 5 | [When does manufacturing help?](05-forecast-reliability/README.md) | Forecast reliability | The 2025 gain narrowed in later months and reversed in provisional 2026 |
 
 **Projects 2 and 3 share** simple methods to beat, training only on the past, a test that catches
 any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
@@ -34,7 +37,7 @@ whether the economic data really helps.
   together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
   reproduce that paper's published scores.
 - [significance.py](framework/significance.py) checks whether a difference is more than luck.
-- [page](framework/page) holds the topographic background texture used across the four projects. It is drawn in
+- [page](framework/page) holds the topographic background texture used across the five projects. It is drawn in
   code by [Taste Skill](https://github.com/leonxlnx/taste-skill), under the MIT License, which is kept with it.
 
 Both case studies use the ranking. Case study 1 also uses the luck test. In both, a simple method came first. The order of the
@@ -113,6 +116,12 @@ Adding manufacturing reduced three-month random forest error by **9.71%** agains
 
 **To use it without internet:** download
 [dashboard.html](04-energy-economy/output/dashboard.html), then double-click it.
+
+## 5. Reliability of Malaysia’s electricity forecasts
+
+Project 5 follows up the economic relationship in Project 4. It compares six fixed rules at a three-month horizon and checks how reporting delays and historical revisions affect the result.
+
+[Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/) · [Offline dashboard](05-forecast-reliability/output/dashboard.html) · [Beginner guide](05-forecast-reliability/EXPLAINED.md) · [Final audit](05-forecast-reliability/FINAL_AUDIT.md)
 
 ## Data credits
 

@@ -1,0 +1,78 @@
+record_url	first_priority	second_priority	log_positions	retained_priority	follow_up
+https://openalex.org/w1643064630	B	B	SCREEN1	B	same priority
+https://doi.org/10.1002/for.3980100305	C	C	SCREEN2	C	same priority
+https://doi.org/10.5120/15426-3841	B	B	SCREEN3	B	same priority
+https://doi.org/10.37099/mtu.dc.etdr/85	C	B	SCREEN4	B	keep higher priority pending human review
+https://openalex.org/w2539571552	B	A	SCREEN5	A	keep higher priority pending human review
+https://doi.org/10.3390/info9030051	B	B	SCREEN6	B	same priority
+https://openalex.org/w2890261825	B	A	SCREEN7	A	keep higher priority pending human review
+https://doi.org/10.3390/su10093282	A	A	SCREEN8	A	same priority
+https://doi.org/10.3390/su11051272	A	A	SCREEN9+RELATED29	A	same priority
+https://doi.org/10.14419/ijet.v7i4.30.22124	A	B	SCREEN10	A	keep higher priority pending human review
+https://openalex.org/w2946829419	B	B	SCREEN11	B	same priority
+https://doi.org/10.6001/energetika.v66i1.4297	C	C	SCREEN12	C	same priority
+https://doi.org/10.32479/ijeep.9716	B	B	SCREEN13	B	same priority
+https://doi.org/10.3389/fenrg.2021.792358	B	A	SCREEN14+RELATED27	A	keep higher priority pending human review
+https://doi.org/10.1016/j.energy.2021.123060	B	A	SCREEN15	A	keep higher priority pending human review
+https://doi.org/10.12688/f1000research.74877.1	B	A	SCREEN16	A	keep higher priority pending human review
+https://doi.org/10.3390/math10081329	A	B	SCREEN17	A	keep higher priority pending human review
+https://doi.org/10.1109/access.2022.3196476	B	B	SCREEN18	B	same priority
+https://doi.org/10.3390/en15207584	B	B	SCREEN19	B	same priority
+https://doi.org/10.1109/icter58063.2022.10024075	C	C	SCREEN20	C	same priority
+https://doi.org/10.1016/j.eneco.2023.106875	B	B	SCREEN21	B	same priority
+https://doi.org/10.11113/matematika.v39.n3.1512	A	A	SCREEN22+LOCAL3	A	same priority
+https://doi.org/10.1002/for.3116	C	C	SCREEN23+RELATED1	C	same priority
+https://doi.org/10.3390/electricity5020015	C	C	SCREEN24	C	same priority
+https://doi.org/10.3390/en17153666	C	B	SCREEN25	B	keep higher priority pending human review
+https://doi.org/10.1016/j.egyr.2024.08.078	B	A	SCREEN26	A	keep higher priority pending human review
+https://doi.org/10.2478/amns-2024-3142	A	A	SCREEN27+RELATED25	A	same priority
+https://doi.org/10.1109/access.2025.3526735	B	B	SCREEN28	B	same priority
+https://doi.org/10.4236/jpee.2025.138005	C	C	SCREEN29	C	same priority
+https://doi.org/10.3390/analytics4040027	B	B	SCREEN30	B	same priority
+https://doi.org/10.11591/ijece.v15i6.pp5854-5862	A	A	SCREEN31	A	same priority
+https://doi.org/10.5256/f1000research.78678.r143421	C	C	SCREEN32	C	same priority
+https://doi.org/10.63227/652.299.119	B	B	SCREEN33	B	same priority
+https://doi.org/10.3389/fams.2026.1869492	A	A	SCREEN34+LOCAL8	A	same priority
+https://doi.org/10.21203/rs.3.rs-10706156/v1	B	B	SCREEN35	B	same priority
+https://doi.org/10.17654/0972361726051	A	B	SCREEN36	A	keep higher priority pending human review
+https://doi.org/10.30880/ekst.2026.06.01.061	A	A	SCREEN37	A	same priority
+https://openalex.org/w7220759185	C	C	SCREEN38	C	same priority
+https://openalex.org/w7225032513	C	B	SCREEN39	B	keep higher priority pending human review
+https://doi.org/10.59953/paperasia.v42i5b.1803	A	A	SCREEN40	A	same priority
+https://doi.org/10.1007/s44438-026-00046-y	B	B	SCREEN41	B	same priority
+https://doi.org/10.3390/su182312369	C	C	SCREEN42	C	same priority
+https://doi.org/10.22452/josma.vol8no2.5	B	B	SCREEN43	B	same priority
+https://doi.org/10.1002/for.3980080316	B	A	RELATED2	A	keep higher priority pending human review
+https://doi.org/10.1016/0040-1625(95)00055-f	C	B	RELATED3	B	keep higher priority pending human review
+https://doi.org/10.1016/j.enpol.2009.06.046	B	B	RELATED4	B	same priority
+https://doi.org/10.1016/j.enpol.2014.11.036	C	B	RELATED5	B	keep higher priority pending human review
+https://doi.org/10.1016/j.enpol.2015.12.019	C	A	RELATED6	A	Turkey annual demand and predicted economic inputs
+https://doi.org/10.1016/j.epsr.2017.03.016	A	A	RELATED7	A	same priority
+https://doi.org/10.1016/j.ijforecast.2015.11.005	B	A	RELATED8	A	keep higher priority pending human review
+https://doi.org/10.1016/j.ijforecast.2019.02.004	B	A	RELATED9	A	keep higher priority pending human review
+https://doi.org/10.1016/j.jclepro.2018.09.260	C	C	RELATED10	C	same priority
+https://doi.org/10.1108/jm2-11-2017-0117	C	A	RELATED11	A	China cross-validation for model selection
+https://doi.org/10.1109/cgee62671.2024.10955928	C	B	RELATED12	B	keep higher priority pending human review
+https://doi.org/10.1109/ical.2008.4636346	B	A	RELATED13	A	keep higher priority pending human review
+https://doi.org/10.1109/icwapr.2007.4420742	B	A	RELATED14	A	keep higher priority pending human review
+https://doi.org/10.1109/nesp70395.2026.11622048	C	A	RELATED15	A	Adaptive features in manufacturing demand; abstract-level evidence only
+https://doi.org/10.1109/pecon.2006.346658	B	A	LOCAL1	A	keep higher priority pending human review
+https://doi.org/10.11113/jurnalteknologi.v87.21867	A	A	LOCAL2	A	same priority
+https://doi.org/10.1117/12.3005085	B	B	RELATED16	B	same priority
+https://doi.org/10.14254/2071-8330.2008/2-1/8	C	C	RELATED17	C	same priority
+https://doi.org/10.15826/vestnik.2024.23.4.042	C	B	RELATED18	B	keep higher priority pending human review
+https://doi.org/10.17576/jem-2018-5201-17	B	C	LOCAL4	B	keep higher priority pending human review
+https://doi.org/10.21203/rs.3.rs-4383744/v1	B	A	RELATED19	A	keep higher priority pending human review
+https://doi.org/10.2139/ssrn.4215036	C	C	RELATED20	C	same priority
+https://doi.org/10.2139/ssrn.4327175	B	A	LOCAL5	A	keep higher priority pending human review
+https://doi.org/10.2139/ssrn.5032774	C	C	RELATED21	C	same priority
+https://doi.org/10.2139/ssrn.6381646	C	B	RELATED22	B	keep higher priority pending human review
+https://doi.org/10.21528/cbic2013-269	A	A	RELATED23	A	same priority
+https://doi.org/10.2172/6784279	C	B	RELATED24	B	keep higher priority pending human review
+https://doi.org/10.2316/p.2012.768-033	B	A	LOCAL6	A	keep higher priority pending human review
+https://doi.org/10.30880/ekst.2026.06.01.063	A	A	LOCAL7	A	same priority
+https://doi.org/10.3233/atde260719	C	B	RELATED26	B	keep higher priority pending human review
+https://doi.org/10.3390/en16186675	C	A	RELATED28	A	Day-ahead forecast combination
+https://doi.org/10.35774/econa2018.03.037	C	A	RELATED30	A	Ukraine economic indicators and demand
+https://doi.org/10.38032/jea.2023.03.002	A	A	RELATED31	A	same priority
+https://doi.org/10.7813/2075-4124.2013/5-3/b.39	C	B	RELATED32	B	keep higher priority pending human review

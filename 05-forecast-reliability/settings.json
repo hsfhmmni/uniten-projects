@@ -1,0 +1,167 @@
+{
+  "version": "1.0",
+  "phase": 4,
+  "prior_branch_commit": "bbb62b1a7cca84d7ab8dca02c3cc7a87f1da233c",
+  "input_contract": {
+    "electricity": {
+      "field": "local",
+      "unit": "GWh",
+      "first": "2018-01",
+      "last": "2026-06",
+      "prior_sha256": "911a8b623253bc71d6d8ab1fe6d39b1d0f9f74a6301936a1635ea7f226339fa9"
+    },
+    "manufacturing": {
+      "section": "C",
+      "series": "abs",
+      "field": "index",
+      "first": "2015-01",
+      "last": "2026-10",
+      "prior_sha256": "0d072017f2227c9b0a07061443dee74c757d7a532048be9a22b69146850d2195"
+    },
+    "bulletin": {
+      "pages": [
+        106,
+        107
+      ],
+      "first": "2023-01",
+      "last": "2024-12",
+      "prior_sha256": "d8c42aa1186a083fc739ca59fa45fdb82f7087a1481f3e340d44b1ff64e5e639"
+    }
+  },
+  "calendar": {
+    "horizon": 3,
+    "annual_lag": 12,
+    "loss_months": 12,
+    "rank_months": 24,
+    "delay_order": [
+      "electricity",
+      "manufacturing"
+    ],
+    "primary": [
+      2,
+      2
+    ],
+    "sensitivity": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "periods": {
+      "exploration": [
+        "2022-01",
+        "2024-12"
+      ],
+      "historical_pair_only": [
+        "2020-01",
+        "2024-12"
+      ],
+      "pilot": [
+        "2025-01",
+        "2025-12"
+      ],
+      "later_origins": [
+        "2025-04",
+        "2025-12"
+      ],
+      "provisional": [
+        "2026-01",
+        "2026-06"
+      ]
+    }
+  },
+  "methods": {
+    "fixed_growth_weight": {
+      "S": 0,
+      "G": 1,
+      "A": 0.5
+    },
+    "centre": 0.5,
+    "error_coefficient": 0.25,
+    "rank_coefficient": 0.25,
+    "manufacturing_share": {
+      "E": 0,
+      "M": 0.5
+    },
+    "tie_rank": 0.5,
+    "zero_loss_balance": 0
+  },
+  "primary": {
+    "candidate": "M",
+    "control": "E",
+    "measure": "mean_absolute_error_GWh",
+    "saving": "control_minus_candidate",
+    "retrospective_period": "pilot",
+    "alpha_pilot": null
+  },
+  "secondary": [
+    "S",
+    "G",
+    "A",
+    "P"
+  ],
+  "sensitivity": {
+    "sources": [
+      "archived",
+      "replace_local_2023_2024",
+      "replace_inputs_only_2023_2024",
+      "replace_scoring_only_2023_2024"
+    ],
+    "reporting_dates": "calendar_month_end_Asia/Kuala_Lumpur",
+    "omit_for_scoring": [
+      "2023-01",
+      "2024-01"
+    ],
+    "tail_fraction": 0.25,
+    "bootstrap": {
+      "period": "exploration",
+      "draws": 10000,
+      "seed": 4317,
+      "generator": "PCG64",
+      "blocks": [
+        6,
+        12
+      ],
+      "types": [
+        "moving",
+        "circular"
+      ],
+      "quantiles": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "prospective": {
+    "planned_origins": 48,
+    "primary_horizon": 3,
+    "primary_evaluation": "first_published_local",
+    "test": "diebold_mariano",
+    "two_sided_alpha": 0.05,
+    "secondary_family": [
+      "S",
+      "G",
+      "A",
+      "P"
+    ],
+    "secondary_adjustment": "holm",
+    "minimum_operational_gain": null,
+    "block_months": [
+      6,
+      12
+    ],
+    "alpha_interim": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "base": "6eeef33af6d56a757b91d5f05283a36b7c1da79a",
+  "source_tree": "13d5b9fcee7ddede7b911ac63f4feb4a08c44b93",
+  "delays": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "pairs": [
+    "EM",
+    "SM",
+    "GM",
+    "AM",
+    "PM",
+    "NM",
+    "SG"
+  ],
+  "periods": {
+    "pilot": [
+      "2025-01",
+      "2025-12"
+    ],
+    "later_origins": [
+      "2025-04",
+      "2025-12"
+    ],
+    "provisional": [
+      "2026-01",
+      "2026-06"
+    ]
+  }
+}

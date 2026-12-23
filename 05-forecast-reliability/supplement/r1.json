@@ -1,0 +1,118 @@
+{
+  "id": "R1",
+  "date_utc": "2026-12-22",
+  "status": "exploratory",
+  "base": "f660df7e8ccd318d40d74ebe783ad53650fc8365",
+  "method": "1.1",
+  "sources": "../stage_b/sources.json",
+  "table": "5.5",
+  "unit": "GWh",
+  "issues": [
+    {
+      "issue": "2021-11",
+      "first": "2020-01",
+      "rows": 23,
+      "page": 71,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221020154043.pdf",
+      "sha256": "416f65c0c798eab4714abc19fac31aab06d2013f88262fc9988a433d82fb7215"
+    },
+    {
+      "issue": "2021-12",
+      "first": "2020-01",
+      "rows": 24,
+      "page": 71,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221019165137.pdf",
+      "sha256": "3678c3458411f73cb36266ec676e4d473fa23d9aca1c1bfa2d7edbcd86f00e09"
+    },
+    {
+      "issue": "2022-01",
+      "first": "2020-01",
+      "rows": 25,
+      "page": 73,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221018172104.pdf",
+      "sha256": "a57a2b60e21f3ec845b525daca5a383654814d81704a20f3711fe67a8f7dd916"
+    },
+    {
+      "issue": "2022-03",
+      "first": "2020-01",
+      "rows": 27,
+      "page": 73,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221007100138.pdf",
+      "sha256": "b0080087fdea47162bb6cb537361be7d8321cf6aa1b57d049f61f287b07e453a"
+    },
+    {
+      "issue": "2022-04",
+      "first": "2020-01",
+      "rows": 28,
+      "page": 73,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221006110801.pdf",
+      "sha256": "4a754c405e6aaecf96798b8ef8bb8c4c27a76251bc5a0d115c883525b51e9e68"
+    },
+    {
+      "issue": "2022-06",
+      "first": "2020-01",
+      "rows": 30,
+      "page": 73,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221005144617.pdf",
+      "sha256": "13364ed68ff6333025f24052efda3a13ba5557d0625c831513644602b1db45a6"
+    },
+    {
+      "issue": "2022-07",
+      "first": "2021-01",
+      "rows": 19,
+      "page": 73,
+      "url": "https://www.dosm.gov.my/uploads/publications/20221005145018.pdf",
+      "sha256": "667600a5c665c39363d75c5210290df2292727c7242ec2201238a0e42c6b8649"
+    }
+  ],
+  "delays": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "paths": [
+    "archive",
+    "both",
+    "inputs_only",
+    "target_only"
+  ],
+  "windows": [
+    {
+      "first": "2020-01",
+      "last": "2022-12",
+      "contrast": [
+        "S",
+        "G"
+      ]
+    },
+    {
+      "first": "2022-01",
+      "last": "2024-12",
+      "contrast": [
+        "E",
+        "M"
+      ]
+    }
+  ],
+  "horizon": 3,
+  "component_tolerance": 0.10001,
+  "rounding_tolerance": 0.050001,
+  "expected_cells": 280
+}

@@ -1,0 +1,41 @@
+id	doi	screen	basis	reason
+1	10.1002/for.3116	exclude	title	Reverse direction, industrial production is the target
+2	10.1002/for.3980080316	background	title	Precedent for combining electricity forecasts
+3	10.1016/0040-1625(95)00055-f	exclude	title	Manufacturing technology and energy intensity
+4	10.1016/j.enpol.2009.06.046	background	title	Seasonal trend and hybrid prediction
+5	10.1016/j.enpol.2014.11.036	exclude	title	Singapore industrial activity and electricity
+6	10.1016/j.enpol.2015.12.019	exclude	title	Annual gross demand rather than monthly local use
+7	10.1016/j.epsr.2017.03.016	compare	targeted	Online combination under unusual load conditions
+8	10.1016/j.ijforecast.2015.11.005	background	title	Probabilistic load competition
+9	10.1016/j.ijforecast.2019.02.004	background	title	Probabilistic load combination
+10	10.1016/j.jclepro.2018.09.260	exclude	title	On-site renewable generation
+11	10.1108/jm2-11-2017-0117	exclude	title	Long-term Chinese demand
+12	10.1109/cgee62671.2024.10955928	exclude	title	Coil-specific application
+13	10.1109/ical.2008.4636346	background	title	Peak month variable weights
+14	10.1109/icwapr.2007.4420742	background	title	Self-organising forecast combination
+15	10.1109/nesp70395.2026.11622048	exclude	title	Adaptive feature processing
+16	10.1109/pecon.2006.346658	background	title	Long-term Malaysian electricity
+17	10.11113/jurnalteknologi.v87.21867	compare	targeted	Malaysian weekly peak demand
+18	10.11113/matematika.v39.n3.1512	compare	targeted	Weekly Malaysian volatility
+19	10.1117/12.3005085	background	title	Monthly hybrid method
+20	10.14254/2071-8330.2008/2-1/8	exclude	title	Polish industrial production as target
+21	10.15826/vestnik.2024.23.4.042	exclude	title	Nigerian manufacturing
+22	10.17576/jem-2018-5201-17	background	title	Malaysian economic growth as outcome
+23	10.21203/rs.3.rs-4383744/v1	background	title	Short-term error weights
+24	10.2139/ssrn.4215036	exclude	title	Possible related version of regional production paper
+25	10.2139/ssrn.4327175	background	title	Related Malaysian grey method, no separate replication assumed
+26	10.2139/ssrn.5032774	exclude	title	Possible related version of regional production paper
+27	10.2139/ssrn.6381646	exclude	title	Energy management application
+28	10.21528/cbic2013-269	compare	targeted	South African manufacturing as demand target
+29	10.2172/6784279	exclude	title	Manufacturing consumption description
+30	10.2316/p.2012.768-033	background	title	Real and reactive power in Peninsular Malaysia
+31	10.2478/amns-2024-3142	compare	targeted	Monthly use within manufacturing
+32	10.30880/ekst.2026.06.01.063	compare	targeted	Malaysian sector series and direct comparators
+33	10.3233/atde260719	exclude	title	Budget allocation case
+34	10.3389/fams.2026.1869492	compare	targeted	Malaysia monthly series, overlapping observations differ
+35	10.3389/fenrg.2021.792358	background	title	Monthly decomposition and combination
+36	10.3390/en16186675	exclude	title	Day-ahead horizon
+37	10.3390/su11051272	compare	targeted	Monthly adaptive combination in China
+38	10.35774/econa2018.03.037	exclude	title	Domestic electricity market
+39	10.38032/jea.2023.03.002	compare	targeted	City-level model selection in Bangladesh
+40	10.7813/2075-4124.2013/5-3/b.39	exclude	title	Poland, prices and production

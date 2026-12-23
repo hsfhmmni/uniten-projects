@@ -1,0 +1,17 @@
+name: Project 5 R1 registration
+on:
+  push:
+    branches: [codex/05-forecast-reliability]
+    paths: ['05-forecast-reliability/**', '.github/workflows/p5-r1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python 05-forecast-reliability/supplement/check_r1.py
