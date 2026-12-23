@@ -1,0 +1,160 @@
+{
+  "version": "2.1.0",
+  "stage": "H",
+  "date": "2026-12-23",
+  "base": "0c136addfc080514653311b32146bd479a349d9d",
+  "horizon": 3,
+  "season": 12,
+  "rank": 24,
+  "loss": 12,
+  "correction": 12,
+  "minimum_levels": 37,
+  "weights": {
+    "past": 0.25,
+    "electricity": 0.125,
+    "manufacturing": 0.125
+  },
+  "pair": [
+    "C0",
+    "C1"
+  ],
+  "malaysia": {
+    "snapshot": "../../stage_b/sources.json",
+    "start": "2018-01",
+    "last_target": "2026-06",
+    "lag": 2,
+    "first_base": "2021-03",
+    "first_issue": "2022-07",
+    "last_issue": "2026-03",
+    "development_end_target": "2024-12",
+    "expected": 45
+  },
+  "us": {
+    "lag": 3,
+    "first_base": "2016-04",
+    "first_issue": "2017-09",
+    "last_issue": "2026-07",
+    "expected": 107,
+    "pre": {
+      "lag": 4,
+      "first_base": "2016-05",
+      "first_issue": "2017-11",
+      "expected": 105
+    }
+  },
+  "live": {
+    "zone": "Asia/Kuala_Lumpur",
+    "cut": "18:00",
+    "seal": "23:00",
+    "lag": 2,
+    "n": 48,
+    "K": 9,
+    "minimum_relative_gain": 0.02,
+    "maximum_p90_ratio": 1.05,
+    "estimand": "realised_scheduled_gain_GWh",
+    "inference": false,
+    "composite": false,
+    "minimum_complete": 44,
+    "attempts": [
+      "17:00",
+      "17:30"
+    ],
+    "first_capture_offset": 4,
+    "close_offset": 15,
+    "seal_exclusive": true,
+    "unproven": "integrity_failure",
+    "worst_count": 4
+  },
+  "sensitivity": {
+    "lags_MY": [
+      3,
+      4
+    ],
+    "lags_US": [
+      2,
+      4
+    ],
+    "windows": [
+      6,
+      24
+    ],
+    "cost_ratios": [
+      1,
+      2,
+      4
+    ],
+    "omit": [
+      6,
+      12
+    ]
+  },
+  "amendments": [
+    "A1",
+    "A2"
+  ],
+  "revised_us": {
+    "start": "1973-01",
+    "last_target": "2026-09",
+    "lag": 3,
+    "first_base": "1976-04",
+    "first_issue": "1977-09",
+    "last_issue": "2026-06",
+    "expected": 586,
+    "split": [
+      293,
+      293
+    ],
+    "rolling": 60,
+    "epochs": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ]
+  },
+  "diagnostic": {
+    "arm": "revised_us",
+    "measure": "100*D/S",
+    "type": "fixed_m_two_sided_exploratory",
+    "m": 2,
+    "df": 4,
+    "critical": 2.776445105,
+    "variance_floor": 1e-12,
+    "acf": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "acf_flag": 0.5,
+    "mean_flag": 0.5,
+    "sd_ratio_flag": 2
+  },
+  "panel": {
+    "areas": [
+      "US",
+      "CA",
+      "DE",
+      "FR",
+      "ES",
+      "IT",
+      "NL",
+      "PL",
+      "SE",
+      "FI"
+    ],
+    "start": "2008-01",
+    "last_target": "2026-09",
+    "lag": 3,
+    "first_base": "2011-04",
+    "first_issue": "2012-09",
+    "last_issue": "2026-06",
+    "expected": 166,
+    "measure": "100*D/S",
+    "weight": 0.1,
+    "complete_only": true,
+    "inference": false
+  }
+}
