@@ -1,0 +1,443 @@
+[
+  {
+    "day": "2027-01-31",
+    "issue": "2027-01",
+    "target": "2027-04",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-02-28",
+    "issue": "2027-02",
+    "target": "2027-05",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-03-31",
+    "issue": "2027-03",
+    "target": "2027-06",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-04-30",
+    "issue": "2027-04",
+    "target": "2027-07",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-05-31",
+    "issue": "2027-05",
+    "target": "2027-08",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-06-30",
+    "issue": "2027-06",
+    "target": "2027-09",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-07-31",
+    "issue": "2027-07",
+    "target": "2027-10",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-08-31",
+    "issue": "2027-08",
+    "target": "2027-11",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-09-30",
+    "issue": "2027-09",
+    "target": "2027-12",
+    "freeze_origin": "",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-10-31",
+    "issue": "2027-10",
+    "target": "2028-01",
+    "freeze_origin": "2027-01",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-11-30",
+    "issue": "2027-11",
+    "target": "2028-02",
+    "freeze_origin": "2027-02",
+    "revision_origin": ""
+  },
+  {
+    "day": "2027-12-31",
+    "issue": "2027-12",
+    "target": "2028-03",
+    "freeze_origin": "2027-03",
+    "revision_origin": ""
+  },
+  {
+    "day": "2028-01-31",
+    "issue": "2028-01",
+    "target": "2028-04",
+    "freeze_origin": "2027-04",
+    "revision_origin": ""
+  },
+  {
+    "day": "2028-02-29",
+    "issue": "2028-02",
+    "target": "2028-05",
+    "freeze_origin": "2027-05",
+    "revision_origin": ""
+  },
+  {
+    "day": "2028-03-31",
+    "issue": "2028-03",
+    "target": "2028-06",
+    "freeze_origin": "2027-06",
+    "revision_origin": ""
+  },
+  {
+    "day": "2028-04-30",
+    "issue": "2028-04",
+    "target": "2028-07",
+    "freeze_origin": "2027-07",
+    "revision_origin": "2027-01"
+  },
+  {
+    "day": "2028-05-31",
+    "issue": "2028-05",
+    "target": "2028-08",
+    "freeze_origin": "2027-08",
+    "revision_origin": "2027-02"
+  },
+  {
+    "day": "2028-06-30",
+    "issue": "2028-06",
+    "target": "2028-09",
+    "freeze_origin": "2027-09",
+    "revision_origin": "2027-03"
+  },
+  {
+    "day": "2028-07-31",
+    "issue": "2028-07",
+    "target": "2028-10",
+    "freeze_origin": "2027-10",
+    "revision_origin": "2027-04"
+  },
+  {
+    "day": "2028-08-31",
+    "issue": "2028-08",
+    "target": "2028-11",
+    "freeze_origin": "2027-11",
+    "revision_origin": "2027-05"
+  },
+  {
+    "day": "2028-09-30",
+    "issue": "2028-09",
+    "target": "2028-12",
+    "freeze_origin": "2027-12",
+    "revision_origin": "2027-06"
+  },
+  {
+    "day": "2028-10-31",
+    "issue": "2028-10",
+    "target": "2029-01",
+    "freeze_origin": "2028-01",
+    "revision_origin": "2027-07"
+  },
+  {
+    "day": "2028-11-30",
+    "issue": "2028-11",
+    "target": "2029-02",
+    "freeze_origin": "2028-02",
+    "revision_origin": "2027-08"
+  },
+  {
+    "day": "2028-12-31",
+    "issue": "2028-12",
+    "target": "2029-03",
+    "freeze_origin": "2028-03",
+    "revision_origin": "2027-09"
+  },
+  {
+    "day": "2029-01-31",
+    "issue": "2029-01",
+    "target": "2029-04",
+    "freeze_origin": "2028-04",
+    "revision_origin": "2027-10"
+  },
+  {
+    "day": "2029-02-28",
+    "issue": "2029-02",
+    "target": "2029-05",
+    "freeze_origin": "2028-05",
+    "revision_origin": "2027-11"
+  },
+  {
+    "day": "2029-03-31",
+    "issue": "2029-03",
+    "target": "2029-06",
+    "freeze_origin": "2028-06",
+    "revision_origin": "2027-12"
+  },
+  {
+    "day": "2029-04-30",
+    "issue": "2029-04",
+    "target": "2029-07",
+    "freeze_origin": "2028-07",
+    "revision_origin": "2028-01"
+  },
+  {
+    "day": "2029-05-31",
+    "issue": "2029-05",
+    "target": "2029-08",
+    "freeze_origin": "2028-08",
+    "revision_origin": "2028-02"
+  },
+  {
+    "day": "2029-06-30",
+    "issue": "2029-06",
+    "target": "2029-09",
+    "freeze_origin": "2028-09",
+    "revision_origin": "2028-03"
+  },
+  {
+    "day": "2029-07-31",
+    "issue": "2029-07",
+    "target": "2029-10",
+    "freeze_origin": "2028-10",
+    "revision_origin": "2028-04"
+  },
+  {
+    "day": "2029-08-31",
+    "issue": "2029-08",
+    "target": "2029-11",
+    "freeze_origin": "2028-11",
+    "revision_origin": "2028-05"
+  },
+  {
+    "day": "2029-09-30",
+    "issue": "2029-09",
+    "target": "2029-12",
+    "freeze_origin": "2028-12",
+    "revision_origin": "2028-06"
+  },
+  {
+    "day": "2029-10-31",
+    "issue": "2029-10",
+    "target": "2030-01",
+    "freeze_origin": "2029-01",
+    "revision_origin": "2028-07"
+  },
+  {
+    "day": "2029-11-30",
+    "issue": "2029-11",
+    "target": "2030-02",
+    "freeze_origin": "2029-02",
+    "revision_origin": "2028-08"
+  },
+  {
+    "day": "2029-12-31",
+    "issue": "2029-12",
+    "target": "2030-03",
+    "freeze_origin": "2029-03",
+    "revision_origin": "2028-09"
+  },
+  {
+    "day": "2030-01-31",
+    "issue": "2030-01",
+    "target": "2030-04",
+    "freeze_origin": "2029-04",
+    "revision_origin": "2028-10"
+  },
+  {
+    "day": "2030-02-28",
+    "issue": "2030-02",
+    "target": "2030-05",
+    "freeze_origin": "2029-05",
+    "revision_origin": "2028-11"
+  },
+  {
+    "day": "2030-03-31",
+    "issue": "2030-03",
+    "target": "2030-06",
+    "freeze_origin": "2029-06",
+    "revision_origin": "2028-12"
+  },
+  {
+    "day": "2030-04-30",
+    "issue": "2030-04",
+    "target": "2030-07",
+    "freeze_origin": "2029-07",
+    "revision_origin": "2029-01"
+  },
+  {
+    "day": "2030-05-31",
+    "issue": "2030-05",
+    "target": "2030-08",
+    "freeze_origin": "2029-08",
+    "revision_origin": "2029-02"
+  },
+  {
+    "day": "2030-06-30",
+    "issue": "2030-06",
+    "target": "2030-09",
+    "freeze_origin": "2029-09",
+    "revision_origin": "2029-03"
+  },
+  {
+    "day": "2030-07-31",
+    "issue": "2030-07",
+    "target": "2030-10",
+    "freeze_origin": "2029-10",
+    "revision_origin": "2029-04"
+  },
+  {
+    "day": "2030-08-31",
+    "issue": "2030-08",
+    "target": "2030-11",
+    "freeze_origin": "2029-11",
+    "revision_origin": "2029-05"
+  },
+  {
+    "day": "2030-09-30",
+    "issue": "2030-09",
+    "target": "2030-12",
+    "freeze_origin": "2029-12",
+    "revision_origin": "2029-06"
+  },
+  {
+    "day": "2030-10-31",
+    "issue": "2030-10",
+    "target": "2031-01",
+    "freeze_origin": "2030-01",
+    "revision_origin": "2029-07"
+  },
+  {
+    "day": "2030-11-30",
+    "issue": "2030-11",
+    "target": "2031-02",
+    "freeze_origin": "2030-02",
+    "revision_origin": "2029-08"
+  },
+  {
+    "day": "2030-12-31",
+    "issue": "2030-12",
+    "target": "2031-03",
+    "freeze_origin": "2030-03",
+    "revision_origin": "2029-09"
+  },
+  {
+    "day": "2031-01-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-04",
+    "revision_origin": "2029-10"
+  },
+  {
+    "day": "2031-02-28",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-05",
+    "revision_origin": "2029-11"
+  },
+  {
+    "day": "2031-03-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-06",
+    "revision_origin": "2029-12"
+  },
+  {
+    "day": "2031-04-30",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-07",
+    "revision_origin": "2030-01"
+  },
+  {
+    "day": "2031-05-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-08",
+    "revision_origin": "2030-02"
+  },
+  {
+    "day": "2031-06-30",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-09",
+    "revision_origin": "2030-03"
+  },
+  {
+    "day": "2031-07-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-10",
+    "revision_origin": "2030-04"
+  },
+  {
+    "day": "2031-08-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-11",
+    "revision_origin": "2030-05"
+  },
+  {
+    "day": "2031-09-30",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "2030-12",
+    "revision_origin": "2030-06"
+  },
+  {
+    "day": "2031-10-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-07"
+  },
+  {
+    "day": "2031-11-30",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-08"
+  },
+  {
+    "day": "2031-12-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-09"
+  },
+  {
+    "day": "2032-01-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-10"
+  },
+  {
+    "day": "2032-02-29",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-11"
+  },
+  {
+    "day": "2032-03-31",
+    "issue": "",
+    "target": "",
+    "freeze_origin": "",
+    "revision_origin": "2030-12"
+  }
+]
