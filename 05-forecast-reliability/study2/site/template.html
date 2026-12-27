@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electricity forecasting methods | Project 5, Study 2</title>
+<style>
+@@STYLE@@
+@font-face{font-family:Public;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}body{--ink:#102c26;--muted:#425d56;--accent:#1f6f5f;--bg:#f6f3ec;--surface:#fff;--red:#a3381b;--line:#d4ded9;margin:0;font:16px/1.55 Public,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,91%);margin:auto}.split,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow,th{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:750}
+.brand{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,54px);line-height:1.09;letter-spacing:-.047em;max-width:830px;margin:14px 0}h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.035em}h3{font-size:19px;line-height:1.3}
+.good{color:var(--accent)}.bad{color:var(--red)}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #718887;border-radius:7px;min-height:44px;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover,select:hover{background:#ecf5f2}button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}:focus-visible{outline:3px solid #bd5010;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:7px}label{font-size:14px;font-weight:600}select{margin-left:7px}.small,figcaption,footer{color:var(--muted);font-size:14px}
+#context{margin:12px 0 16px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(17px,3vw,32px);margin:14px 0 29px}
+.columns{display:grid;grid-template-columns:1fr 315px;gap:30px}.dark{background:var(--ink);color:white;padding:26px;border-radius:11px}.dark strong{display:block;font-size:44px;letter-spacing:-.04em;line-height:1.25;margin:17px 0 4px;color:#91e4cf}.dark hr{border:0;border-top:1px solid #53717a;margin:20px 0}.dark p{font-size:15px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:14px;margin-top:16px}.bar b{text-align:right}.track{background:#eff3f2;border-radius:3px}.fill{background:#849ba6;height:17px;border-radius:3px}.E{background:#265775}.M{background:#007667}.S{background:#b57921}
+h2+p,h3+p,p+p,summary+p{margin-top:9px}summary{font-weight:650;cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);padding:6px 0}details p{padding-bottom:10px}
+#plot{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:16px 0;background:linear-gradient(transparent 99px,#91a7ae 99px 101px,transparent 101px)}
+#plot button{height:241px;border:0;position:relative;min-width:0;padding:0;border-radius:5px;background:transparent;color:var(--ink)}
+#plot button:hover,#plot [aria-pressed=true]{background:#214e6312}
+#plot button span{position:absolute;bottom:5px;left:0;width:100%;font-size:13px}#plot i{position:absolute;left:18%;width:64%;border-radius:3px}#plot [aria-pressed=true] span{text-decoration:underline 3px;text-underline-offset:4px}
+.legend{justify-content:flex-start;font-size:14px}.readout{background:#eff5f3;padding:20px;border-radius:9px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stats b{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:15px 0}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{letter-spacing:0}.active{background:#edf6f4;font-weight:bold}footer{padding:24px 0 46px;border-top:1px solid var(--line)}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:5px;background:white;z-index:4}
+@media(max-width:880px){.columns{grid-template-columns:1fr}.dark strong{font-size:35px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:93%}.controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.controls button{padding:6px 3px}.bar{grid-template-columns:1fr auto;gap:4px}.track{grid-row:2;grid-column:1/3}.fill{height:11px}.columns{gap:19px}.dark,.readout{padding:16px}.panel{padding:14px}.small,table,th{font-size:13px}table{table-layout:fixed;overflow-wrap:anywhere}#table table{font-size:clamp(10px,3vw,13px)}td,th{padding:8px 3px}#plot{gap:0;margin-inline:-12px}#plot button{min-width:24px}#plot{overflow-x:auto}.controls button:first-child{grid-column:span 2}#plot button span{font-size:12px}#links a{display:inline-block;padding:6px}.stats b{font-size:17px}select{margin:5px 0;max-width:100%}label{display:flex;flex-direction:column;width:100%}.legend{gap:8px}}
+@media print{*{print-color-adjust:exact}nav,.skip,#download,.gr-canvas{display:none}.panel,.readout,table{break-inside:avoid}.wrap{width:100%}.columns{grid-template-columns:1fr 275px}}
+
+header.mast{--bg:#0e3a32;--surface:#164a40;--ink:#c9d6d1;--accent:#e8c477;margin:12px;border-radius:24px;overflow:hidden;text-align:center;color:#f6f3ec;background-color:#0e3a32;padding:72px 26px 56px}
+.mast h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;letter-spacing:-.035em;margin:0 auto;max-width:17ch;text-wrap:balance;overflow-wrap:break-word}
+.mast .byline{margin:24px auto 0;font-size:17px;font-weight:600;color:#e8c477}.mast .lede{max-width:58ch;margin:12px auto 0;font-size:1.1875rem;color:#c9d6d1}
+.wrap{width:100%;max-width:1110px;margin:auto;padding-inline:26px}
+h2{font-size:clamp(27px,4vw,39px);line-height:1.08;letter-spacing:-.044em;margin-bottom:14px}p{max-width:76ch}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#1f6f5f}
+a{color:#1f6f5f;text-underline-offset:4px}nav{background:#fff;border-bottom:1px solid #cbd8d5;position:sticky;top:0;z-index:4}nav .wrap{padding-block:9px}.row{gap:14px}
+button,select{font-size:15px;font-weight:400;border-color:#71928c;padding:9px 12px;border-radius:6px;color:#0e3a32;max-width:100%}nav select{width:min(52vw,370px);margin:0}
+section{padding:38px 0;border-bottom:1px solid #bfd1cb;scroll-margin-top:0}section:first-of-type{padding-top:28px}
+html{scroll-padding-top:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0}.tile,.panel,details{background:white;border:1px solid #ccd9d2;border-radius:10px;padding:19px;min-width:0}.tile{border-top:4px solid #1f6f5f}.tile strong{display:block;font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;color:#0e3a32}.tile p{font-size:15px}
+.panel{margin:18px 0 0}.dark{background:#0e3a32}.controls{gap:9px}details{margin-top:12px;padding-block:8px}footer{border:none}
+@media(max-width:600px){.wrap{padding-inline:15px}header.mast{margin:8px;border-radius:18px;padding:48px 18px 32px}.mast h1{font-size:clamp(32px,9vw,42px)}.mast .lede{font-size:16px}section{padding:26px 0}.tile,.panel,details{padding:12px}.row,nav .wrap{gap:6px}nav button{padding:6px 9px}nav select{flex:1;min-width:0;font-size:14px;padding-inline:5px}#plot{margin-inline:-13px}section:focus{outline-offset:0}}
+@media print{header.mast,.mast .byline,.mast .lede{background:white;color:#102c26}header.mast{padding:0}.mast h1{font-size:32pt}section{padding:14px 0}.grid{grid-template-columns:repeat(3,1fr)}.tile{padding:10px}.controls button[aria-pressed=false],#summary a{display:none}}
+</style><style>
+.mast .eyebrow{margin:0 auto 16px;color:#e8c477}.mast h1{max-width:19ch}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.range{display:block;margin:18px 0 2px;font-size:16px}.range output{float:right;color:var(--accent)}
+input[type=range]{width:100%;min-height:44px;accent-color:#146957;margin:0}
+.dark h3{color:#fff}.dark .small{color:#d4e6e0}.dark strong{margin:6px 0 10px;font-size:34px}
+.meter{display:block;height:16px;background:#41635c;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.meter i{display:block;height:100%;background:#e8c477}.meter i.mint{background:#91e4cf}
+.dark b{float:right}.pair>*{min-width:0}.dark{margin:0}.tile{border-top-color:#1f6f5f}.tile strong{font-size:24px}
+.tag{display:block;margin:0 0 8px}.notice{border-left:4px solid #1f6f5f;padding:12px 16px;background:#e8f1ed;margin-top:14px}
+@media(max-width:740px){.pair{grid-template-columns:1fr}.dark{padding:17px}.controls{display:flex}.dark p{font-size:14px}.dark strong{font-size:29px}}
+@media print{.pair{display:block}.dark{break-inside:avoid;print-color-adjust:exact}.mast .eyebrow{color:#102c26}.controls{display:none}input{display:none}}
+</style></head>
+<body><a class="skip" href="#main">Skip to example</a>
+<header class="mast ground" data-ground="topo" data-quiet="center" data-seed="4">
+<p class="eyebrow">Project 5 &nbsp; / &nbsp; Study 2 &nbsp; · &nbsp; Methods</p>
+<h1>How does factory output change a forecast?</h1>
+<p class="lede">Try a three-month electricity forecast with invented values. This example explains the rule. It contains no study results.</p>
+</header>
+<main id="main" tabindex="-1" class="wrap">
+<section><h2>What could a planner know?</h2>
+<p>Imagine preparing a June forecast in March. A two-month reporting delay means the newest available figures are from January.</p>
+<div class="grid"><div class="tile"><span class="tag">Latest report</span><strong>January</strong><p>Compare electricity use and factory output with the previous January.</p></div>
+<div class="tile"><span class="tag">Forecast issued</span><strong>March</strong><p>Choose the forecast before February and March reports arrive.</p></div>
+<div class="tile"><span class="tag">Target month</span><strong>June</strong><p>Wait for the June report before measuring how far the forecast missed.</p></div></div>
+</section>
+<section><span class="tag">Illustration · Invented inputs</span><h2>Change the assumptions</h2>
+<p>Last June’s electricity use was 100 gigawatt-hours (GWh) in this example. One estimate repeats that value. The other applies recent electricity growth. The starting forecast gives each estimate equal weight.</p>
+<noscript><p>Enable JavaScript to change the example. The method is explained below.</p></noscript>
+<div class="panel pair">
+<div><h3>Example inputs</h3>
+<label class="range" for="growth">Electricity growth <output id="gv" for="growth"></output></label>
+<input type="range" id="growth" min="-20" max="20" value="16" step="1">
+<label class="range" for="rank">Smaller past changes <output id="rv" for="rank"></output></label>
+<input type="range" id="rank" min="0" max="24" value="18" aria-describedby="explain">
+<p class="small" id="explain">Of 24 earlier months, how many had a smaller annual change in factory output? Only the size of the change counts. Assume no ties.</p>
+<label class="range" for="actual">June use <output id="av" for="actual"></output></label>
+<input type="range" id="actual" min="80" max="120" value="105" step="1">
+<p class="small">This value is revealed after the forecast. It changes only the errors.</p>
+</div>
+<div class="dark"><h3>Which estimate came closer?</h3>
+<p class="small">Forecasts in GWh · bars start at zero</p>
+<div id="comparison" aria-live="polite" aria-atomic="true">
+<p>Electricity alone <b id="base"></b></p><span aria-hidden="true" class="meter"><i id="bar0"></i></span>
+<p>With manufacturing <b id="alt"></b></p><span aria-hidden="true" class="meter"><i id="bar1" class="mint"></i></span>
+<hr><p id="miss"></p><strong id="difference"></strong><p id="outcome"></p></div></div></div>
+<div class="controls"><button id="reset">Reset example</button><button id="same">Try zero growth</button><button id="reverse">Reverse growth</button></div>
+<p class="notice">Try zero growth. When both electricity estimates agree, even an unusual change in manufacturing cannot move the forecast.</p>
+</section>
+<section><h2>What would count as evidence?</h2>
+<p>A single example cannot tell us whether a forecasting rule works. A fair comparison tests both rules on the same dates, respects reporting delays and checks whether later revisions change the ranking.</p>
+<details><summary>Check the arithmetic</summary><p>Start at 100 plus half the growth percentage entered above. The factory score is one minus the count of smaller changes divided by 12. Multiply that score by the gap between the two electricity estimates and divide by eight. Add the adjustment to the starting forecast.</p><p>For illustration, past losses are equal, the electricity rank is neutral and the shared correction is zero. The full method can vary all three. Errors are absolute distances from the invented June use.</p></details>
+<details><summary>Why compare another electricity rule?</summary><p>Giving an existing electricity signal more weight can also move a forecast. A comparison with an equally strong electricity-only adjustment helps test whether manufacturing adds information. Weather and other factors can still affect demand.</p></details>
+</section></main><footer class="wrap"><p>Project 5 · Study 2 · Educational illustration</p><p>I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.</p></footer>
+<script>
+const el=id=>document.getElementById(id);
+function render(){
+ const growth=Number(el('growth').value),rank=Number(el('rank').value),actual=Number(el('actual').value);
+ const base=100+growth/2,alt=base+(12-rank)*growth/96;
+ const a=Math.abs(base-actual),b=Math.abs(alt-actual),diff=a-b;
+ const fmt=x=>x.toFixed(2);
+ const display={gv:growth+'%',rv:rank+' of 24',av:actual+' GWh',base:fmt(base),alt:fmt(alt),miss:'Absolute misses in GWh: '+fmt(a)+' and '+fmt(b)+' respectively.',difference:fmt(Math.abs(diff))+' GWh',outcome:Math.abs(diff)<1e-8?'The two forecasts are equally close.':diff>0?'Adding manufacturing reduced the miss by this amount.':'Adding manufacturing increased the miss by this amount.'};
+ for(const [k,v] of Object.entries(display))el(k).textContent=v;
+ el('bar0').style.width=base/120*100+'%';el('bar1').style.width=alt/120*100+'%';
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=render);
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);render()};
+el('same').onclick=()=>{el('growth').value=0;render()};
+el('reverse').onclick=()=>{el('growth').value=-Number(el('growth').value);render()};
+render();
+</script><script>@@TEXTURE@@</script><!--
+@@LICENSE@@
+--></body></html>
