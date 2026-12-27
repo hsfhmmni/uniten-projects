@@ -30,7 +30,7 @@ The review screened 896 records, assessed 25 full reports and retained 16 [10]. 
 ### References
 
 [1] Hasif Hammani Mohd Alizam. Project 5 research background and preliminary findings.  
-https://github.com/hsfhmmni/uniten-projects/blob/codex/05-forecast-reliability/05-forecast-reliability/README.md
+https://github.com/hsfhmmni/uniten-projects/blob/main/05-forecast-reliability/README.md
 
 [2] Department of Statistics Malaysia. Monthly Electricity Consumption.  
 https://open.dosm.gov.my/data-catalogue/electricity_consumption
@@ -39,7 +39,7 @@ https://open.dosm.gov.my/data-catalogue/electricity_consumption
 https://open.dosm.gov.my/data-catalogue/ipi_1d
 
 [4] Hasif Hammani Mohd Alizam. Project 5 research methodology, version 1.1.  
-https://github.com/hsfhmmni/uniten-projects/blob/codex/05-forecast-reliability/05-forecast-reliability/METHOD_V1_1.md
+https://github.com/hsfhmmni/uniten-projects/blob/main/05-forecast-reliability/METHOD_V1_1.md
 
 [5] O. G. Coombes, K. Hunt and H. Bloomfield (2025). SASEA Electricity Demand Data for 2013–2025. Zenodo.  
 https://zenodo.org/records/17175212
@@ -51,10 +51,10 @@ https://www.gso.org.my/
 https://www.singlebuyer.com.my/market/market-data/demand
 
 [8] Hasif Hammani Mohd Alizam. Project 5 data coverage and historical forecast checks.  
-https://github.com/hsfhmmni/uniten-projects/blob/codex/05-forecast-reliability/05-forecast-reliability/review/COVERAGE.md
+https://github.com/hsfhmmni/uniten-projects/blob/main/05-forecast-reliability/review/COVERAGE.md
 
 [9] Single Buyer. Operations Manual (2022), section 4.1.2.  
 https://www.singlebuyer.com.my/docs/default-source/source-file/operations-manual/sboperationsmanual2022.pdf#page=11
 
 [10] Hasif Hammani Mohd Alizam. Project 5. Stage A literature synthesis and screening flow (2026).  
-https://github.com/hsfhmmni/uniten-projects/blob/codex/05-forecast-reliability/05-forecast-reliability/review/CLOSEOUT.md
+https://github.com/hsfhmmni/uniten-projects/blob/main/05-forecast-reliability/review/CLOSEOUT.md

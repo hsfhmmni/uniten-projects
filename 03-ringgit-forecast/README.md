@@ -78,4 +78,4 @@ The data comes from Bank Negara Malaysia. It was downloaded on 17 December 2026 
 
 **Read more:** [EXPLAINED.md](EXPLAINED.md) for beginners, [DETAILS.md](DETAILS.md) for every table and limitation.
 
-I built this project with help from AI coding tools. Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.
+Assisted by AI coding agents. Every number here is produced by the code in this folder, and I checked the results and the leakage test myself.

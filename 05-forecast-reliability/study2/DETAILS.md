@@ -25,4 +25,4 @@ From this folder run `python site/build.py` and then `python site/check.py` with
 
 [Study overview](README.md)
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.
+Every number here comes from the project code or its cited data sources.

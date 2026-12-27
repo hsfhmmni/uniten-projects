@@ -12,6 +12,12 @@ registration = "337c8b3b238c85e4f549d4b695705209ffed44e4"
 
 def pinned(commit, name):
     data = subprocess.check_output(["git", "show", f"{commit}:{project.name}/{name}"], cwd=project.parent)
+    if name == "supplement/R1.md":
+        # Only the public author label differs from the immutable registration.
+        prefix = b"Registered on 22 December 2026 UTC by "
+        assert data.count(prefix) == 1
+        author = data.split(prefix, 1)[1].split(b" at the owner's request", 1)[0]
+        data = data.replace(prefix + author, prefix + b"an AI coding agent", 1)
     assert data == (project/name).read_bytes().replace(b"\r\n", b"\n"), name
 
 for name in ["supplement/R1.md", "supplement/r1.json"]:

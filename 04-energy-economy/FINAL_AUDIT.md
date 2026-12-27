@@ -1,8 +1,8 @@
 # Project 4 · Pre-merge audit
 
-19 December 2026 · Branch `codex/04-energy-economy` · [Phase 12 baseline](https://github.com/hsfhmmni/uniten-projects/commit/c929a9817cbfe0b7f03160bfc71876289e9ee66c)
+19 December 2026 · [Phase 12 baseline](https://github.com/hsfhmmni/uniten-projects/commit/c929a9817cbfe0b7f03160bfc71876289e9ee66c)
 
-**The saved results reproduce at reporting precision.** No registered rule, historical input or research estimate changed. This is a fresh computational replay with separate arithmetic checks by the same coding assistant. The same data and some of the same code are used. No external referee or Claude review took place.
+**The saved results reproduce at reporting precision.** No registered rule, historical input or research estimate changed. This is a fresh computational replay with separate arithmetic checks by the same coding assistant. The same data and some of the same code are used. No external referee or second independent reviewer assessed this work.
 
 ## Evidence
 
@@ -46,8 +46,8 @@ The [original settings](https://github.com/hsfhmmni/uniten-projects/blob/fc3528a
 
 [Pull request 2](https://github.com/hsfhmmni/uniten-projects/pull/2) had already merged the earlier dashboard snapshot into [main](https://github.com/hsfhmmni/uniten-projects/commit/434ec6a621b23f718e7ef73c6378edde1c4959ac) before this audit. The live redirect, both HTML dashboards, texture script, stylesheet and font returned HTTP 200 and matched that snapshot. The regional legend fix is on this branch only. No deployment or merge was made by this audit.
 
-The [browser checks](tests/premerge_browser.py) used a local copy of the Pages subpath, Firefox desktop and Chromium Pixel 7 and WebKit iPhone 13 emulation. The offline test covered widths of 320, 375, 430, 768 and 1,440 pixels in Chromium and WebKit. Automated checks cannot certify accessibility. Physical phones, a manual screen-reader session and a separate human or Claude review are unverified. No external device service was connected. Recheck the live site after any authorised publication.
+The [browser checks](tests/premerge_browser.py) used a local copy of the Pages subpath, Firefox desktop and Chromium Pixel 7 and WebKit iPhone 13 emulation. The offline test covered widths of 320, 375, 430, 768 and 1,440 pixels in Chromium and WebKit. Automated checks cannot certify accessibility. Physical phones, a manual screen-reader session and an independent review are unverified. No external device service was connected. Recheck the live site after any authorised publication.
 
 The audit workflows reference fixed run identifiers for archived comparison files. Those downloads expire. For later reproduction use the source commands in [DETAILS.md](DETAILS.md), regenerate the forecast files and compare with the committed tables. Never silently substitute a revised input.
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked runs.
+Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked runs.

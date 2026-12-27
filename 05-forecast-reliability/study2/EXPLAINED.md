@@ -10,4 +10,4 @@ These figures are invented. The illustration cannot tell a planner which approac
 
 [Interactive example](output/dashboard.html) · [Calculation details](DETAILS.md)
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.
+Every number here comes from the project code or its cited data sources.

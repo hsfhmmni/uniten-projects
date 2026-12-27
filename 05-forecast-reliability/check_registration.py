@@ -82,5 +82,5 @@ for path in project.glob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8')):
         if not link.startswith(('https://','http://','#')):
             assert (project/link.split('#')[0]).is_file(), (path.name,link)
-assert 'I built this project with help from AI coding tools. Every number here' in (project/'README.md').read_text(encoding='utf-8')
+assert 'Assisted by AI coding agents. Every number here' in (project/'README.md').read_text(encoding='utf-8')
 print('PASS screening register, local documentation links and disclosure. No observations loaded.')

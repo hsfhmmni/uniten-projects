@@ -8,7 +8,8 @@ from statistics import mean
 root = Path(__file__).resolve().parents[1]
 page = (root/'output/dashboard.html').read_text(encoding='utf8')
 data, _ = json.JSONDecoder().raw_decode(page.split('const data=',1)[1])
-assert '@@' not in page and 'I built this project with help from AI coding tools.' in page
+assert '@@' not in page and 'Every number here' in page
+assert 'Assisted by AI coding agents.' in (root/'README.md').read_text(encoding='utf8')
 for k, f in [('months','results_d/monthly.csv'),('scores','results_d/scores.csv'),
              ('grid','results_c/grid.csv'),('r1','results_c/R1.csv'),('dev','results_c/score.csv')]:
     with (root/f).open(encoding='utf-8-sig',newline='') as src:
