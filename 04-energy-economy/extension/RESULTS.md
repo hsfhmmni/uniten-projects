@@ -242,4 +242,4 @@ The final two score columns divide the gap between yearly percentage errors and 
 
 From the repository root install [Project 4 requirements](../requirements.txt). Use the [reproduction commands](../DETAILS.md#reproducing-the-outputs). Each horizon must have its own fresh preparation directory. For example, run `python 04-energy-economy/extension/fit.py fit-1 1` and repeat with fit-3, fit-6 and fit-12 and their corresponding horizons. Then run `python 04-energy-economy/extension/score.py` in the same working directory with all four run files and no existing results directory. The [workflow archive](https://github.com/hsfhmmni/uniten-projects/actions/runs/50470015165/artifacts/17302024152) includes per-seed predictions and individual control scores for 90 days.
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked run.
+Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked run.

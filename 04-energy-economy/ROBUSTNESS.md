@@ -163,4 +163,4 @@ The first workflow stopped before estimation because the stored Phase 05 inputs 
 
 The replay checked the five published Phase 07 file hashes, all 20 annual cases, all 768 real-input ridge predictions, 768 five-seed forest means and 64 fresh forest refits covering the first and last targets of each design. Intermediate forest estimates were checked against saved seed results. The audit reused the shared significance functions and feature builder, checked the combined design separately and independently verified the Holm arithmetic. A second calculation using published monthly levels matched all 72 aligned and shifted gaps within 0.000001. This is computational replication on existing data. No independent future test period has been evaluated.
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked run.
+Every number here comes from the project code or its cited data sources. The automated checks are documented in the linked run.

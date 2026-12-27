@@ -18,4 +18,4 @@ Adding manufacturing cut three-month random forest error by **9.71%** under the 
 
 The slides and handout need a GitHub sign-in and expire on 19 March 2027. After that, rebuild them with the [rebuild instructions](DETAILS.md#reproducing-the-outputs).
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources. The automated checks are documented in the [linked run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50495484458).
+Assisted by AI coding agents. Every number here comes from the project code or its cited data sources. The automated checks are documented in the [linked run](https://github.com/hsfhmmni/uniten-projects/actions/runs/50495484458).

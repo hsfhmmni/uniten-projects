@@ -7,7 +7,7 @@ For each revision record the date, author, original wording, proposed change, re
 
 ## 1.1 · 21 December 2026 UTC · Adopted on the Project 5 branch
 
-Author: Codex, at the repository owner's request. Academic review pending. [Effective text](METHOD_V1_1.md) · [Original section 8](PREREGISTRATION.md#8-prospective-follow-up)
+Drafted by an AI coding agent at the repository owner’s request. Academic review pending. [Effective text](METHOD_V1_1.md) · [Original section 8](PREREGISTRATION.md#8-prospective-follow-up)
 
 Original wording included “A positive mean and primary p below 0.05 permit evidence of lower average error for this rule under this test.” and “A negative significant result favours E.” The four secondary comparisons used Holm at 0.05.
 
@@ -19,7 +19,7 @@ Reason: excessive synthetic false positives and poor performance of the follow-u
 
 ## R1 · Separate exploratory supplement · 22 December 2026 UTC
 
-Author Codex, at the repository owner's request. [R1 registration 337c8b3b](https://github.com/hsfhmmni/uniten-projects/commit/337c8b3b238c85e4f549d4b695705209ffed44e4) · [Protocol](supplement/R1.md) · [Settings](supplement/r1.json).
+Drafted by an AI coding agent at the repository owner’s request. [R1 registration 337c8b3b](https://github.com/hsfhmmni/uniten-projects/commit/337c8b3b238c85e4f549d4b695705209ffed44e4) · [Protocol](supplement/R1.md) · [Settings](supplement/r1.json).
 
 Section 7 originally specifies “Substitute January 2023–December 2024 local totals from Table 5.5 of the January 2026 bulletin for both input and scoring.” That grid and version 1.1 remain unchanged. R1 adds separate historical tables and monthly records for seven earlier issues because differences were also found in 2021–22. No new primary comparison, tuning or change to reserved scoring.
 

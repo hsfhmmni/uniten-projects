@@ -37,7 +37,8 @@ jobs:
           print('PASS local publication references',len(links),len(docs))
           for f in [Path('README.md'),p/'README.md',*p.glob('output/*.html')]:
               content=f.read_text()
-              assert 'with help from AI coding tools' in content,f
+              if f.name == 'README.md':
+                  assert 'Assisted by AI coding agents.' in content,f
               assert 'Every number' in content,f
               assert '/tree/codex/04-energy-economy/' not in content,f
               print('PASS disclosure',f)

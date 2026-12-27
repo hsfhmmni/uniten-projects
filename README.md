@@ -131,4 +131,4 @@ Sources include the Department of Statistics Malaysia (DOSM), the Energy
 Commission (Suruhanjaya Tenaga), Tenaga Nasional Berhad (TNB) and Bank Negara
 Malaysia (BNM). Project 4 also uses the International Monetary Fund, World Bank, International Energy Agency and Open-Meteo. See the [data card and credits](04-energy-economy/DATA_CARD.md) for coverage, transformations and terms.
 
-I built these projects with help from AI coding tools. Every number in these projects comes from the code in each folder or from a listed source, and the project reports document the checks on results and data leakage.
+Assisted by AI coding agents. Every number in these projects comes from the code in each folder or from a listed source, and the project reports document the checks on results and data leakage.

@@ -30,4 +30,4 @@ Suppose we expect Malaysia to use as much electricity as it did in the same mont
 
 [Technical record](DETAILS.md) · [Registration v1.0](https://github.com/hsfhmmni/uniten-projects/commit/40c32cba9f4376d8bd70c5ec4a38bee1c32ee526) · [Change log](AMENDMENTS.md)
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.
+Assisted by AI coding agents. Every number here comes from the project code or its cited data sources.

@@ -10,4 +10,4 @@ Try **Reverse growth**, then **Try zero growth**. Change the final June reading 
 
 [Back to Project 5](../README.md)
 
-I built this project with help from AI coding tools. Every number here comes from the project code or its cited data sources.
+Assisted by AI coding agents. Every number here comes from the project code or its cited data sources.
