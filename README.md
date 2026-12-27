@@ -121,7 +121,11 @@ Adding manufacturing reduced three-month random forest error by **9.71%** agains
 
 Project 5 follows up the economic relationship in Project 4. It compares six fixed rules at a three-month horizon and checks how reporting delays and historical revisions affect the result.
 
+[![Study 1 dashboard with the electricity forecasting summary](05-forecast-reliability/assets/study1-dashboard.png)](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/)
+
 [Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/) · [Offline dashboard](05-forecast-reliability/output/dashboard.html) · [Beginner guide](05-forecast-reliability/EXPLAINED.md) · [Final audit](05-forecast-reliability/FINAL_AUDIT.md)
+
+[![Study 2 interactive method with invented examples](05-forecast-reliability/assets/study2-method.png)](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/study2/)
 
 [Study 2: Try the forecast method with invented inputs](05-forecast-reliability/study2/README.md). This example contains no Study 2 results.
 
