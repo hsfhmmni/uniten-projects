@@ -123,6 +123,8 @@ Project 5 follows up the economic relationship in Project 4. It compares six fix
 
 [Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/) · [Offline dashboard](05-forecast-reliability/output/dashboard.html) · [Beginner guide](05-forecast-reliability/EXPLAINED.md) · [Final audit](05-forecast-reliability/FINAL_AUDIT.md)
 
+[Study 2: Try the forecast method with invented inputs](05-forecast-reliability/study2/README.md). This example contains no Study 2 results.
+
 ## Data credits
 
 Sources include the Department of Statistics Malaysia (DOSM), the Energy

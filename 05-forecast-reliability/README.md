@@ -4,6 +4,8 @@ By Hasif Hammani Mohd Alizam
 
 [Explore the dashboard](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/) · [Offline dashboard](output/dashboard.html) · [Read the final audit](FINAL_AUDIT.md)
 
+[Study 2: Try the forecast method with invented inputs](study2/README.md). This example contains no Study 2 results.
+
 Download the HTML file and open it in a browser. The figures and controls work without internet access.
 
 Suppose we expect Malaysia to use as much electricity as it did in the same month last year. When should we adjust that forecast for recent growth?
