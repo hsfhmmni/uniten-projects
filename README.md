@@ -12,9 +12,11 @@ By Hasif Hammani Mohd Alizam
 
 ## ▶ [Open project 5: electricity forecast reliability](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/)
 
+## ▶ [Open project 6: the fish purchasing budget](https://hsfhmmni.github.io/uniten-projects/06-fish-budget/)
+
 They open in your browser, on a phone or a computer. Nothing to download.
 
-## Five projects on energy, economics and forecasting
+## Six projects on energy, economics, forecasting and purchasing
 
 **The forecasting question for Projects 2 and 3** is whether machine learning (ML) can beat simple methods in a fair test.
 ML programs learn patterns from past examples. Simple methods are ones anyone could do by hand.
@@ -26,6 +28,7 @@ ML programs learn patterns from past examples. Simple methods are ones anyone co
 | 3 | [Can ML predict the ringgit?](https://hsfhmmni.github.io/uniten-projects/03-ringgit-forecast/) | Case study 2 | No |
 | 4 | [How does electricity use move with Malaysia’s economy?](04-energy-economy/README.md) | Economic relationships and forecasts | Manufacturing improved a three-month forecast, but a simple growth rule still had lower error |
 | 5 | [When does manufacturing help?](05-forecast-reliability/README.md) | Forecast reliability | The 2025 gain narrowed in later months and reversed in provisional 2026 |
+| 6 | [Will the fish budget last?](06-fish-budget/README.md) | Purchasing budgets | An early bill can exceed available cash even when the quarter balances |
 
 **Projects 2 and 3 share** simple methods to beat, training only on the past, a test that catches
 any peek at the future, a rule for winning that was fixed first, and random numbers as a check on
@@ -37,7 +40,7 @@ whether the economic data really helps.
   together, using the method of [Shayea et al. (2024)](https://doi.org/10.1007/s44196-024-00543-3). Its tests
   reproduce that paper's published scores.
 - [significance.py](framework/significance.py) checks whether a difference is more than luck.
-- [page](framework/page) holds the topographic background texture used across the five projects. It is drawn in
+- [page](framework/page) holds the topographic background texture used across the six projects. It is drawn in
   code by [Taste Skill](https://github.com/leonxlnx/taste-skill), under the MIT License, which is kept with it.
 
 Both case studies use the ranking. Case study 1 also uses the luck test. In both, a simple method came first. The order of the
@@ -128,6 +131,14 @@ Project 5 follows up the economic relationship in Project 4. It compares six fix
 [![Study 2 interactive method with invented examples](05-forecast-reliability/assets/study2-method.png)](https://hsfhmmni.github.io/uniten-projects/05-forecast-reliability/study2/)
 
 [Study 2: Try the forecast method with invented inputs](05-forecast-reliability/study2/README.md). This example contains no Study 2 results.
+
+## 6. Will the fish budget last?
+
+Try a keropok lekor maker’s three-month purchasing budget with invented prices. Change the order of the bills to see how much cash the buyer needs up front.
+
+[![Project 6 fish purchasing example](06-fish-budget/assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/06-fish-budget/)
+
+[Interactive example](https://hsfhmmni.github.io/uniten-projects/06-fish-budget/) · [Project overview](06-fish-budget/README.md) · [Calculations](06-fish-budget/DETAILS.md)
 
 ## Data credits
 
