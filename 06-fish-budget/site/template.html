@@ -41,7 +41,18 @@ html{scroll-padding-top:70px}
 .panel{margin:18px 0 0}.dark{background:#0e3a32}.controls{gap:9px}details{margin-top:12px;padding-block:8px}footer{border:none}
 @media(max-width:600px){.wrap{padding-inline:15px}header.mast{margin:8px;border-radius:18px;padding:48px 18px 32px}.mast h1{font-size:clamp(32px,9vw,42px)}.mast .lede{font-size:16px}section{padding:26px 0}.tile,.panel,details{padding:12px}.row,nav .wrap{gap:6px}nav button{padding:6px 9px}nav select{flex:1;min-width:0;font-size:14px;padding-inline:5px}#plot{margin-inline:-13px}section:focus{outline-offset:0}}
 @media print{header.mast,.mast .byline,.mast .lede{background:white;color:#102c26}header.mast{padding:0}.mast h1{font-size:32pt}section{padding:14px 0}.grid{grid-template-columns:repeat(3,1fr)}.tile{padding:10px}.controls button[aria-pressed=false],#summary a{display:none}}
-input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{max-width:100%;margin:6px 0 16px}.bill{display:block;background:#007667;height:12px;border-radius:3px;margin:12px 0}.tile strong{overflow-wrap:anywhere}</style><style>
+input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{max-width:100%;margin:6px 0 16px}.bill{display:block;background:#007667;height:12px;border-radius:3px;margin:12px 0}.tile strong{overflow-wrap:anywhere}
+.plot{margin:18px 0 0}
+.plotrow{margin-top:14px;font-size:14px}
+.plotrow div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rail{display:block;position:relative;height:18px;background:#edf1ef;border-radius:4px;margin-top:5px}
+.rail i{position:absolute;height:100%;border-radius:3px;background:#295b75}
+.signed .rail:after{content:"";position:absolute;left:50%;height:130%;top:-15%;border-left:2px solid #203b38}
+.plotrow[data-active=true] b{color:#006451}
+.plotrow[data-active=true] i{background:#007667}
+.plotrow[data-negative=true] i{background:#ac4927}
+.plotrow[data-active=true] div{font-weight:700}
+</style><style>
 .mast .eyebrow{margin:0 auto 16px;color:#e8c477}.mast h1{max-width:19ch}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .range{display:block;margin:18px 0 2px;font-size:16px}.range output{float:right;color:var(--accent)}
 input[type=range]{width:100%;min-height:44px;accent-color:#146957;margin:0}
@@ -52,7 +63,18 @@ input[type=range]{width:100%;min-height:44px;accent-color:#146957;margin:0}
 .tag{display:block;margin:0 0 8px}.notice{border-left:4px solid #1f6f5f;padding:12px 16px;background:#e8f1ed;margin-top:14px}
 @media(max-width:740px){.pair{grid-template-columns:1fr}.dark{padding:17px}.controls{display:flex}.dark p{font-size:14px}.dark strong{font-size:29px}}
 @media print{.pair{display:block}.dark{break-inside:avoid;print-color-adjust:exact}.mast .eyebrow{color:#102c26}.controls{display:none}input{display:none}}
-input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{max-width:100%;margin:6px 0 16px}.bill{display:block;background:#007667;height:12px;border-radius:3px;margin:12px 0}.tile strong{overflow-wrap:anywhere}</style></head>
+input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{max-width:100%;margin:6px 0 16px}.bill{display:block;background:#007667;height:12px;border-radius:3px;margin:12px 0}.tile strong{overflow-wrap:anywhere}
+.plot{margin:18px 0 0}
+.plotrow{margin-top:14px;font-size:14px}
+.plotrow div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rail{display:block;position:relative;height:18px;background:#edf1ef;border-radius:4px;margin-top:5px}
+.rail i{position:absolute;height:100%;border-radius:3px;background:#295b75}
+.signed .rail:after{content:"";position:absolute;left:50%;height:130%;top:-15%;border-left:2px solid #203b38}
+.plotrow[data-active=true] b{color:#006451}
+.plotrow[data-active=true] i{background:#007667}
+.plotrow[data-negative=true] i{background:#ac4927}
+.plotrow[data-active=true] div{font-weight:700}
+</style></head>
 <body><a class="skip" href="#main">Skip to example</a>
 <header class="mast ground" data-ground="topo" data-quiet="center" data-seed="4">
 <p class="eyebrow">Project 6 &nbsp; / &nbsp; Purchasing budgets</p>
@@ -73,6 +95,13 @@ input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{ma
 <div class="dark" aria-live="polite"><h3>Extra cash needed up front</h3><strong id="extra"></strong><p>Unused cash rolls into the next month. Future cash cannot pay an earlier bill.</p><hr><p id="comparison"></p></div></div>
 <h2>What the supplier charges</h2>
 <p id="budget"></p><div class="grid" id="bills"></div></section>
+<section><h2>When does cash run short?</h2>
+<p>Start with no extra cash. Each month, add the allowance and pay the bill. Bars to the left of zero show how much is missing. Bars to the right show cash left over.</p>
+<div class="panel"><h3>Running balance after each bill</h3><div class="plot signed" id="balance"></div></div>
+<div class="pair">
+<div class="panel"><h3>Change the order of the bills</h3><p>Extra cash needed up front for the same total spend. The flat price spreads the cost evenly.</p><div class="plot" id="timing"></div></div>
+<div class="panel"><h3>Change the supplier price</h3><p>Extra cash needed up front if the supplier charges 10 sen more or less per kilogram than your current setting.</p><div class="plot" id="sensitivity"></div></div>
+</div></section>
 <section><h2>Why the timing matters</h2>
 <p id="lesson"></p>
 <details><summary>Where does RM8.20 come from?</summary><p>Start at RM8.00 per kilogram. Imagine four past changes, sorted from lowest to highest, of −30, 0, +20 and +60 sen. The third change covers three of the four examples. Add its 20 sen to the starting price. This illustrates a budgeting rule without predicting a real supplier price.</p></details>
@@ -82,9 +111,31 @@ input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{ma
 <script>
 const el=id=>document.getElementById(id);
 const rm=n=>'RM'+(n/100).toFixed(2);
+
+function plot(id,labels,values,active=-1){
+ const signed=id==='balance';
+ const scale=Math.max(1,...values.map(Math.abs));
+ el(id).innerHTML=values.map((n,i)=>{
+   const width=Math.abs(n)/scale*(signed?50:100);
+   const left=signed?50-(n<0?width:0):0;
+   const marker=i===active?' · selected':'';
+   const label=(n<0?'−':signed&&n>0?'+':'')+rm(Math.abs(n));
+   return '<div class="plotrow" data-active="'+(i===active)+'" data-negative="'+(n<0)+'"><div><span>'+labels[i]+marker+'</span><b>'+label+'</b></div><span class="rail" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i></span></div>';
+ }).join('');
+}
 function draw(){
  const q=Number(el('kg').value), delta=Number(el('diff').value);
- const prices=[[890,710,830],[710,830,890],[810,810,810]][el('order').selectedIndex].map(p=>p+delta);
+ const paths=[[890,710,830],[710,830,890],[810,810,810]];
+ const choice=el('order').selectedIndex;
+ const prices=paths[choice].map(p=>p+delta);
+ function balances(path,adjustment){
+   let cash=0;
+   return path.map(price=>cash+=q*(820-price-adjustment));
+ }
+ const need=(path,adj)=>-Math.min(0,...balances(path,adj));
+ plot('balance',['Month 1','Month 2','Month 3'],balances(paths[choice],delta));
+ plot('timing',['Highest first','Highest last','Flat price'],paths.map(path=>need(path,delta)),choice);
+ plot('sensitivity',['−10 sen/kg','Current price','+10 sen/kg'],[-10,0,10].map(step=>need(paths[choice],delta+step)),1);
  el('qty').textContent=q+' kg';
  el('premium').textContent=delta+' sen/kg';
  el('budget').textContent='Monthly allowance of '+rm(q*820)+'. Bars show each bill relative to the largest bill in this example.';
