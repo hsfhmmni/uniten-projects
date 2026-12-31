@@ -4,7 +4,7 @@
 
 [![Fish purchasing budget calculator](assets/preview.png)](https://hsfhmmni.github.io/uniten-projects/06-fish-budget/)
 
-A keropok lekor maker has enough money over three months. Can they pay the first bill? Switch the highest price from the first month to the last, then try a different supplier price or order size.
+A keropok lekor maker has enough money over three months. Can they pay the first bill? Try moving the highest bill to the last month. Then reset and add RM200 in opening cash. Watch when the first shortfall happens and how much more the buyer needs.
 
 This public example uses invented inputs. It illustrates the cash consequences of a purchasing allowance. The research findings remain private.
 

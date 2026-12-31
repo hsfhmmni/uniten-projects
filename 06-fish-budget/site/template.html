@@ -41,17 +41,6 @@ html{scroll-padding-top:70px}
 .panel{margin:18px 0 0}.dark{background:#0e3a32}.controls{gap:9px}details{margin-top:12px;padding-block:8px}footer{border:none}
 @media(max-width:600px){.wrap{padding-inline:15px}header.mast{margin:8px;border-radius:18px;padding:48px 18px 32px}.mast h1{font-size:clamp(32px,9vw,42px)}.mast .lede{font-size:16px}section{padding:26px 0}.tile,.panel,details{padding:12px}.row,nav .wrap{gap:6px}nav button{padding:6px 9px}nav select{flex:1;min-width:0;font-size:14px;padding-inline:5px}#plot{margin-inline:-13px}section:focus{outline-offset:0}}
 @media print{header.mast,.mast .byline,.mast .lede{background:white;color:#102c26}header.mast{padding:0}.mast h1{font-size:32pt}section{padding:14px 0}.grid{grid-template-columns:repeat(3,1fr)}.tile{padding:10px}.controls button[aria-pressed=false],#summary a{display:none}}
-input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{max-width:100%;margin:6px 0 16px}.bill{display:block;background:#007667;height:12px;border-radius:3px;margin:12px 0}.tile strong{overflow-wrap:anywhere}
-.plot{margin:18px 0 0}
-.plotrow{margin-top:14px;font-size:14px}
-.plotrow div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.rail{display:block;position:relative;height:18px;background:#edf1ef;border-radius:4px;margin-top:5px}
-.rail i{position:absolute;height:100%;border-radius:3px;background:#295b75}
-.signed .rail:after{content:"";position:absolute;left:50%;height:130%;top:-15%;border-left:2px solid #203b38}
-.plotrow[data-active=true] b{color:#006451}
-.plotrow[data-active=true] i{background:#007667}
-.plotrow[data-negative=true] i{background:#ac4927}
-.plotrow[data-active=true] div{font-weight:700}
 </style><style>
 .mast .eyebrow{margin:0 auto 16px;color:#e8c477}.mast h1{max-width:19ch}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .range{display:block;margin:18px 0 2px;font-size:16px}.range output{float:right;color:var(--accent)}
@@ -74,6 +63,12 @@ input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{ma
 .plotrow[data-active=true] i{background:#007667}
 .plotrow[data-negative=true] i{background:#ac4927}
 .plotrow[data-active=true] div{font-weight:700}
+.dark, .tile, .plot {font-variant-numeric:tabular-nums}
+.panel + h2{margin-top:28px}.panel.pair{align-items:center}.controls-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.controls-line select{margin:0}
+input[type=range]{height:44px;margin-bottom:4px}
+.reading{font-weight:700;color:#075e56}
+@media print{.panel,.tile,.plotrow{break-inside:avoid}#reset{display:none}}
 </style></head>
 <body><a class="skip" href="#main">Skip to example</a>
 <header class="mast ground" data-ground="topo" data-quiet="center" data-seed="4">
@@ -85,27 +80,29 @@ input[type=range]{display:block;width:100%;height:38px;margin:0 0 12px}select{ma
 <section><h2>Plan three months of purchases</h2>
 <p>Set aside RM8.20 per kilogram each month. Switch the order of the bills to see how much extra cash the buyer needs on hand.</p>
 <div class="panel pair"><div>
-<label for="kg">Monthly purchase · <span id="qty"></span></label>
+<label for="kg">Monthly purchase · <span class="reading" id="qty"></span></label>
 <input id="kg" type="range" min="100" max="2000" step="100" value="500">
-<label for="diff">Supplier adjustment · <span id="premium"></span></label>
+<label for="diff">Supplier adjustment · <span class="reading" id="premium"></span></label>
 <input id="diff" type="range" min="-50" max="50" value="0">
-<label for="order">When does the highest price arrive?</label><br>
+<label for="opening">Cash available before month 1 · <span class="reading" id="cash"></span></label>
+<input id="opening" type="range" min="0" max="3000" step="50" value="0">
+<label for="order">When does the highest price arrive?</label><div class="controls-line">
 <select id="order"><option>First month</option><option>Last month</option><option>Same price every month</option></select>
-<div><button id="reset">Reset example</button></div></div>
-<div class="dark" aria-live="polite"><h3>Extra cash needed up front</h3><strong id="extra"></strong><p>Unused cash rolls into the next month. Future cash cannot pay an earlier bill.</p><hr><p id="comparison"></p></div></div>
+<button type="button" id="reset">Reset example</button></div></div>
+<div class="dark" aria-live="polite" aria-atomic="true"><h3>Extra cash still needed</h3><strong id="extra"></strong><p id="first"></p><hr><p id="comparison"></p></div></div>
 <h2>What the supplier charges</h2>
 <p id="budget"></p><div class="grid" id="bills"></div></section>
 <section><h2>When does cash run short?</h2>
-<p>Start with no extra cash. Each month, add the allowance and pay the bill. Bars to the left of zero show how much is missing. Bars to the right show cash left over.</p>
+<p>Add the opening balance once. Each month, add the allowance, pay the bill and carry the balance forward. The chart shows what happens before any extra cash is added. Bars to the left of zero show how much is missing. Bars to the right show cash left over.</p>
 <div class="panel"><h3>Running balance after each bill</h3><div class="plot signed" id="balance"></div></div>
 <div class="pair">
-<div class="panel"><h3>Change the order of the bills</h3><p>Extra cash needed up front for the same total spend. The flat price spreads the cost evenly.</p><div class="plot" id="timing"></div></div>
-<div class="panel"><h3>Change the supplier price</h3><p>Extra cash needed up front if the supplier charges 10 sen more or less per kilogram than your current setting.</p><div class="plot" id="sensitivity"></div></div>
+<div class="panel"><h3>Change the order of the bills</h3><p>Extra cash still needed for the same total spend. The flat price spreads the cost evenly.</p><div class="plot" id="timing"></div></div>
+<div class="panel"><h3>Change the supplier price</h3><p>Extra cash still needed if the supplier charges 10 sen more or less per kilogram than your current setting.</p><div class="plot" id="sensitivity"></div></div>
 </div></section>
 <section><h2>Why the timing matters</h2>
 <p id="lesson"></p>
 <details><summary>Where does RM8.20 come from?</summary><p>Start at RM8.00 per kilogram. Imagine four past changes, sorted from lowest to highest, of −30, 0, +20 and +60 sen. The third change covers three of the four examples. Add its 20 sen to the starting price. This illustrates a budgeting rule without predicting a real supplier price.</p></details>
-<details><summary>How is extra cash calculated?</summary><p>Start with zero cash. Add the allowance before each purchase and subtract the bill. The deepest negative balance is the extra cash needed at the start. The example ignores credit, interest, storage and spoilage.</p></details>
+<details><summary>How is extra cash calculated?</summary><p>Start with the cash available before month 1. Add the allowance before each purchase and subtract the bill. The deepest negative balance is the extra cash needed at the start. The example ignores credit, interest, storage and spoilage.</p></details>
 <p class="notice">Teaching example only. All inputs are invented. No company records or research results are included.</p></section>
 <footer>Assisted by AI coding agents. Every number here comes from the project code or its cited data sources.</footer></main>
 <script>
@@ -123,34 +120,67 @@ function plot(id,labels,values,active=-1){
    return '<div class="plotrow" data-active="'+(i===active)+'" data-negative="'+(n<0)+'"><div><span>'+labels[i]+marker+'</span><b>'+label+'</b></div><span class="rail" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i></span></div>';
  }).join('');
 }
-function draw(){
- const q=Number(el('kg').value), delta=Number(el('diff').value);
- const paths=[[890,710,830],[710,830,890],[810,810,810]];
- const choice=el('order').selectedIndex;
- const prices=paths[choice].map(p=>p+delta);
- function balances(path,adjustment){
-   let cash=0;
-   return path.map(price=>cash+=q*(820-price-adjustment));
- }
- const need=(path,adj)=>-Math.min(0,...balances(path,adj));
- plot('balance',['Month 1','Month 2','Month 3'],balances(paths[choice],delta));
- plot('timing',['Highest first','Highest last','Flat price'],paths.map(path=>need(path,delta)),choice);
- plot('sensitivity',['−10 sen/kg','Current price','+10 sen/kg'],[-10,0,10].map(step=>need(paths[choice],delta+step)),1);
- el('qty').textContent=q+' kg';
- el('premium').textContent=delta+' sen/kg';
- el('budget').textContent='Monthly allowance of '+rm(q*820)+'. Bars show each bill relative to the largest bill in this example.';
- let gap=0,peak=0,separate=0;
- el('bills').innerHTML=prices.map((p,i)=>{
-   const amount=q*(p-820);
-   gap+=amount; peak=Math.max(peak,gap); separate+=Math.max(0,amount);
-   return '<div class="tile"><span class="tag">Month '+(i+1)+' · '+rm(p)+'/kg</span><strong>'+rm(q*p)+'</strong><span class="bill" style="width:'+100*p/Math.max(...prices)+'%"></span><p>'+rm(Math.abs(amount))+(amount>0?' over budget':amount<0?' left over':' · on budget')+'</p></div>';
- }).join('');
- el('extra').textContent=rm(peak);
- el('comparison').textContent='If unused cash expires each month, the separate shortfalls add up to '+rm(separate)+'.';
- el('lesson').textContent='Looking only at the three-month total gives a shortfall of '+rm(Math.max(0,gap))+'. '+(peak>Math.max(0,gap)?'That misses '+rm(peak-Math.max(0,gap))+' needed earlier.':'Here the final shortfall also covers every earlier cash gap.');
+// Work in integer sen throughout. Opening cash is received only once.
+const paths = [[890,710,830], [710,830,890], [810,810,810]];
+function evaluatePlan(path, quantity, adjustment, opening) {
+  let balance = opening;
+  let shortfalls = 0;
+  const months = path.map(base => {
+    const price = base + adjustment;
+    const bill = price * quantity;
+    const gap = bill - 820 * quantity;
+    balance -= gap;
+    shortfalls += Math.max(gap, 0);
+    return {price, bill, gap, balance};
+  });
+  const balances = months.map(month => month.balance);
+  return {months, balances, shortfalls, extra:Math.max(0, -Math.min(...balances))};
 }
-for(const id of ['kg','diff','order']) el(id).oninput=draw;
-el('reset').onclick=()=>{el('kg').value=500;el('diff').value=0;el('order').selectedIndex=0;draw()};
+function draw() {
+  const quantity = Number(el('kg').value);
+  const adjustment = Number(el('diff').value);
+  const opening = Number(el('opening').value) * 100;
+  const choice = el('order').selectedIndex;
+  const plan = evaluatePlan(paths[choice], quantity, adjustment, opening);
+  const {months, balances, extra, shortfalls} = plan;
+  const first = balances.findIndex(value => value < 0);
+  const finalGap = Math.max(0, -balances[2]);
+  const maximumBill = Math.max(...months.map(month => month.bill));
+
+  el('qty').textContent = quantity + ' kg';
+  el('premium').textContent = (adjustment > 0 ? '+' : '') + adjustment + ' sen/kg';
+  el('cash').textContent = rm(opening);
+  for (const [control, label] of [['kg','qty'],['diff','premium'],['opening','cash']]) {
+    el(control).setAttribute('aria-valuetext', el(label).textContent);
+  }
+  el('budget').textContent = 'Monthly allowance of ' + rm(820 * quantity) +
+    '. Bars compare each bill with the largest bill. The amounts below each bar compare that bill with the monthly allowance alone.';
+  el('bills').innerHTML = months.map(({price,bill,gap}, i) => {
+    const status = gap > 0 ? ' over budget' : gap < 0 ? ' left over' : ' · on budget';
+    return '<div class="tile"><span class="tag">Month ' + (i+1) + ' · ' + rm(price) +
+      '/kg</span><strong>' + rm(bill) + '</strong><span aria-hidden="true" class="bill" style="width:' +
+      (100 * bill / maximumBill) + '%"></span><p>' + rm(Math.abs(gap)) + status + '</p></div>';
+  }).join('');
+  el('extra').textContent = rm(extra);
+  el('first').textContent = first < 0
+    ? 'All three bills are covered. Cash left after month 3 is ' + rm(balances[2]) + '.'
+    : 'The first shortfall comes in month ' + (first+1) + '. Adding ' + rm(extra) + ' before month 1 would cover every bill.';
+  el('comparison').textContent = 'Without opening cash or carry-forward, the individual monthly gaps total ' + rm(shortfalls) + '.';
+  el('lesson').textContent = 'By the end of month 3, the outstanding gap is ' + rm(finalGap) + '. ' +
+    (extra > finalGap ? 'Looking only at that total misses ' + rm(extra-finalGap) + ' needed earlier.'
+    : extra ? 'The largest shortfall occurs at the end.' : 'The balance stays at or above zero throughout.');
+  plot('balance', ['Month 1','Month 2','Month 3'], balances);
+  plot('timing', ['Highest first','Highest last','Flat price'],
+    paths.map(path => evaluatePlan(path,quantity,adjustment,opening).extra), choice);
+  plot('sensitivity', ['−10 sen/kg','Current price','+10 sen/kg'],
+    [-10,0,10].map(step => evaluatePlan(paths[choice],quantity,adjustment+step,opening).extra), 1);
+}
+for (const id of ['kg','diff','opening','order']) el(id).addEventListener('input', draw);
+el('reset').onclick = () => {
+  for (const id of ['kg','diff','opening']) el(id).value = el(id).defaultValue;
+  el('order').selectedIndex = 0;
+  draw();
+};
 draw();
 </script><script>@@TEXTURE@@</script><!--
 @@LICENSE@@
